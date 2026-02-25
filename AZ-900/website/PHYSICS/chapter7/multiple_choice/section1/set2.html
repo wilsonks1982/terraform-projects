@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 7: Light (Reflection) - ICSE Class 9 Physics</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 7: Light (Reflection) - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // 25 MCQs for ICSE Class 9 Physics Ch7 (Reflection)
+      const questions = [
+        {
+          question:
+            "Which of the following is a correct statement about the laws of reflection?",
+          options: [
+            "Angle of incidence is always zero.",
+            "Angle of reflection is always greater than angle of incidence.",
+            "Angle of incidence equals angle of reflection.",
+            "Angle of reflection is always less than angle of incidence.",
+          ],
+          answer: "Angle of incidence equals angle of reflection.",
+          explanation:
+            "The first law of reflection states that the angle of incidence is equal to the angle of reflection.",
+        },
+        {
+          question:
+            "In reflection of light, the incident ray, reflected ray, and the normal at the point of incidence:",
+          options: [
+            "Are always perpendicular to each other",
+            "Lie in the same plane",
+            "Form a right angle triangle",
+            "Lie in different planes",
+          ],
+          answer: "Lie in the same plane",
+          explanation:
+            "The second law of reflection states these three lines always lie in the same plane.",
+        },
+        {
+          question: "A plane mirror forms an image which is:",
+          options: [
+            "Real, inverted, and smaller",
+            "Virtual, erect, and same size",
+            "Real, erect, and magnified",
+            "Virtual, inverted, and magnified",
+          ],
+          answer: "Virtual, erect, and same size",
+          explanation:
+            "A plane mirror always forms a virtual, erect image of the same size as the object.",
+        },
+        {
+          question:
+            "If the object is placed 5 cm in front of a plane mirror, the distance between object and its image is:",
+          options: ["5 cm", "10 cm", "2.5 cm", "0 cm"],
+          answer: "10 cm",
+          explanation:
+            "Image is formed as much behind the mirror as the object is in front of it. So, 5 cm + 5 cm = 10 cm.",
+        },
+        {
+          question: "Which surface produces regular reflection?",
+          options: ["Wall", "Polished metal", "Paper", "Fabric"],
+          answer: "Polished metal",
+          explanation:
+            "Regular reflection occurs on smooth, shiny surfaces like polished metal.",
+        },
+        {
+          question: "What is lateral inversion?",
+          options: [
+            "Top and bottom are reversed in the image",
+            "Image is magnified",
+            "Left and right sides are interchanged",
+            "Image is formed behind the mirror",
+          ],
+          answer: "Left and right sides are interchanged",
+          explanation:
+            "Lateral inversion means the left side of the object appears as right in the image.",
+        },
+        {
+          question:
+            "An extended object is placed in front of a plane mirror. Its image will be:",
+          options: [
+            "Magnified",
+            "Reduced",
+            "Distorted",
+            "Same size as the object",
+          ],
+          answer: "Same size as the object",
+          explanation:
+            "Plane mirrors produce images that are exactly the same size as the object.",
+        },
+        {
+          question: "A virtual image can NOT be:",
+          options: [
+            "Erect",
+            "Magnified",
+            "Obtained on a screen",
+            "Laterally inverted",
+          ],
+          answer: "Obtained on a screen",
+          explanation:
+            "Virtual images cannot be projected onto a screen as they are formed by apparent divergence of rays.",
+        },
+        {
+          question:
+            "When a ray of light falls normally (perpendicular) on a plane mirror, the angle of reflection is:",
+          options: ["0°", "90°", "45°", "180°"],
+          answer: "0°",
+          explanation:
+            "If the incident ray is perpendicular, it retraces its path, so angle of incidence and reflection are 0°.",
+        },
+        {
+          question: "Which experiment helps verify the laws of reflection?",
+          options: [
+            "Using a prism and measuring angles",
+            "Tracing ray paths with pins and a mirror",
+            "Measuring length of shadow",
+            "Heating the mirror",
+          ],
+          answer: "Tracing ray paths with pins and a mirror",
+          explanation:
+            "Using pins and a plane mirror, you can verify the equality of angles and that all rays lie in the same plane.",
+        },
+        {
+          question:
+            "A boy stands 3 meters in front of a mirror. How far away is his image from him?",
+          options: ["3 meters", "6 meters", "1.5 meters", "0 meters"],
+          answer: "6 meters",
+          explanation:
+            "The image is 3 meters behind the mirror, so the distance between boy and image is 3 + 3 = 6 meters.",
+        },
+        {
+          question:
+            "The point where the incident ray strikes the mirror is called:",
+          options: ["Focus", "Pole", "Point of incidence", "Vertex"],
+          answer: "Point of incidence",
+          explanation:
+            "The spot where the incident ray meets the reflecting surface is the point of incidence.",
+        },
+        {
+          question:
+            "Which of the following letters will look the same in a plane mirror (no lateral inversion)?",
+          options: ["A", "M", "O", "E"],
+          answer: "O",
+          explanation:
+            "O is symmetrical and looks the same even after lateral inversion.",
+        },
+        {
+          question: "The image of a point source in a plane mirror is:",
+          options: [
+            "Real and behind the mirror",
+            "Virtual and behind the mirror",
+            "Real and in front of the mirror",
+            "Virtual and in front of the mirror",
+          ],
+          answer: "Virtual and behind the mirror",
+          explanation:
+            "Plane mirrors form virtual images behind the mirror at the same distance as the object is in front.",
+        },
+        {
+          question:
+            "Which of the following combinations shows lateral inversion?",
+          options: ["AR", "PQ", "TT", "OX"],
+          answer: "PQ",
+          explanation:
+            "'PQ' becomes 'QP' in a mirror, showing lateral inversion.",
+        },
+        {
+          question:
+            "If an object moves 2 cm closer to a plane mirror, its image will:",
+          options: [
+            "Move 1 cm closer to the mirror",
+            "Move 2 cm closer to the mirror",
+            "Move 4 cm closer to the mirror",
+            "Stay at the same position",
+          ],
+          answer: "Move 2 cm closer to the mirror",
+          explanation:
+            "The image always moves the same distance as the object moves towards or away from the mirror.",
+        },
+        {
+          question:
+            "Which is NOT a characteristic of an image formed by a plane mirror?",
+          options: [
+            "Virtual",
+            "Same size as object",
+            "Magnified",
+            "Laterally inverted",
+          ],
+          answer: "Magnified",
+          explanation:
+            "Plane mirrors never magnify the image; size remains the same.",
+        },
+        {
+          question:
+            "When parallel rays fall on a rough surface, the reflection is:",
+          options: [
+            "Regular reflection",
+            "Diffuse reflection",
+            "Total internal reflection",
+            "No reflection",
+          ],
+          answer: "Diffuse reflection",
+          explanation:
+            "A rough surface scatters rays in different directions, resulting in diffuse reflection.",
+        },
+        {
+          question: "The angle of reflection is measured with respect to:",
+          options: [
+            "The surface",
+            "The incident ray",
+            "The normal",
+            "The observer",
+          ],
+          answer: "The normal",
+          explanation:
+            "Angles of incidence and reflection are both measured from the normal to the surface.",
+        },
+        {
+          question:
+            "A pencil perpendicular to a plane mirror will have its image:",
+          options: [
+            "Parallel to the mirror",
+            "Inclined to the mirror",
+            "Perpendicular to the mirror",
+            "Not formed",
+          ],
+          answer: "Perpendicular to the mirror",
+          explanation:
+            "The image will be perpendicular to the mirror, just like the pencil.",
+        },
+        {
+          question: "Which surface gives the best reflection of light?",
+          options: ["Polished metal", "Paper", "Wood", "Wall"],
+          answer: "Polished metal",
+          explanation:
+            "A polished metal surface is smooth and shiny, providing regular reflection.",
+        },
+        {
+          question:
+            "Which of the following best describes the image formed by a plane mirror?",
+          options: [
+            "Real, same size, laterally inverted",
+            "Virtual, same size, laterally inverted",
+            "Virtual, magnified, upright",
+            "Real, reduced, upright",
+          ],
+          answer: "Virtual, same size, laterally inverted",
+          explanation:
+            "Plane mirrors form virtual images that are the same size as the object and are laterally inverted.",
+        },
+        {
+          question:
+            "If the angle of incidence is 24°, what is the angle of reflection?",
+          options: ["12°", "24°", "48°", "0°"],
+          answer: "24°",
+          explanation:
+            "By the law of reflection, the angle of reflection equals the angle of incidence.",
+        },
+        {
+          question:
+            "Which of the following scenarios violates the law of reflection?",
+          options: [
+            "Angle of incidence = 25°, angle of reflection = 25°",
+            "Angle of incidence = 0°, angle of reflection = 0°",
+            "Angle of incidence = 30°, angle of reflection = 60°",
+            "Angle of incidence = 45°, angle of reflection = 45°",
+          ],
+          answer: "Angle of incidence = 30°, angle of reflection = 60°",
+          explanation:
+            "Law of reflection states the angles must be equal; here they are different.",
+        },
+        {
+          question:
+            "Which statement about the position of image in a plane mirror is correct?",
+          options: [
+            "Always at infinity",
+            "Always at the same distance behind mirror as object is in front",
+            "Always closer than object",
+            "Depends on color of mirror",
+          ],
+          answer:
+            "Always at the same distance behind mirror as object is in front",
+          explanation:
+            "The image is formed as far behind the mirror as the object is in front.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Azure Tools & Services for Computer Vision Tasks
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #eef6fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #d4e8f6;
+        color: #25668c;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(53, 146, 176, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #b3e0fa;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #cbe5f7;
+        font-weight: 700;
+        color: #206990;
+      }
+      .concept {
+        color: #286e95;
+        font-weight: 600;
+      }
+      .definition,
+      .explanation {
+        color: #24445d;
+      }
+      .example {
+        color: #0b6690;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Azure Computer Vision Tools & Services</h1>
+      <h2>
+        Azure AI Vision Service & Azure AI Face Detection – Capabilities
+        Overview
+      </h2>
+    </header>
+    <main>
+      <table>
+        <thead>
+          <tr>
+            <th>Service / Tool</th>
+            <th>Definition</th>
+            <th>Features & Capabilities</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Azure AI Vision Service</td>
+            <td class="definition">
+              Cloud-based API for image and video processing - extracts
+              information, categorizes content, and analyzes visual data.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Image classification</li>
+                <li>Object detection</li>
+                <li>Optical Character Recognition (OCR)</li>
+                <li>Image tagging & description</li>
+                <li>Spatial analysis & video processing</li>
+                <li>Model customization with Custom Vision</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Provides prebuilt and customizable models for diverse visual
+              analysis tasks.<br />
+              <span class="example"
+                >Used in automation, accessibility, document management, and
+                retail.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Azure AI Face Detection Service</td>
+            <td class="definition">
+              Specialized API for detecting, identifying, and analyzing human
+              faces in images.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Face detection (location, count of faces)</li>
+                <li>Face recognition (identify and match faces)</li>
+                <li>
+                  Facial attribute analysis (age, gender, emotion, glasses,
+                  etc.)
+                </li>
+                <li>Facial landmark identification (eyes, nose, mouth)</li>
+                <li>Person group management for recognition</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Enables authentication, security, personalization, and demographic
+              analysis.<br />
+              <span class="example"
+                >Widely used in access control, user experiences, and marketing
+                analytics.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2016/11/23/00/14/background-1846951_1280.png"
+          height="120px"
+          alt="Vision Service"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/07/31/11/21/faces-2558213_1280.jpg"
+          height="120px"
+          alt="Face Detection"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>API:</b> Application Programming Interface for easy integration
+            with apps and workflows.
+          </li>
+          <li>
+            <b>Custom Vision:</b> Train custom image classification and object
+            detection models with your own data.
+          </li>
+          <li>
+            <b>Face Recognition:</b> Match unknown faces to registered profiles.
+          </li>
+          <li>
+            <b>OCR:</b> Extracts readable text from images, signs, or scanned
+            documents.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li><b>Q:</b> What tasks can the Azure AI Vision service perform?</li>
+          <li>
+            <b>Q:</b> What analysis does Azure AI Face Detection provide beyond
+            locating faces?
+          </li>
+          <li><b>Q:</b> When would you use Azure AI Custom Vision?</li>
+          <li>
+            <b>Q:</b> How does facial attribute analysis enhance user
+            experiences?
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

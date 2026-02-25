@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Guiding principles for responsible AI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Guiding principles for responsible AI - Set 3</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following is an example of promoting fairness in an AI system?",
+          options: [
+            "Regularly auditing model outcomes for bias against minority groups",
+            "Encrypting all model data",
+            "Releasing the source code publicly",
+            "Disabling user feedback mechanisms",
+          ],
+          answer:
+            "Regularly auditing model outcomes for bias against minority groups",
+          explanation:
+            "Fairness in AI requires regular bias audits to identify and reduce discrimination.",
+        },
+        {
+          question: "A key goal of inclusiveness in responsible AI is to:",
+          options: [
+            "Ensure AI works well for users regardless of language, culture, or ability",
+            "Make models very complex",
+            "Reduce the number of users accessing the system",
+            "Keep all decision logic hidden",
+          ],
+          answer:
+            "Ensure AI works well for users regardless of language, culture, or ability",
+          explanation:
+            "Inclusiveness ensures a wide range of users can benefit from AI technology.",
+        },
+        {
+          question:
+            "What is a primary consideration for privacy in AI systems?",
+          options: [
+            "Minimizing personal or sensitive information collection",
+            "Maximizing system speed",
+            "Delivering the lowest cost",
+            "Providing only public transparency",
+          ],
+          answer: "Minimizing personal or sensitive information collection",
+          explanation:
+            "Minimizing data reduces the impact and risk of privacy breaches.",
+        },
+        {
+          question:
+            "Which guiding principle is best addressed by making model internals and workflows available for inspection?",
+          options: [
+            "Transparency",
+            "Reliability and safety",
+            "Fairness",
+            "Inclusiveness",
+          ],
+          answer: "Transparency",
+          explanation:
+            "Transparency is promoted by letting stakeholders and users see how models operate.",
+        },
+        {
+          question:
+            "What aspect of responsible AI does robust disaster recovery and failover testing support?",
+          options: [
+            "Reliability and safety",
+            "Inclusiveness",
+            "Transparency",
+            "Fairness",
+          ],
+          answer: "Reliability and safety",
+          explanation:
+            "Testing for failures ensures systems keep users safe and services available.",
+        },
+        {
+          question: "Accountability is best ensured by:",
+          options: [
+            "Designating clear owners for AI projects and outcomes",
+            "Reducing communication with users",
+            "Increasing the complexity of the model",
+            "Limiting audit trails",
+          ],
+          answer: "Designating clear owners for AI projects and outcomes",
+          explanation:
+            "When ownership is clear, organizations can assign responsibility for issues and improvements.",
+        },
+        {
+          question:
+            "Which of the following supports privacy and security principles?",
+          options: [
+            "Encrypting data both at rest and in transit",
+            "Increasing training dataset diversity",
+            "Publishing all model weights",
+            "Focusing on user interface improvements only",
+          ],
+          answer: "Encrypting data both at rest and in transit",
+          explanation:
+            "Encryption helps prevent unauthorized data access or leaks.",
+        },
+        {
+          question:
+            "A system that adapts its interface for users with visual impairments is helping to achieve:",
+          options: ["Inclusiveness", "Accountability", "Transparency", "Speed"],
+          answer: "Inclusiveness",
+          explanation:
+            "Adaptive interfaces enable users with disabilities to benefit from AI.",
+        },
+        {
+          question:
+            "Publishing clear descriptions of what a model can and cannot do helps improve:",
+          options: ["Transparency", "Reliability", "Cost", "Speed"],
+          answer: "Transparency",
+          explanation:
+            "Explaining model strengths and limitations increases user trust.",
+        },
+        {
+          question:
+            "Why is periodic re-evaluation important for responsible AI?",
+          options: [
+            "To identify new biases, security risks, and system failures as data and use cases change",
+            "To make the model slower",
+            "For branding purposes only",
+            "To reduce user feedback",
+          ],
+          answer:
+            "To identify new biases, security risks, and system failures as data and use cases change",
+          explanation:
+            "As real-world circumstances evolve, ongoing reviews help maintain responsible AI practices.",
+        },
+        {
+          question:
+            "A responsible AI system that logs all prediction requests and outcomes is supporting which principle?",
+          options: [
+            "Accountability",
+            "Fairness",
+            "Inclusiveness",
+            "Reliability",
+          ],
+          answer: "Accountability",
+          explanation:
+            "Logs enable tracing actions and decisions, making it possible to investigate incidents.",
+        },
+        {
+          question: "Comprehensive security reviews address which principle?",
+          options: [
+            "Privacy and security",
+            "Inclusiveness",
+            "Transparency",
+            "Fairness",
+          ],
+          answer: "Privacy and security",
+          explanation:
+            "Regular security reviews help safeguard AI systems against threats and breaches.",
+        },
+        {
+          question:
+            "Which of these is a way for team members to demonstrate accountability?",
+          options: [
+            "Signing off on system changes and being traceable for their decisions",
+            "Allowing anonymous changes",
+            "Never responding to incident reports",
+            "Ignoring governance processes",
+          ],
+          answer:
+            "Signing off on system changes and being traceable for their decisions",
+          explanation:
+            "Requirement for signatures or traceability aids accountability.",
+        },
+        {
+          question:
+            "An AI chatbot that is able to explain the process it used to answer a customer’s question is demonstrating:",
+          options: ["Transparency", "Fairness", "Efficiency", "Reliability"],
+          answer: "Transparency",
+          explanation:
+            "Explanation of reasoning allows users to trust and verify answers.",
+        },
+        {
+          question:
+            "Why should AI systems provide appealing user experiences for people from many cultural backgrounds?",
+          options: [
+            "To increase inclusiveness",
+            "To lower security risk",
+            "To make the model smaller",
+            "To promote opacity",
+          ],
+          answer: "To increase inclusiveness",
+          explanation:
+            "Being welcoming to global cultures increases the breadth of an AI’s impact.",
+        },
+        {
+          question:
+            "Ensuring that potential harmful actions by an AI system can be stopped quickly supports which principle?",
+          options: [
+            "Safety and reliability",
+            "Fairness",
+            "Inclusiveness",
+            "Transparency",
+          ],
+          answer: "Safety and reliability",
+          explanation:
+            "Rapid intervention options help protect users and maintain reliability.",
+        },
+        {
+          question:
+            "How can responsible AI teams promote fairness in their models?",
+          options: [
+            "Test on diverse user and demographic data",
+            "Ignore rare user situations",
+            "Focus only on majority populations",
+            "Hide bias test results",
+          ],
+          answer: "Test on diverse user and demographic data",
+          explanation:
+            "Testing across varied populations finds and reduces biases.",
+        },
+        {
+          question:
+            "Stakeholder feedback about unclear AI outputs supports which guiding principle?",
+          options: ["Transparency", "Speed", "Privacy", "Security"],
+          answer: "Transparency",
+          explanation:
+            "User and stakeholder queries can identify confusing outputs, prompting clarification.",
+        },
+        {
+          question: "Accountability is weakened if:",
+          options: [
+            "Responsibilities and processes are not documented",
+            "Every action is traceable",
+            "Incident reviews are performed",
+            "Owners are assigned",
+          ],
+          answer: "Responsibilities and processes are not documented",
+          explanation:
+            "Without clear process documentation, it can be difficult to determine who is responsible.",
+        },
+        {
+          question: "What is a benefit of explainable AI models?",
+          options: [
+            "They help regulators and users understand and trust AI decisions",
+            "They always reduce accuracy",
+            "They eliminate the need for fairness checks",
+            "They require no human intervention",
+          ],
+          answer:
+            "They help regulators and users understand and trust AI decisions",
+          explanation: "Explainability builds user and regulatory confidence.",
+        },
+        {
+          question:
+            "Why should teams document limitations and known failure modes of their AI?",
+          options: [
+            "To increase transparency and responsible use",
+            "To hide errors from users",
+            "For marketing only",
+            "To slow down updates",
+          ],
+          answer: "To increase transparency and responsible use",
+          explanation:
+            "Being clear about what a solution cannot do helps prevent misuse and increases trust.",
+        },
+        {
+          question:
+            "To support security, what should organizations do with obsolete AI models?",
+          options: [
+            "Retire and securely archive or delete them",
+            "Leave them running indefinitely",
+            "Publish them publically",
+            "Ignore threat notifications",
+          ],
+          answer: "Retire and securely archive or delete them",
+          explanation:
+            "Obsolete models can be a vector for attacks; they should be decommissioned securely.",
+        },
+        {
+          question:
+            "Which of the following supports both fairness and inclusiveness?",
+          options: [
+            "Designing AI with input from stakeholders representing different backgrounds",
+            "Hiding feedback options",
+            "Testing only with internal staff",
+            "Restricting usage to a single region",
+          ],
+          answer:
+            "Designing AI with input from stakeholders representing different backgrounds",
+          explanation:
+            "Including a range of stakeholders helps reduce bias and increase reach.",
+        },
+        {
+          question:
+            "If an AI solution is required to secure both model data and training pipelines, this supports which guiding principle?",
+          options: [
+            "Privacy and security",
+            "Transparency",
+            "Inclusiveness",
+            "Accountability",
+          ],
+          answer: "Privacy and security",
+          explanation:
+            "Securing all AI assets protects them from unauthorized access or tampering.",
+        },
+        {
+          question:
+            "Publishing which of the following can increase transparency?",
+          options: [
+            "Model documentation and decision workflows",
+            "Randomly selected error logs",
+            "Marketing slogans",
+            "Lists of passwords",
+          ],
+          answer: "Model documentation and decision workflows",
+          explanation:
+            "Transparency is improved when organizations share this information.",
+        },
+        {
+          question:
+            "Why is it important to consider regulatory requirements in AI projects?",
+          options: [
+            "To ensure legal compliance and proper responsibility",
+            "To make models faster",
+            "For marketing only",
+            "To reduce transparency",
+          ],
+          answer: "To ensure legal compliance and proper responsibility",
+          explanation:
+            "Complying with regulations increases trust and proper accountability.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

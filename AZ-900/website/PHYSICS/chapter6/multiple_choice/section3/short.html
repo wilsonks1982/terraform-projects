@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9 Physics Chapter 6: Short Answers Accordion</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #16624a;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .accordion {
+        margin: 0;
+        padding: 0;
+      }
+      .accordion-item {
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        margin-bottom: 1.5rem;
+        border: 1px solid #dde8f3;
+        overflow: hidden;
+      }
+      .accordion-title {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        background: #e7fff4;
+        color: #1a3a5a;
+        padding: 1.1em 1em;
+        border-left: 4px solid #16624a;
+        cursor: pointer;
+        font-size: 1.09em;
+        letter-spacing: 0.02em;
+        font-weight: 600;
+        outline: none;
+        user-select: none;
+        transition: background 0.2s;
+      }
+      .accordion-title:hover {
+        background: #d2fbe6;
+      }
+      .accordion-content {
+        display: none;
+        padding: 1em 1.4em 1em 1.4em;
+      }
+      .accordion-item.active .accordion-content {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .question {
+        font-weight: 500;
+        color: #16754a;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.1em;
+      }
+      .answer {
+        color: #4a6e8c;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.15em;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 0 0.2rem;
+        }
+        .accordion-title {
+          font-size: 1em;
+          padding: 0.7em 0.5em;
+        }
+        .accordion-content {
+          padding: 0.7em 0.7em;
+        }
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".accordion-title").forEach((title) => {
+          title.addEventListener("click", function () {
+            const item = title.parentElement;
+            item.classList.toggle("active");
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Physics Ch. 6 (Heat &amp; Energy): Short Answers Accordion</h1>
+      <h2>Click each question to reveal its answer.</h2>
+    </header>
+    <main>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is meant by a renewable source of energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is meant by a renewable source of energy?
+            </div>
+            <div class="answer">
+              A renewable source of energy is one that can be replenished
+              naturally and is not depleted when used, such as solar or wind
+              energy.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Give two examples of non-renewable energy sources.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Give two examples of non-renewable energy sources.
+            </div>
+            <div class="answer">
+              Coal and petroleum are examples of non-renewable energy sources.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">What is solar energy?</div>
+          <div class="accordion-content">
+            <div class="question">What is solar energy?</div>
+            <div class="answer">
+              Solar energy is the energy received from the sun, which can be
+              converted into heat and electricity.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            How is electricity generated from wind energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              How is electricity generated from wind energy?
+            </div>
+            <div class="answer">
+              Wind turbines convert the kinetic energy of moving air into
+              mechanical energy, which is then converted to electricity by
+              generators.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is meant by energy degradation?
+          </div>
+          <div class="accordion-content">
+            <div class="question">What is meant by energy degradation?</div>
+            <div class="answer">
+              Energy degradation is the process where useful energy is converted
+              into less useful forms, mainly heat, during energy
+              transformations.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is biogas and how is it produced?
+          </div>
+          <div class="accordion-content">
+            <div class="question">What is biogas and how is it produced?</div>
+            <div class="answer">
+              Biogas is a mixture of gases, mainly methane, produced by the
+              anaerobic decomposition of organic waste like animal dung and
+              plant material.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Name one advantage of hydroelectric energy.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Name one advantage of hydroelectric energy.
+            </div>
+            <div class="answer">
+              Hydroelectric energy is renewable and does not cause air
+              pollution.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">What is nuclear energy?</div>
+          <div class="accordion-content">
+            <div class="question">What is nuclear energy?</div>
+            <div class="answer">
+              Nuclear energy is the energy released during nuclear fission or
+              fusion reactions, used to generate electricity.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is the main drawback of nuclear energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is the main drawback of nuclear energy?
+            </div>
+            <div class="answer">
+              The main drawback is the production of radioactive waste, which is
+              hazardous and difficult to dispose of safely.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is meant by judicious use of energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is meant by judicious use of energy?
+            </div>
+            <div class="answer">
+              Judicious use of energy means using energy resources wisely to
+              reduce wastage and preserve them for future generations.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">What is a solar cell?</div>
+          <div class="accordion-content">
+            <div class="question">What is a solar cell?</div>
+            <div class="answer">
+              A solar cell is a device that converts sunlight directly into
+              electricity.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            How is electricity generated from flowing water?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              How is electricity generated from flowing water?
+            </div>
+            <div class="answer">
+              Flowing water turns turbines connected to generators, producing
+              electricity in hydroelectric power stations.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Why should energy resources be conserved?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Why should energy resources be conserved?
+            </div>
+            <div class="answer">
+              Conservation ensures that resources are available for future use
+              and helps protect the environment from pollution.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is meant by a conventional source of energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is meant by a conventional source of energy?
+            </div>
+            <div class="answer">
+              Conventional sources of energy are traditional sources like coal,
+              petroleum, and natural gas, which are commonly used.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Name one non-conventional source of energy.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Name one non-conventional source of energy.
+            </div>
+            <div class="answer">
+              Solar energy is a non-conventional source of energy.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is the main component of biogas?
+          </div>
+          <div class="accordion-content">
+            <div class="question">What is the main component of biogas?</div>
+            <div class="answer">Methane is the main component of biogas.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is the main source of geothermal energy?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is the main source of geothermal energy?
+            </div>
+            <div class="answer">
+              Geothermal energy comes from the heat stored inside the Earth's
+              crust.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            How is electricity produced in a thermal power plant?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              How is electricity produced in a thermal power plant?
+            </div>
+            <div class="answer">
+              Thermal power plants burn fossil fuels to produce steam, which
+              turns turbines connected to generators.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            State one advantage of solar energy.
+          </div>
+          <div class="accordion-content">
+            <div class="question">State one advantage of solar energy.</div>
+            <div class="answer">
+              Solar energy is inexhaustible and does not pollute the
+              environment.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Name one disadvantage of wind energy.
+          </div>
+          <div class="accordion-content">
+            <div class="question">Name one disadvantage of wind energy.</div>
+            <div class="answer">
+              Wind energy depends on wind speed and is not reliable in all
+              locations.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is meant by energy transformation?
+          </div>
+          <div class="accordion-content">
+            <div class="question">What is meant by energy transformation?</div>
+            <div class="answer">
+              Energy transformation is the process of changing energy from one
+              form to another, like chemical to electrical.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">How can we conserve energy at home?</div>
+          <div class="accordion-content">
+            <div class="question">How can we conserve energy at home?</div>
+            <div class="answer">
+              By using energy-efficient appliances, switching off unused
+              devices, and using renewable sources.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is the role of energy in development?
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is the role of energy in development?
+            </div>
+            <div class="answer">
+              Energy is essential for industrial growth, transportation, and
+              improving the quality of life.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Name a device that converts solar energy into electricity.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Name a device that converts solar energy into electricity.
+            </div>
+            <div class="answer">
+              A solar panel or photovoltaic cell converts solar energy into
+              electricity.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

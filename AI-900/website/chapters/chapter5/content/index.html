@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Azure Machine Learning Capabilities – AutoML, Data/Compute,
+      Model Management
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #eef6fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #d4e8f6;
+        color: #25668c;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(53, 146, 176, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #b3e0fa;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #cbe5f7;
+        font-weight: 700;
+        color: #206990;
+      }
+      .concept {
+        color: #286e95;
+        font-weight: 600;
+      }
+      .definition,
+      .explanation {
+        color: #24445d;
+      }
+      .example {
+        color: #0b6690;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Azure Machine Learning Capabilities</h1>
+      <h2>
+        Automated ML, Data & Compute Services, and Model Management in Azure
+        Machine Learning
+      </h2>
+    </header>
+    <main>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Definition</th>
+            <th>Examples/Features</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Automated Machine Learning (AutoML)</td>
+            <td class="definition">
+              Automatically trains, tunes, and selects best models for your data
+              with minimal manual effort.
+            </td>
+            <td class="example">
+              <ul>
+                <li>No-code/low-code UI in Azure ML Studio</li>
+                <li>Automatic algorithm selection and hyperparameter tuning</li>
+                <li>
+                  Supports regression, classification, and time series
+                  forecasting
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              AutoML helps users without deep data science expertise produce
+              effective machine learning models quickly.<br />
+              <span class="example"
+                >Speeds up experimentation and simplifies ML development and
+                deployment.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Data & Compute Services</td>
+            <td class="definition">
+              Azure ML provides cloud-based resources to store, process, and
+              analyze large datasets using scalable compute.
+            </td>
+            <td class="example">
+              <ul>
+                <li>
+                  Azure ML Datasets: managed data sources for ML workflows
+                </li>
+                <li>
+                  Compute Targets: CPU and GPU clusters, virtual machines for
+                  training
+                </li>
+                <li>
+                  Integration with data stores (Azure Blob, SQL, Data Lake)
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Separates data storage and compute, allowing efficient scaling and
+              resource management.<br />
+              <span class="example"
+                >Run distributed training, automate resource provisioning, and
+                manage large-scale experiments.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Model Management & Deployment</td>
+            <td class="definition">
+              Tools and services in Azure ML to register, version, monitor, and
+              deploy models as web services.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Model registry for tracking versions</li>
+                <li>
+                  One-click deployment to Azure Container Instances, Kubernetes,
+                  or IoT Edge
+                </li>
+                <li>Model monitoring and rollback</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Streamlines taking models from development to production reliably,
+              with robust monitoring.<br />
+              <span class="example"
+                >Supports REST APIs for real-time or batch scoring in enterprise
+                applications.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2017/06/07/17/23/eye-2383629_1280.jpg"
+          height="120px"
+          alt="Automated ML"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2016/11/06/05/33/network-1804299_1280.jpg"
+          height="120px"
+          alt="Data and Compute"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/02/10/12/52/chart-2056024_1280.png"
+          height="120px"
+          alt="Model Management and Deployment"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>Workspace:</b> Central Azure ML hub to organize experiments,
+            data, compute, and models.
+          </li>
+          <li>
+            <b>Experiment:</b> Record of ML runs for tracking and
+            reproducibility.
+          </li>
+          <li>
+            <b>Compute Target:</b> Configurable cloud or local resource for
+            training, validation, or inference.
+          </li>
+          <li>
+            <b>Endpoint:</b> Deployed model that can be called for predictions
+            (real-time or batch).
+          </li>
+          <li>
+            <b>Monitoring:</b> Collects stats on deployed models for drift,
+            accuracy, and usage analysis.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li>
+            <b>Q:</b> How does Azure ML's AutoML simplify the modeling process?
+          </li>
+          <li>
+            <b>Q:</b> What is the difference between data and compute services
+            in Azure ML?
+          </li>
+          <li>
+            <b>Q:</b> Name one way Azure ML helps manage models in production.
+          </li>
+          <li><b>Q:</b> What role does a compute target play in Azure ML?</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

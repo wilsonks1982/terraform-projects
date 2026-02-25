@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Numerical Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "A 3 kg object is moving at 5 m/s. What is its momentum?",
+          options: ["15 kg m/s", "8 kg m/s", "5 kg m/s", "10 kg m/s"],
+          answer: "15 kg m/s",
+          explanation: "Momentum = mass × velocity = 3 × 5 = 15 kg m/s.",
+        },
+        {
+          question:
+            "A force of 12 N acts on a 4 kg object for 2 seconds. What is the change in momentum?",
+          options: ["24 kg m/s", "8 kg m/s", "12 kg m/s", "16 kg m/s"],
+          answer: "24 kg m/s",
+          explanation: "Impulse = force × time = 12 × 2 = 24 kg m/s.",
+        },
+        {
+          question:
+            "A bus of mass 2000 kg slows down from 18 m/s to 6 m/s. What is the change in momentum?",
+          options: [
+            "24000 kg m/s",
+            "12000 kg m/s",
+            "36000 kg m/s",
+            "6000 kg m/s",
+          ],
+          answer: "24000 kg m/s",
+          explanation:
+            "Change in momentum = 2000 × (18−6) = 2000 × 12 = 24000 kg m/s.",
+        },
+        {
+          question:
+            "A ball of mass 0.3 kg is thrown with a velocity of 7 m/s and stopped in 0.5 seconds. What is the force applied?",
+          options: ["4.2 N", "2.1 N", "6 N", "1.5 N"],
+          answer: "4.2 N",
+          explanation:
+            "Change in momentum = 0.3 × 7 = 2.1 kg m/s; Force = 2.1 / 0.5 = 4.2 N.",
+        },
+        {
+          question:
+            "Calculate the acceleration produced when a force of 21 N acts on a 7 kg mass.",
+          options: ["3 m/s²", "7 m/s²", "2 m/s²", "4 m/s²"],
+          answer: "3 m/s²",
+          explanation: "Acceleration = Force / Mass = 21 / 7 = 3 m/s².",
+        },
+        {
+          question:
+            "A 2 kg ball moving at 9 m/s rebounds with a velocity of -6 m/s after striking a wall. Find the change in momentum.",
+          options: ["30 kg m/s", "15 kg m/s", "12 kg m/s", "6 kg m/s"],
+          answer: "30 kg m/s",
+          explanation:
+            "Change in velocity = -6−9 = -15 m/s; Change in momentum = 2 × 15 = 30 kg m/s.",
+        },
+        {
+          question:
+            "A force of 8 N acts for 3 seconds on a 2 kg mass initially at rest. What is the final velocity?",
+          options: ["12 m/s", "8 m/s", "6 m/s", "10 m/s"],
+          answer: "12 m/s",
+          explanation:
+            "Acceleration = 8 / 2 = 4 m/s²; Final velocity = 0 + 4 × 3 = 12 m/s.",
+        },
+        {
+          question:
+            "A 1.2 kg mass moving at 10 m/s is stopped in 0.8 s. What is the force required?",
+          options: ["15 N", "12 N", "9 N", "10 N"],
+          answer: "15 N",
+          explanation:
+            "Change in momentum = 1.2 × 10 = 12 kg m/s; Force = 12 / 0.8 = 15 N.",
+        },
+        {
+          question:
+            "A 500 g ball moves at 6 m/s. What is its momentum in CGS units?",
+          options: ["3000 g cm/s", "30 g cm/s", "300 g cm/s", "3 g cm/s"],
+          answer: "3000 g cm/s",
+          explanation: "Momentum = 500 × 6 = 3000 g cm/s.",
+        },
+        {
+          question:
+            "A force of 60 dyne acts on a 20 g mass. What is the acceleration produced?",
+          options: ["3 cm/s²", "0.3 cm/s²", "6 cm/s²", "1.2 cm/s²"],
+          answer: "3 cm/s²",
+          explanation: "Acceleration = 60 / 20 = 3 cm/s².",
+        },
+        {
+          question:
+            "A 3 kg object accelerates from rest under a force of 15 N for 4 seconds. What is its final velocity?",
+          options: ["20 m/s", "12 m/s", "15 m/s", "8 m/s"],
+          answer: "20 m/s",
+          explanation:
+            "Acceleration = 15 / 3 = 5 m/s²; Final velocity = 0 + 5 × 4 = 20 m/s.",
+        },
+        {
+          question:
+            "A 2 kg ball moving at 15 m/s is brought to rest in 3 seconds. What is the force applied?",
+          options: ["10 N", "5 N", "6 N", "12 N"],
+          answer: "10 N",
+          explanation:
+            "Change in momentum = 2 × 15 = 30 kg m/s; Force = 30 / 3 = 10 N.",
+        },
+        {
+          question:
+            "A force of 24 N acts on a 6 kg object for 2 seconds. What is the change in velocity?",
+          options: ["8 m/s", "4 m/s", "12 m/s", "6 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 24 / 6 = 4 m/s²; Change in velocity = 4 × 2 = 8 m/s.",
+        },
+        {
+          question:
+            "A car of mass 800 kg moving at 25 m/s is brought to rest in 4 seconds. What is the force applied?",
+          options: ["5000 N", "4000 N", "2000 N", "6000 N"],
+          answer: "5000 N",
+          explanation:
+            "Change in momentum = 800 × 25 = 20,000 kg m/s; Force = 20,000 / 4 = 5000 N.",
+        },
+        {
+          question: "Calculate the momentum of a 4 kg object moving at 9 m/s.",
+          options: ["36 kg m/s", "13 kg m/s", "9 kg m/s", "4 kg m/s"],
+          answer: "36 kg m/s",
+          explanation: "Momentum = 4 × 9 = 36 kg m/s.",
+        },
+        {
+          question:
+            "A force of 18 N acts on a body for 0.25 seconds. What is the impulse imparted?",
+          options: ["4.5 N s", "18 N s", "9 N s", "0.45 N s"],
+          answer: "4.5 N s",
+          explanation: "Impulse = 18 × 0.25 = 4.5 N s.",
+        },
+        {
+          question:
+            "A ball of mass 0.5 kg moving at 8 m/s rebounds with a velocity of -6 m/s. What is the change in momentum?",
+          options: ["7 kg m/s", "4 kg m/s", "2 kg m/s", "8 kg m/s"],
+          answer: "7 kg m/s",
+          explanation:
+            "Change in velocity = -6−8 = -14 m/s; Change in momentum = 0.5 × 14 = 7 kg m/s.",
+        },
+        {
+          question:
+            "A 6 kg mass is pushed with a force of 30 N for 2 seconds. What is the final velocity (initially at rest)?",
+          options: ["10 m/s", "5 m/s", "15 m/s", "8 m/s"],
+          answer: "10 m/s",
+          explanation:
+            "Acceleration = 30 / 6 = 5 m/s²; Final velocity = 0 + 5 × 2 = 10 m/s.",
+        },
+        {
+          question:
+            "A force of 14 N acts on a 7 kg mass for 3 seconds. What is the change in velocity?",
+          options: ["6 m/s", "3 m/s", "4 m/s", "2 m/s"],
+          answer: "6 m/s",
+          explanation:
+            "Acceleration = 14 / 7 = 2 m/s²; Change in velocity = 2 × 3 = 6 m/s.",
+        },
+        {
+          question:
+            "A 2 kg mass moving at 11 m/s is stopped in 2 seconds. What is the force required?",
+          options: ["11 N", "5.5 N", "22 N", "7 N"],
+          answer: "11 N",
+          explanation:
+            "Change in momentum = 2 × 11 = 22 kg m/s; Force = 22 / 2 = 11 N.",
+        },
+        {
+          question:
+            "A ball of mass 1.5 kg moving at 5 m/s rebounds with a velocity of -3 m/s. What is the change in momentum?",
+          options: ["12 kg m/s", "7.5 kg m/s", "6 kg m/s", "9 kg m/s"],
+          answer: "12 kg m/s",
+          explanation:
+            "Change in velocity = -3−5 = -8 m/s; Change in momentum = 1.5 × 8 = 12 kg m/s.",
+        },
+        {
+          question:
+            "A force of 20 N acts on a 4 kg mass for 5 seconds. What is the final velocity (initially at rest)?",
+          options: ["25 m/s", "10 m/s", "20 m/s", "15 m/s"],
+          answer: "25 m/s",
+          explanation:
+            "Acceleration = 20 / 4 = 5 m/s²; Final velocity = 0 + 5 × 5 = 25 m/s.",
+        },
+        {
+          question:
+            "A 0.4 kg ball moving at 16 m/s is stopped in 0.8 seconds. What is the average force applied?",
+          options: ["8 N", "6 N", "4 N", "10 N"],
+          answer: "8 N",
+          explanation:
+            "Change in momentum = 0.4 × 16 = 6.4 kg m/s; Force = 6.4 / 0.8 = 8 N.",
+        },
+        {
+          question:
+            "A force of 32 N acts on a 8 kg mass for 2 seconds. What is the change in velocity?",
+          options: ["8 m/s", "4 m/s", "16 m/s", "2 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 32 / 8 = 4 m/s²; Change in velocity = 4 × 2 = 8 m/s.",
+        },
+        {
+          question:
+            "A 2.5 kg mass moving at 8 m/s is stopped in 2 seconds. Calculate the force applied.",
+          options: ["10 N", "8 N", "12 N", "9 N"],
+          answer: "10 N",
+          explanation:
+            "Change in momentum = 2.5 × 8 = 20 kg m/s; Force = 20 / 2 = 10 N.",
+        },
+        {
+          question:
+            "A car of mass 1500 kg moving at 12 m/s is brought to rest in 3 seconds. What is the force applied?",
+          options: ["6000 N", "4000 N", "5000 N", "3000 N"],
+          answer: "6000 N",
+          explanation:
+            "Change in momentum = 1500 × 12 = 18,000 kg m/s; Force = 18,000 / 3 = 6,000 N.",
+        },
+        {
+          question:
+            "Calculate the momentum of a 2.5 kg object moving at 14 m/s.",
+          options: ["35 kg m/s", "28 kg m/s", "14 kg m/s", "17.5 kg m/s"],
+          answer: "35 kg m/s",
+          explanation: "Momentum = 2.5 × 14 = 35 kg m/s.",
+        },
+        {
+          question:
+            "A force of 9 N acts on a body for 0.3 seconds. What is the impulse imparted?",
+          options: ["2.7 N s", "9 N s", "0.9 N s", "27 N s"],
+          answer: "2.7 N s",
+          explanation: "Impulse = 9 × 0.3 = 2.7 N s.",
+        },
+        {
+          question:
+            "A ball of mass 0.6 kg moving at 10 m/s rebounds with a velocity of -7 m/s. What is the change in momentum?",
+          options: ["10.2 kg m/s", "6.6 kg m/s", "8.4 kg m/s", "9.6 kg m/s"],
+          answer: "10.2 kg m/s",
+          explanation:
+            "Change in velocity = -7−10 = -17 m/s; Change in momentum = 0.6 × 17 = 10.2 kg m/s.",
+        },
+        {
+          question:
+            "A 4 kg mass is pushed with a force of 24 N for 2 seconds. What is the final velocity (initially at rest)?",
+          options: ["12 m/s", "6 m/s", "8 m/s", "10 m/s"],
+          answer: "12 m/s",
+          explanation:
+            "Acceleration = 24 / 4 = 6 m/s²; Final velocity = 0 + 6 × 2 = 12 m/s.",
+        },
+        {
+          question:
+            "A force of 6 N acts on a 3 kg mass for 4 seconds. What is the change in velocity?",
+          options: ["8 m/s", "6 m/s", "10 m/s", "4 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 6 / 3 = 2 m/s²; Change in velocity = 2 × 4 = 8 m/s.",
+        },
+        {
+          question:
+            "A 2 kg mass moving at 18 m/s is stopped in 3 seconds. What is the force required?",
+          options: ["12 N", "6 N", "18 N", "9 N"],
+          answer: "12 N",
+          explanation:
+            "Change in momentum = 2 × 18 = 36 kg m/s; Force = 36 / 3 = 12 N.",
+        },
+        {
+          question:
+            "A ball of mass 2 kg moving at 7 m/s rebounds with a velocity of -5 m/s. What is the change in momentum?",
+          options: ["24 kg m/s", "12 kg m/s", "6 kg m/s", "10 kg m/s"],
+          answer: "24 kg m/s",
+          explanation:
+            "Change in velocity = -5−7 = -12 m/s; Change in momentum = 2 × 12 = 24 kg m/s.",
+        },
+        {
+          question:
+            "A force of 10 N acts on a 5 kg mass for 4 seconds. What is the change in velocity?",
+          options: ["8 m/s", "10 m/s", "4 m/s", "2 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 10 / 5 = 2 m/s²; Change in velocity = 2 × 4 = 8 m/s.",
+        },
+        {
+          question:
+            "A 3 kg mass is pushed with a force of 18 N for 2 seconds. What is the final velocity (initially at rest)?",
+          options: ["12 m/s", "6 m/s", "9 m/s", "15 m/s"],
+          answer: "12 m/s",
+          explanation:
+            "Acceleration = 18 / 3 = 6 m/s²; Final velocity = 0 + 6 × 2 = 12 m/s.",
+        },
+        {
+          question:
+            "A force of 13 N acts on a 2.6 kg mass for 5 seconds. What is the change in velocity?",
+          options: ["25 m/s", "10 m/s", "20 m/s", "5 m/s"],
+          answer: "25 m/s",
+          explanation:
+            "Acceleration = 13 / 2.6 = 5 m/s²; Change in velocity = 5 × 5 = 25 m/s.",
+        },
+        {
+          question:
+            "A 0.8 kg ball moving at 9 m/s rebounds with a velocity of -4 m/s. What is the change in momentum?",
+          options: ["10.4 kg m/s", "8 kg m/s", "6.6 kg m/s", "9.6 kg m/s"],
+          answer: "10.4 kg m/s",
+          explanation:
+            "Change in velocity = -4−9 = -13 m/s; Change in momentum = 0.8 × 13 = 10.4 kg m/s.",
+        },
+        {
+          question:
+            "A 2 kg mass moving at 20 m/s is stopped in 5 seconds. What is the force required?",
+          options: ["8 N", "6 N", "10 N", "4 N"],
+          answer: "8 N",
+          explanation:
+            "Change in momentum = 2 × 20 = 40 kg m/s; Force = 40 / 5 = 8 N.",
+        },
+        {
+          question:
+            "A force of 16 N acts on a 4 kg mass for 3 seconds. What is the final velocity (initially at rest)?",
+          options: ["12 m/s", "8 m/s", "16 m/s", "10 m/s"],
+          answer: "12 m/s",
+          explanation:
+            "Acceleration = 16 / 4 = 4 m/s²; Final velocity = 0 + 4 × 3 = 12 m/s.",
+        },
+        {
+          question:
+            "A 3 kg mass moving at 12 m/s is stopped in 6 seconds. What is the force required?",
+          options: ["6 N", "4 N", "12 N", "8 N"],
+          answer: "6 N",
+          explanation:
+            "Change in momentum = 3 × 12 = 36 kg m/s; Force = 36 / 6 = 6 N.",
+        },
+        {
+          question:
+            "A force of 28 N acts on a 7 kg mass for 2 seconds. What is the change in velocity?",
+          options: ["8 m/s", "4 m/s", "2 m/s", "7 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 28 / 7 = 4 m/s²; Change in velocity = 4 × 2 = 8 m/s.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

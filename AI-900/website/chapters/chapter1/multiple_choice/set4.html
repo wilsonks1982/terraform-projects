@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>features of common AI workloadsh</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>features of common AI workloadsh - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which workload would you use to identify different animals in images captured by wildlife cameras?",
+          options: [
+            "Computer vision",
+            "Document processing",
+            "Generative AI",
+            "Natural language processing",
+          ],
+          answer: "Computer vision",
+          explanation:
+            "Identifying and classifying animals in images uses computer vision techniques such as image classification and object detection.",
+        },
+        {
+          question:
+            "Which workload is responsible for creating new marketing email drafts based on product details?",
+          options: [
+            "Generative AI",
+            "Computer vision",
+            "Natural language processing",
+            "Document processing",
+          ],
+          answer: "Generative AI",
+          explanation:
+            "Text generation, such as composing new marketing emails, is enabled by generative AI.",
+        },
+        {
+          question:
+            "What AI workload is used to automatically extract expiration dates and batch numbers from food package photos?",
+          options: [
+            "Document processing",
+            "Generative AI",
+            "Natural language processing",
+            "Reinforcement learning",
+          ],
+          answer: "Document processing",
+          explanation:
+            "Extracting structured text from images, like dates or batch numbers, is handled by document processing with OCR.",
+        },
+        {
+          question:
+            "Which feature is commonly found in natural language processing workloads?",
+          options: [
+            "Entity recognition",
+            "Image tagging",
+            "Optical Character Recognition",
+            "Voice cloning",
+          ],
+          answer: "Entity recognition",
+          explanation:
+            "Entity recognition identifies names, dates, and other entities in text and is an NLP feature.",
+        },
+        {
+          question:
+            "Which workload would be used to detect tables and extract them from hand-filled registration forms?",
+          options: [
+            "Document processing",
+            "Computer vision",
+            "Generative AI",
+            "Speech synthesis",
+          ],
+          answer: "Document processing",
+          explanation:
+            "Document processing workloads extract structured data, such as tables, from various documents including forms.",
+        },
+        {
+          question:
+            "Generating a realistic portrait of a fictional character from a text description is typically a:",
+          options: [
+            "Generative AI workload",
+            "Natural language processing workload",
+            "Document processing workload",
+            "Computer vision workload",
+          ],
+          answer: "Generative AI workload",
+          explanation:
+            "Generative AI can create images or artwork based on text prompts.",
+        },
+        {
+          question:
+            "Extracting purchase amounts and tax values from scanned receipts is an example of:",
+          options: [
+            "Document processing",
+            "Computer vision",
+            "Generative AI",
+            "Natural language processing",
+          ],
+          answer: "Document processing",
+          explanation:
+            "Extracting relevant details from receipts, invoices, or other structured business documents is a document processing task.",
+        },
+        {
+          question:
+            "Which Azure AI service is specifically intended for advanced image analysis tasks such as detecting brands and landmarks?",
+          options: [
+            "Azure Computer Vision",
+            "Azure Form Recognizer",
+            "Azure Language Service",
+            "Azure OpenAI",
+          ],
+          answer: "Azure Computer Vision",
+          explanation:
+            "Azure Computer Vision provides advanced visual recognition features like brand and landmark detection.",
+        },
+        {
+          question:
+            "Which AI workload would best summarize lengthy survey responses for a business analyst?",
+          options: [
+            "Natural language processing",
+            "Computer vision",
+            "Document processing",
+            "Generative AI",
+          ],
+          answer: "Natural language processing",
+          explanation:
+            "Summarizing unstructured text, such as survey responses, uses NLP features like text summarization.",
+        },
+        {
+          question: "What is a key output of generative AI workloads?",
+          options: [
+            "Creating new text, images, or audio based on prompts",
+            "Extracting known values from forms",
+            "Classifying objects as spam or not spam",
+            "Reading QR codes",
+          ],
+          answer: "Creating new text, images, or audio based on prompts",
+          explanation:
+            "Generative AI produces entirely new content using input prompts and learned patterns.",
+        },
+        {
+          question:
+            "If you want to automatically organize scanned job applications by candidate name, which workload do you use?",
+          options: [
+            "Document processing",
+            "Natural language processing",
+            "Generative AI",
+            "Reinforcement learning",
+          ],
+          answer: "Document processing",
+          explanation:
+            "Sorting and extracting relevant candidate information from scans is handled by document processing features such as form recognition and OCR.",
+        },
+        {
+          question:
+            "Which of the following is NOT a feature of computer vision?",
+          options: [
+            "Voice command recognition",
+            "Face detection",
+            "Object detection",
+            "Scene understanding",
+          ],
+          answer: "Voice command recognition",
+          explanation:
+            "Voice command recognition is part of audio/speech workloads, not computer vision.",
+        },
+        {
+          question:
+            "A document processing workload often uses which Azure technology?",
+          options: [
+            "Form Recognizer",
+            "Custom Vision",
+            "Language Understanding",
+            "Speech Service",
+          ],
+          answer: "Form Recognizer",
+          explanation:
+            "Azure Form Recognizer provides document processing features like extracting fields, tables, and values from forms and receipts.",
+        },
+        {
+          question:
+            "Which feature does generative AI add to chatbots compared to traditional rule-based bots?",
+          options: [
+            "The ability to generate more natural and varied responses",
+            "Faster search speeds",
+            "Built-in translation",
+            "Voice verification",
+          ],
+          answer: "The ability to generate more natural and varied responses",
+          explanation:
+            "Generative AI models like GPT allow chatbots to create more conversational, flexible, and context-aware responses.",
+        },
+        {
+          question:
+            "Identifying and redacting confidential data from PDFs is a typical:",
+          options: [
+            "Document processing workload",
+            "Generative AI workload",
+            "Computer vision workload",
+            "Natural language processing workload",
+          ],
+          answer: "Document processing workload",
+          explanation:
+            "Finding and masking sensitive information in documents is a key feature of document processing AI.",
+        },
+        {
+          question:
+            "Which AI workload enables the automatic generation of video descriptions for visually impaired users?",
+          options: [
+            "Natural language processing",
+            "Generative AI",
+            "Computer vision",
+            "Document processing",
+          ],
+          answer: "Generative AI",
+          explanation:
+            "Generative AI can create descriptive text (captions) for videos, aiding accessibility.",
+        },
+        {
+          question: "Which task will most benefit from computer vision?",
+          options: [
+            "Counting products on conveyor belts in a factory",
+            "Extracting keywords from emails",
+            "Summarizing long documents",
+            "Generating creative blog posts",
+          ],
+          answer: "Counting products on conveyor belts in a factory",
+          explanation:
+            "Tracking objects in video feeds is a classic application of computer vision.",
+        },
+        {
+          question:
+            "What type of AI workload would you use for translating live captions during a webinar?",
+          options: [
+            "Natural language processing",
+            "Computational imaging",
+            "Document processing",
+            "Computer vision",
+          ],
+          answer: "Natural language processing",
+          explanation:
+            "Translating text, including live captions, is a feature of NLP.",
+        },
+        {
+          question:
+            "The feature that generates new images to augment training datasets refers to which workload?",
+          options: [
+            "Generative AI",
+            "Document processing",
+            "Natural language processing",
+            "Computer vision",
+          ],
+          answer: "Generative AI",
+          explanation:
+            "Generative AI can produce synthetic images to enhance datasets for training vision models.",
+        },
+        {
+          question:
+            "Extracting check amounts and payee names from scanned checks belongs to:",
+          options: [
+            "Document processing",
+            "Natural language processing",
+            "Computer vision",
+            "Generative AI",
+          ],
+          answer: "Document processing",
+          explanation:
+            "Extracting data from scanned financial documents is a document processing task, aided by OCR.",
+        },
+        {
+          question:
+            "Which feature is common to both natural language processing and generative AI?",
+          options: [
+            "Text generation",
+            "Barcode reading",
+            "Color detection in images",
+            "Voice emotion detection",
+          ],
+          answer: "Text generation",
+          explanation:
+            "Both NLP and generative AI workloads can be involved in generating new text, such as summaries or responses.",
+        },
+        {
+          question:
+            "What does a key phrase extraction feature in Azure Text Analytics do?",
+          options: [
+            "Identifies important terms and concepts in text",
+            "Detects objects in pictures",
+            "Recognizes handwriting",
+            "Generates music",
+          ],
+          answer: "Identifies important terms and concepts in text",
+          explanation:
+            "Key phrase extraction is an NLP technique to identify key terms and ideas in pieces of text.",
+        },
+        {
+          question:
+            "The primary purpose of document processing workloads is to:",
+          options: [
+            "Extract structured and unstructured data from documents",
+            "Create new images",
+            "Segment parts of images",
+            "Summarize spoken conversations",
+          ],
+          answer: "Extract structured and unstructured data from documents",
+          explanation:
+            "Document processing automates the extraction of usable data from structured and unstructured documents.",
+        },
+        {
+          question:
+            "If you needed to summarize the main ideas from a long product review, which workload would you use?",
+          options: [
+            "Natural language processing",
+            "Generative AI",
+            "Computer vision",
+            "Document processing",
+          ],
+          answer: "Natural language processing",
+          explanation:
+            "Text summarization is a function of natural language processing.",
+        },
+        {
+          question:
+            "Which workload can create different versions of a product image for seasonal advertising campaigns?",
+          options: [
+            "Generative AI",
+            "Document processing",
+            "Natural language processing",
+            "Object detection",
+          ],
+          answer: "Generative AI",
+          explanation:
+            "Generative AI can create or vary images, such as for seasonal campaigns, with prompts or examples.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

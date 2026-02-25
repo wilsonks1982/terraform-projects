@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 7: Sound</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 7: Sound</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following is NOT a characteristic of a sound wave?",
+          options: ["Frequency", "Amplitude", "Hue", "Wavelength"],
+          answer: "Hue",
+          explanation:
+            "Hue relates to color and is not a characteristic of sound waves.",
+        },
+        {
+          question: "The speed of sound in air increases when:",
+          options: [
+            "Pressure decreases",
+            "Temperature increases",
+            "Humidity decreases",
+            "Temperature decreases",
+          ],
+          answer: "Temperature increases",
+          explanation:
+            "As air temperature rises, the speed of sound also increases.",
+        },
+        {
+          question: "Which of the following statements is true?",
+          options: [
+            "Sound travels faster in liquids than in gases.",
+            "Sound travels fastest in gases.",
+            "Sound travels at the same speed in all media.",
+            "Sound cannot travel in solids.",
+          ],
+          answer: "Sound travels faster in liquids than in gases.",
+          explanation:
+            "Sound travels faster in liquids than in gases but fastest in solids.",
+        },
+        {
+          question:
+            "The effect that causes an apparent change in frequency due to relative motion between source and observer is called:",
+          options: ["Echo", "Doppler Effect", "Refraction", "Resonance"],
+          answer: "Doppler Effect",
+          explanation:
+            "The Doppler Effect explains the change in pitch as the source moves relative to the observer.",
+        },
+        {
+          question: "The SI unit for the wavelength of a sound wave is:",
+          options: ["Hertz", "Metre", "Second", "Decibel"],
+          answer: "Metre",
+          explanation: "Wavelength is measured in metres (m) in the SI system.",
+        },
+        {
+          question:
+            "Which statement accurately distinguishes between ultrasonic and supersonic?",
+          options: [
+            "Both terms mean the same.",
+            "Ultrasonic relates to frequency, supersonic to speed.",
+            "Supersonic is below human hearing range.",
+            "Ultrasonic is speed above that of sound.",
+          ],
+          answer: "Ultrasonic relates to frequency, supersonic to speed.",
+          explanation:
+            "Ultrasonic refers to high frequencies, supersonic to velocities greater than sound.",
+        },
+        {
+          question: "The speed of sound in steel is approximately:",
+          options: ["340 m/s", "1,500 m/s", "5,000 m/s", "300,000 km/s"],
+          answer: "5,000 m/s",
+          explanation: "Sound travels at around 5,000 m/s in steel.",
+        },
+        {
+          question: "Sound is produced by:",
+          options: ["Reflection", "Refraction", "Vibration", "Absorption"],
+          answer: "Vibration",
+          explanation: "All sound is caused by vibrations of objects.",
+        },
+        {
+          question:
+            "The wavelength of a sound wave with frequency 850 Hz travelling at 340 m/s is:",
+          options: ["0.4 m", "4 m", "2.5 m", "0.05 m"],
+          answer: "0.4 m",
+          explanation: "Wavelength λ = v/f = 340/850 = 0.4 m.",
+        },
+        {
+          question:
+            "A sound wave has a period of 0.02 seconds. What is its frequency?",
+          options: ["20 Hz", "50 Hz", "200 Hz", "0.02 Hz"],
+          answer: "50 Hz",
+          explanation: "Frequency f = 1/T = 1/0.02 = 50 Hz.",
+        },
+        {
+          question:
+            "Which term is defined as the number of vibrations produced per second?",
+          options: ["Amplitude", "Frequency", "Time period", "Velocity"],
+          answer: "Frequency",
+          explanation: "Frequency is the number of vibrations per second (Hz).",
+        },
+        {
+          question: "Infrasonic waves can be detected by:",
+          options: ["Bats", "Elephants", "Dogs", "Humans"],
+          answer: "Elephants",
+          explanation:
+            "Animals like elephants can detect infrasonic waves (below 20 Hz).",
+        },
+        {
+          question:
+            "Which device uses the principle of echo for measuring distances?",
+          options: ["Stethoscope", "Sonar", "Thermometer", "Telescope"],
+          answer: "Sonar",
+          explanation:
+            "Sonar uses echoes of sound waves for distance measurement.",
+        },
+        {
+          question: "What happens to the speed of sound if humidity increases?",
+          options: ["Increases", "Decreases", "Becomes zero", "No effect"],
+          answer: "Increases",
+          explanation: "Sound travels faster in humid air than in dry air.",
+        },
+        {
+          question: "Which instrument can be used to view sound vibrations?",
+          options: ["Odometer", "Oscilloscope", "Manometer", "Ammeter"],
+          answer: "Oscilloscope",
+          explanation:
+            "An oscilloscope displays sound vibrations as waveforms.",
+        },
+        {
+          question: "A sound has a frequency of 100 Hz. The time period is:",
+          options: ["1 sec", "0.1 sec", "0.01 sec", "10 sec"],
+          answer: "0.01 sec",
+          explanation: "T = 1/f = 1/100 = 0.01 s.",
+        },
+        {
+          question: "Which of the following has the highest speed of sound?",
+          options: ["Air", "Water", "Vacuum", "Steel"],
+          answer: "Steel",
+          explanation:
+            "Sound travels fastest in steel among the given options.",
+        },
+        {
+          question: "Which frequency is NOT audible to the normal human ear?",
+          options: ["15 Hz", "100 Hz", "1,500 Hz", "15,000 Hz"],
+          answer: "15 Hz",
+          explanation:
+            "Frequencies below 20 Hz (like 15 Hz) are infrasonic and inaudible to humans.",
+        },
+        {
+          question:
+            "What is the frequency if the speed of sound in air is 330 m/s and the wavelength is 1.1 m?",
+          options: ["33 Hz", "300 Hz", "330 Hz", "3 Hz"],
+          answer: "300 Hz",
+          explanation: "f = v/λ = 330/1.1 = 300 Hz.",
+        },
+        {
+          question:
+            "What is the main reason for using ultrasonic waves in cleaning delicate machinery?",
+          options: [
+            "Their high speed",
+            "Their high frequency",
+            "They create powerful pressure variations",
+            "They produce more heat",
+          ],
+          answer: "They create powerful pressure variations",
+          explanation:
+            "Ultrasonic waves produce rapid pressure changes that clean surfaces effectively.",
+        },
+        {
+          question:
+            "Which range of frequencies is described as sonic or audible?",
+          options: [
+            "Below 20 Hz",
+            "20 Hz to 20,000 Hz",
+            "Above 20,000 Hz",
+            "20,000 Hz to 200,000 Hz",
+          ],
+          answer: "20 Hz to 20,000 Hz",
+          explanation:
+            "The audible (sonic) range for humans is 20 Hz to 20,000 Hz.",
+        },
+        {
+          question: "Why can't we hear ultrasonic waves?",
+          options: [
+            "Their wavelengths are too short",
+            "Our ears can't vibrate that fast",
+            "They travel too fast",
+            "They are blocked by air",
+          ],
+          answer: "Our ears can't vibrate that fast",
+          explanation:
+            "Ultrasonic frequencies are beyond the physiological ability of our ears to detect.",
+        },
+        {
+          question: "The pitch of a sound is determined by its:",
+          options: ["Amplitude", "Frequency", "Wavelength", "Medium"],
+          answer: "Frequency",
+          explanation:
+            "Pitch directly correlates with the frequency of a sound.",
+        },
+        {
+          question: "Applications of ultrasonic waves do NOT include:",
+          options: [
+            "Sonography",
+            "Automatic door openers",
+            "Glass cutting",
+            "Cooking food",
+          ],
+          answer: "Cooking food",
+          explanation: "Ultrasonic waves are not typically used for cooking.",
+        },
+        {
+          question: "The loudness of sound depends on its:",
+          options: ["Wavelength", "Frequency", "Amplitude", "Velocity"],
+          answer: "Amplitude",
+          explanation: "Loudness increases with amplitude.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

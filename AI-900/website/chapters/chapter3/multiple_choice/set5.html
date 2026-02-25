@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Common machine learning techniques</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Common machine learning techniques - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "When predicting the probability that a customer will buy a product, which machine learning technique is most appropriate?",
+          options: [
+            "Classification",
+            "Regression",
+            "Clustering",
+            "Reinforcement learning",
+          ],
+          answer: "Classification",
+          explanation:
+            "Classification is used to estimate the likelihood of a customer belonging to the 'will buy' or 'won't buy' groups.",
+        },
+        {
+          question:
+            "Estimating annual revenue for a retail store using historical sales data is best solved with:",
+          options: [
+            "Regression",
+            "Classification",
+            "Clustering",
+            "Ensemble learning",
+          ],
+          answer: "Regression",
+          explanation:
+            "Regression predicts continuous numeric outcomes such as total revenue.",
+        },
+        {
+          question:
+            "Which machine learning scenario is well-suited to grouping similar website users by their activity patterns?",
+          options: [
+            "Clustering",
+            "Regression",
+            "Classification",
+            "Summarization",
+          ],
+          answer: "Clustering",
+          explanation:
+            "Clustering finds natural groups based on user behaviors without labels.",
+        },
+        {
+          question:
+            "A deep learning feature that differentiates it from classic ML is:",
+          options: [
+            "Automated hierarchical feature extraction",
+            "Always using decision trees",
+            "Limiting model complexity",
+            "Manual encoding of inputs",
+          ],
+          answer: "Automated hierarchical feature extraction",
+          explanation:
+            "Deep learning models extract features automatically across multiple layers, without manual engineering.",
+        },
+        {
+          question:
+            "Assigning patient health records to 'diabetes', 'heart disease', or 'none' exemplifies:",
+          options: [
+            "Classification",
+            "Regression",
+            "Clustering",
+            "Forecasting",
+          ],
+          answer: "Classification",
+          explanation:
+            "Classification assigns records to pre-defined categories.",
+        },
+        {
+          question: "A Transformer architecture can best be described as:",
+          options: [
+            "Using self-attention to process input sequences in parallel",
+            "A linear regression-based system",
+            "A clustering method",
+            "An algorithm for outlier detection",
+          ],
+          answer: "Using self-attention to process input sequences in parallel",
+          explanation:
+            "Transformers use self-attention to efficiently relate all parts of a sequence.",
+        },
+        {
+          question:
+            "Predicting house value from features like number of bedrooms and neighborhood uses:",
+          options: [
+            "Regression",
+            "Classification",
+            "Clustering",
+            "Semi-supervised learning",
+          ],
+          answer: "Regression",
+          explanation:
+            "Regression outputs a continuous numeric estimate such as a price.",
+        },
+        {
+          question:
+            "A scenario where you want to find subgroups of customers for personalized marketing is solved by:",
+          options: [
+            "Clustering",
+            "Classification",
+            "Regression",
+            "Summarization",
+          ],
+          answer: "Clustering",
+          explanation:
+            "Clustering discovers natural groups without labeled categories.",
+        },
+        {
+          question:
+            "Which describes a classic feature of deep learning architectures for speech recognition?",
+          options: [
+            "Ability to model complex, time-dependent patterns",
+            "Always single-layer models",
+            "Only one input type supported",
+            "Fully supervised learning only",
+          ],
+          answer: "Ability to model complex, time-dependent patterns",
+          explanation:
+            "Deep learning can represent and learn from temporal dependencies in speech data.",
+        },
+        {
+          question: "Classifying dog breeds from photos is an example of:",
+          options: [
+            "Classification",
+            "Regression",
+            "Clustering",
+            "Dimensionality reduction",
+          ],
+          answer: "Classification",
+          explanation:
+            "Dog breed assignment is a multi-class classification task.",
+        },
+        {
+          question: "In a clustering scenario, the output is:",
+          options: [
+            "A set of groupings discovered from the data",
+            "Always a numeric prediction",
+            "Discrete labels provided beforehand",
+            "Random assignment",
+          ],
+          answer: "A set of groupings discovered from the data",
+          explanation:
+            "Clustering derives groups based on similarity, not predefined labels.",
+        },
+        {
+          question:
+            "Predicting monthly vehicle gas consumption from miles driven is an example of:",
+          options: [
+            "Regression",
+            "Classification",
+            "Clustering",
+            "Association",
+          ],
+          answer: "Regression",
+          explanation:
+            "Continuous outcome prediction is handled with regression.",
+        },
+        {
+          question: "A Transformer model’s key innovation in NLP is:",
+          options: [
+            "Self-attention for contextual understanding of all input tokens",
+            "Linear regression for model training",
+            "Random forests for label assignment",
+            "Manual phrase categorization",
+          ],
+          answer:
+            "Self-attention for contextual understanding of all input tokens",
+          explanation:
+            "Tokens in a sequence can refer to and influence each other via self-attention.",
+        },
+        {
+          question:
+            "Which algorithm would you use to forecast temperature for every day next year?",
+          options: [
+            "Regression",
+            "Classification",
+            "Clustering",
+            "Summarization",
+          ],
+          answer: "Regression",
+          explanation:
+            "Continuous predictions, such as temperature, use regression.",
+        },
+        {
+          question:
+            "Dividing shoppers into groups with similar preferences for email targeting uses:",
+          options: [
+            "Clustering",
+            "Regression",
+            "Classification",
+            "Active learning",
+          ],
+          answer: "Clustering",
+          explanation:
+            "Clustering finds groups to target personalized campaigns.",
+        },
+        {
+          question:
+            "Which deep learning model is commonly used in image recognition?",
+          options: [
+            "Convolutional Neural Networks (CNNs)",
+            "Logistic Regression",
+            "Decision Trees",
+            "Random Forests",
+          ],
+          answer: "Convolutional Neural Networks (CNNs)",
+          explanation:
+            "CNNs are the foremost deep learning model for image tasks.",
+        },
+        {
+          question: "Which scenario would you use a classification model for?",
+          options: [
+            "Detecting if a transaction is fraudulent or not",
+            "Estimating price of a home",
+            "Dividing customers into clusters",
+            "Predicting rainfall quantities",
+          ],
+          answer: "Detecting if a transaction is fraudulent or not",
+          explanation:
+            "Fraud detection requires assignment to 'fraud' or 'legitimate' categories.",
+        },
+        {
+          question: "Clustering is best described as:",
+          options: [
+            "Unsupervised learning to find natural data groupings",
+            "Regression for continuous output",
+            "Supervised assignment of labels",
+            "Ensemble voting methods",
+          ],
+          answer: "Unsupervised learning to find natural data groupings",
+          explanation: "Clustering finds groups in unlabeled data.",
+        },
+        {
+          question: "Deep learning differs from traditional ML because it:",
+          options: [
+            "Learns multiple feature layers directly from raw data",
+            "Requires no compute resources",
+            "Is always easy to interpret",
+            "Ignores hierarchical relations",
+          ],
+          answer: "Learns multiple feature layers directly from raw data",
+          explanation:
+            "Hierarchical feature learning is a major strength of deep learning.",
+        },
+        {
+          question:
+            "Which Transformer feature allows it to pay attention to different words in a sentence simultaneously?",
+          options: [
+            "Multi-head self-attention",
+            "Linear response",
+            "Single node output",
+            "Bagging",
+          ],
+          answer: "Multi-head self-attention",
+          explanation:
+            "Multi-head attention lets the model represent context from multiple positions at once.",
+        },
+        {
+          question:
+            "Predicting the demand for electricity based on season and weather is a:",
+          options: [
+            "Regression scenario",
+            "Clustering scenario",
+            "Classification scenario",
+            "Recommendation scenario",
+          ],
+          answer: "Regression scenario",
+          explanation:
+            "Regression models estimate numeric outputs like energy demand.",
+        },
+        {
+          question:
+            "Which learning method most improves customer segmentation for marketing?",
+          options: [
+            "Clustering",
+            "Classification",
+            "Regression",
+            "Time series analysis",
+          ],
+          answer: "Clustering",
+          explanation:
+            "Clustering algorithms reveal customer segments naturally.",
+        },
+        {
+          question: "In a Transformer, outputs are processed:",
+          options: [
+            "In parallel, for all positions in a sequence",
+            "One step at a time only",
+            "Randomly without context",
+            "After manual encoding",
+          ],
+          answer: "In parallel, for all positions in a sequence",
+          explanation:
+            "Transformers process all tokens at once, making them efficient.",
+        },
+        {
+          question: "Deep learning models excel with which data types?",
+          options: [
+            "Unstructured data like images and text",
+            "Only categorical data",
+            "Basic numerical tables",
+            "Tiny datasets",
+          ],
+          answer: "Unstructured data like images and text",
+          explanation:
+            "Deep learning architectures are suited to complex multimedia data.",
+        },
+        {
+          question: "Which scenario is not appropriate for regression?",
+          options: [
+            "Labeling emails as 'spam' or 'not spam'",
+            "Forecasting next week's rainfall amount",
+            "Predicting monthly revenue",
+            "Estimating engine efficiency",
+          ],
+          answer: "Labeling emails as 'spam' or 'not spam'",
+          explanation:
+            "Regression is for numeric prediction, not categorical labeling.",
+        },
+        {
+          question:
+            "Transformer models have had a major impact on which AI field?",
+          options: [
+            "Natural Language Processing (NLP)",
+            "Image compression",
+            "Market basket analysis",
+            "Hardware design",
+          ],
+          answer: "Natural Language Processing (NLP)",
+          explanation: "Transformers are now foundational in NLP applications.",
+        },
+      ];
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

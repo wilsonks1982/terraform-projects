@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Identify Features of Common AI Workloads – Key Concepts
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8f2f5; /* Soft off-white with maroon tint */
+        margin: 0;
+        padding: 0;
+        color: #370017;
+      }
+      header {
+        background: #800026; /* Rich maroon */
+        color: #fff0f2;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+        box-shadow: 0 4px 16px 0 rgba(80, 0, 13, 0.05);
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+        color: #fff0f2;
+        text-shadow: 0 2px 0 #a33456;
+      }
+      h2 {
+        font-size: 1.08rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+        color: #fad2e2;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff7fa; /* Very light pinkish maroon */
+        box-shadow: 0 2px 16px 0 rgba(128, 0, 38, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #eed0de;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #b41c4a;
+        font-weight: 700;
+        color: #fff8f7;
+      }
+      .concept {
+        color: #900027;
+        font-weight: 500;
+      }
+      .definition,
+      .explanation {
+        color: #5a0023;
+      }
+      .example {
+        color: #b41c4a;
+        font-style: italic;
+      }
+      section h3 {
+        color: #900027;
+      }
+      ul li {
+        margin-bottom: 0.5em;
+      }
+      section[style] img {
+        box-shadow: 0 1px 8px 0 rgba(128, 0, 38, 0.13);
+        border-radius: 12px;
+        background: #fff7fa;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Common AI Workloads</h1>
+      <h2>
+        Identify Features of Computer Vision, NLP, Document Processing, and
+        Generative AI Workloads – Key Concepts for the Exam
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition</th>
+            <th>Examples/Features</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Computer Vision Workloads</td>
+            <td class="definition">
+              AI systems that analyze and interpret visual information from
+              images or video.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Image classification (cat or dog)</li>
+                <li>Object detection (find cars in picture)</li>
+                <li>Facial recognition</li>
+                <li>Optical character recognition (OCR)</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Enables tasks like automated image tagging, sorting medical scans,
+              surveillance, and document digitization.<br />
+              <span class="example"
+                >Azure Cognitive Services provides pre-built computer vision
+                APIs for developers.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Natural Language Processing (NLP) Workloads</td>
+            <td class="definition">
+              AI systems that process and understand human language in text or
+              speech form.
+            </td>
+            <td class="example">
+              <ul>
+                <li>
+                  Sentiment analysis (detect if a review is positive/negative)
+                </li>
+                <li>Text translation</li>
+                <li>Speech-to-text transcription</li>
+                <li>Language detection</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              NLP allows computers to read, translate, summarize, and interact
+              using human language.<br />
+              <span class="example"
+                >Chatbots and voice assistants are real-world NLP
+                applications.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Document Processing Workloads</td>
+            <td class="definition">
+              Use of AI to automatically extract, classify, and organize data
+              from documents.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Extracting invoice fields (date, amount)</li>
+                <li>Contract analysis</li>
+                <li>Receipt scanning and data entry</li>
+                <li>Automated form reading</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Saves time by automating repetitive data entry and validation
+              tasks.<br />
+              <span class="example"
+                >Azure Form Recognizer can analyze and extract information from
+                various document types.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Generative AI Workloads</td>
+            <td class="definition">
+              AI that creates new content (text, images, code, etc.) based on
+              training data and prompts.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Text generation (summaries, stories)</li>
+                <li>Image generation (AI art, photo editing)</li>
+                <li>Code generation (assistants like Copilot)</li>
+                <li>Conversational agents</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Generative AI can assist with creativity, enhance productivity,
+              automate content creation, and simulate conversation.<br />
+              <span class="example"
+                >Azure OpenAI Service provides access to powerful generative
+                models (e.g., GPT, DALL·E).</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2017/03/28/12/10/brain-2181478_1280.jpg"
+          height="150px"
+          alt="Artificial Intelligence"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/06/07/17/23/eye-2383629_1280.jpg"
+          height="150px"
+          alt="Computer Vision"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2020/04/10/12/57/artificial-intelligence-5027742_1280.jpg"
+          height="150px"
+          alt="NLP and Generative AI"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>Classification:</b> Assigning a label to an item based on its
+            features (e.g., spam filter).
+          </li>
+          <li>
+            <b>Entity Extraction:</b> Identifying pieces of information from
+            text (e.g., names, dates from emails).
+          </li>
+          <li>
+            <b>OCR (Optical Character Recognition):</b> Extracts text from
+            images or scanned documents.
+          </li>
+          <li>
+            <b>Prompt:</b> User instructions/input given to a generative AI
+            model.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li>
+            <b>Q:</b> What is a computer vision workload? Give two examples.
+          </li>
+          <li><b>Q:</b> How does NLP help in language translation?</li>
+          <li>
+            <b>Q:</b> Which Azure service can extract data from receipts
+            automatically?
+          </li>
+          <li>
+            <b>Q:</b> What is a generative AI workload? Give one application.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

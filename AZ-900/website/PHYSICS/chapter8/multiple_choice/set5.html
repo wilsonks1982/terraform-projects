@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 7: Sound</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 7: Sound</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which formula gives the relationship between velocity, frequency, and wavelength for sound?",
+          options: ["V = fλ", "V = f + λ", "V = λ / f", "V = 2fλ"],
+          answer: "V = fλ",
+          explanation:
+            "The velocity of sound is the product of its frequency and wavelength: V = fλ.",
+        },
+        {
+          question:
+            "The process of sound bouncing back from a surface is called:",
+          options: ["Refraction", "Reflection", "Absorption", "Diffraction"],
+          answer: "Reflection",
+          explanation:
+            "When sound encounters a surface, part of it is reflected, which can cause echoes.",
+        },
+        {
+          question:
+            "Which range of frequencies can the human ear typically detect?",
+          options: [
+            "2 Hz to 200 Hz",
+            "20 Hz to 20,000 Hz",
+            "200 Hz to 20,000,000 Hz",
+            "20,000 Hz to 100,000 Hz",
+          ],
+          answer: "20 Hz to 20,000 Hz",
+          explanation: "The human hearing range is from 20 Hz to 20,000 Hz.",
+        },
+        {
+          question: "The sound produced by a dog whistle is:",
+          options: ["Infrasonic", "Sonic", "Ultrasonic", "Supersonic"],
+          answer: "Ultrasonic",
+          explanation:
+            "Dog whistles often produce sounds above 20,000 Hz, which is ultrasonic.",
+        },
+        {
+          question:
+            "An echo is heard only if the reflected sound reaches the ear after:",
+          options: ["0.02 seconds", "0.1 seconds", "0.5 seconds", "1.0 second"],
+          answer: "0.1 seconds",
+          explanation:
+            "For an echo, the reflected sound must reach the ear at least 0.1 seconds after the original.",
+        },
+        {
+          question: "Which of these travels the fastest?",
+          options: [
+            "Sound in air",
+            "Sound in water",
+            "Sound in iron",
+            "Light in air",
+          ],
+          answer: "Light in air",
+          explanation: "Light travels much faster than sound in any medium.",
+        },
+        {
+          question:
+            "What change occurs if the frequency of a sound wave increases?",
+          options: [
+            "The pitch becomes lower",
+            "The loudness increases",
+            "The pitch becomes higher",
+            "The speed decreases",
+          ],
+          answer: "The pitch becomes higher",
+          explanation: "Higher frequency means a higher pitch.",
+        },
+        {
+          question:
+            "If the wavelength of sound is 1 m and its frequency is 330 Hz, its velocity is:",
+          options: ["33 m/s", "330 m/s", "3,300 m/s", "1 m/s"],
+          answer: "330 m/s",
+          explanation: "Velocity = frequency × wavelength = 330 × 1 = 330 m/s.",
+        },
+        {
+          question:
+            "Which statement about ultrasonic and supersonic is correct?",
+          options: [
+            "Both refer to sounds above 20,000 Hz",
+            "Supersonic means speed above sound, ultrasonic means frequency above 20,000 Hz",
+            "Ultrasonic means high speed, supersonic means high frequency",
+            "They have the same meaning",
+          ],
+          answer:
+            "Supersonic means speed above sound, ultrasonic means frequency above 20,000 Hz",
+          explanation:
+            "Ultrasonic refers to high frequency, while supersonic refers to high speed.",
+        },
+        {
+          question: "Which one is not an application of ultrasonic sound?",
+          options: [
+            "Welding metals",
+            "Sonography",
+            "Cooking",
+            "Detecting flaws in metal",
+          ],
+          answer: "Cooking",
+          explanation: "Ultrasonic sound is not generally used for cooking.",
+        },
+        {
+          question:
+            "Which factor does NOT affect the speed of sound in a medium?",
+          options: ["Temperature", "Density", "Colour", "Humidity"],
+          answer: "Colour",
+          explanation:
+            "Speed of sound is independent of the colour of the medium.",
+        },
+        {
+          question:
+            "How does the speed of sound in air generally change with increasing temperature?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It drops to zero",
+          ],
+          answer: "It increases",
+          explanation:
+            "The speed of sound increases with temperature as particles move more rapidly.",
+        },
+        {
+          question:
+            "What is the time period (in seconds) of a sound wave of frequency 500 Hz?",
+          options: ["2 s", "0.2 s", "0.02 s", "0.002 s"],
+          answer: "0.002 s",
+          explanation: "Time period T = 1/f = 1/500 = 0.002 s.",
+        },
+        {
+          question: "Supersonic aircraft are those which fly:",
+          options: [
+            "At the speed of light",
+            "Below the speed of sound",
+            "At the speed of sound",
+            "Above the speed of sound",
+          ],
+          answer: "Above the speed of sound",
+          explanation:
+            "Supersonic means a speed greater than the speed of sound.",
+        },
+        {
+          question: "Which vibration frequency is infrasonic?",
+          options: ["15 Hz", "25 Hz", "200 Hz", "25,000 Hz"],
+          answer: "15 Hz",
+          explanation: "Infrasonic frequencies are below 20 Hz.",
+        },
+        {
+          question:
+            "The property which differentiates a loud sound from a soft sound is:",
+          options: ["Pitch", "Amplitude", "Frequency", "Wavelength"],
+          answer: "Amplitude",
+          explanation: "Loudness is determined by amplitude.",
+        },
+        {
+          question:
+            "Why do we generally hear thunder after we see a flash of lightning?",
+          options: [
+            "Thunder is produced later",
+            "Sound travels faster than light",
+            "Light travels faster than sound",
+            "Thunder is louder",
+          ],
+          answer: "Light travels faster than sound",
+          explanation: "Light reaches our eyes before sound reaches our ears.",
+        },
+        {
+          question:
+            "Which property of sound is used in medical imaging like sonography?",
+          options: ["Refraction", "Reflection", "Diffraction", "Absorption"],
+          answer: "Reflection",
+          explanation:
+            "Sonography uses reflection of ultrasonic waves inside the body.",
+        },
+        {
+          question:
+            "The distance between two adjacent compressions in a sound wave is called:",
+          options: ["Time period", "Amplitude", "Frequency", "Wavelength"],
+          answer: "Wavelength",
+          explanation:
+            "Wavelength is the distance between two consecutive compressions or rarefactions.",
+        },
+        {
+          question:
+            "A sound wave travels 660 m in 2 seconds. What is its speed?",
+          options: ["330 m/s", "1,320 m/s", "132 m/s", "33 m/s"],
+          answer: "330 m/s",
+          explanation: "Speed = distance/time = 660/2 = 330 m/s.",
+        },
+        {
+          question:
+            "Which term describes the lowest frequency that can be heard by an average human?",
+          options: ["10 Hz", "15 Hz", "20 Hz", "25 Hz"],
+          answer: "20 Hz",
+          explanation: "20 Hz is the standard lower limit for human hearing.",
+        },
+        {
+          question:
+            "Which state of matter allows the fastest propagation of sound?",
+          options: ["Solid", "Liquid", "Gas", "Plasma"],
+          answer: "Solid",
+          explanation:
+            "Sound travels fastest in solids due to closely packed molecules.",
+        },
+        {
+          question:
+            "What is the role of the medium in the propagation of sound?",
+          options: [
+            "It reflects the sound",
+            "It absorbs the sound",
+            "It transmits vibrations",
+            "It changes the color",
+          ],
+          answer: "It transmits vibrations",
+          explanation:
+            "The medium particles vibrate and pass sound energy from one place to another.",
+        },
+        {
+          question: "Ultrasonic cleaning is very effective because:",
+          options: [
+            "It uses loud sound",
+            "Ultrasound waves cause tiny bubbles that remove dirt",
+            "It heats the object",
+            "It produces colorful light",
+          ],
+          answer: "Ultrasound waves cause tiny bubbles that remove dirt",
+          explanation:
+            "The process is called ‘cavitation’ and helps in cleaning.",
+        },
+        {
+          question: "Why can no sound be heard on the moon?",
+          options: [
+            "There are no plants",
+            "There is no gravity",
+            "There is no air (medium)",
+            "It is too cold",
+          ],
+          answer: "There is no air (medium)",
+          explanation:
+            "Sound can’t travel on the Moon because it has no atmosphere.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

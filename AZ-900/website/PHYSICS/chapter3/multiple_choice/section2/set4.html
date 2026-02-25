@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Numericals Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "A car of mass 1200 kg is at rest. What is its inertia?",
+          options: ["1200 kg", "0 kg", "12 kg", "1.2 kg"],
+          answer: "1200 kg",
+          explanation:
+            "Inertia is numerically equal to mass. Here, the car's inertia is 1200 kg.",
+        },
+        {
+          question:
+            "A force of 10 N is applied to a 2 kg block at rest on a frictionless surface. What is its acceleration?",
+          options: ["5 m/s²", "20 m/s²", "2 m/s²", "0.2 m/s²"],
+          answer: "5 m/s²",
+          explanation: "Acceleration a = F/m = 10/2 = 5 m/s².",
+        },
+        {
+          question:
+            "Which has greater inertia: a 15 kg object at rest or a 15 kg object moving at 10 m/s?",
+          options: [
+            "Both have same inertia",
+            "Moving object",
+            "Resting object",
+            "Depends on direction",
+          ],
+          answer: "Both have same inertia",
+          explanation: "Inertia depends only on mass, not on motion.",
+        },
+        {
+          question:
+            "A train of mass 20,000 kg is moving at constant speed. What is its inertia?",
+          options: ["20,000 kg", "2,000 kg", "200 kg", "0 kg"],
+          answer: "20,000 kg",
+          explanation: "Inertia is equal to mass regardless of speed.",
+        },
+        {
+          question:
+            "A 0.5 kg ball at rest is pushed with a force of 1 N. What is its acceleration?",
+          options: ["2 m/s²", "0.5 m/s²", "1 m/s²", "0 m/s²"],
+          answer: "2 m/s²",
+          explanation: "Acceleration a = F/m = 1/0.5 = 2 m/s².",
+        },
+        {
+          question: "If a 10 kg box is moving at 5 m/s, what is its inertia?",
+          options: ["10 kg", "50 kg", "5 kg", "0 kg"],
+          answer: "10 kg",
+          explanation: "Inertia depends only on mass.",
+        },
+        {
+          question:
+            "A stone of mass 0.3 kg is dropped from a moving train. What is the inertia of the stone?",
+          options: ["0.3 kg", "3 kg", "30 kg", "0 kg"],
+          answer: "0.3 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A stationary body requires a force to start moving because of:",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of rest",
+          explanation: "Inertia of rest resists change from rest to motion.",
+        },
+        {
+          question:
+            "A car of mass 900 kg at rest is pushed with a force of 450 N. What is its acceleration?",
+          options: ["0.5 m/s²", "2 m/s²", "1 m/s²", "4 m/s²"],
+          answer: "0.5 m/s²",
+          explanation: "a = F/m = 450/900 = 0.5 m/s².",
+        },
+        {
+          question:
+            "A cricket ball of mass 0.16 kg is at rest. What is its inertia?",
+          options: ["0.16 kg", "1.6 kg", "16 kg", "0 kg"],
+          answer: "0.16 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "Which will have more inertia: a 1 kg iron ball or a 1 kg cotton ball?",
+          options: [
+            "Both same",
+            "Iron ball",
+            "Cotton ball",
+            "Depends on volume",
+          ],
+          answer: "Both same",
+          explanation: "Inertia depends only on mass.",
+        },
+        {
+          question:
+            "A 12 kg box on a frictionless surface is at rest. What is the minimum force to move it?",
+          options: ["Any force greater than zero", "Zero force", "12 N", "1 N"],
+          answer: "Any force greater than zero",
+          explanation: "Any non-zero force will overcome inertia of rest.",
+        },
+        {
+          question:
+            "A person of mass 60 kg running at 5 m/s suddenly stops. What is the inertia?",
+          options: ["60 kg", "5 kg", "12 kg", "0 kg"],
+          answer: "60 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A bus of mass 5000 kg moving at 15 m/s stops suddenly. Why do passengers move forward?",
+          options: [
+            "Inertia of motion (5000 kg)",
+            "Inertia of rest",
+            "Inertia of direction",
+            "No inertia",
+          ],
+          answer: "Inertia of motion (5000 kg)",
+          explanation: "Inertia of motion resists stopping.",
+        },
+        {
+          question:
+            "A force of 20 N is applied to a 4 kg block at rest. What is its acceleration?",
+          options: ["5 m/s²", "4 m/s²", "20 m/s²", "0.2 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 20/4 = 5 m/s².",
+        },
+        {
+          question:
+            "A stone of mass 0.2 kg lying still is kicked. What is its inertia?",
+          options: ["0.2 kg", "2 kg", "20 kg", "0 kg"],
+          answer: "0.2 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A car (mass 800 kg) moving at 25 m/s suddenly stops. What property resists this change?",
+          options: [
+            "Inertia of motion (800 kg)",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Friction",
+          ],
+          answer: "Inertia of motion (800 kg)",
+          explanation: "Inertia of motion resists change.",
+        },
+        {
+          question:
+            "A 5 kg block is at rest. What force is needed to move it on a frictionless surface?",
+          options: ["Any force greater than zero", "5 N", "0 N", "10 N"],
+          answer: "Any force greater than zero",
+          explanation: "Any non-zero force will move it.",
+        },
+        {
+          question: "Which mass has more inertia: 0.5 kg or 2 kg?",
+          options: ["2 kg", "0.5 kg", "Both same", "Depends on speed"],
+          answer: "2 kg",
+          explanation: "More mass means more inertia.",
+        },
+        {
+          question:
+            "A block of mass 10 kg is moving at 2 m/s. What is its inertia?",
+          options: ["10 kg", "20 kg", "2 kg", "1 kg"],
+          answer: "10 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A 50 kg man standing in a bus falls backward when the bus starts suddenly. What is the reason?",
+          options: [
+            "Inertia of rest (50 kg)",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Momentum",
+          ],
+          answer: "Inertia of rest (50 kg)",
+          explanation: "Inertia of rest resists change from rest.",
+        },
+        {
+          question:
+            "A force of 15 N is applied to a 3 kg block at rest. What is the acceleration?",
+          options: ["5 m/s²", "3 m/s²", "15 m/s²", "0.2 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 15/3 = 5 m/s².",
+        },
+        {
+          question:
+            "A car of mass 1000 kg at rest is pushed with a force of 250 N. What is its acceleration?",
+          options: ["0.25 m/s²", "1 m/s²", "4 m/s²", "2.5 m/s²"],
+          answer: "0.25 m/s²",
+          explanation: "a = F/m = 250/1000 = 0.25 m/s².",
+        },
+        {
+          question:
+            "A bus of mass 3000 kg moving at 10 m/s stops suddenly; why do passengers move forward?",
+          options: [
+            "Inertia of motion (3000 kg)",
+            "Inertia of rest",
+            "Inertia of direction",
+            "No inertia",
+          ],
+          answer: "Inertia of motion (3000 kg)",
+          explanation: "Inertia of motion resists change in motion.",
+        },
+        {
+          question: "A 7 kg stone is at rest. What is its inertia?",
+          options: ["7 kg", "14 kg", "1 kg", "0 kg"],
+          answer: "7 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question: "If a 6 kg object is moving at 4 m/s, what is its inertia?",
+          options: ["6 kg", "24 kg", "4 kg", "0 kg"],
+          answer: "6 kg",
+          explanation: "Inertia depends only on mass.",
+        },
+        {
+          question:
+            "A force of 8 N is applied to a 2 kg block at rest. What is its acceleration?",
+          options: ["4 m/s²", "2 m/s²", "8 m/s²", "0.25 m/s²"],
+          answer: "4 m/s²",
+          explanation: "a = F/m = 8/2 = 4 m/s².",
+        },
+        {
+          question:
+            "Which has greater inertia: a 0.1 kg ball or a 0.9 kg ball?",
+          options: [
+            "0.9 kg ball",
+            "0.1 kg ball",
+            "Both same",
+            "Depends on speed",
+          ],
+          answer: "0.9 kg ball",
+          explanation: "More mass means more inertia.",
+        },
+        {
+          question:
+            "A car at rest (mass 1500 kg) is pushed with a force of 750 N. What is its acceleration?",
+          options: ["0.5 m/s²", "1 m/s²", "2 m/s²", "0.75 m/s²"],
+          answer: "0.5 m/s²",
+          explanation: "a = F/m = 750/1500 = 0.5 m/s².",
+        },
+        {
+          question:
+            "A football (mass 0.4 kg) at rest is kicked with a force of 2 N. What is its acceleration?",
+          options: ["5 m/s²", "0.2 m/s²", "2 m/s²", "0.8 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 2/0.4 = 5 m/s².",
+        },
+        {
+          question:
+            "A train (mass 40,000 kg) at rest starts moving. What physical property resists its change of state?",
+          options: [
+            "Inertia of rest (40,000 kg)",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of rest (40,000 kg)",
+          explanation: "Inertia of rest resists change from rest.",
+        },
+        {
+          question: "A 0.8 kg stone is moving at 10 m/s. What is its inertia?",
+          options: ["0.8 kg", "8 kg", "10 kg", "0 kg"],
+          answer: "0.8 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A 2 kg ball at rest is kicked with a force of 6 N. What is its acceleration?",
+          options: ["3 m/s²", "6 m/s²", "2 m/s²", "12 m/s²"],
+          answer: "3 m/s²",
+          explanation: "a = F/m = 6/2 = 3 m/s².",
+        },
+        {
+          question: "A 4 kg block is at rest. What is its inertia?",
+          options: ["4 kg", "8 kg", "2 kg", "0 kg"],
+          answer: "4 kg",
+          explanation: "Inertia = mass.",
+        },
+        {
+          question: "A 3 kg object is moving at 7 m/s. What is its inertia?",
+          options: ["3 kg", "21 kg", "7 kg", "0 kg"],
+          answer: "3 kg",
+          explanation: "Inertia depends only on mass.",
+        },
+        {
+          question:
+            "A stationary ball of mass 0.6 kg is pushed with 1.8 N. What is its acceleration?",
+          options: ["3 m/s²", "1.8 m/s²", "0.33 m/s²", "6 m/s²"],
+          answer: "3 m/s²",
+          explanation: "a = F/m = 1.8/0.6 = 3 m/s².",
+        },
+        {
+          question:
+            "A car (mass 2000 kg) at rest is pushed with a force of 1000 N. What is its acceleration?",
+          options: ["0.5 m/s²", "2 m/s²", "1 m/s²", "5 m/s²"],
+          answer: "0.5 m/s²",
+          explanation: "a = F/m = 1000/2000 = 0.5 m/s².",
+        },
+        {
+          question: "A block of mass 2.5 kg is at rest. What is its inertia?",
+          options: ["2.5 kg", "5 kg", "1.25 kg", "0 kg"],
+          answer: "2.5 kg",
+          explanation: "Inertia = mass.",
+        },
+        {
+          question:
+            "A stone of mass 0.75 kg is moving at 4 m/s. What is its inertia?",
+          options: ["0.75 kg", "3 kg", "4 kg", "1 kg"],
+          answer: "0.75 kg",
+          explanation: "Inertia depends only on mass.",
+        },
+        {
+          question:
+            "A force of 12 N is applied to a 6 kg block at rest. What is its acceleration?",
+          options: ["2 m/s²", "12 m/s²", "6 m/s²", "0.5 m/s²"],
+          answer: "2 m/s²",
+          explanation: "a = F/m = 12/6 = 2 m/s².",
+        },
+        {
+          question:
+            "A car of mass 800 kg moving at 10 m/s stops suddenly. What property resists this?",
+          options: [
+            "Inertia of motion (800 kg)",
+            "Inertia of rest",
+            "Inertia of direction",
+            "No inertia",
+          ],
+          answer: "Inertia of motion (800 kg)",
+          explanation: "Inertia of motion resists stopping.",
+        },
+        {
+          question: "A 5 kg stone is at rest. What is its inertia?",
+          options: ["5 kg", "10 kg", "1 kg", "0 kg"],
+          answer: "5 kg",
+          explanation: "Inertia = mass.",
+        },
+        {
+          question:
+            "A ball of mass 1.2 kg is moving at 8 m/s. What is its inertia?",
+          options: ["1.2 kg", "9.6 kg", "8 kg", "0 kg"],
+          answer: "1.2 kg",
+          explanation: "Inertia equals mass.",
+        },
+        {
+          question:
+            "A force of 25 N is applied to a 5 kg block at rest. What is its acceleration?",
+          options: ["5 m/s²", "25 m/s²", "0.2 m/s²", "2.5 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 25/5 = 5 m/s².",
+        },
+        {
+          question:
+            "A stationary stone of mass 0.9 kg is kicked with a force of 2.7 N. What is its acceleration?",
+          options: ["3 m/s²", "0.9 m/s²", "2.7 m/s²", "0.33 m/s²"],
+          answer: "3 m/s²",
+          explanation: "a = F/m = 2.7/0.9 = 3 m/s².",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

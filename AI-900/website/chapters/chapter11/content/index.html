@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Generative AI Services & Capabilities in Microsoft Azure
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #eef6fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #d4e8f6;
+        color: #25668c;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(53, 146, 176, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #b3e0fa;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #cbe5f7;
+        font-weight: 700;
+        color: #206990;
+      }
+      .concept {
+        color: #286e95;
+        font-weight: 600;
+      }
+      .definition,
+      .explanation {
+        color: #24445d;
+      }
+      .example {
+        color: #0b6690;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Generative AI Services in Microsoft Azure</h1>
+      <h2>
+        Azure AI Foundry, Azure OpenAI, and Foundry Model Catalog – Features &
+        Capabilities
+      </h2>
+    </header>
+    <main>
+      <table>
+        <thead>
+          <tr>
+            <th>Service / Feature</th>
+            <th>Definition</th>
+            <th>Features & Capabilities</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Azure AI Foundry</td>
+            <td class="definition">
+              End-to-end platform for building, customizing, deploying, and
+              scaling generative AI solutions in Azure.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Orchestration of data, models, and compute</li>
+                <li>Rapid prototyping with modern AI tools</li>
+                <li>
+                  Integration with Azure ML, security, and compliance tools
+                </li>
+                <li>
+                  Responsible AI features (content safety, audit, model
+                  monitoring)
+                </li>
+                <li>Multi-modal support (text, image, code, speech)</li>
+                <li>
+                  Collaboration features for data scientists and developers
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Enables large-scale enterprise generative AI—creation, management,
+              and governance for custom and open-source models.<br />
+              <span class="example"
+                >Accelerates adoption and innovation with prebuilt
+                workflows.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Azure OpenAI Service</td>
+            <td class="definition">
+              Managed cloud access to OpenAI’s state-of-the-art large language
+              models integrated securely within Azure.
+            </td>
+            <td class="example">
+              <ul>
+                <li>
+                  Models: GPT-4, GPT-3.5, Codex, DALL-E, Whisper, Embeddings
+                </li>
+                <li>Text, code, image generation, and conversational AI</li>
+                <li>Highly scalable REST API with enterprise-grade security</li>
+                <li>Fine-tuning, prompt engineering capabilities</li>
+                <li>Content filtering and traceability controls</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Gives organizations access to advanced generative models for
+              chatbots, copilots, automation, creative content, and more.<br />
+              <span class="example"
+                >Used for productivity, customer support, code automation, and
+                innovation.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Azure AI Foundry Model Catalog</td>
+            <td class="definition">
+              Curated collection of foundation models from Microsoft, OpenAI,
+              and third-parties within Azure Foundry.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Browse, evaluate, and deploy generative models</li>
+                <li>Choose models for text, vision, code, and speech tasks</li>
+                <li>
+                  Supports open-source, proprietary, and customized models
+                </li>
+                <li>Centralized repository with security and usage policies</li>
+                <li>Benchmarking and automated model selection</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Simplifies discovery and governance of generative AI models across
+              projects.<br />
+              <span class="example"
+                >Accelerates building, testing, and deploying generative AI
+                solutions with trusted models.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2021/07/18/11/16/ai-6470191_1280.jpg"
+          height="120px"
+          alt="Foundry Platform"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2016/04/29/09/15/art-1366241_1280.jpg"
+          height="120px"
+          alt="Azure OpenAI Service"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/09/06/22/44/text-2728327_1280.jpg"
+          height="120px"
+          alt="Model Catalog"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>Foundation Model:</b> Large, pre-trained model usable for many
+            generative tasks.
+          </li>
+          <li>
+            <b>Model Orchestration:</b> Management and deployment of AI models
+            at scale.
+          </li>
+          <li>
+            <b>Prompt Engineering:</b> Shaping model outputs by carefully
+            designing inputs.
+          </li>
+          <li>
+            <b>Compliance & Safety:</b> Foundry and OpenAI services provide
+            audit, filtering, and attribution controls.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li>
+            <b>Q:</b> What value does the Azure AI Foundry model catalog
+            provide?
+          </li>
+          <li>
+            <b>Q:</b> How do organizations use Azure OpenAI service in real
+            applications?
+          </li>
+          <li>
+            <b>Q:</b> Name two enterprise features of Azure AI Foundry for
+            generative AI.
+          </li>
+          <li>
+            <b>Q:</b> What models are available through Azure OpenAI service?
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

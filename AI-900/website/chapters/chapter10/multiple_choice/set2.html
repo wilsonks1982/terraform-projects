@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Features of generative AI solutions</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Features of generative AI solutions - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which key feature distinguishes a generative AI model from traditional classification models?",
+          options: [
+            "Its ability to produce novel content rather than just label existing data",
+            "It only predicts numeric outcomes",
+            "It cannot be trained on large datasets",
+            "It only works for regression tasks",
+          ],
+          answer:
+            "Its ability to produce novel content rather than just label existing data",
+          explanation:
+            "Generative AI models create new outputs (text, images, audio) rather than simply assigning categories.",
+        },
+        {
+          question:
+            "What type of generative AI model is most commonly used for text generation?",
+          options: [
+            "Large language model (LLM)",
+            "Image segmentation model",
+            "Decision tree",
+            "Reinforcement learner",
+          ],
+          answer: "Large language model (LLM)",
+          explanation:
+            "LLMs, like GPT, excel at producing fluent, meaningful text using probabilistic language modeling.",
+        },
+        {
+          question:
+            "Which business use case best illustrates a generative AI scenario?",
+          options: [
+            "Automatic code generation and bug fixing suggestions",
+            "Detecting fraudulent transactions in banking",
+            "Counting objects in warehouse photos",
+            "Database sharding optimization",
+          ],
+          answer: "Automatic code generation and bug fixing suggestions",
+          explanation:
+            "Generative AI can suggest, write and optimize code given relevant prompts.",
+        },
+        {
+          question:
+            "Which is a core responsible AI consideration for generative models?",
+          options: [
+            "Bias mitigation and transparency of model processes",
+            "Optimizing only for speed",
+            "Ignoring user feedback",
+            "Making model decisions confidential",
+          ],
+          answer: "Bias mitigation and transparency of model processes",
+          explanation:
+            "Responsible AI means models are monitored for fairness, safety, and clarity.",
+        },
+        {
+          question: "Which generative AI scenario benefits healthcare?",
+          options: [
+            "Synthetic data generation for privacy-preserving research",
+            "Counting patient admissions daily",
+            "Detecting insurance fraud",
+            "Building patient dashboards",
+          ],
+          answer: "Synthetic data generation for privacy-preserving research",
+          explanation:
+            "Generative AI helps simulate patient data for research without exposing real identities.",
+        },
+        {
+          question:
+            "Which creative industry is most likely to use image-generating AI models?",
+          options: [
+            "Graphic design and advertising",
+            "Logistics",
+            "Accounting",
+            "Database management",
+          ],
+          answer: "Graphic design and advertising",
+          explanation:
+            "Tools like DALL-E generate custom images for marketing, branding, and design.",
+        },
+        {
+          question:
+            "A responsible AI deployment plan for image generation should include:",
+          options: [
+            "Content moderation and checks against harmful or inappropriate outputs",
+            "Only allowing outputs with no review",
+            "Disabling user reporting tools",
+            "No explanations of outputs",
+          ],
+          answer:
+            "Content moderation and checks against harmful or inappropriate outputs",
+          explanation:
+            "Content filters, reporting, and oversight help manage risk in generative models.",
+        },
+        {
+          question: "Generative AI text models can be used to:",
+          options: [
+            "Draft marketing copy, news articles, or social media posts",
+            "Check spellings only",
+            "Create histograms of sales",
+            "Detect emotional tone in emails",
+          ],
+          answer: "Draft marketing copy, news articles, or social media posts",
+          explanation:
+            "Generative text models automate original writing and editorial workflows.",
+        },
+        {
+          question:
+            "Which generative model type is widely used to create artwork from prompts?",
+          options: [
+            "Diffusion model",
+            "Logistic regression",
+            "Support vector machine",
+            "Random forest",
+          ],
+          answer: "Diffusion model",
+          explanation:
+            "Diffusion models can interpret text prompts and output new artworks or graphics.",
+        },
+        {
+          question:
+            "What responsible AI practice helps ensure generative outputs align with company values?",
+          options: [
+            "Human oversight and post-generation review",
+            "Ignoring legal requirements",
+            "Maximizing unpredictability",
+            "Blocking all feedback channels",
+          ],
+          answer: "Human oversight and post-generation review",
+          explanation:
+            "Human review helps ensure responsible and brand-appropriate use of generative models.",
+        },
+        {
+          question: "Which task would NOT be best performed by generative AI?",
+          options: [
+            "Sorting invoices by date",
+            "Creating custom chatbot responses",
+            "Composing music for advertisements",
+            "Generating website graphics",
+          ],
+          answer: "Sorting invoices by date",
+          explanation:
+            "Sorting and simple classification tasks aren’t generative—they do not create new content.",
+        },
+        {
+          question:
+            "Which generative AI output requires responsible usage for legal and ethical reasons?",
+          options: [
+            "Synthetic faces for social media avatars",
+            "Listing participants in a meeting",
+            "Calculating attendance totals",
+            "Assigning roles to team members",
+          ],
+          answer: "Synthetic faces for social media avatars",
+          explanation:
+            "Fake or synthetic identity creation should be monitored and responsibly managed.",
+        },
+        {
+          question: "A common generative AI application in entertainment is:",
+          options: [
+            "Automatically generating dialogue or script ideas",
+            "Detecting network latency",
+            "Classifying audience types",
+            "Optimizing video render speeds",
+          ],
+          answer: "Automatically generating dialogue or script ideas",
+          explanation:
+            "Generative AI can help writers and producers create new content faster.",
+        },
+        {
+          question: "Responsible generative AI should avoid:",
+          options: [
+            "Producing biased, misleading, or offensive content",
+            "Explaining limitations to users",
+            "Documenting model versions",
+            "Providing clear user feedback channels",
+          ],
+          answer: "Producing biased, misleading, or offensive content",
+          explanation:
+            "Monitoring and guardrails help ensure safe, ethical model outputs.",
+        },
+        {
+          question:
+            "Which field actively uses generative AI to simulate conversations and summarize text?",
+          options: [
+            "Customer support via chatbots and virtual assistants",
+            "Hardware sensor networks",
+            "Image classification in retail",
+            "Fraud detection in banking",
+          ],
+          answer: "Customer support via chatbots and virtual assistants",
+          explanation:
+            "Chatbots use generative models to understand and respond to diverse user queries.",
+        },
+        {
+          question:
+            "What is a vital technical feature for generative AI models?",
+          options: [
+            "Learning and modeling patterns to produce realistic, context-aware outputs",
+            "Always outputting the same response for the same prompt",
+            "Ignoring context given by users",
+            "Limiting output to required categories",
+          ],
+          answer:
+            "Learning and modeling patterns to produce realistic, context-aware outputs",
+          explanation:
+            "Generative models are unique for their ability to respond flexibly and creatively.",
+        },
+        {
+          question: "Why is transparency important for generative AI?",
+          options: [
+            "It helps users understand how outputs are generated and promotes trust",
+            "It prevents use in creative work",
+            "It makes models slower",
+            "It limits company responsibility",
+          ],
+          answer:
+            "It helps users understand how outputs are generated and promotes trust",
+          explanation:
+            "Transparency is crucial for acceptance and responsible deployment of AI systems.",
+        },
+        {
+          question:
+            "Which scenario best illustrates responsible generative AI?",
+          options: [
+            "Including content safeguards and explainability in financial document synthesis",
+            "Maximizing speed and ignoring bias control",
+            "Allowing unrestricted access to children’s apps",
+            "Disabling logging of generated outputs",
+          ],
+          answer:
+            "Including content safeguards and explainability in financial document synthesis",
+          explanation:
+            "Responsible AI balances innovation with safety and ethical measures.",
+        },
+        {
+          question:
+            "Which creative function is generative AI used for in marketing?",
+          options: [
+            "Automatically writing ad copy, product descriptions, and campaign headlines",
+            "Counting product inventory",
+            "Sorting customers by region",
+            "Detecting payment errors",
+          ],
+          answer:
+            "Automatically writing ad copy, product descriptions, and campaign headlines",
+          explanation:
+            "Generative AI can produce creative messages on demand for marketing teams.",
+        },
+        {
+          question:
+            "Why is human-in-the-loop a critical aspect of generative AI deployment?",
+          options: [
+            "It ensures there are checks and controls on AI-generated content for accuracy and safety",
+            "It makes models always slower",
+            "It removes flexibility from outputs",
+            "It focuses only on image tasks",
+          ],
+          answer:
+            "It ensures there are checks and controls on AI-generated content for accuracy and safety",
+          explanation:
+            "Human oversight protects against unsafe, incorrect, or unethical results.",
+        },
+        {
+          question:
+            "Generative AI enables which features for virtual assistants?",
+          options: [
+            "Natural language conversation, summarizing long text, and answering open-ended questions",
+            "Speech-to-text transcription only",
+            "Sorting images by size",
+            "Network logging",
+          ],
+          answer:
+            "Natural language conversation, summarizing long text, and answering open-ended questions",
+          explanation:
+            "Virtual assistants leverage generative AI to communicate and help users interactively.",
+        },
+        {
+          question: "Which generative AI output is useful for accessibility?",
+          options: [
+            "Automatic generation of captions, summaries, and alt text for content",
+            "Filtering document types",
+            "Aggregating numeric survey results",
+            "Counting visual objects",
+          ],
+          answer:
+            "Automatic generation of captions, summaries, and alt text for content",
+          explanation:
+            "Generative models make digital content easier to understand and use for all.",
+        },
+        {
+          question:
+            "Which responsible AI principle is key in consumer-facing generative AI apps?",
+          options: [
+            "Allowing users to report, review, and moderate generated content",
+            "Hiding model functionality",
+            "Preventing updates",
+            "Always deleting historical outputs",
+          ],
+          answer:
+            "Allowing users to report, review, and moderate generated content",
+          explanation:
+            "Feedback and moderation features help protect users and improve model behavior.",
+        },
+        {
+          question:
+            "Which scenario is most likely to use text-to-image generative AI responsibly?",
+          options: [
+            "Creating educational diagrams with content guidelines and moderation",
+            "Automatically sorting invoices",
+            "Detecting sentiment in essays",
+            "Ranking emails by urgency",
+          ],
+          answer:
+            "Creating educational diagrams with content guidelines and moderation",
+          explanation:
+            "Educational use requires safeguards and checks against inappropriate images.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

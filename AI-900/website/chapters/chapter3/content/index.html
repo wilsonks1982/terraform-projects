@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Identify Common Machine Learning Techniques – Key Concepts
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #eef6fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #d4e8f6;
+        color: #25668c;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.08rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(53, 146, 176, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #b3e0fa;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #cbe5f7;
+        font-weight: 700;
+        color: #206990;
+      }
+      .concept {
+        color: #286e95;
+        font-weight: 600;
+      }
+      .definition,
+      .explanation {
+        color: #24445d;
+      }
+      .example {
+        color: #0b6690;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Machine Learning Techniques</h1>
+      <h2>
+        Identify Regression, Classification, Clustering, Deep Learning, and
+        Transformers – Key Concepts for the Exam
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Technique</th>
+            <th>Definition</th>
+            <th>Examples/Features</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Regression</td>
+            <td class="definition">
+              Predicts continuous numeric values from input data.
+            </td>
+            <td class="example">
+              <ul>
+                <li>House price prediction based on area, location, etc.</li>
+                <li>Forecasting temperatures</li>
+                <li>Predicting sales amounts</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Useful when the answer is a number, not a category.<br />
+              <span class="example"
+                >Used in finance, real estate, and forecasting scenarios.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Classification</td>
+            <td class="definition">
+              Assigns items to predefined categories or classes.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Email spam detection (spam vs. not spam)</li>
+                <li>Medical diagnosis (disease present or not)</li>
+                <li>Handwritten digit recognition (0-9)</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Used for decision making based on input features.<br />
+              <span class="example"
+                >Helps automate tasks like filtering, tagging, and
+                sorting.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Clustering</td>
+            <td class="definition">
+              Unsupervised learning that groups similar items together based on
+              features.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Customer segmentation for marketing</li>
+                <li>Grouping news articles by topic</li>
+                <li>Anomaly detection</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              No prior labels—algorithm discovers structure in data.<br />
+              <span class="example"
+                >Useful for exploration and pattern discovery.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Deep Learning</td>
+            <td class="definition">
+              A subset of ML using neural networks with many layers to learn
+              complex patterns.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Image recognition (classifying objects in photos)</li>
+                <li>Speech recognition</li>
+                <li>Natural language understanding (chatbots, translation)</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Deep learning excels at processing unstructured data like images,
+              text, or audio.<br />
+              <span class="example"
+                >Requires more data and computing power than traditional
+                ML.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Transformer Architecture</td>
+            <td class="definition">
+              A deep learning architecture designed for sequence data, using
+              self-attention mechanisms.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Language models (e.g., GPT, BERT)</li>
+                <li>Text summarization</li>
+                <li>Translation</li>
+                <li>Question answering</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Processes all input data at once, learning relationships and
+              context efficiently.<br />
+              <span class="example"
+                >Transformers are the foundation of modern generative AI.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2017/02/10/12/52/chart-2056024_1280.png"
+          height="130px"
+          alt="Regression and Classification"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2015/08/28/11/08/analysis-912090_1280.jpg"
+          height="130px"
+          alt="Clustering"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/06/07/17/23/eye-2383629_1280.jpg"
+          height="130px"
+          alt="Deep Learning and Transformers"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>Supervised Learning:</b> Model learns from labeled data
+            (regression, classification).
+          </li>
+          <li>
+            <b>Unsupervised Learning:</b> Model finds patterns without labels
+            (clustering).
+          </li>
+          <li>
+            <b>Neural Network:</b> Computing system inspired by the human brain,
+            consisting of layers of nodes ("neurons").
+          </li>
+          <li>
+            <b>Self-Attention:</b> Allows models like Transformers to focus on
+            relevant parts of the input sequence.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li>
+            <b>Q:</b> What is the difference between regression and
+            classification?
+          </li>
+          <li><b>Q:</b> Give one example of a clustering use case.</li>
+          <li><b>Q:</b> What kind of problems are solved by deep learning?</li>
+          <li>
+            <b>Q:</b> What is the key innovation of the Transformer
+            architecture?
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

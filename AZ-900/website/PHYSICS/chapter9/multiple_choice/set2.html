@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 9: Current Electricity</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 9: Current Electricity</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following will NOT allow electric current to flow?",
+          options: [
+            "Copper wire",
+            "Aluminium foil",
+            "Rubber band",
+            "Graphite rod",
+          ],
+          answer: "Rubber band",
+          explanation:
+            "A rubber band is an insulator and does not allow current to pass through it.",
+        },
+        {
+          question:
+            "In an electric circuit, what would happen if the key (switch) is open?",
+          options: [
+            "Bulb glows brightly",
+            "Current flows through the circuit",
+            "No current flows",
+            "Potential difference increases suddenly",
+          ],
+          answer: "No current flows",
+          explanation: "An open key breaks the circuit, stopping current flow.",
+        },
+        {
+          question:
+            "What does the symbol 'V' commonly stand for in electricity?",
+          options: [
+            "Voltage / Potential difference",
+            "Current",
+            "Charge",
+            "Resistance",
+          ],
+          answer: "Voltage / Potential difference",
+          explanation:
+            "V is the standard symbol for potential difference or voltage.",
+        },
+        {
+          question:
+            "What is the direction of actual electron flow in a circuit?",
+          options: [
+            "From positive terminal to negative terminal",
+            "From negative terminal to positive terminal",
+            "Random in all directions",
+            "There is no flow",
+          ],
+          answer: "From negative terminal to positive terminal",
+          explanation:
+            "Electrons flow from the negative terminal to the positive terminal.",
+        },
+        {
+          question:
+            "Which of the following is a source of direct current (DC)?",
+          options: [
+            "Electric cell",
+            "AC generator",
+            "Transformer",
+            "Capacitor",
+          ],
+          answer: "Electric cell",
+          explanation:
+            "Cells and batteries provide direct current (DC) in a simple circuit.",
+        },
+        {
+          question: "Which is the SI unit of potential difference?",
+          options: ["Coulomb", "Ampere", "Volt", "Ohm"],
+          answer: "Volt",
+          explanation:
+            "The SI unit for measuring potential difference is volt (V).",
+        },
+        {
+          question:
+            "If 3 amperes of current flow through a wire for 4 seconds, how much charge passes?",
+          options: ["7 C", "12 C", "1.33 C", "0.75 C"],
+          answer: "12 C",
+          explanation: "Charge = current × time = 3 A × 4 s = 12 C.",
+        },
+        {
+          question: "How is a resistor represented in a circuit diagram?",
+          options: [
+            "A zigzag line",
+            "A plain straight line",
+            "A rectangle",
+            "Two parallel lines",
+          ],
+          answer: "A zigzag line",
+          explanation:
+            "A resistor is shown as a zigzag or squiggly line in circuit symbols.",
+        },
+        {
+          question:
+            "Which of the following can be used to vary the current in a circuit?",
+          options: ["Key", "Cell", "Ammeter", "Rheostat"],
+          answer: "Rheostat",
+          explanation:
+            "A rheostat is a variable resistor that controls current in a circuit.",
+        },
+        {
+          question: "What is the role of an accumulator?",
+          options: [
+            "Detect current",
+            "Measure voltage",
+            "Store and provide DC",
+            "Increase resistance",
+          ],
+          answer: "Store and provide DC",
+          explanation:
+            "Accumulators are devices (like rechargeable batteries) that store and deliver direct current.",
+        },
+        {
+          question: "Eco-friendly technology in electricity usage involves:",
+          options: [
+            "Using old incandescent bulbs",
+            "Keeping appliances on all the time",
+            "Using energy efficient LEDs",
+            "Replacing fans with air conditioners",
+          ],
+          answer: "Using energy efficient LEDs",
+          explanation:
+            "LEDs use less power and are more efficient than traditional bulbs.",
+        },
+        {
+          question:
+            "If 1 joule of work is done in moving 1 coulomb of charge between two points, the potential difference is:",
+          options: ["1 V", "0.5 V", "2 V", "10 V"],
+          answer: "1 V",
+          explanation: "Potential difference V = W/q = 1 J / 1 C = 1 V.",
+        },
+        {
+          question: "What is a simple electric circuit made of?",
+          options: [
+            "Bulb, battery, wires",
+            "Switch, bulb, wires",
+            "Cell, bulb, wires",
+            "All of these",
+          ],
+          answer: "All of these",
+          explanation:
+            "A simple circuit includes a source, a load (bulb), connections (wires), and often a switch.",
+        },
+        {
+          question:
+            "Which instrument measures electric current directly in a circuit?",
+          options: ["Voltmeter", "Galvanometer", "Ammeter", "Resistor"],
+          answer: "Ammeter",
+          explanation:
+            "An ammeter is used to measure the current in a circuit.",
+        },
+        {
+          question:
+            "What will happen if a conductor is replaced by an insulator in a circuit?",
+          options: [
+            "Bulb glows more",
+            "Circuit is broken and bulb does not glow",
+            "Current increases",
+            "Current becomes zero only for a moment",
+          ],
+          answer: "Circuit is broken and bulb does not glow",
+          explanation: "Insulators prevent current flow, breaking the circuit.",
+        },
+        {
+          question: "Which of the following best describes a conductor?",
+          options: [
+            "Allows electric current easily",
+            "Does not allow any heat to pass",
+            "Completely blocks electric current",
+            "Absorbs all current",
+          ],
+          answer: "Allows electric current easily",
+          explanation:
+            "Conductors like copper allow electric charges to flow freely.",
+        },
+        {
+          question:
+            "The conventional direction of current is considered to be:",
+          options: [
+            "From negative to positive",
+            "From positive to negative",
+            "In a circle",
+            "No particular direction",
+          ],
+          answer: "From positive to negative",
+          explanation:
+            "By convention, current flows from positive to negative terminal, opposite to electron flow.",
+        },
+        {
+          question:
+            "Which is the correct way to represent a cell in a circuit?",
+          options: [
+            "Long line then short line",
+            "Short line then long line",
+            "Zigzag line",
+            "Circle with cross",
+          ],
+          answer: "Long line then short line",
+          explanation:
+            "A cell is represented by a long (positive) and a short (negative) line side by side.",
+        },
+        {
+          question: "Why should electrical wires be covered with plastic?",
+          options: [
+            "Plastic is a conductor",
+            "Plastic is an insulator and prevents short circuits",
+            "Plastic makes wires stronger",
+            "Plastic shines in sunlight",
+          ],
+          answer: "Plastic is an insulator and prevents short circuits",
+          explanation:
+            "Plastic covering prevents accidental contact and short circuiting.",
+        },
+        {
+          question: "What is the SI unit of electric charge?",
+          options: ["Joule", "Coulomb", "Volt", "Ampere"],
+          answer: "Coulomb",
+          explanation: "The SI unit for electric charge is the coulomb (C).",
+        },
+        {
+          question:
+            "Which component in a simple circuit converts electrical energy into light?",
+          options: ["Key", "Bulb", "Cell", "Insulator"],
+          answer: "Bulb",
+          explanation:
+            "A bulb lights up by converting electric energy into light and heat.",
+        },
+        {
+          question: "Eco-friendly usage of electricity can be promoted by:",
+          options: [
+            "Installing more tube lights",
+            "Using solar panels",
+            "Avoiding switching off appliances",
+            "Doubling usage of all equipment",
+          ],
+          answer: "Using solar panels",
+          explanation:
+            "Solar panels harness renewable energy and reduce load on the grid.",
+        },
+        {
+          question:
+            "Which among the following is a poor conductor of electricity?",
+          options: ["Aluminium", "Copper", "Glass", "Silver"],
+          answer: "Glass",
+          explanation:
+            "Glass does not allow current to flow; it is an insulator.",
+        },
+        {
+          question:
+            "The potential difference between two terminals of a cell is measured in:",
+          options: ["Volts", "Watts", "Ohms", "Joules"],
+          answer: "Volts",
+          explanation: "Potential difference is measured in volts (V).",
+        },
+        {
+          question:
+            "If the same charge flows twice as fast through a wire, the current becomes:",
+          options: ["Halved", "Zero", "Doubled", "Unaffected"],
+          answer: "Doubled",
+          explanation:
+            "Current = charge / time; decreasing time doubles current for same charge.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

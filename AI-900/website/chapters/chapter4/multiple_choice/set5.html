@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Core machine learning concepts</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Core machine learning concepts - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "What is the primary purpose of a label in supervised machine learning?",
+          options: [
+            "It serves as the value to be predicted by the model",
+            "It stores input features",
+            "It measures model speed",
+            "It encodes categorical variables",
+          ],
+          answer: "It serves as the value to be predicted by the model",
+          explanation:
+            "A label is the target variable the model is trained to forecast from features.",
+        },
+        {
+          question:
+            "Which of the following is a best practice when splitting your dataset?",
+          options: [
+            "Keep the validation and training sets separate",
+            "Use the same data for both training and validation",
+            "Exclude labels from both sets",
+            "Only use the largest features",
+          ],
+          answer: "Keep the validation and training sets separate",
+          explanation:
+            "Separate validation data prevents accidental overfitting and ensures a fair assessment of generalization.",
+        },
+        {
+          question: "A feature is:",
+          options: [
+            "An input variable used to make predictions",
+            "A prediction output",
+            "The dataset name",
+            "Always numeric",
+          ],
+          answer: "An input variable used to make predictions",
+          explanation:
+            "Features are the data attributes the model uses to estimate the label.",
+        },
+        {
+          question:
+            "Which column would be a feature in a weather prediction dataset?",
+          options: [
+            "Temperature at 9AM",
+            "Tomorrow's rainfall (mm)",
+            "Prediction error",
+            "Model loss",
+          ],
+          answer: "Temperature at 9AM",
+          explanation:
+            "Temperature is an input variable describing the sample, potentially helpful for predicting rainfall.",
+        },
+        {
+          question: "What is the role of a validation dataset during training?",
+          options: [
+            "It evaluates model accuracy and helps tuning to avoid overfitting",
+            "It is used exclusively for training",
+            "It stores feature names",
+            "It is loaded after deployment",
+          ],
+          answer:
+            "It evaluates model accuracy and helps tuning to avoid overfitting",
+          explanation:
+            "A validation set acts as a proxy for new data, allowing reliable assessment and tunable improvements.",
+        },
+        {
+          question:
+            "Why is it important for features and labels not to overlap in a well-designed dataset?",
+          options: [
+            "To prevent data leakage, which causes misleading model assessment",
+            "To increase model runtime",
+            "To allow duplicate predictions",
+            "To minimize dataset size",
+          ],
+          answer:
+            "To prevent data leakage, which causes misleading model assessment",
+          explanation:
+            "If labels are treated as features, the model can 'cheat' and overfit the training data.",
+        },
+        {
+          question: "In customer classification, which is a feature?",
+          options: [
+            "Customer's age",
+            "Classification result (segment)",
+            "Training duration",
+            "Label accuracy",
+          ],
+          answer: "Customer's age",
+          explanation:
+            "Features are descriptive attributes such as age or demographics.",
+        },
+        {
+          question:
+            "When splitting into training and validation datasets, what is the ideal ratio commonly used?",
+          options: [
+            "80% training, 20% validation",
+            "50% training, 50% validation",
+            "100% training, 0% validation",
+            "0% training, 100% validation",
+          ],
+          answer: "80% training, 20% validation",
+          explanation:
+            "The 80:20 split is popular because it provides enough data for learning and a fair validation sample.",
+        },
+        {
+          question:
+            "What is the term for the column containing the value to be forecast in a regression model?",
+          options: ["Label", "Feature", "Row index", "Predictor"],
+          answer: "Label",
+          explanation:
+            "The label is the column that the model learns to estimate (e.g., price, rainfall amount).",
+        },
+        {
+          question:
+            "If using a dataset to predict credit risk, which would NOT be a feature?",
+          options: [
+            "Risk tier (the output class)",
+            "Income",
+            "Age",
+            "Loan amount",
+          ],
+          answer: "Risk tier (the output class)",
+          explanation:
+            "The risk tier is the label being predicted, not an input feature.",
+        },
+        {
+          question:
+            "What is the main use of random sampling when splitting datasets?",
+          options: [
+            "To help validation and training subsets reflect the population distribution",
+            "To minimize feature count",
+            "To maximize error rate",
+            "To avoid using labels",
+          ],
+          answer:
+            "To help validation and training subsets reflect the population distribution",
+          explanation:
+            "Random splits help ensure subsets are representative and results are valid.",
+        },
+        {
+          question:
+            "For a flower species prediction dataset, features could include:",
+          options: [
+            "Petal length, petal width",
+            "Species",
+            "Prediction probability",
+            "Label accuracy",
+          ],
+          answer: "Petal length, petal width",
+          explanation:
+            "Features in the dataset are input measurements of physical properties.",
+        },
+        {
+          question:
+            "Why should validation data not be used to train the model?",
+          options: [
+            "It must be kept unseen so the model’s performance reflects new, real data",
+            "To improve training efficiency",
+            "To assign feature rankings",
+            "To fix missing values",
+          ],
+          answer:
+            "It must be kept unseen so the model’s performance reflects new, real data",
+          explanation:
+            "Validation data provides an unbiased estimate of model accuracy on new samples.",
+        },
+        {
+          question: "Which statement correctly defines a feature and a label?",
+          options: [
+            "Features are inputs; labels are the prediction target",
+            "Features and labels are interchangeable",
+            "Labels are inputs; features are outputs",
+            "Labels are not required",
+          ],
+          answer: "Features are inputs; labels are the prediction target",
+          explanation:
+            "Features explain each sample and labels are what you predict.",
+        },
+        {
+          question:
+            "In Azure Machine Learning, what is the 'test set' used for?",
+          options: [
+            "Unbiased evaluation after training and validation",
+            "Building the model",
+            "Encoding model outputs",
+            "Sampling labels",
+          ],
+          answer: "Unbiased evaluation after training and validation",
+          explanation:
+            "Test sets are kept completely aside for a fair final check after training and tuning.",
+        },
+        {
+          question:
+            "If a dataset contains 'Age', 'Income', 'Country', and 'Loan Defaulted Flag', which is the label?",
+          options: ["Loan Defaulted Flag", "Age", "Income", "Country"],
+          answer: "Loan Defaulted Flag",
+          explanation: "The label (loan default) is what the model predicts.",
+        },
+        {
+          question: "How do training datasets help a machine learning model?",
+          options: [
+            "Training data teaches the model to associate features with labels",
+            "Training data makes validation easier",
+            "Helps in final evaluation only",
+            "Removes model bias",
+          ],
+          answer:
+            "Training data teaches the model to associate features with labels",
+          explanation:
+            "Model fitting is achieved by adjusting internal parameters using the training dataset.",
+        },
+        {
+          question: "A validation dataset is mainly used to:",
+          options: [
+            "Assess model generalization and tune hyperparameters",
+            "Improve random splitting",
+            "Encode categorical features",
+            "Identify feature names",
+          ],
+          answer: "Assess model generalization and tune hyperparameters",
+          explanation:
+            "Validations sets are essential for tuning and performance checks.",
+        },
+        {
+          question:
+            "When using a labeled dataset for supervised learning, your model's goal is:",
+          options: [
+            "Learning the relationship between features and labels to predict the label for new data",
+            "Ignoring labels",
+            "Compressing features",
+            "Estimating model size",
+          ],
+          answer:
+            "Learning the relationship between features and labels to predict the label for new data",
+          explanation:
+            "Supervised learning uses features to learn predictions for labels.",
+        },
+        {
+          question:
+            "Which of the following would be an example of data leakage?",
+          options: [
+            "Including the label as a feature in the input columns",
+            "Splitting data randomly",
+            "Removing noise from features",
+            "Encoding categorical variables",
+          ],
+          answer: "Including the label as a feature in the input columns",
+          explanation:
+            "Data leakage artificially boosts model performance but causes failure in production.",
+        },
+        {
+          question:
+            "What may happen if you tune your model repeatedly on the validation set?",
+          options: [
+            "You risk overfitting to the validation set and reducing generalization",
+            "Model performance always improves",
+            "Features are lost",
+            "Labels change format",
+          ],
+          answer:
+            "You risk overfitting to the validation set and reducing generalization",
+          explanation:
+            "Repeated tuning on the same data can hurt performance on real unseen data.",
+        },
+        {
+          question:
+            "If you use a model to predict whether a customer will churn, what could be a label?",
+          options: [
+            "Churned (yes/no)",
+            "Age",
+            "Number of logins",
+            "Last purchase date",
+          ],
+          answer: "Churned (yes/no)",
+          explanation:
+            "Churned is the variable to forecast, known as the label.",
+        },
+        {
+          question: "In image classification, a label might be:",
+          options: [
+            "The class of object in the image, like dog or cat",
+            "Image size",
+            "Date file was created",
+            "Number of pixels",
+          ],
+          answer: "The class of object in the image, like dog or cat",
+          explanation: "Labels describe the correct answer for each image.",
+        },
+        {
+          question:
+            "Why should features in a dataset be relevant to the label?",
+          options: [
+            "Relevant features improve the model's ability to predict the label",
+            "Irrelevant features always increase accuracy",
+            "Features don't affect labels",
+            "Labels are not used for prediction",
+          ],
+          answer:
+            "Relevant features improve the model's ability to predict the label",
+          explanation:
+            "Strong features help boost performance by providing informative context.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

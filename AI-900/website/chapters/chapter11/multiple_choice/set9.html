@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generative AI services and capabilities in Microsoft Azure</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>
+        Generative AI services and capabilities in Microsoft Azure - Set 9
+      </h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which Azure service provides access to advanced generative AI models for developers through secure APIs?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure Data Factory",
+            "Azure Cognitive Services Translator",
+            "Azure Virtual Machines",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "Azure OpenAI Service exposes GPT, Codex, and DALL-E models for text, code, and image generation via REST APIs.",
+        },
+        {
+          question:
+            "What is a key feature of the Azure AI Foundry Model Catalog?",
+          options: [
+            "Curated, validated models for language, vision, code, and multimodal use cases",
+            "Manual upload queue for datasets only",
+            "Only experimental model hosting",
+            "Limited to single-region use",
+          ],
+          answer:
+            "Curated, validated models for language, vision, code, and multimodal use cases",
+          explanation:
+            "The catalog simplifies model selection and accelerates generative AI development.",
+        },
+        {
+          question:
+            "How does Azure AI Foundry enable responsible AI deployment in enterprises?",
+          options: [
+            "Provides governance, versioning, bias monitoring, and audit logs for all models",
+            "Manual checks only with no automation",
+            "Disables lineage tracking",
+            "Does not support reporting",
+          ],
+          answer:
+            "Provides governance, versioning, bias monitoring, and audit logs for all models",
+          explanation:
+            "Responsible AI controls ensure security, transparency, and ethical use through Foundry.",
+        },
+        {
+          question:
+            "Which business scenario can Azure OpenAI Service automate?",
+          options: [
+            "Instant creation of onboarding guides, chatbots, and product descriptions",
+            "Manual sorting of invoices by number",
+            "Network traffic routing",
+            "Counting user logins",
+          ],
+          answer:
+            "Instant creation of onboarding guides, chatbots, and product descriptions",
+          explanation:
+            "OpenAI models generate content for onboarding, support, and marketing.",
+        },
+        {
+          question:
+            "What security advantage does Azure OpenAI Service provide?",
+          options: [
+            "Role-based access control, encrypted endpoints, and compliance-grade monitoring",
+            "Open public endpoints only",
+            "Manual log review only",
+            "No monitoring of usage",
+          ],
+          answer:
+            "Role-based access control, encrypted endpoints, and compliance-grade monitoring",
+          explanation:
+            "Enterprise features protect sensitive data so teams can use generative AI securely.",
+        },
+        {
+          question:
+            "How do technical teams leverage Azure AI Foundry Model Catalog?",
+          options: [
+            "Deploy proven models for language, code, and vision tasks with confidence",
+            "Create manual data labels for all inputs",
+            "Sort logs by file size",
+            "Limited to custom scripts only",
+          ],
+          answer:
+            "Deploy proven models for language, code, and vision tasks with confidence",
+          explanation:
+            "Catalog access reduces risk and time for teams integrating generative AI.",
+        },
+        {
+          question:
+            "What benefit does Azure OpenAI Service offer for global business operations?",
+          options: [
+            "Automated translation and localization support for marketing and documentation",
+            "Manual language switching",
+            "Single-language support only",
+            "No translation features",
+          ],
+          answer:
+            "Automated translation and localization support for marketing and documentation",
+          explanation:
+            "LLMs scale content in many languages for international teams or customers.",
+        },
+        {
+          question:
+            "Which operational feature of Foundry is critical for model safety?",
+          options: [
+            "Automated bias assessments, continuous monitoring, and version control",
+            "Manual inspection for each model",
+            "No governance controls",
+            "Daily email status only",
+          ],
+          answer:
+            "Automated bias assessments, continuous monitoring, and version control",
+          explanation:
+            "Built-in checks prevent risks and ensure runtime model safety.",
+        },
+        {
+          question:
+            "What type of models are included in Azure AI Foundry Model Catalog?",
+          options: [
+            "Foundation, generative, multimodal, and industry-specific vertical models",
+            "Unvalidated code scripts only",
+            "Single-image demo models",
+            "Document archiving templates",
+          ],
+          answer:
+            "Foundation, generative, multimodal, and industry-specific vertical models",
+          explanation:
+            "Catalog covers broad enterprise and creative AI scenarios.",
+        },
+        {
+          question:
+            "How does Azure OpenAI Service support responsible use in regulated industries?",
+          options: [
+            "Audit logging, secure data handling, and built-in moderation tools",
+            "Manual compliance checks only",
+            "Blocks reporting on logs",
+            "No transparency for outputs",
+          ],
+          answer:
+            "Audit logging, secure data handling, and built-in moderation tools",
+          explanation:
+            "Azure OpenAI enables trustworthy, legal, and ethical generative AI.",
+        },
+        {
+          question:
+            "Which feature enables rapid prototyping of generative AI solutions?",
+          options: [
+            "Instant model selection and deployment from Azure Foundry Model Catalog",
+            "Manual training of all models locally",
+            "Open source licensing only",
+            "No pre-built options",
+          ],
+          answer:
+            "Instant model selection and deployment from Azure Foundry Model Catalog",
+          explanation:
+            "Teams quickly test and scale solutions by choosing validated models.",
+        },
+        {
+          question:
+            "What does model lineage mean in context of Azure AI Foundry?",
+          options: [
+            "Tracking all changes, deployments, and usage history for audit and compliance",
+            "Manual spreadsheets for models",
+            "No audit features",
+            "Single deployment event only",
+          ],
+          answer:
+            "Tracking all changes, deployments, and usage history for audit and compliance",
+          explanation:
+            "Model lineage helps organizations meet regulatory and responsible AI standards.",
+        },
+        {
+          question:
+            "What scenario is not typical for Azure generative AI services?",
+          options: [
+            "Sorting spreadsheet columns",
+            "Automated onboarding guide creation",
+            "Intelligent chatbot support",
+            "Personalized marketing copy generation",
+          ],
+          answer: "Sorting spreadsheet columns",
+          explanation:
+            "Sorting is organizational, while generative AI creates new content.",
+        },
+        {
+          question:
+            "How does the Foundry Model Catalog aid solution architects?",
+          options: [
+            "Provides ready-to-use, trusted models for any enterprise AI project",
+            "Manual configuration of runtime states",
+            "Manual resource monitoring",
+            "No model documentation",
+          ],
+          answer:
+            "Provides ready-to-use, trusted models for any enterprise AI project",
+          explanation:
+            "Architects save time and reduce risk with validated model options.",
+        },
+        {
+          question:
+            "Which Azure OpenAI Service feature powers intelligent content creation?",
+          options: [
+            "Configurable prompt engineering and API-driven output controls",
+            "Manual code review for each API call",
+            "Open endpoint default policies",
+            "Limited to prebuilt templates only",
+          ],
+          answer:
+            "Configurable prompt engineering and API-driven output controls",
+          explanation:
+            "API-driven controls let teams tailor model behavior for quality outputs.",
+        },
+        {
+          question:
+            "What compliance feature helps enterprises track generative model use in Foundry?",
+          options: [
+            "Audit logs, version controls, and responsible AI report generation",
+            "Manual spreadsheet logging",
+            "No reports of model activity",
+            "Static compliance forms only",
+          ],
+          answer:
+            "Audit logs, version controls, and responsible AI report generation",
+          explanation:
+            "Automated compliance tracking supports enterprise and legal needs.",
+        },
+        {
+          question:
+            "How do multiple teams collaborate securely in Azure Foundry?",
+          options: [
+            "Centralized governance, versioning, and secure model deployment controls",
+            "No tracking of changes or user actions",
+            "Manual CSV exchanges",
+            "Single-user projects only",
+          ],
+          answer:
+            "Centralized governance, versioning, and secure model deployment controls",
+          explanation:
+            "Collaboration is supported with full oversight and access management.",
+        },
+        {
+          question:
+            "For multilingual product launches, which Azure capability is most relevant?",
+          options: [
+            "OpenAI language models for content localization and translation",
+            "Manual text edits per market",
+            "Single-language model support only",
+            "Legacy translation APIs",
+          ],
+          answer:
+            "OpenAI language models for content localization and translation",
+          explanation:
+            "Automated, flexible translation accelerates global marketing and support.",
+        },
+        {
+          question:
+            "What information does version control in Foundry provide for model teams?",
+          options: [
+            "Details of every model change, deployment, and rollback for audit readiness",
+            "CSV updates only",
+            "Manual notes per user",
+            "No deployment history",
+          ],
+          answer:
+            "Details of every model change, deployment, and rollback for audit readiness",
+          explanation:
+            "Version control and lineage support responsible and compliant operations.",
+        },
+        {
+          question:
+            "Which operational feature helps technical teams react to model failures in Azure Foundry?",
+          options: [
+            "Live monitoring dashboards and automated alerts",
+            "Manual error tracking only",
+            "Offline incident reporting",
+            "No monitoring available",
+          ],
+          answer: "Live monitoring dashboards and automated alerts",
+          explanation:
+            "Proactive operations minimize downtime in AI-powered apps.",
+        },
+        {
+          question:
+            "What responsible AI principle does Azure OpenAI Service support?",
+          options: [
+            "Ethical, safe, and accountable generative model usage with audit controls",
+            "Open API calls to all users",
+            "No moderation or logging",
+            "Manual encryption only",
+          ],
+          answer:
+            "Ethical, safe, and accountable generative model usage with audit controls",
+          explanation:
+            "Built-in controls and reporting protect enterprise and consumer users alike.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

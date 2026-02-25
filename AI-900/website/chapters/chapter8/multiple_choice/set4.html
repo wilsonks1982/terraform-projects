@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Common NLP Workload</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Common NLP Workload - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "What is the most common output of key phrase extraction in text analytics?",
+          options: [
+            "A list of important words and phrases summarizing the document’s main topics",
+            "The overall sentiment score of the text",
+            "Word-by-word translation",
+            "Speaker’s accent",
+          ],
+          answer:
+            "A list of important words and phrases summarizing the document’s main topics",
+          explanation:
+            "Key phrase extraction highlights main ideas for searching and summarizing.",
+        },
+        {
+          question: "Entity recognition can aid customer service by:",
+          options: [
+            "Automatically tagging product names, customer names, and locations in service chats",
+            "Converting speech to text",
+            "Providing instant language translation",
+            "Detecting the speaker’s mood",
+          ],
+          answer:
+            "Automatically tagging product names, customer names, and locations in service chats",
+          explanation:
+            "Entities allow fast filtering, routing, and analytics in support systems.",
+        },
+        {
+          question: "Sentiment analysis helps businesses by:",
+          options: [
+            "Measuring how positive or negative customer reviews and social comments are",
+            "Summarizing legal evidence",
+            "Indexing business entities",
+            "Suggesting next words in writing",
+          ],
+          answer:
+            "Measuring how positive or negative customer reviews and social comments are",
+          explanation:
+            "Sentiment scoring provides immediate, actionable feedback for brands.",
+        },
+        {
+          question: "Language modeling is a foundation for:",
+          options: [
+            "Autocomplete in messaging and search engines",
+            "Speech-to-text conversion",
+            "Entity linking",
+            "Language translation",
+          ],
+          answer: "Autocomplete in messaging and search engines",
+          explanation:
+            "Language models predict logical words for faster input and better user experience.",
+        },
+        {
+          question:
+            "Which feature is most useful for dictation in productivity apps?",
+          options: [
+            "Speech recognition",
+            "Text sentiment scoring",
+            "Entity detection",
+            "Phrase translation",
+          ],
+          answer: "Speech recognition",
+          explanation:
+            "Dictation tools use speech-to-text to capture spoken content efficiently.",
+        },
+        {
+          question:
+            "Speech synthesis is essential for which accessibility tool?",
+          options: [
+            "Screen readers that read content aloud",
+            "Translation interface",
+            "Automated sentiment dashboards",
+            "Business entity search",
+          ],
+          answer: "Screen readers that read content aloud",
+          explanation:
+            "Speech synthesis helps visually impaired users access digital content.",
+        },
+        {
+          question:
+            "Translation workloads support which function for global businesses?",
+          options: [
+            "Providing local language versions of documents and websites",
+            "Summarizing survey topics",
+            "Producing next-word suggestions",
+            "Entity linking for contracts",
+          ],
+          answer: "Providing local language versions of documents and websites",
+          explanation:
+            "Translation enables international reach and compliance across markets.",
+        },
+        {
+          question: "Key phrase extraction can help researchers by:",
+          options: [
+            "Highlighting the core topics in scientific papers for fast review",
+            "Detecting author sentiment",
+            "Producing foreign language versions",
+            "Mapping named entities",
+          ],
+          answer:
+            "Highlighting the core topics in scientific papers for fast review",
+          explanation:
+            "Quickly surface what the research is about for indexing and literature searches.",
+        },
+        {
+          question:
+            "Entity recognition is crucial for compliance teams because:",
+          options: [
+            "It highlights names, organizations, and dates for due diligence and audit trails",
+            "It creates summary audio for contracts",
+            "It assigns sentiment scores to entities",
+            "It translates regulatory documents",
+          ],
+          answer:
+            "It highlights names, organizations, and dates for due diligence and audit trails",
+          explanation:
+            "Automated tagging makes compliance tracking fast and reliable.",
+        },
+        {
+          question: "Sentiment analysis in surveys provides:",
+          options: [
+            "Instant scoring of feedback into positive, negative, or neutral buckets",
+            "Detecting survey languages",
+            "Extracting key phrases from answers",
+            "Speech-to-text conversion",
+          ],
+          answer:
+            "Instant scoring of feedback into positive, negative, or neutral buckets",
+          explanation:
+            "Sentiment allows quick trend analysis for survey responses.",
+        },
+        {
+          question: "Language modeling improves writing apps by:",
+          options: [
+            "Giving smart next-word suggestions and text corrections",
+            "Extracting words from scanned images",
+            "Summarizing key topics",
+            "Grouping sentences by entity type",
+          ],
+          answer: "Giving smart next-word suggestions and text corrections",
+          explanation:
+            "Apps use models to help users write faster and with fewer mistakes.",
+        },
+        {
+          question: "Which scenario is a leading use of speech recognition?",
+          options: [
+            "Live voice-to-text transcriptions in meetings and webinars",
+            "Real-time translation of documents",
+            "Key phrase summarization",
+            "Entity tagging in contracts",
+          ],
+          answer: "Live voice-to-text transcriptions in meetings and webinars",
+          explanation:
+            "Speech recognition makes content accessible and searchable for all participants.",
+        },
+        {
+          question: "Speech synthesis is heavily used in:",
+          options: [
+            "Audiobooks and personal digital assistants",
+            "Entity analytics dashboards",
+            "Search engines",
+            "Translation memory analysis",
+          ],
+          answer: "Audiobooks and personal digital assistants",
+          explanation:
+            "Text-to-speech enables engaging and automated audio experiences.",
+        },
+        {
+          question:
+            "Translation workloads allow which service for global helpdesks?",
+          options: [
+            "Supporting customers with on-the-fly language conversion in chatbots",
+            "Highlighting contract entities",
+            "Detecting negative survey results",
+            "Speech correction services",
+          ],
+          answer:
+            "Supporting customers with on-the-fly language conversion in chatbots",
+          explanation:
+            "On-demand translation expands support and boosts customer satisfaction.",
+        },
+        {
+          question:
+            "Key phrase extraction supports better enterprise search by:",
+          options: [
+            "Indexing the main themes for faster and more relevant results",
+            "Translating documents instantly",
+            "Providing sentiment scores in search results",
+            "Detecting spoken keywords",
+          ],
+          answer:
+            "Indexing the main themes for faster and more relevant results",
+          explanation:
+            "Important phrases make document retrieval quicker and more accurate.",
+        },
+        {
+          question: "Entity recognition strengthens supply chain analytics by:",
+          options: [
+            "Tagging companies, product codes, and shipment dates in text data",
+            "Scoring moods in messages",
+            "Auto-completing logistics emails",
+            "Speech synthesis from invoices",
+          ],
+          answer:
+            "Tagging companies, product codes, and shipment dates in text data",
+          explanation:
+            "Entity tags support tracking and optimization in supply chain records.",
+        },
+        {
+          question: "Language modeling supports contextual auto-responses in:",
+          options: [
+            "Customer service chatbots that reply intelligently to queries",
+            "Document compliance management",
+            "Detection of entities in contracts",
+            "Real-time translation systems",
+          ],
+          answer:
+            "Customer service chatbots that reply intelligently to queries",
+          explanation:
+            "Contextual language models make responses fluid and more human-like.",
+        },
+        {
+          question: "Speech recognition is valuable in education for:",
+          options: [
+            "Enabling voice-powered note taking and lecture transcription",
+            "Extracting key topics from textbooks",
+            "Tagging students as entities",
+            "Emotion analysis in essays",
+          ],
+          answer:
+            "Enabling voice-powered note taking and lecture transcription",
+          explanation:
+            "Accessibility and efficiency in learning environments are boosted by speech-to-text.",
+        },
+        {
+          question: "Speech synthesis enables which solution for brands?",
+          options: [
+            "Voice-powered marketing messages and call center announcements",
+            "Contract entity extraction",
+            "Translation of surveys",
+            "Feedback sentiment scoring",
+          ],
+          answer:
+            "Voice-powered marketing messages and call center announcements",
+          explanation:
+            "Brands use text-to-speech for scalable, engaging audio outreach.",
+        },
+        {
+          question: "Translation in Azure helps sales teams by:",
+          options: [
+            "Localizing product information and pitch decks for global markets instantly",
+            "Extracting key sales topics",
+            "Providing sentiment analysis on feedback",
+            "Recognizing sales entities",
+          ],
+          answer:
+            "Localizing product information and pitch decks for global markets instantly",
+          explanation:
+            "Instant translation speeds up sales and improves international engagement.",
+        },
+        {
+          question:
+            "Key phrase extraction in financial data can help auditors by:",
+          options: [
+            "Highlighting major trends and risks in reports",
+            "Synthesizing spreadsheets as audio",
+            "Detecting entity mentions",
+            "Language correction in summaries",
+          ],
+          answer: "Highlighting major trends and risks in reports",
+          explanation:
+            "Rapid review of core insights helps catch risks and simplify audits.",
+        },
+        {
+          question: "Entity recognition makes e-discovery faster by:",
+          options: [
+            "Tagging relevant parties and dates in evidence documents",
+            "Scoring case sentiment",
+            "Translating legal terms",
+            "Speech to text in depositions",
+          ],
+          answer: "Tagging relevant parties and dates in evidence documents",
+          explanation:
+            "Tagging routes and links documents for faster legal review.",
+        },
+        {
+          question:
+            "Sentiment analysis on product feedback helps companies by:",
+          options: [
+            "Spotting emerging issues or popular features quickly for action",
+            "Auto completing feature descriptions",
+            "Recognizing product entities",
+            "Providing instant translation",
+          ],
+          answer:
+            "Spotting emerging issues or popular features quickly for action",
+          explanation:
+            "Companies react sooner to negative or positive trends in customer voice.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

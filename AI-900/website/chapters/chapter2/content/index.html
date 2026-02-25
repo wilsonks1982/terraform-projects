@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Azure AI-900: Responsible AI Guiding Principles – Key Concepts
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f7f4fb;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #e7e4f9;
+        color: #6b4bb7;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.08rem;
+        font-weight: 400;
+        margin-top: 0.7em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(103, 90, 185, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dbd0fa;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #ded7fa;
+        font-weight: 700;
+        color: #6b4bb7;
+      }
+      .concept {
+        color: #6041ae;
+        font-weight: 600;
+      }
+      .definition,
+      .explanation {
+        color: #3b2a72;
+      }
+      .example {
+        color: #3d254e;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Azure AI-900: Responsible AI Principles</h1>
+      <h2>
+        Guiding Principles for Fairness, Reliability, Privacy, Inclusiveness,
+        Transparency & Accountability – Key Exam Concepts
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Principle</th>
+            <th>Definition</th>
+            <th>Considerations/Examples</th>
+            <th>Explanation & Application</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="concept">Fairness</td>
+            <td class="definition">
+              AI systems should not favor or discriminate against any individual
+              or group.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Avoid bias in datasets and modeling</li>
+                <li>Test for equal accuracy across groups</li>
+                <li>Prevent disparate impact in hiring, lending</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Fair AI ensures trust & equal opportunity.<br />
+              <span class="example"
+                >E.g., a facial recognition model works for all skin tones,
+                ages, genders.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Reliability & Safety</td>
+            <td class="definition">
+              Models should perform as expected, safely, and robustly in all
+              scenarios.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Testing under different conditions</li>
+                <li>Fail-safes for critical tasks</li>
+                <li>Ongoing monitoring and updating</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Reliability builds confidence and reduces harm.<br />
+              <span class="example"
+                >Medical diagnosis AI should flag uncertainty or refer cases to
+                doctors.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Privacy & Security</td>
+            <td class="definition">
+              Protecting users’ data and respecting their privacy rights.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Encryption and access controls</li>
+                <li>Data minimization and anonymization</li>
+                <li>User consent for data use</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Essential for trust and regulatory compliance.<br />
+              <span class="example"
+                >Healthcare AI platforms comply with HIPAA or GDPR for data
+                privacy.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Inclusiveness</td>
+            <td class="definition">
+              Designing solutions that enable and empower everyone, regardless
+              of ability or background.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Accessible interfaces (screen readers, captions)</li>
+                <li>Diverse data representation</li>
+                <li>Support different languages</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Inclusive AI broadens impact.<br />
+              <span class="example"
+                >A voice command AI recognizes accents & dialects for global
+                reach.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Transparency</td>
+            <td class="definition">
+              Clear, honest communication about system decisions, limitations,
+              and data usage.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Documented decision logic</li>
+                <li>Ability to explain predictions</li>
+                <li>Inform users how data is used or stored</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Transparency fosters user understanding and trust.<br />
+              <span class="example"
+                >Bank loan AI shares reasons for approval/denial to
+                customers.</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td class="concept">Accountability</td>
+            <td class="definition">
+              Organizations, not the technology, take responsibility for AI
+              outcomes.
+            </td>
+            <td class="example">
+              <ul>
+                <li>Explainable model choices</li>
+                <li>Audit trails for decisions</li>
+                <li>Clear contacts for dispute or correction</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Promotes ethical use and recourse for errors.<br />
+              <span class="example"
+                >A company reviews and corrects harmful AI outputs when issues
+                arise.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section
+        style="display: flex; gap: 2em; flex-wrap: wrap; margin-top: 1.7em"
+      >
+        <img
+          src="https://cdn.pixabay.com/photo/2016/07/21/14/25/privacy-1536551_1280.jpg"
+          height="130px"
+          alt="AI Privacy & Security"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2018/05/08/08/35/diversity-3383349_1280.jpg"
+          height="130px"
+          alt="Inclusiveness in AI"
+        />
+        <img
+          src="https://cdn.pixabay.com/photo/2017/01/10/19/05/protection-1972444_1280.png"
+          height="130px"
+          alt="Reliability & Safety"
+        />
+      </section>
+      <section>
+        <h3>Quick Terms & Facts</h3>
+        <ul>
+          <li>
+            <b>Bias:</b> Systematic prejudice present in data or algorithms.
+          </li>
+          <li>
+            <b>Audit Trail:</b> Record of design, data, and decision processes
+            for accountability.
+          </li>
+          <li>
+            <b>Explainability:</b> Ability to describe how and why an AI
+            decision was made.
+          </li>
+          <li>
+            <b>Consent:</b> Users must give permission for their data to be
+            processed.
+          </li>
+        </ul>
+        <h3>Exam Practice</h3>
+        <ul>
+          <li><b>Q:</b> How can you ensure fairness in an AI solution?</li>
+          <li><b>Q:</b> Name two ways to make AI more reliable.</li>
+          <li><b>Q:</b> What is the importance of privacy in AI?</li>
+          <li><b>Q:</b> How does transparency enhance trust in AI?</li>
+          <li>
+            <b>Q:</b> What is the role of accountability in responsible AI?
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

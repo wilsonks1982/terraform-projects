@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generative AI services and capabilities in Microsoft Azure</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>
+        Generative AI services and capabilities in Microsoft Azure - Set 1
+      </h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "What is Azure AI Foundry designed to support in generative AI solutions?",
+          options: [
+            "End-to-end lifecycle management for model development, deployment, and monitoring",
+            "Manual network configuration",
+            "Sorting structured data into tables",
+            "Real-time fraud detection only",
+          ],
+          answer:
+            "End-to-end lifecycle management for model development, deployment, and monitoring",
+          explanation:
+            "Azure AI Foundry provides comprehensive workflows for discovering, building, deploying, and tracking generative AI models.",
+        },
+        {
+          question:
+            "Which service can provide access to GPT and DALL-E through REST APIs in Azure?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure SQL Database",
+            "Azure AI Foundry Model Catalog",
+            "Azure Data Factory",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "Azure OpenAI brings popular generative AI models (like GPT, DALL-E) to enterprise environments via secure APIs.",
+        },
+        {
+          question:
+            "What does the Azure AI Foundry model catalog enable users to do?",
+          options: [
+            "Discover, evaluate, and manage a curated set of ready-to-use AI models",
+            "Run virtual machines",
+            "Store large binary files",
+            "View network traffic statistics",
+          ],
+          answer:
+            "Discover, evaluate, and manage a curated set of ready-to-use AI models",
+          explanation:
+            "Model catalog offers pre-built, validated models for quick integration.",
+        },
+        {
+          question:
+            "Which generative models are available natively in Azure OpenAI Service?",
+          options: [
+            "GPT, DALL-E, and Codex",
+            "ResNet and MobileNet",
+            "Tabular regression models",
+            "Classic random forest models",
+          ],
+          answer: "GPT, DALL-E, and Codex",
+          explanation:
+            "Azure OpenAI provides advanced generative models for text, images, and code.",
+        },
+        {
+          question: "A feature of Azure AI Foundry is:",
+          options: [
+            "Model version control and governance for enterprise compliance",
+            "Encrypted email relay",
+            "Workflow automation for backups",
+            "Real-time temperature monitoring",
+          ],
+          answer:
+            "Model version control and governance for enterprise compliance",
+          explanation:
+            "Model governance helps meet security, traceability, and audit needs in enterprise AI.",
+        },
+        {
+          question:
+            "Azure OpenAI Service provides which unique capability to business users?",
+          options: [
+            "Integration with Azure security, compliance, and monitoring frameworks",
+            "Sorting customer data alphabetically",
+            "Detecting malware in uploads",
+            "Aggregating sensor readings",
+          ],
+          answer:
+            "Integration with Azure security, compliance, and monitoring frameworks",
+          explanation:
+            "Businesses can leverage Azure security controls when deploying generative AI models.",
+        },
+        {
+          question:
+            "What does the Azure AI Foundry model catalog support for developers?",
+          options: [
+            "Easy browsing and selection of models for different generative AI tasks",
+            "Custom domain setup for web apps",
+            "Billing history tracking",
+            "VPN configuration",
+          ],
+          answer:
+            "Easy browsing and selection of models for different generative AI tasks",
+          explanation:
+            "The model catalog streamlines model evaluation and provisioning.",
+        },
+        {
+          question:
+            "Which Azure generative AI service can help automate document summarization?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure Speech",
+            "Azure Key Vault",
+            "Azure IoT Central",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "Advanced LLMs in OpenAI service can analyze and produce summaries of text documents.",
+        },
+        {
+          question:
+            "What is a feature of the Azure AI Foundry platform for model operations?",
+          options: [
+            "Integrated monitoring and performance analytics dashboards",
+            "Data lake file sorting",
+            "Bulk email campaign creation",
+            "Live customer chat",
+          ],
+          answer: "Integrated monitoring and performance analytics dashboards",
+          explanation:
+            "Model operations includes health, usage, and performance views for models in production.",
+        },
+        {
+          question:
+            "What capabilities does Azure OpenAI Service provide for secure enterprise use?",
+          options: [
+            "Role-based access control, private endpoints, and detailed logging",
+            "Automated payroll processing",
+            "Image thumbnail generation",
+            "Media file encryption",
+          ],
+          answer:
+            "Role-based access control, private endpoints, and detailed logging",
+          explanation:
+            "These features enable robust security and compliance for sensitive workloads.",
+        },
+        {
+          question: "Which scenario best fits Azure AI Foundry's purpose?",
+          options: [
+            "Orchestrating generative AI model development, deployment, and monitoring across teams",
+            "Sorting invoices into folders",
+            "Automating server restarts",
+            "Detecting intrusion attempts",
+          ],
+          answer:
+            "Orchestrating generative AI model development, deployment, and monitoring across teams",
+          explanation:
+            "Foundry centralizes model lifecycle for collaborative, compliant enterprise AI.",
+        },
+        {
+          question:
+            "Which type of models are cataloged in Azure AI Foundry model catalog?",
+          options: [
+            "Generative, foundational, and domain-specific models",
+            "Spreadsheet macros",
+            "File compression algorithms",
+            "Simple heuristic scripts",
+          ],
+          answer: "Generative, foundational, and domain-specific models",
+          explanation:
+            "The catalog includes validated models for NLP, vision, code, and more.",
+        },
+        {
+          question:
+            "How does Azure OpenAI Service support custom prompt engineering?",
+          options: [
+            "Allows configuration and tuning of model outputs with flexible input prompts",
+            "Only sorts output alphabetically",
+            "Limits users to fixed templates",
+            "Removes conversational capabilities",
+          ],
+          answer:
+            "Allows configuration and tuning of model outputs with flexible input prompts",
+          explanation:
+            "Custom prompts help businesses tailor AI responses to specific needs.",
+        },
+        {
+          question: "A key feature of Azure AI Foundry for model safety is:",
+          options: [
+            "Automated responsible AI checks including bias and fairness evaluation",
+            "Auto-generating sales graphs",
+            "Media streaming optimizations",
+            "Customer ticket triage",
+          ],
+          answer:
+            "Automated responsible AI checks including bias and fairness evaluation",
+          explanation:
+            "Foundry supports auditing and safeguards for ethical AI deployment.",
+        },
+        {
+          question:
+            "Which services include access to models like ChatGPT and Codex?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure Functions",
+            "Azure Automation",
+            "Azure AI Foundry monitoring tool",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "These models power chat, code, and content generation scenarios in the cloud.",
+        },
+        {
+          question:
+            "What capability does Azure AI Foundry model catalog enable for business teams?",
+          options: [
+            "Fast deployment of proven generative AI models for specific business solutions",
+            "Sorting emails for HR",
+            "Tracking weather patterns",
+            "Data ingestion from IoT devices",
+          ],
+          answer:
+            "Fast deployment of proven generative AI models for specific business solutions",
+          explanation:
+            "Teams can speed implementation by selecting ready-made models for their needs.",
+        },
+        {
+          question:
+            "What Azure service allows for programmatic access to powerful text, image, and code models?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure App Service",
+            "Azure Virtual Desktop",
+            "Azure SQL Edge",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "OpenAI service exposes REST interfaces for API-driven access to generative models.",
+        },
+        {
+          question:
+            "Which feature in Azure AI Foundry helps ensure compliance and auditability of models?",
+          options: [
+            "Model lineage tracking and governance",
+            "Sorting SharePoint files",
+            "Encrypting storage accounts",
+            "Logging TCP traffic",
+          ],
+          answer: "Model lineage tracking and governance",
+          explanation:
+            "Lineage features record model history and usage for compliance.",
+        },
+        {
+          question: "The model catalog in Azure AI Foundry can be used for:",
+          options: [
+            "Selecting and deploying models for text summarization, translation, or generative tasks",
+            "Replicating file systems",
+            "Monitoring virtual machine health",
+            "Scaling database tables",
+          ],
+          answer:
+            "Selecting and deploying models for text summarization, translation, or generative tasks",
+          explanation:
+            "Catalog empowers functional selection and rapid deployment for key business use cases.",
+        },
+        {
+          question:
+            "What unique advantage does Azure OpenAI Service offer over public APIs?",
+          options: [
+            "Enterprise-grade security, compliance, and data residency features",
+            "Sorting images by upload time",
+            "Instant database scaling",
+            "Real-time stock trading APIs",
+          ],
+          answer:
+            "Enterprise-grade security, compliance, and data residency features",
+          explanation:
+            "Azure OpenAI delivers commercial use controls along with cutting-edge generative models.",
+        },
+        {
+          question:
+            "A feature of Azure AI Foundry that helps reduce model risk is:",
+          options: [
+            "Automated testing, responsible AI screening, and version control",
+            "Sorting financial data numerically",
+            "Monitoring disk I/O",
+            "Limiting file upload size",
+          ],
+          answer:
+            "Automated testing, responsible AI screening, and version control",
+          explanation:
+            "These capabilities boost quality, safety, and accountability for generative AI projects.",
+        },
+        {
+          question:
+            "Which Azure AI service enables both text completion and image generation within the same environment?",
+          options: [
+            "Azure OpenAI Service",
+            "Azure Cosmos DB",
+            "Azure DevOps",
+            "Azure Media Services",
+          ],
+          answer: "Azure OpenAI Service",
+          explanation:
+            "Azure OpenAI combines LLMs and image models for flexible content generation.",
+        },
+        {
+          question:
+            "How does Azure AI Foundry assist with responsible model development?",
+          options: [
+            "Provides lifecycle management tools, audits, and responsible AI integrations",
+            "Sorts documents alphabetically",
+            "Blocks all user feedback",
+            "Removes test environments",
+          ],
+          answer:
+            "Provides lifecycle management tools, audits, and responsible AI integrations",
+          explanation:
+            "Foundry supports every stage of model development with compliance and ethical tools.",
+        },
+        {
+          question:
+            "What is a benefit of the model catalog in Azure AI Foundry?",
+          options: [
+            "Quick access to validated models with known performance characteristics",
+            "Instant network reset for VMs",
+            "Document archiving controls",
+            "User role assignment",
+          ],
+          answer:
+            "Quick access to validated models with known performance characteristics",
+          explanation:
+            "Catalog models are tested and tracked so teams can deploy with confidence.",
+        },
+        {
+          question: "Azure OpenAI Service offers developers:",
+          options: [
+            "REST API endpoints for advanced generative models and prompt tuning",
+            "Sorting incoming API calls",
+            "Tracking external data feeds",
+            "Manual SQL queries for model outputs",
+          ],
+          answer:
+            "REST API endpoints for advanced generative models and prompt tuning",
+          explanation:
+            "Developers can add generative text or image capabilities to their apps programmatically.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

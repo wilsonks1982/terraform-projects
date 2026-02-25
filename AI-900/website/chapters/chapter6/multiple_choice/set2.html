@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Common types of computer vision solution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Common types of computer vision solution - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which computer vision solution is most suitable for sorting thousands of vacation photos into categories such as 'beach', 'mountain', and 'city'?",
+          options: [
+            "Image classification",
+            "Object detection",
+            "Optical Character Recognition (OCR)",
+            "Facial analysis",
+          ],
+          answer: "Image classification",
+          explanation:
+            "Image classification assigns each image to a specific category based on its overall content.",
+        },
+        {
+          question:
+            "What is the core capability of object detection in computer vision?",
+          options: [
+            "Detects and locates multiple objects in an image, often with bounding boxes",
+            "Assigns a single label to an entire image",
+            "Extracts text from documents",
+            "Analyzes facial characteristics",
+          ],
+          answer:
+            "Detects and locates multiple objects in an image, often with bounding boxes",
+          explanation:
+            "Object detection finds multiple entities and marks their positions within an image.",
+        },
+        {
+          question:
+            "When extracting account numbers from scanned bank statements, which solution should be used?",
+          options: [
+            "Optical Character Recognition (OCR)",
+            "Image classification",
+            "Object detection",
+            "Facial analysis",
+          ],
+          answer: "Optical Character Recognition (OCR)",
+          explanation:
+            "OCR extracts readable text, such as account numbers, from image files.",
+        },
+        {
+          question: "Facial detection solutions commonly output:",
+          options: [
+            "The location and size of faces found in an image",
+            "The identity of the person",
+            "Extracted text in an image",
+            "Scene category",
+          ],
+          answer: "The location and size of faces found in an image",
+          explanation:
+            "Facial detection provides coordinates and dimensions for identified faces.",
+        },
+        {
+          question:
+            "What distinguishes facial analysis from standard face detection?",
+          options: [
+            "Facial analysis estimates attributes such as emotion, age, or gender from detected faces",
+            "Face detection can identify specific people",
+            "Facial analysis is used for text extraction",
+            "Face detection reads facial expressions only",
+          ],
+          answer:
+            "Facial analysis estimates attributes such as emotion, age, or gender from detected faces",
+          explanation:
+            "Facial analysis determines characteristics instead of just finding faces.",
+        },
+        {
+          question:
+            "Which computer vision solution is best for identifying and labeling the location of every animal in a wildlife photo?",
+          options: [
+            "Object detection",
+            "Image classification",
+            "OCR",
+            "Facial analysis",
+          ],
+          answer: "Object detection",
+          explanation:
+            "Object detection pinpoints and labels multiple animals within a single image.",
+        },
+        {
+          question: "Image classification solutions typically produce:",
+          options: [
+            "A single category or class label for the whole image",
+            "Bounding box coordinates for objects",
+            "Extracted words and sentences",
+            "List of facial landmarks",
+          ],
+          answer: "A single category or class label for the whole image",
+          explanation:
+            "Classification assigns one overall class to each image.",
+        },
+        {
+          question: "Which scenario is a common use for OCR?",
+          options: [
+            "Digitizing printed forms and receipts",
+            "Detecting dogs in park photos",
+            "Assigning gender to faces in selfies",
+            "Classifying bird species",
+          ],
+          answer: "Digitizing printed forms and receipts",
+          explanation:
+            "OCR turns printed information into machine-readable data.",
+        },
+        {
+          question: "In object detection, what does a bounding box represent?",
+          options: [
+            "The position and extent of a detected object in an image",
+            "Image resolution",
+            "The class label assigned to the whole image",
+            "Extracted textual regions",
+          ],
+          answer: "The position and extent of a detected object in an image",
+          explanation:
+            "Bounding boxes indicate where each object is located in the image.",
+        },
+        {
+          question: "Facial detection can be used for:",
+          options: [
+            "Finding and highlighting faces in group photos",
+            "Reading social media comments",
+            "Sorting receipts by price",
+            "Identifying license plates",
+          ],
+          answer: "Finding and highlighting faces in group photos",
+          explanation: "Facial detection spots and marks faces in images.",
+        },
+        {
+          question:
+            "Which feature is unique to facial analysis compared to object detection?",
+          options: [
+            "Estimating human emotional state from face features",
+            "Counting objects per image",
+            "Extracting all printed text",
+            "Sorting images by color",
+          ],
+          answer: "Estimating human emotional state from face features",
+          explanation:
+            "Facial analysis can infer emotions, unlike object detection which just finds object types and positions.",
+        },
+        {
+          question:
+            "Which solution would help automatically categorize product pictures for an online store?",
+          options: [
+            "Image classification",
+            "Object detection",
+            "OCR",
+            "Facial detection",
+          ],
+          answer: "Image classification",
+          explanation:
+            "Each photo is labeled with a product category, such as 'electronics' or 'clothing'.",
+        },
+        {
+          question: "What is a typical output of an OCR solution?",
+          options: [
+            "Digital text extracted from the input image",
+            "Emotion based on facial features",
+            "Coordinates for labeled objects",
+            "Scene class label",
+          ],
+          answer: "Digital text extracted from the input image",
+          explanation:
+            "OCR transforms image-based text into editable digital text.",
+        },
+        {
+          question: "Facial analysis solutions can infer all EXCEPT:",
+          options: [
+            "Personal identity",
+            "Facial landmark positions",
+            "Mood or emotion",
+            "Estimated age",
+          ],
+          answer: "Personal identity",
+          explanation:
+            "Analysis infers attributes, not individual identities (recognition).",
+        },
+        {
+          question:
+            "If a system is used to count the number of apples, oranges, and bananas in an image, it is most likely using:",
+          options: [
+            "Object detection",
+            "Image classification",
+            "OCR",
+            "Facial analysis",
+          ],
+          answer: "Object detection",
+          explanation:
+            "Object detection is ideal for both localization and counting of items in images.",
+        },
+        {
+          question: "Which task is NOT usually performed by object detection?",
+          options: [
+            "Reading handwritten notes",
+            "Finding and labeling multiple objects in an image",
+            "Counting items in a photo",
+            "Producing bounding boxes around detected objects",
+          ],
+          answer: "Reading handwritten notes",
+          explanation:
+            "Object detection does not extract text; that's the job of OCR.",
+        },
+        {
+          question:
+            "How do most facial detection models indicate the location of a found face?",
+          options: [
+            "By drawing a bounding box around the face",
+            "By assigning a scene class",
+            "By estimating facial emotion",
+            "By extracting embedded text",
+          ],
+          answer: "By drawing a bounding box around the face",
+          explanation:
+            "Facial detection marks faces with region-of-interest boxes.",
+        },
+        {
+          question: "OCR can be used for which real-world task?",
+          options: [
+            "Converting printed invoices to spreadsheets",
+            "Sorting vacation pictures",
+            "Locating cars in a parking lot",
+            "Estimating facial age",
+          ],
+          answer: "Converting printed invoices to spreadsheets",
+          explanation: "OCR digitizes printed content for further processing.",
+        },
+        {
+          question:
+            "Which solution is best for tagging inappropriate or NSFW photos on a social platform?",
+          options: [
+            "Image classification",
+            "Facial analysis",
+            "OCR",
+            "Object detection",
+          ],
+          answer: "Image classification",
+          explanation:
+            "Image classification sorts images into safe/unsafe or other moderation categories.",
+        },
+        {
+          question: "Facial analysis can help identify:",
+          options: [
+            "Whether someone is happy, sad, or neutral",
+            "Their full name",
+            "The color of their clothing",
+            "Extracted text from their ID card",
+          ],
+          answer: "Whether someone is happy, sad, or neutral",
+          explanation:
+            "Emotion detection is a common function in facial analysis.",
+        },
+        {
+          question: "OCR stands for:",
+          options: [
+            "Optical Character Recognition",
+            "Object Classification Resource",
+            "Online Camera Review",
+            "Optical Coordinates Reader",
+          ],
+          answer: "Optical Character Recognition",
+          explanation:
+            "OCR converts image-based text to actual digital, editable text.",
+        },
+        {
+          question:
+            "If you want to extract names and birth dates from paper forms, which Azure computer vision solution should you use?",
+          options: [
+            "OCR",
+            "Object detection",
+            "Image classification",
+            "Facial detection",
+          ],
+          answer: "OCR",
+          explanation:
+            "OCR can pull out text fields like names and dates from scanned or photographed forms.",
+        },
+        {
+          question:
+            "What is a feature of facial detection and analysis solutions in security applications?",
+          options: [
+            "Detecting and analyzing faces for possible threat assessment",
+            "Counting cars in parking lots",
+            "Extracting product prices from receipts",
+            "Sorting animal images",
+          ],
+          answer:
+            "Detecting and analyzing faces for possible threat assessment",
+          explanation:
+            "Facial analysis can help with detecting suspicious behavior and emotions in crowds.",
+        },
+        {
+          question:
+            "Which computer vision solution is most accurate for extracting text from street signs in images?",
+          options: [
+            "OCR",
+            "Object detection",
+            "Facial analysis",
+            "Image classification",
+          ],
+          answer: "OCR",
+          explanation:
+            "OCR is designed to extract text from a wide range of sources, including street signs.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

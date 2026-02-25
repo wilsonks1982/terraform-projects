@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "Which of the following is a non-contact force?",
+          options: [
+            "Friction",
+            "Gravitational force",
+            "Muscular force",
+            "Tension",
+          ],
+          answer: "Gravitational force",
+          explanation:
+            "Gravitational force acts at a distance without physical contact between objects.",
+        },
+        {
+          question:
+            "The force which opposes the motion of an object is called:",
+          options: [
+            "Electrostatic force",
+            "Friction",
+            "Magnetic force",
+            "Gravitational force",
+          ],
+          answer: "Friction",
+          explanation:
+            "Friction always acts in the direction opposite to motion, resisting movement.",
+        },
+        {
+          question: "Which of the following is a contact force?",
+          options: [
+            "Electrostatic force",
+            "Magnetic force",
+            "Friction",
+            "Gravitational force",
+          ],
+          answer: "Friction",
+          explanation:
+            "Contact forces require physical contact between objects, like friction.",
+        },
+        {
+          question: "CGS unit of force is:",
+          options: ["Newton", "Dyne", "Joule", "Erg"],
+          answer: "Dyne",
+          explanation: "Dyne is the standard unit of force in the CGS system.",
+        },
+        {
+          question: "The S.I. unit of force is:",
+          options: ["Dyne", "Newton", "Joule", "Kilogram"],
+          answer: "Newton",
+          explanation:
+            "Newton is the standard unit of force in the International System of Units.",
+        },
+        {
+          question: "1 Newton equals how many dynes?",
+          options: ["10 dynes", "100 dynes", "1000 dynes", "100,000 dynes"],
+          answer: "100,000 dynes",
+          explanation: "1 Newton = 100,000 dynes (1 N = 10^5 dynes).",
+        },
+        {
+          question:
+            "Which force can act even when the bodies are not in contact?",
+          options: [
+            "Tension",
+            "Gravitational force",
+            "Friction",
+            "Normal force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravitational force is a type of non-contact force.",
+        },
+        {
+          question:
+            "A force applied at a distance without direct contact is called:",
+          options: [
+            "Contact force",
+            "Non-contact force",
+            "Frictional force",
+            "Tension force",
+          ],
+          answer: "Non-contact force",
+          explanation:
+            "Non-contact forces act without physical contact, e.g., gravity.",
+        },
+        {
+          question: "Which of the following is NOT a non-contact force?",
+          options: [
+            "Electrostatic force",
+            "Magnetic force",
+            "Gravitational force",
+            "Friction",
+          ],
+          answer: "Friction",
+          explanation: "Friction requires physical contact between surfaces.",
+        },
+        {
+          question: "What is the formula for force?",
+          options: ["F = m/a", "F = m × v", "F = m × a", "F = m/a^2"],
+          answer: "F = m × a",
+          explanation:
+            "Force equals mass times acceleration, according to Newton's Second Law.",
+        },
+        {
+          question:
+            "A ball is thrown vertically upwards. Which force acts on it after being released?",
+          options: [
+            "Frictional force",
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity pulls the ball downward after release.",
+        },
+        {
+          question:
+            "Which of the following forces is responsible for the attraction between a magnet and iron?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Magnetic force",
+          explanation:
+            "Magnetic force acts between a magnet and magnetic materials.",
+        },
+        {
+          question: "Which is true about contact forces?",
+          options: [
+            "They act at a distance",
+            "They do not require physical contact",
+            "They require physical contact",
+            "They only act on liquids",
+          ],
+          answer: "They require physical contact",
+          explanation: "Contact forces need the objects to touch each other.",
+        },
+        {
+          question: "Which of the following is an example of a contact force?",
+          options: [
+            "Gravity",
+            "Electrostatic force",
+            "Tension in a rope",
+            "Magnetic force",
+          ],
+          answer: "Tension in a rope",
+          explanation:
+            "Tension is a contact force transmitted through a rope or string.",
+        },
+        {
+          question: "What is the S.I. unit of mass?",
+          options: ["Gram", "Kilogram", "Dyne", "Newton"],
+          answer: "Kilogram",
+          explanation: "Kilogram is the standard S.I. unit for mass.",
+        },
+        {
+          question:
+            "A force of 1 dyne produces acceleration of 1 cm/s² in a mass of:",
+          options: ["1 gram", "1 kilogram", "10 grams", "100 grams"],
+          answer: "1 gram",
+          explanation: "1 dyne = 1 g × 1 cm/s².",
+        },
+        {
+          question:
+            "Which force is responsible for slowing down a moving bicycle?",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Frictional force",
+          explanation: "Friction between the tires and ground opposes motion.",
+        },
+        {
+          question: "Which of the following is a vector quantity?",
+          options: ["Mass", "Force", "Temperature", "Length"],
+          answer: "Force",
+          explanation:
+            "Force has both magnitude and direction, making it a vector.",
+        },
+        {
+          question:
+            "Which law states that force equals mass times acceleration?",
+          options: [
+            "Newton’s First Law",
+            "Newton’s Second Law",
+            "Newton’s Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton’s Second Law",
+          explanation:
+            "Newton’s Second Law describes the relationship: F = m × a.",
+        },
+        {
+          question:
+            "If the mass of an object is doubled, with acceleration constant, the force required is:",
+          options: ["Halved", "Doubled", "Tripled", "Unchanged"],
+          answer: "Doubled",
+          explanation:
+            "Force is directly proportional to mass, so doubling mass doubles force.",
+        },
+        {
+          question: "The CGS unit of acceleration is:",
+          options: ["m/s²", "cm/s²", "km/h²", "mm/s²"],
+          answer: "cm/s²",
+          explanation:
+            "CGS system uses centimeters and seconds, so acceleration is in cm/s².",
+        },
+        {
+          question: "Which of the following is NOT a fundamental unit?",
+          options: ["Newton", "Kilogram", "Meter", "Second"],
+          answer: "Newton",
+          explanation:
+            "Newton is a derived unit; kilogram, meter, and second are fundamental units.",
+        },
+        {
+          question: "Electrostatic force is:",
+          options: [
+            "Contact force",
+            "Non-contact force",
+            "Frictional force",
+            "Tension force",
+          ],
+          answer: "Non-contact force",
+          explanation:
+            "Electrostatic force acts between charged bodies without contact.",
+        },
+        {
+          question: "The S.I. unit of acceleration is:",
+          options: ["cm/s²", "m/s²", "km/h²", "mm/s²"],
+          answer: "m/s²",
+          explanation:
+            "SI system uses meters and seconds, so acceleration is in m/s².",
+        },
+        {
+          question:
+            "Which force acts on a charged particle placed in an electric field?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Electrostatic force",
+          explanation:
+            "Electrostatic force acts on charged particles in an electric field.",
+        },
+        {
+          question: "Which of the following is NOT a non-contact force?",
+          options: [
+            "Gravitational force",
+            "Muscular force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Muscular force",
+          explanation:
+            "Muscular force requires contact between body and object.",
+        },
+        {
+          question: "What does Newton’s First Law of Motion state?",
+          options: [
+            "Every action has an equal and opposite reaction",
+            "Force equals mass times acceleration",
+            "An object continues in its state of rest or motion unless acted upon by a force",
+            "Force is measured in newtons",
+          ],
+          answer:
+            "An object continues in its state of rest or motion unless acted upon by a force",
+          explanation: "Newton’s First Law is the law of inertia.",
+        },
+        {
+          question: "Which is true about non-contact forces?",
+          options: [
+            "They require physical contact",
+            "They act only on solids",
+            "They can act at a distance",
+            "They are weaker than contact forces",
+          ],
+          answer: "They can act at a distance",
+          explanation:
+            "Non-contact forces act without physical contact, even at a distance.",
+        },
+        {
+          question: "Which force acts between the Earth and the Moon?",
+          options: [
+            "Frictional force",
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Gravitational force",
+          explanation:
+            "Gravitational force acts between any two masses, including Earth and Moon.",
+        },
+        {
+          question: "What is the direction of frictional force?",
+          options: [
+            "Same as movement",
+            "Opposite to movement",
+            "Perpendicular to movement",
+            "No specific direction",
+          ],
+          answer: "Opposite to movement",
+          explanation: "Friction always opposes the direction of motion.",
+        },
+        {
+          question: "Which of the following is a derived unit?",
+          options: ["Meter", "Second", "Newton", "Kilogram"],
+          answer: "Newton",
+          explanation: "Newton is derived from fundamental units: kg, m, s.",
+        },
+        {
+          question: "The SI unit of distance is:",
+          options: ["Centimeter", "Meter", "Kilometer", "Millimeter"],
+          answer: "Meter",
+          explanation: "Meter is the SI unit of length or distance.",
+        },
+        {
+          question: "Which force is responsible for keeping planets in orbit?",
+          options: [
+            "Frictional force",
+            "Magnetic force",
+            "Gravitational force",
+            "Electrostatic force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity keeps the planets orbiting the sun.",
+        },
+        {
+          question: "Which is an example of a non-contact force?",
+          options: ["Tension", "Friction", "Gravity", "Normal force"],
+          answer: "Gravity",
+          explanation: "Gravity acts at a distance without contact.",
+        },
+        {
+          question: "Which force is exerted by a stretched spring?",
+          options: [
+            "Magnetic force",
+            "Tension force",
+            "Gravitational force",
+            "Electrostatic force",
+          ],
+          answer: "Tension force",
+          explanation: "Tension is the restoring force in a stretched spring.",
+        },
+        {
+          question: "Which of the following is NOT a property of force?",
+          options: [
+            "It can change the shape of an object",
+            "It can change the direction of motion",
+            "It is a scalar quantity",
+            "It is measured in newton",
+          ],
+          answer: "It is a scalar quantity",
+          explanation:
+            "Force is a vector quantity, having both magnitude and direction.",
+        },
+        {
+          question:
+            "Which law states that every action has an equal and opposite reaction?",
+          options: [
+            "Newton’s First Law",
+            "Newton’s Second Law",
+            "Newton’s Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton’s Third Law",
+          explanation:
+            "Newton’s Third Law deals with action and reaction forces.",
+        },
+        {
+          question: "How many fundamental quantities are there in S.I. units?",
+          options: ["Four", "Five", "Six", "Seven"],
+          answer: "Seven",
+          explanation:
+            "There are seven fundamental quantities in the SI system.",
+        },
+        {
+          question:
+            "Which force acts against the relative motion between two surfaces?",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Frictional force",
+          explanation:
+            "Friction resists the movement of two surfaces against each other.",
+        },
+        {
+          question: "Which force acts on a falling apple?",
+          options: [
+            "Frictional force",
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity pulls the apple towards the Earth.",
+        },
+        {
+          question: "The unit 'dyne' is used in which system?",
+          options: ["S.I.", "CGS", "FPS", "MKS"],
+          answer: "CGS",
+          explanation: "Dyne is the unit of force in the CGS system.",
+        },
+        {
+          question: "What is the effect of force on an object?",
+          options: [
+            "It can change its shape",
+            "It can change its state of motion",
+            "It can change its direction",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation: "Force can affect an object in multiple ways.",
+        },
+        {
+          question: "Which of the following is not a unit of force?",
+          options: ["Newton", "Dyne", "Joule", "Pound"],
+          answer: "Joule",
+          explanation: "Joule is the unit of energy, not force.",
+        },
+        {
+          question: "Which force acts between charged bodies?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Electrostatic force",
+          explanation: "Electrostatic force acts between charged particles.",
+        },
+        {
+          question: "What is the S.I. unit of time?",
+          options: ["Minute", "Second", "Hour", "Day"],
+          answer: "Second",
+          explanation: "Second is the S.I. unit of time.",
+        },
+        {
+          question: "1 dyne is equal to:",
+          options: ["10 N", "0.1 N", "10^-5 N", "10^5 N"],
+          answer: "10^-5 N",
+          explanation: "1 dyne = 10^-5 Newtons.",
+        },
+        {
+          question: "The force exerted by the Earth on objects is called:",
+          options: [
+            "Magnetic force",
+            "Electrostatic force",
+            "Gravitational force",
+            "Frictional force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Earth's gravity pulls objects towards its center.",
+        },
+        {
+          question:
+            "Which force is responsible for repulsion between like poles of magnets?",
+          options: [
+            "Gravitational force",
+            "Magnetic force",
+            "Electrostatic force",
+            "Frictional force",
+          ],
+          answer: "Magnetic force",
+          explanation:
+            "Like poles of magnets repel each other due to magnetic force.",
+        },
+        {
+          question: "Which of these is a non-contact force?",
+          options: [
+            "Friction",
+            "Tension",
+            "Electrostatic force",
+            "Normal force",
+          ],
+          answer: "Electrostatic force",
+          explanation:
+            "Electrostatic force acts at a distance between charged bodies.",
+        },
+        {
+          question:
+            "If the acceleration of an object is zero, what is the net force acting on it?",
+          options: [
+            "Zero",
+            "Equal to its mass",
+            "Equal to gravity",
+            "Infinite",
+          ],
+          answer: "Zero",
+          explanation: "Zero acceleration means net force is zero (F = m × a).",
+        },
+        {
+          question:
+            "The tendency of an object to resist a change in its state of motion is called:",
+          options: ["Gravity", "Inertia", "Friction", "Tension"],
+          answer: "Inertia",
+          explanation:
+            "Inertia is the property of matter to resist changes in motion.",
+        },
+        {
+          question: "Which force acts on a paperclip near a magnet?",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Magnetic force",
+          explanation: "Magnetic force attracts the paperclip to the magnet.",
+        },
+        {
+          question: "Which of the following can be measured in newtons?",
+          options: ["Mass", "Force", "Distance", "Time"],
+          answer: "Force",
+          explanation: "Force is measured in newtons.",
+        },
+        {
+          question: "If a force changes the speed of an object, it is called:",
+          options: [
+            "Balanced force",
+            "Unbalanced force",
+            "Normal force",
+            "Contact force",
+          ],
+          answer: "Unbalanced force",
+          explanation: "Unbalanced force changes the motion of an object.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 9: Current Electricity</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 9: Current Electricity</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "What is the purpose of a key (switch) in an electric circuit?",
+          options: [
+            "To increase the voltage",
+            "To control the flow of current",
+            "To measure resistance",
+            "To decrease the current",
+          ],
+          answer: "To control the flow of current",
+          explanation:
+            "A key is used to open or close a circuit, allowing or stopping the flow of current.",
+        },
+        {
+          question:
+            "Which material is used for connecting wires because of its high conductivity?",
+          options: ["Plastic", "Rubber", "Copper", "Wood"],
+          answer: "Copper",
+          explanation:
+            "Copper is used because it is a good conductor and has low resistance.",
+        },
+        {
+          question: "The conventional direction of current is:",
+          options: [
+            "From negative to positive",
+            "From positive to negative",
+            "Random",
+            "No direction",
+          ],
+          answer: "From positive to negative",
+          explanation:
+            "Conventional current flows from positive to negative terminal in a circuit.",
+        },
+        {
+          question: "In V = W/q, what does q represent?",
+          options: [
+            "Electric Current",
+            "Work",
+            "Electric Charge",
+            "Potential Difference",
+          ],
+          answer: "Electric Charge",
+          explanation: "q stands for electric charge measured in coulombs.",
+        },
+        {
+          question: "A device that detects presence of electric current is:",
+          options: ["Voltmeter", "Ammeter", "Galvanometer", "Resistor"],
+          answer: "Galvanometer",
+          explanation:
+            "A galvanometer detects (shows the presence of) current in a circuit.",
+        },
+        {
+          question: "A circuit is said to be open when:",
+          options: [
+            "Current flows through it",
+            "No current flows through it",
+            "The switch is closed",
+            "All bulbs are glowing",
+          ],
+          answer: "No current flows through it",
+          explanation: "An open circuit has a break and current cannot flow.",
+        },
+        {
+          question: "What is the symbol for a resistor in a circuit diagram?",
+          options: [
+            "A long and a short line",
+            "A circle with a cross",
+            "A zigzag line",
+            "Parallel lines",
+          ],
+          answer: "A zigzag line",
+          explanation:
+            "A resistor is shown as a zigzag line in circuit diagrams.",
+        },
+        {
+          question: "Which one is a conductor?",
+          options: ["Paper", "Copper", "Plastic", "Glass"],
+          answer: "Copper",
+          explanation: "Copper is a very good conductor of electricity.",
+        },
+        {
+          question:
+            "Which of these represents a simple source of direct current?",
+          options: ["Battery", "Transformer", "Alternator", "Resistor"],
+          answer: "Battery",
+          explanation:
+            "Batteries and cells are common sources of direct current.",
+        },
+        {
+          question: "The SI unit of electric charge is:",
+          options: ["Coulomb", "Ampere", "Volt", "Ohm"],
+          answer: "Coulomb",
+          explanation: "The standard unit for electric charge is coulomb (C).",
+        },
+        {
+          question:
+            "If there is no potential difference between two points, what will happen?",
+          options: [
+            "Current flows",
+            "Resistance decreases",
+            "No current flows",
+            "Voltage increases",
+          ],
+          answer: "No current flows",
+          explanation: "Potential difference is necessary for current to flow.",
+        },
+        {
+          question: "Insulators are substances that:",
+          options: [
+            "Allow electricity to flow easily",
+            "Do not allow electricity to flow",
+            "Increase the voltage",
+            "Convert current to heat",
+          ],
+          answer: "Do not allow electricity to flow",
+          explanation:
+            "Insulators like plastic and rubber stop the flow of electricity.",
+        },
+        {
+          question:
+            "Which device is used to vary the resistance and hence the current in a circuit?",
+          options: ["Rheostat", "Bulb", "Galvanometer", "Cell"],
+          answer: "Rheostat",
+          explanation:
+            "A rheostat is a variable resistor used to control current.",
+        },
+        {
+          question:
+            "What happens to the current if the resistance in a circuit increases (for a given voltage)?",
+          options: [
+            "Current decreases",
+            "Current increases",
+            "No change",
+            "Current becomes zero",
+          ],
+          answer: "Current decreases",
+          explanation:
+            "Higher resistance leads to less current for the same voltage.",
+        },
+        {
+          question: "An ammeter is always connected in _____ with the circuit.",
+          options: [
+            "Series",
+            "Parallel",
+            "Either series or parallel",
+            "Never connected",
+          ],
+          answer: "Series",
+          explanation:
+            "To measure current, an ammeter must be connected in series.",
+        },
+        {
+          question: "How is a bulb represented in a simple circuit diagram?",
+          options: [
+            "Zigzag line",
+            "Parallel lines",
+            "Circle with a cross inside",
+            "Rectangle",
+          ],
+          answer: "Circle with a cross inside",
+          explanation:
+            "The symbol for a bulb is a circle with a cross inside it.",
+        },
+        {
+          question:
+            "The equation for current is I = Q/t. What does Q stand for?",
+          options: [
+            "Voltage",
+            "Quantity of heat",
+            "Electric charge",
+            "Resistance",
+          ],
+          answer: "Electric charge",
+          explanation: "Q stands for charge in coulombs.",
+        },
+        {
+          question: "Which of the following is NOT a direct source of current?",
+          options: ["Cell", "Battery", "Solar Cell", "AC generator"],
+          answer: "AC generator",
+          explanation:
+            "AC generators produce alternating current, not direct current.",
+        },
+        {
+          question: "To reduce electricity consumption at home, you should:",
+          options: [
+            "Leave appliances on",
+            "Switch off lights when not needed",
+            "Use old appliances",
+            "Use more air conditioners",
+          ],
+          answer: "Switch off lights when not needed",
+          explanation:
+            "Conserving electricity helps save energy and the environment.",
+        },
+        {
+          question: "Which one is an example of an eco-friendly initiative?",
+          options: [
+            "Using more bulbs",
+            "Switching to solar panels",
+            "Leaving fans on",
+            "Using only non-renewable energy",
+          ],
+          answer: "Switching to solar panels",
+          explanation:
+            "Solar panels use renewable energy sources and are eco-friendly.",
+        },
+        {
+          question: "A circuit is complete when:",
+          options: [
+            "There is a gap in the wires",
+            "The key is closed and all wires are connected",
+            "Key is open",
+            "No source is connected",
+          ],
+          answer: "The key is closed and all wires are connected",
+          explanation: "A closed key provides a path for current to flow.",
+        },
+        {
+          question: "Electrical devices not in use should be:",
+          options: [
+            "Kept switched on",
+            "Used together",
+            "Switched off",
+            "Covered with paper",
+          ],
+          answer: "Switched off",
+          explanation:
+            "Switching off devices that are not in use saves electricity.",
+        },
+        {
+          question:
+            "Which instrument in a circuit allows you to measure the potential difference?",
+          options: ["Ammeter", "Rheostat", "Voltmeter", "Resistor"],
+          answer: "Voltmeter",
+          explanation:
+            "A voltmeter is used to measure voltage or potential difference.",
+        },
+        {
+          question:
+            "The movement of which particle constitutes an electric current in a wire?",
+          options: ["Protons", "Neutrons", "Electrons", "Photons"],
+          answer: "Electrons",
+          explanation:
+            "In conductors, electrons move and create a flow of current.",
+        },
+        {
+          question: "Potential difference is measured by which instrument?",
+          options: ["Ammeter", "Voltmeter", "Thermometer", "Galvanometer"],
+          answer: "Voltmeter",
+          explanation: "Potential difference is checked with a voltmeter.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Azure tools and services for NLP workloads</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Azure tools and services for NLP workloads - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which Azure service provides advanced text analytics like entity recognition, key phrase extraction, and sentiment analysis?",
+          options: [
+            "Azure AI Language",
+            "Azure Data Lake",
+            "Azure AI Vision",
+            "Azure Bot Service",
+          ],
+          answer: "Azure AI Language",
+          explanation:
+            "Azure AI Language provides many core NLP tools for text analysis and understanding.",
+        },
+        {
+          question:
+            "What is speech-to-text primarily used for in Azure AI Speech service?",
+          options: [
+            "Converting spoken words into transcribed text",
+            "Generating spoken audio from text",
+            "Extracting entities from articles",
+            "Detecting sentiment in emails",
+          ],
+          answer: "Converting spoken words into transcribed text",
+          explanation:
+            "Speech-to-text enables transcription, voice commands, and accessibility features.",
+        },
+        {
+          question:
+            "What type of output does sentiment analysis in Azure AI Language provide?",
+          options: [
+            "Scores indicating positive, neutral, or negative emotion",
+            "User authentication tokens",
+            "Document translation options",
+            "Speaker identification",
+          ],
+          answer: "Scores indicating positive, neutral, or negative emotion",
+          explanation:
+            "Sentiment analysis returns numerical and label-based scores for text mood.",
+        },
+        {
+          question: "Key phrase extraction in Azure AI Language is used to:",
+          options: [
+            "Highlight the most important terms and concepts in a document",
+            "Convert speech to text",
+            "Synthesize text as audio",
+            "Add headers to emails",
+          ],
+          answer:
+            "Highlight the most important terms and concepts in a document",
+          explanation:
+            "Key phrase extraction surfaces core ideas from emails, articles, and other texts.",
+        },
+        {
+          question:
+            "Entity recognition in Azure AI Language helps businesses by:",
+          options: [
+            "Tagging names, organizations, places, and dates for indexing and compliance",
+            "Creating chatbots",
+            "Monitoring speech speed",
+            "Generating text-to-speech output",
+          ],
+          answer:
+            "Tagging names, organizations, places, and dates for indexing and compliance",
+          explanation:
+            "Entity recognition finds and marks real-world items for search and analysis.",
+        },
+        {
+          question:
+            "What capability does Azure AI Speech provide for phone-based bots?",
+          options: [
+            "Speech recognition and speech synthesis for two-way phone conversations",
+            "Extracting sentiment from customer reviews",
+            "Translating emails",
+            "Predicting next word in text",
+          ],
+          answer:
+            "Speech recognition and speech synthesis for two-way phone conversations",
+          explanation:
+            "Phone bots use speech-to-text for input and text-to-speech for spoken replies.",
+        },
+        {
+          question: "Azure AI Language service can help an HR team by:",
+          options: [
+            "Extracting skills and experiences from resume text using key phrase and entity extraction",
+            "Converting resume data to speech",
+            "Creating predictive models from images",
+            "Merging audio files",
+          ],
+          answer:
+            "Extracting skills and experiences from resume text using key phrase and entity extraction",
+          explanation:
+            "Text analytics reveal core competencies for talent screening and management.",
+        },
+        {
+          question:
+            "Which Azure service is ideal for providing real-time captioning in webinars?",
+          options: [
+            "Azure AI Speech",
+            "Azure AI Vision",
+            "Azure Data Factory",
+            "Azure App Service",
+          ],
+          answer: "Azure AI Speech",
+          explanation:
+            "Speech-to-text can generate instant captions for audio and video events.",
+        },
+        {
+          question:
+            "What does translation capability in Azure AI Language enable?",
+          options: [
+            "Converting documents and messages between many languages",
+            "Detecting speaker identity in audio",
+            "Summarizing survey responses",
+            "Generating product inventory tables",
+          ],
+          answer: "Converting documents and messages between many languages",
+          explanation:
+            "Translation enables cross-lingual communication for global apps and users.",
+        },
+        {
+          question: "How does Azure AI Speech service support accessibility?",
+          options: [
+            "By providing speech recognition for voice dictation and screen readers for text-to-speech",
+            "By extracting key phrases from legal documents",
+            "By suggesting next words in emails",
+            "By automatic sentiment scoring in tickets",
+          ],
+          answer:
+            "By providing speech recognition for voice dictation and screen readers for text-to-speech",
+          explanation:
+            "Azure Speech expands access to services for hearing- and vision-impaired users.",
+        },
+        {
+          question: "Which NLP task is enabled by Azure AI Language modeling?",
+          options: [
+            "Autocomplete and smart writing suggestions in chatbots and productivity tools",
+            "Speech-to-text dictation",
+            "Entity sentiment scoring",
+            "Language detection from audio",
+          ],
+          answer:
+            "Autocomplete and smart writing suggestions in chatbots and productivity tools",
+          explanation:
+            "Language modeling predicts word sequences for better writing and conversational UX.",
+        },
+        {
+          question:
+            "What can Azure AI Speech service provide for customer support?",
+          options: [
+            "Transcription of phone calls and spoken interactions for analytics and recordkeeping",
+            "Entity tagging in support tickets",
+            "Sentiment scoring of written comments",
+            "Translation of emails",
+          ],
+          answer:
+            "Transcription of phone calls and spoken interactions for analytics and recordkeeping",
+          explanation:
+            "Speech recognition can keep accurate records and surface insights.",
+        },
+        {
+          question: "Azure AI Language translation capabilities support:",
+          options: [
+            "Multilingual customer service and globalized content delivery",
+            "Voice cloning",
+            "Key phrase extraction",
+            "Speech summary generation",
+          ],
+          answer:
+            "Multilingual customer service and globalized content delivery",
+          explanation:
+            "Translation lets businesses reach more customers around the world.",
+        },
+        {
+          question: "Speech synthesis in Azure AI Speech lets organizations:",
+          options: [
+            "Convert written alerts and information into clear spoken notifications",
+            "Tag entities in document content",
+            "Score interview reviews for sentiment",
+            "Detect document language",
+          ],
+          answer:
+            "Convert written alerts and information into clear spoken notifications",
+          explanation:
+            "Text-to-speech delivers audio alerts and improves accessibility.",
+        },
+        {
+          question:
+            "Which Azure AI Language capability enhances search engine indexing?",
+          options: [
+            "Key phrase extraction",
+            "Speaker diarization",
+            "Image tagging",
+            "Voice emotion estimation",
+          ],
+          answer: "Key phrase extraction",
+          explanation:
+            "Key phrases support more relevant and granular document indexing.",
+        },
+        {
+          question:
+            "What can conversational AI benefit from Azure AI Speech service?",
+          options: [
+            "Natural language voice interfaces for dialogue systems and virtual assistants",
+            "Extract phrase sentiment from long reviews",
+            "Batch translation of documents",
+            "Generating resume summaries",
+          ],
+          answer:
+            "Natural language voice interfaces for dialogue systems and virtual assistants",
+          explanation:
+            "Speech technology makes interaction with chatbots more conversational.",
+        },
+        {
+          question:
+            "How does Azure AI Language service aid compliance and legal?",
+          options: [
+            "By auto-tagging contracts with named entities like dates, parties, and places",
+            "By synthesizing legal terms into speech",
+            "By extracting spoken commands from meetings",
+            "By translating invoices automatically",
+          ],
+          answer:
+            "By auto-tagging contracts with named entities like dates, parties, and places",
+          explanation:
+            "Entity recognition surfaces important details for review and compliance.",
+        },
+        {
+          question:
+            "What capability does Azure AI Speech offer for accessibility apps?",
+          options: [
+            "Screen reading and voice-powered navigation for users with vision impairments",
+            "Detecting contract signatures",
+            "Key phrase summarization",
+            "Email translation",
+          ],
+          answer:
+            "Screen reading and voice-powered navigation for users with vision impairments",
+          explanation:
+            "Text-to-speech and speech-to-text open digital access to all users.",
+        },
+        {
+          question: "Azure AI Language sentiment analysis can be used to:",
+          options: [
+            "Track and visualize brand reputation and social trends in real time",
+            "Extract audio from podcasts",
+            "Predict next sentence in emails",
+            "Identify product SKUs in reviews",
+          ],
+          answer:
+            "Track and visualize brand reputation and social trends in real time",
+          explanation:
+            "Sentiment scores help businesses react to changes in public mood.",
+        },
+        {
+          question:
+            "How can Azure AI Speech add value to online education platforms?",
+          options: [
+            "Enable transcription of lectures and text-to-speech reading of study content",
+            "Extract student names from essays",
+            "Score written feedback sentiment",
+            "Translate quiz answers",
+          ],
+          answer:
+            "Enable transcription of lectures and text-to-speech reading of study content",
+          explanation:
+            "Speech service supports learning for everyone from live captions to audio books.",
+        },
+        {
+          question: "Azure AI Language supports HR screening by:",
+          options: [
+            "Extracting candidate skills and sentiment from applications and interviews",
+            "Generating audio versions of applications",
+            "Translating resumes automatically",
+            "Adding photo tags to resumes",
+          ],
+          answer:
+            "Extracting candidate skills and sentiment from applications and interviews",
+          explanation:
+            "Text analytics reveal candidate strengths and attitudes.",
+        },
+        {
+          question:
+            "Speech synthesis in Azure AI Speech can increase brand reach through:",
+          options: [
+            "Automated spoken content for marketing, call centers, and e-commerce",
+            "Entity extraction for ad campaigns",
+            "Sentiment scoring for reviews",
+            "Transcription of business contracts",
+          ],
+          answer:
+            "Automated spoken content for marketing, call centers, and e-commerce",
+          explanation:
+            "Text-to-speech allows businesses to scale high-quality audio messaging.",
+        },
+        {
+          question: "Azure AI Language translation is often employed for:",
+          options: [
+            "E-commerce product descriptions and instructions for global markets",
+            "Speech synthesis in public address systems",
+            "Key phrase searches in contracts",
+            "Sentiment report generation",
+          ],
+          answer:
+            "E-commerce product descriptions and instructions for global markets",
+          explanation:
+            "Translation opens markets and boosts customer satisfaction worldwide.",
+        },
+        {
+          question:
+            "Which Azure service is best for capturing audio feedback and generating text insights?",
+          options: [
+            "Azure AI Speech",
+            "Azure AI Language",
+            "Azure Data Factory",
+            "Azure Bot Service",
+          ],
+          answer: "Azure AI Speech",
+          explanation:
+            "Audio feedback can be transcribed and then passed to text analytics for further insight.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

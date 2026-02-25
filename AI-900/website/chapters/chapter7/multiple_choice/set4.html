@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Azure tools and services for computer vision tasks</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Azure tools and services for computer vision tasks - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which Azure service enables developers to add image classification, object detection, and OCR features to their applications?",
+          options: [
+            "Azure AI Vision",
+            "Azure Container Registry",
+            "Azure Database for MySQL",
+            "Azure Spring Apps",
+          ],
+          answer: "Azure AI Vision",
+          explanation:
+            "Azure AI Vision provides powerful APIs for computer vision including classification, detection, and OCR.",
+        },
+        {
+          question:
+            "How does Azure AI Face detection help improve customer analytics at events?",
+          options: [
+            "By estimating attendee demographics and emotions from group photos",
+            "By extracting text from nametags",
+            "By optimizing sound quality",
+            "By counting tickets sold",
+          ],
+          answer:
+            "By estimating attendee demographics and emotions from group photos",
+          explanation:
+            "Face detection can help analyze crowd composition and mood, informing event metrics.",
+        },
+        {
+          question:
+            "Which Azure service is best for digitizing handwritten field survey forms?",
+          options: [
+            "Azure AI Vision OCR",
+            "Azure AI Face detection",
+            "Azure Virtual Network",
+            "Azure OpenAI Service",
+          ],
+          answer: "Azure AI Vision OCR",
+          explanation:
+            "The OCR feature reads and digitizes both printed and handwritten text for easy retrieval.",
+        },
+        {
+          question:
+            "What core feature does object detection deliver through Azure AI Vision?",
+          options: [
+            "Detection and localization of multiple objects in images, with category labels and coordinates",
+            "Reading and summarizing facial expressions",
+            "Image resizing for websites",
+            "Speech-to-text conversion",
+          ],
+          answer:
+            "Detection and localization of multiple objects in images, with category labels and coordinates",
+          explanation:
+            "Object detection identifies types and locations for many entities within one image.",
+        },
+        {
+          question:
+            "Facial landmarks output by Azure AI Face detection are most useful for:",
+          options: [
+            "Augmented reality experiences and animation",
+            "Sorting scanned receipts",
+            "Image de-blurring",
+            "Reading table numbers",
+          ],
+          answer: "Augmented reality experiences and animation",
+          explanation:
+            "Landmarks help map facial movement for AR and cartoon avatars.",
+        },
+        {
+          question:
+            "What does Azure AI Vision’s image classification capability do?",
+          options: [
+            "Assigns a single label to images describing their primary content",
+            "Counts all faces in photos",
+            "Extracts prices from receipts",
+            "Connects to virtual desktops",
+          ],
+          answer:
+            "Assigns a single label to images describing their primary content",
+          explanation:
+            "Classification handles broad content tagging for images in large datasets.",
+        },
+        {
+          question:
+            "Which service can estimate average shopper age and happiness from retail security cameras?",
+          options: [
+            "Azure AI Face detection",
+            "Azure Form Recognizer",
+            "Azure Batch",
+            "Azure IoT Central",
+          ],
+          answer: "Azure AI Face detection",
+          explanation:
+            "It detects faces and estimates age/emotion to provide aggregate data.",
+        },
+        {
+          question: "Azure AI Vision OCR can be used to:",
+          options: [
+            "Quickly digitize bills and contracts for searching and compliance",
+            "Summarize emotions from event crowds",
+            "Detect all objects in warehouse photos",
+            "Control Azure VM access",
+          ],
+          answer:
+            "Quickly digitize bills and contracts for searching and compliance",
+          explanation:
+            "OCR supports fast and accurate data entry and archiving.",
+        },
+        {
+          question:
+            "Which feature helps streamline asset tracking and shelf management in retail using Azure Vision?",
+          options: [
+            "Object detection",
+            "Face age estimation",
+            "Image compression",
+            "Invoice creation",
+          ],
+          answer: "Object detection",
+          explanation:
+            "Detecting object type and location makes shelf inventory and logistics easier.",
+        },
+        {
+          question:
+            "What analytic benefit does Azure AI Face detection provide to stadium operators reviewing event footage?",
+          options: [
+            "It reveals crowd sentiment and demographic breakdown",
+            "It finds seat numbers",
+            "It digitizes event schedules",
+            "It assigns teams to images",
+          ],
+          answer: "It reveals crowd sentiment and demographic breakdown",
+          explanation:
+            "Face detection can aggregate mood and demographic info for operational analytics.",
+        },
+        {
+          question:
+            "How does Azure AI Vision help businesses moderate user-uploaded photos?",
+          options: [
+            "Using image classification to automatically flag inappropriate or NSFW content",
+            "Removing faces from images",
+            "Listing invoice line-items",
+            "Reading barcode labels",
+          ],
+          answer:
+            "Using image classification to automatically flag inappropriate or NSFW content",
+          explanation:
+            "Classification helps automate content moderation at scale.",
+        },
+        {
+          question:
+            "What does Azure AI Face detection with attributes return for each detected face?",
+          options: [
+            "Estimated emotion, gender, age, and head pose",
+            "License plate details",
+            "Invoice total",
+            "Scene type",
+          ],
+          answer: "Estimated emotion, gender, age, and head pose",
+          explanation:
+            "Face attributes provide demographic and sentiment analytics.",
+        },
+        {
+          question:
+            "If a company wants to group similar-looking faces in a photo album, which Azure service is recommended?",
+          options: [
+            "Azure AI Face detection",
+            "Azure Data Lake",
+            "Azure App Service",
+            "Azure Form Recognizer",
+          ],
+          answer: "Azure AI Face detection",
+          explanation:
+            "Face grouping lets you organize group photos by visual similarity.",
+        },
+        {
+          question:
+            "Why is the OCR capability in Azure AI Vision critical for legal and compliance workflows?",
+          options: [
+            "It enables quick, searchable digitization of legal documents and contracts",
+            "It analyzes facial attributes for crowd risk",
+            "It labels retail products",
+            "It encrypts scanned files",
+          ],
+          answer:
+            "It enables quick, searchable digitization of legal documents and contracts",
+          explanation:
+            "Digitized, searchable text ensures compliance and streamlined legal processes.",
+        },
+        {
+          question:
+            "What can facial emotion analytics from Azure AI Face detection reveal in a shopping mall crowd?",
+          options: [
+            "The proportion of happy, neutral, or unhappy customers present",
+            "The cost of items in stores",
+            "Shelf restocking frequency",
+            "Vendor names",
+          ],
+          answer:
+            "The proportion of happy, neutral, or unhappy customers present",
+          explanation:
+            "Emotion data can guide business strategy and customer experience improvements.",
+        },
+        {
+          question:
+            "Which task is best suited for Azure AI Vision’s object detection in logistics?",
+          options: [
+            "Counting and locating boxed shipments in warehouse photos",
+            "Extracting all text from shipping labels",
+            "Predicting employee schedules",
+            "Measuring invoice subtotal",
+          ],
+          answer: "Counting and locating boxed shipments in warehouse photos",
+          explanation:
+            "Object detection is used for asset and inventory management in logistics.",
+        },
+        {
+          question:
+            "How does Azure AI Face detection help entertainment venues enhance visitor experiences?",
+          options: [
+            "By analyzing emotion and engagement to adjust the environment for audience mood",
+            "By tracking food orders",
+            "By counting vehicles in parking lots",
+            "By reading emails on mobile devices",
+          ],
+          answer:
+            "By analyzing emotion and engagement to adjust the environment for audience mood",
+          explanation:
+            "Face detection gives insight to operators for improving audience satisfaction.",
+        },
+        {
+          question:
+            "What does Azure AI Vision’s image classification enable for ecommerce sites?",
+          options: [
+            "Automatic product image tagging for search and recommendations",
+            "Calculating shipping costs",
+            "Extracting invoice data",
+            "Group face detection",
+          ],
+          answer:
+            "Automatic product image tagging for search and recommendations",
+          explanation:
+            "This makes indexing and personalized product recommendations simpler.",
+        },
+        {
+          question:
+            "What kind of security use case benefits from Azure AI Face detection?",
+          options: [
+            "Access control and crowd sentiment monitoring",
+            "Sorting product types",
+            "Extracting contract expiration dates",
+            "Image watermarks",
+          ],
+          answer: "Access control and crowd sentiment monitoring",
+          explanation:
+            "Face detection supports both identity and analytics for physical security.",
+        },
+        {
+          question:
+            "Azure AI Vision object detection can provide operational insight in retail by:",
+          options: [
+            "Mapping product arrangement and spot empty shelves",
+            "Assigning product barcodes",
+            "Reading employee timecards",
+            "Tagging store locations",
+          ],
+          answer: "Mapping product arrangement and spot empty shelves",
+          explanation:
+            "In retail operations, detection highlights shelf issues and optimizes layout.",
+        },
+        {
+          question:
+            "Which Azure computer vision service enables high-speed search of scanned historical letters?",
+          options: [
+            "Azure AI Vision OCR",
+            "Azure Key Vault",
+            "Azure IoT Hub",
+            "Azure AI Face detection",
+          ],
+          answer: "Azure AI Vision OCR",
+          explanation:
+            "Archiving and fast search is possible with OCR-enabled document digitization.",
+        },
+        {
+          question:
+            "What is one practical output of Azure AI Face detection for large event planners?",
+          options: [
+            "Aggregate reports of emotion and probable age for all attendees",
+            "Invoice summaries for suppliers",
+            "Barcode inventory lists",
+            "Map venue locations",
+          ],
+          answer:
+            "Aggregate reports of emotion and probable age for all attendees",
+          explanation:
+            "Event organizers use these analytics to improve future planning and marketing.",
+        },
+        {
+          question:
+            "How does Azure AI Vision object detection support safety compliance for construction sites?",
+          options: [
+            "By identifying and counting helmets and safety vests in images",
+            "By reading tool serial numbers",
+            "By estimating total cost",
+            "By labeling employer names",
+          ],
+          answer:
+            "By identifying and counting helmets and safety vests in images",
+          explanation:
+            "Detection enforces compliance by checking for safety equipment at scale.",
+        },
+      ];
+
+      // Utility: Fisher-Yates shuffle - returns a new shuffled array
+      function shuffleArray(array) {
+        const a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Utility: escape text for safe HTML insertion
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // currentQuestions holds the shuffled question objects used for the current render
+      let currentQuestions = [];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+
+        // Shuffle question order, and for each question create a shallow copy with shuffled options
+        currentQuestions = shuffleArray(questions).map((q) => {
+          return {
+            // keep other properties (question, answer, explanation) intact
+            question: q.question,
+            answer: q.answer,
+            explanation: q.explanation,
+            options: shuffleArray(q.options),
+          };
+        });
+
+        currentQuestions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+
+          const title = document.createElement("div");
+          title.className = "question-title";
+          // allow <br/> in question text
+          title.innerHTML = `${idx + 1}. ${q.question.replace(/\n/g, "<br/>")}`;
+          qDiv.appendChild(title);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+
+          q.options.forEach((opt, i) => {
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `q${idx}`;
+            // store the raw option text as the value so comparisons remain accurate
+            input.value = opt;
+            if (i === 0) input.required = true;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(" " + opt));
+            optsDiv.appendChild(label);
+          });
+
+          qDiv.appendChild(optsDiv);
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = currentQuestions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        currentQuestions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+
+          const summaryText = `${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...`;
+          const userAnswerText =
+            userAnswer !== null ? escapeHtml(userAnswer) : "No answer selected";
+          const correctAnswerText = escapeHtml(q.answer);
+          const explanationText = q.explanation;
+
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${escapeHtml(summaryText)}
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${userAnswerText}</b><br>
+                  Correct answer: <b>${correctAnswerText}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${escapeHtml(explanationText)}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      // initial render (both question order and options are shuffled each run)
+      renderQuiz();
+    </script>
+  </body>
+</html>

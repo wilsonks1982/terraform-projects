@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 9: Current Electricity</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 9: Current Electricity</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What does an electric cell provide in a simple circuit?",
+          options: ["Current", "Resistance", "Magnetic field", "Insulation"],
+          answer: "Current",
+          explanation:
+            "The electric cell acts as a source of electrical energy, causing current to flow in the circuit.",
+        },
+        {
+          question:
+            "Which component is used to detect the presence of electric current in a circuit?",
+          options: ["Voltmeter", "Galvanometer", "Thermometer", "Barometer"],
+          answer: "Galvanometer",
+          explanation:
+            "A galvanometer detects and indicates the presence of electric current.",
+        },
+        {
+          question: "In a closed electric circuit, the current flows:",
+          options: [
+            "Only through the insulator",
+            "Through the open space",
+            "Continuously through the loop",
+            "Not at all",
+          ],
+          answer: "Continuously through the loop",
+          explanation:
+            "Current can flow only in a closed circuit as there is a complete path for current.",
+        },
+        {
+          question: "What is the SI unit of electric current?",
+          options: ["Volt", "Coulomb", "Ampere", "Ohm"],
+          answer: "Ampere",
+          explanation: "The ampere (A) is the SI unit of electric current.",
+        },
+        {
+          question: "Potential difference between two points is defined as:",
+          options: [
+            "The current between the points",
+            "The work done to transfer a unit charge between the points",
+            "The resistance between the points",
+            "The amount of charge",
+          ],
+          answer: "The work done to transfer a unit charge between the points",
+          explanation:
+            "Potential difference is the work done per unit charge to move it between two points.",
+        },
+        {
+          question: "Which circuit symbol represents a cell?",
+          options: [
+            "—o o—",
+            "| |",
+            "A long and a short parallel line",
+            "A zigzag line",
+          ],
+          answer: "A long and a short parallel line",
+          explanation:
+            "A cell is represented in circuit diagrams by a pair of parallel lines, one long and one short.",
+        },
+        {
+          question:
+            "What is the direction of conventional current in a circuit?",
+          options: [
+            "From negative to positive terminal",
+            "From positive to negative terminal",
+            "In both directions",
+            "No direction",
+          ],
+          answer: "From positive to negative terminal",
+          explanation:
+            "Conventional current is considered to flow from the positive to the negative terminal.",
+        },
+        {
+          question: "Which statement is true for conductors?",
+          options: [
+            "They do not allow current to flow",
+            "They allow current to flow easily",
+            "They break the circuit",
+            "They increase resistance infinitely",
+          ],
+          answer: "They allow current to flow easily",
+          explanation:
+            "Conductors like copper allow electrons (current) to flow through them easily.",
+        },
+        {
+          question: "Which one is an insulator?",
+          options: ["Copper", "Aluminium", "Plastic", "Iron"],
+          answer: "Plastic",
+          explanation:
+            "Plastics do not conduct electricity; they are insulators.",
+        },
+        {
+          question:
+            "If 10 C of charge flows through a conductor in 2 seconds, the current is:",
+          options: ["0.2 A", "20 A", "5 A", "2 A"],
+          answer: "5 A",
+          explanation: "Current = charge/time = 10 C/2 s = 5 A.",
+        },
+        {
+          question: "Which is the correct symbol for an open switch (key)?",
+          options: [".—/ —.", ".——.", ".—o o—.", ".—| |—."],
+          answer: ".—/ —.",
+          explanation:
+            "An open switch in circuit diagrams is symbolized by a break or gap (.—/ —.).",
+        },
+        {
+          question: "Which device supplies direct current in a circuit?",
+          options: ["Battery", "Transformer", "Bulb", "Fan"],
+          answer: "Battery",
+          explanation: "A battery or cell supplies direct current (DC).",
+        },
+        {
+          question: "What happens if a circuit is open?",
+          options: [
+            "Current flows",
+            "No current flows",
+            "Voltage becomes zero",
+            "Current increases",
+          ],
+          answer: "No current flows",
+          explanation:
+            "No current can flow if the circuit is incomplete or open.",
+        },
+        {
+          question: "In the relationship V = W/q, what does W represent?",
+          options: ["Work done", "Voltage", "Current", "Quantity of charge"],
+          answer: "Work done",
+          explanation:
+            "W is the work done in transferring charge q through potential difference V.",
+        },
+        {
+          question: "Identify the insulator among these materials:",
+          options: ["Silver", "Gold", "Glass", "Aluminium"],
+          answer: "Glass",
+          explanation: "Glass is an example of an insulator.",
+        },
+        {
+          question: "What does an ammeter measure?",
+          options: ["Resistance", "Current", "Voltage", "Length"],
+          answer: "Current",
+          explanation:
+            "Ammeter measures the electric current passing through a circuit.",
+        },
+        {
+          question:
+            "If a device is kept ON without purpose, what should you do to improve energy efficiency?",
+          options: [
+            "Leave it on",
+            "Use more devices",
+            "Switch it off",
+            "Increase voltage",
+          ],
+          answer: "Switch it off",
+          explanation:
+            "Switching off unused devices saves electricity and promotes efficient usage.",
+        },
+        {
+          question:
+            "Which of these is a correct circuit diagram symbol for a bulb (lamp)?",
+          options: [
+            "A circle with an X inside",
+            "Straight parallel lines",
+            "A triangle",
+            "A zigzag line",
+          ],
+          answer: "A circle with an X inside",
+          explanation:
+            "A lamp/bulb is represented by a circle with a cross (X) in circuit diagrams.",
+        },
+        {
+          question: "Direct current is provided by a:",
+          options: ["Cell", "Alternator", "Transformer", "Generator (AC)"],
+          answer: "Cell",
+          explanation: "A cell is a source of direct current (DC) electricity.",
+        },
+        {
+          question: "What is a potential difference of 1 volt equivalent to?",
+          options: [
+            "1 joule of work done in moving 1 ampere of current",
+            "1 ampere flowing for 1 second",
+            "1 joule of work done in moving 1 coulomb of charge",
+            "1 coulomb of charge flowing for 1 second",
+          ],
+          answer: "1 joule of work done in moving 1 coulomb of charge",
+          explanation:
+            "1V = 1J/1C: 1 volt is the work of 1 joule to move 1 coulomb.",
+        },
+        {
+          question: "What does the symbol 'I' stand for in electricity?",
+          options: ["Insulator", "Intensity", "Current", "Impedance"],
+          answer: "Current",
+          explanation: "'I' is the common symbol for electric current.",
+        },
+        {
+          question: "What is the role of a resistance wire in a circuit?",
+          options: [
+            "To block current completely",
+            "To provide a closed path",
+            "To control or limit current",
+            "To supply voltage",
+          ],
+          answer: "To control or limit current",
+          explanation:
+            "Resistors limit or control the flow of current in a circuit.",
+        },
+        {
+          question: "In an electric circuit, when the key (switch) is closed:",
+          options: [
+            "The current increases infinitely",
+            "The circuit becomes open",
+            "Complete path is available for current",
+            "No effect on current",
+          ],
+          answer: "Complete path is available for current",
+          explanation:
+            "When the key is closed the circuit is complete and the current can flow.",
+        },
+        {
+          question: "The basic unit of electric charge is:",
+          options: ["Volt", "Ohm", "Ampere", "Coulomb"],
+          answer: "Coulomb",
+          explanation: "The coulomb (C) is the SI unit for charge.",
+        },
+        {
+          question:
+            "Which of the following statements about electricity usage is not eco-friendly?",
+          options: [
+            "Turning off unnecessary lights",
+            "Leaving fans on in empty rooms",
+            "Using LED bulbs",
+            "Switching off appliances not in use",
+          ],
+          answer: "Leaving fans on in empty rooms",
+          explanation:
+            "Leaving electrical devices running wastes electricity—reduce usage to conserve resources.",
+        },
+        {
+          question: "The direction of flow of electrons in a circuit is:",
+          options: [
+            "From positive to negative",
+            "From negative to positive",
+            "From both terminals",
+            "No specific direction",
+          ],
+          answer: "From negative to positive",
+          explanation:
+            "Electrons flow from negative to positive terminal (opposite to conventional current direction).",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9 Physics Chapter 6: Long Answers Accordion</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #16624a;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .accordion {
+        margin: 0;
+        padding: 0;
+      }
+      .accordion-item {
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        margin-bottom: 1.5rem;
+        border: 1px solid #dde8f3;
+        overflow: hidden;
+      }
+      .accordion-title {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        background: #e7fff4;
+        color: #1a3a5a;
+        padding: 1.1em 1em;
+        border-left: 4px solid #16624a;
+        cursor: pointer;
+        font-size: 1.09em;
+        letter-spacing: 0.02em;
+        font-weight: 600;
+        outline: none;
+        user-select: none;
+        transition: background 0.2s;
+      }
+      .accordion-title:hover {
+        background: #d2fbe6;
+      }
+      .accordion-content {
+        display: none;
+        padding: 1em 1.4em 1em 1.4em;
+      }
+      .accordion-item.active .accordion-content {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .question {
+        font-weight: 500;
+        color: #16754a;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.1em;
+      }
+      .answer {
+        color: #4a6e8c;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.15em;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 0 0.2rem;
+        }
+        .accordion-title {
+          font-size: 1em;
+          padding: 0.7em 0.5em;
+        }
+        .accordion-content {
+          padding: 0.7em 0.7em;
+        }
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".accordion-title").forEach((title) => {
+          title.addEventListener("click", function () {
+            const item = title.parentElement;
+            item.classList.toggle("active");
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Physics Ch. 6 (Heat &amp; Energy): Long Answers Accordion</h1>
+      <h2>Click each question to reveal its answer.</h2>
+    </header>
+    <main>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Explain the differences between renewable and non-renewable sources
+            of energy, giving examples and discussing their advantages and
+            disadvantages.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Explain the differences between renewable and non-renewable
+              sources of energy, giving examples and discussing their advantages
+              and disadvantages.
+            </div>
+            <div class="answer">
+              Renewable sources of energy are those that can be naturally
+              replenished and are not depleted with use. Examples include solar
+              energy, wind energy, hydroelectric energy, and biomass. These
+              sources are generally environment-friendly, inexhaustible, and
+              contribute less to pollution.<br /><br />
+              Non-renewable sources, on the other hand, are finite and take
+              millions of years to form. Examples include coal, petroleum, and
+              natural gas. These are widely used due to their high energy output
+              and easy availability, but they cause significant environmental
+              issues like air pollution, greenhouse gas emission, and resource
+              depletion.<br /><br />
+              Advantages of renewables include sustainability, low environmental
+              impact, and long-term availability. Disadvantages may include high
+              initial cost, dependence on climatic conditions, and
+              location-specific limitations.<br />
+              Non-renewables are advantageous due to their reliability and
+              infrastructure, but their use is unsustainable and environmentally
+              damaging. Therefore, a shift towards renewables is necessary for
+              sustainable development.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Describe the process of electricity generation from solar energy and
+            mention its main applications and limitations.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Describe the process of electricity generation from solar energy
+              and mention its main applications and limitations.
+            </div>
+            <div class="answer">
+              Electricity from solar energy is generated using photovoltaic (PV)
+              cells, commonly known as solar cells. These cells are made of
+              semiconductor materials which convert sunlight directly into
+              electricity through the photovoltaic effect. Solar panels, which
+              are arrays of solar cells, are installed on rooftops or open land
+              to capture sunlight.<br /><br />
+              Alternatively, solar thermal power plants use mirrors or lenses to
+              concentrate sunlight, heating a fluid to produce steam which
+              drives turbines for electricity generation.<br /><br />
+              Applications of solar electricity include powering homes,
+              streetlights, water pumps, calculators, and satellites. Solar
+              energy is also used for heating water and cooking in solar
+              cookers.<br />
+              Limitations include the high initial cost, reduced efficiency on
+              cloudy days or at night, and the need for large installations in
+              case of high energy demand. However, with technological advances,
+              solar energy is becoming more accessible and affordable.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            What is energy degradation? Explain, with examples, how energy
+            degradation affects the efficiency of energy conversion devices.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              What is energy degradation? Explain, with examples, how energy
+              degradation affects the efficiency of energy conversion devices.
+            </div>
+            <div class="answer">
+              Energy degradation is the process in which useful energy is
+              transformed into less useful forms, mainly heat, during energy
+              conversions. According to the second law of thermodynamics, no
+              energy conversion is 100% efficient; some energy is always lost as
+              heat.<br /><br />
+              For example, in a light bulb, electrical energy is converted into
+              light and heat. The heat produced is not useful for illumination
+              and is considered degraded energy. Similarly, in a car engine,
+              chemical energy from fuel is converted into mechanical work and
+              heat, but much of the energy is lost as heat due to friction and
+              combustion inefficiencies.<br /><br />
+              Energy degradation reduces the efficiency of devices, meaning that
+              more input energy is required to achieve the desired output. This
+              loss of energy stresses the importance of developing efficient
+              devices and promoting judicious use of energy.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Explain the production of electricity from hydroenergy, including
+            the basic principles and environmental impacts.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Explain the production of electricity from hydroenergy, including
+              the basic principles and environmental impacts.
+            </div>
+            <div class="answer">
+              Hydroelectricity is produced by converting the potential energy of
+              water stored at a height (in dams or reservoirs) into kinetic
+              energy as it flows downward. This moving water turns large
+              turbines connected to generators, which convert mechanical energy
+              into electrical energy.<br /><br />
+              The process is clean and renewable, as the water cycle naturally
+              replenishes water sources. Hydroelectric power plants can provide
+              large-scale, reliable electricity and are widely used around the
+              world.<br /><br />
+              However, there are environmental impacts. Building dams can flood
+              large areas, displacing people and wildlife, and altering river
+              ecosystems. It may also affect fish migration and sediment flow.
+              Despite these drawbacks, hydroenergy remains a vital part of the
+              global energy mix due to its low pollution and renewable nature.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-title">
+            Discuss the importance and methods of judicious use of energy
+            resources in modern society.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Discuss the importance and methods of judicious use of energy
+              resources in modern society.
+            </div>
+            <div class="answer">
+              Judicious use of energy resources is crucial for sustainable
+              development, environmental protection, and economic stability. As
+              most conventional energy sources are limited and polluting, their
+              careful use is necessary to ensure availability for future
+              generations and to minimize negative impacts on the planet.<br /><br />
+              Methods of judicious energy use include adopting energy-efficient
+              appliances, switching off lights and devices when not in use,
+              using public transport or carpooling, insulating buildings to
+              reduce heating/cooling needs, and maximizing the use of renewable
+              energy sources like solar and wind.<br />
+              Governments and organizations encourage energy conservation
+              through awareness campaigns, incentives, and policies. Individual
+              efforts, along with technological advancements, can collectively
+              lead to significant energy savings and a healthier environment.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

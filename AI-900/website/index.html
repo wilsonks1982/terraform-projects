@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Microsoft Azure</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #e6f6fa; /* Manchester City sky blue background */
+        font-family: "Montserrat", Arial, Helvetica, sans-serif;
+        color: #223a59;
+      }
+      .header {
+        background: #96c8ea; /* MCFC sky blue */
+        color: #223a59; /* deep navy text */
+        padding: 32px 0 8px 0;
+        text-align: center;
+        font-size: 2.7em;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        border-bottom: 6px solid #223a59; /* bold navy underline */
+        text-shadow: 1px 1px 0 #fff, 2px 2px 0 #96c8ea;
+      }
+      .container {
+        max-width: 1420px;
+        margin: 32px auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 32px 22px;
+        margin-bottom: 28px;
+      }
+      .subject-box {
+        background: #d2eaf7; /* lighter sky blue */
+        border-radius: 7px;
+        padding: 17px 19px 17px 24px;
+        box-shadow: 0px 2px 12px rgba(34, 58, 89, 0.07);
+        border: 2px solid #223a59;
+        transition: box-shadow 0.2s, border-color 0.2s;
+      }
+      .subject-box:hover {
+        box-shadow: 0 2px 16px 0 rgba(34, 58, 89, 0.12);
+        border-color: #6ea5d7;
+      }
+      .subject-title {
+        background: #223a59; /* deep navy */
+        color: #96c8ea; /* MCFC blue text */
+        font-weight: 700;
+        font-size: 1.22em;
+        letter-spacing: 0.05em;
+        display: inline-block;
+        border-radius: 4px;
+        padding: 3px 16px 2px 16px;
+        margin-bottom: 14px;
+        box-shadow: 0px 1px 5px rgba(113, 200, 234, 0.07);
+        border: 1.5px solid #96c8ea;
+        text-shadow: 1px 1px 0 #ecf6fc, 2px 2px 0 #223a59;
+      }
+      ul {
+        padding-left: 19px;
+      }
+      ul li {
+        margin-bottom: 6px;
+        font-size: 1em;
+      }
+      a {
+        color: #223a59;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s, background 0.2s;
+        padding: 2px 2px;
+        border-radius: 2px;
+      }
+      a:hover {
+        color: #fff;
+        background: #223a59;
+        text-decoration: underline;
+      }
+      .image-box {
+        grid-column: 3;
+        align-self: end;
+        text-align: right;
+        margin-top: 10px;
+      }
+      .image-box img {
+        width: 215px;
+        border-radius: 6px;
+        box-shadow: 0 3px 18px rgba(113, 200, 234, 0.12);
+        border: 2px solid #223a59;
+      }
+      @media (max-width: 900px) {
+        .container {
+          max-width: 98vw;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .image-box {
+          grid-column: 1;
+          text-align: center;
+          margin-bottom: 15px;
+        }
+        .image-box img {
+          width: 85vw;
+          max-width: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">Microsoft Azure AI-900 Study Guide</div>
+    <div class="container">
+      <div class="grid">
+        <div class="subject-box">
+          <div class="subject-title">
+            AI-900: Describe Artificial Intelligence workloads and
+            considerations (15–20%)
+          </div>
+          <ul>
+            <li>
+              <a href="chapters/chapter1/index.html"
+                >Features of common AI workloads</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter2/index.html"
+                >Guiding principles for responsible AI</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">
+            AI-900: Describe fundamental principles of machine learning on Azure
+            (15-20%)
+          </div>
+          <ul>
+            <li>
+              <a href="chapters/chapter3/index.html"
+                >Common machine learning techniques</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter4/index.html"
+                >Core machine learning concepts</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter5/index.html"
+                >Azure Machine Learning capabilities</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">
+            AI-900: Describe features of computer vision workloads on Azure
+            (15–20%)
+          </div>
+          <ul>
+            <li>
+              <a href="chapters/chapter6/index.html"
+                >Common types of computer vision solution</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter7/index.html"
+                >Identify Azure tools and services for computer vision tasks</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">
+            AI-900: Describe features of Natural Language Processing (NLP)
+            workloads on Azure (15–20%)
+          </div>
+          <ul>
+            <li>
+              <a href="chapters/chapter8/index.html"
+                >Features of common NLP Workload Scenarios</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter9/index.html"
+                >Azure tools and services for NLP workloads</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">
+            AI-900: Describe features of generative AI workloads on Azure
+            (20–25%)
+          </div>
+          <ul>
+            <li>
+              <a href="chapters/chapter10/index.html"
+                >Features of generative AI solutions</a
+              >
+            </li>
+            <li>
+              <a href="chapters/chapter11/index.html"
+                >Generative AI services and capabilities in Microsoft Azure</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

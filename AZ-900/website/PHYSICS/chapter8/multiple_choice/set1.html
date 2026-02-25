@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 7: Sound</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 7: Sound</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What type of wave is a sound wave?",
+          options: [
+            "Transverse wave",
+            "Longitudinal wave",
+            "Electromagnetic wave",
+            "None of these",
+          ],
+          answer: "Longitudinal wave",
+          explanation:
+            "Sound waves are longitudinal waves because the particles of the medium vibrate parallel to the direction of wave propagation.",
+        },
+        {
+          question:
+            "Which among the following is a requirement for the propagation of sound?",
+          options: [
+            "A medium",
+            "No medium",
+            "Only a vacuum",
+            "Both vacuum and medium",
+          ],
+          answer: "A medium",
+          explanation:
+            "Sound cannot travel through a vacuum; it requires a material medium like air, water, or solid.",
+        },
+        {
+          question: "Sound travels fastest in which of the following?",
+          options: ["Air", "Water", "Iron", "Vacuum"],
+          answer: "Iron",
+          explanation:
+            "Sound travels fastest in solids such as iron because particles are more closely packed.",
+        },
+        {
+          question:
+            "What is the relation between speed, frequency, and wavelength of a sound wave?",
+          options: ["V = f + λ", "V = fλ", "V = λ / f", "V = f - λ"],
+          answer: "V = fλ",
+          explanation:
+            "The speed (V) of a sound wave equals its frequency (f) multiplied by its wavelength (λ).",
+        },
+        {
+          question:
+            "If the frequency of a sound wave is 500 Hz and its wavelength is 0.68 m, what is its speed?",
+          options: ["340 m/s", "150 m/s", "750 m/s", "0.136 m/s"],
+          answer: "340 m/s",
+          explanation: "Using V = fλ, Speed = 500 × 0.68 = 340 m/s.",
+        },
+        {
+          question:
+            "Which one of these quantities does NOT affect the speed of sound in a medium?",
+          options: ["Temperature", "Pressure", "Amplitude", "Density"],
+          answer: "Amplitude",
+          explanation:
+            "Amplitude affects loudness but not the speed of sound; speed depends on medium properties.",
+        },
+        {
+          question: "What is the speed of sound in dry air at 20°C?",
+          options: ["343 m/s", "273 m/s", "1220 m/s", "299,792,458 m/s"],
+          answer: "343 m/s",
+          explanation:
+            "At 20°C, sound travels at approximately 343 m/s in air.",
+        },
+        {
+          question:
+            "How does the speed of sound compare to the speed of light in air?",
+          options: [
+            "Much faster",
+            "Much slower",
+            "Almost equal",
+            "Depends on frequency",
+          ],
+          answer: "Much slower",
+          explanation:
+            "Speed of sound in air (~343 m/s) is much slower than the speed of light (~3 × 10⁸ m/s).",
+        },
+        {
+          question: "Why do we see lightning before we hear thunder?",
+          options: [
+            "Light bends",
+            "Sound is absorbed",
+            "Light travels faster than sound",
+            "Sound travels faster than light",
+          ],
+          answer: "Light travels faster than sound",
+          explanation:
+            "Light travels almost instantaneously compared to sound, so lightning is seen before thunder is heard.",
+        },
+        {
+          question:
+            "What is the typical frequency range for audible sound (sonic) for humans?",
+          options: [
+            "Below 20 Hz",
+            "20 Hz to 20,000 Hz",
+            "Above 20,000 Hz",
+            "200 Hz to 2,000 Hz",
+          ],
+          answer: "20 Hz to 20,000 Hz",
+          explanation:
+            "Humans can usually hear frequencies between 20 Hz and 20,000 Hz.",
+        },
+        {
+          question: "What is the frequency range of ultrasonic waves?",
+          options: [
+            "Below 20 Hz",
+            "20 Hz to 20,000 Hz",
+            "Above 20,000 Hz",
+            "Up to 1,000 Hz",
+          ],
+          answer: "Above 20,000 Hz",
+          explanation:
+            "Ultrasonic waves have frequencies greater than 20,000 Hz, above human hearing.",
+        },
+        {
+          question:
+            "Which of these is a common application of ultrasonic waves?",
+          options: [
+            "Radio broadcasting",
+            "Echolocation",
+            "Listening to music",
+            "Cooking food",
+          ],
+          answer: "Echolocation",
+          explanation:
+            "Bats and sonar systems use ultrasonic waves for echolocation.",
+        },
+        {
+          question:
+            "If wavelength of a sound in air is 1.7 m and its speed 340 m/s, its frequency is:",
+          options: ["200 Hz", "340 Hz", "2,000 Hz", "578 Hz"],
+          answer: "200 Hz",
+          explanation: "Frequency f = V/λ = 340/1.7 = 200 Hz.",
+        },
+        {
+          question:
+            "What happens to the speed of sound as air temperature increases?",
+          options: [
+            "Decreases",
+            "Increases",
+            "Remains the same",
+            "Becomes zero",
+          ],
+          answer: "Increases",
+          explanation:
+            "The speed of sound increases with the rise in air temperature.",
+        },
+        {
+          question:
+            "Which of the following correctly matches the definition of wavelength?",
+          options: [
+            "Time taken to complete one vibration",
+            "Number of vibrations per second",
+            "Distance between two consecutive compressions or rarefactions",
+            "Speed of wave",
+          ],
+          answer:
+            "Distance between two consecutive compressions or rarefactions",
+          explanation:
+            "Wavelength (λ) is the distance between two corresponding points of a wave, like compressions.",
+        },
+        {
+          question: "Infrasonic waves have frequencies:",
+          options: [
+            "Below 20 Hz",
+            "20-20,000 Hz",
+            "Above 20,000 Hz",
+            "No frequency",
+          ],
+          answer: "Below 20 Hz",
+          explanation:
+            "Infrasonic waves have frequencies less than 20 Hz, below human hearing range.",
+        },
+        {
+          question: "The property of sound used in medical ultrasonography is:",
+          options: [
+            "Reflection of sound",
+            "Refraction of sound",
+            "Diffraction of sound",
+            "Absorption of sound",
+          ],
+          answer: "Reflection of sound",
+          explanation:
+            "Ultrasonography uses the reflection of ultrasonic waves at tissue boundaries to create images.",
+        },
+        {
+          question:
+            "Which of the following is true about the speed of sound in gases, liquids, and solids?",
+          options: [
+            "Fastest in gases",
+            "Fastest in solids",
+            "Fastest in liquids",
+            "Same in all",
+          ],
+          answer: "Fastest in solids",
+          explanation:
+            "Sound travels fastest in solids, then liquids, and slowest in gases.",
+        },
+        {
+          question: "The unit of frequency is:",
+          options: ["Metre", "Second", "Hertz", "Newton"],
+          answer: "Hertz",
+          explanation:
+            "Frequency is measured in Hertz (Hz), indicating cycles per second.",
+        },
+        {
+          question: "Supersonic refers to:",
+          options: [
+            "Speed greater than sound",
+            "Frequencies greater than 20,000 Hz",
+            "Speed less than sound",
+            "A type of musical note",
+          ],
+          answer: "Speed greater than sound",
+          explanation:
+            "Supersonic refers to any object or speed exceeding that of sound.",
+        },
+        {
+          question: "Why can't sound travel through space?",
+          options: [
+            "Space is too cold",
+            "No gravitational force",
+            "No medium present",
+            "Sound is absorbed",
+          ],
+          answer: "No medium present",
+          explanation:
+            "Sound requires particles of a medium to vibrate, which are absent in space (vacuum).",
+        },
+        {
+          question: "Which frequency can NOT be heard by the human ear?",
+          options: ["15 Hz", "1,000 Hz", "15,000 Hz", "25,000 Hz"],
+          answer: "25,000 Hz",
+          explanation:
+            "25,000 Hz is ultrasonic and above the human hearing range.",
+        },
+        {
+          question: "Thunder is heard after lightning is seen because:",
+          options: [
+            "Sound travels faster than light",
+            "They occur at different times",
+            "Light travels faster than sound",
+            "Sound is absorbed by clouds",
+          ],
+          answer: "Light travels faster than sound",
+          explanation:
+            "Light from lightning reaches us much faster than the sound of thunder.",
+        },
+        {
+          question: "Which of these statements is correct?",
+          options: [
+            "Ultrasound and supersonic mean the same",
+            "Ultrasound refers to high frequency, supersonic to high speed",
+            "Both mean greater than speed of sound",
+            "Both mean below speed of sound",
+          ],
+          answer:
+            "Ultrasound refers to high frequency, supersonic to high speed",
+          explanation:
+            "Ultrasound is about frequency; supersonic is about speed surpassing sound.",
+        },
+        {
+          question: "Which animal uses infrasound for communication?",
+          options: ["Bats", "Dogs", "Whales", "Elephants"],
+          answer: "Elephants",
+          explanation:
+            "Elephants communicate using infrasonic waves, which can travel long distances.",
+        },
+        {
+          question: "The loudness of sound depends directly on its:",
+          options: ["Frequency", "Wavelength", "Amplitude", "Speed"],
+          answer: "Amplitude",
+          explanation: "Loudness increases with amplitude of vibration.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

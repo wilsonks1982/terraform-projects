@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSE Class 9 Physics Chapter 9: Current Electricity</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>CSE Class 9 Physics Chapter 9: Current Electricity</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which particle is mainly responsible for the flow of electric current in a metal wire?",
+          options: ["Proton", "Electron", "Neutron", "Positron"],
+          answer: "Electron",
+          explanation:
+            "Electrons are free to move in metals and are responsible for current flow.",
+        },
+        {
+          question: "An electric current is measured in:",
+          options: ["Ohms", "Joules", "Coulombs", "Amperes"],
+          answer: "Amperes",
+          explanation: "The unit of electric current is ampere (A).",
+        },
+        {
+          question:
+            "Which symbol represents a closed switch in a circuit diagram?",
+          options: [
+            "A break in the line",
+            "A line joining two dots",
+            "A zigzag line",
+            "A straight line with a rectangle",
+          ],
+          answer: "A line joining two dots",
+          explanation:
+            "A closed switch is represented by a connecting line between two dots (contacts).",
+        },
+        {
+          question: "The rate of flow of electric charge is called:",
+          options: [
+            "Potential difference",
+            "Resistance",
+            "Electric current",
+            "Voltage",
+          ],
+          answer: "Electric current",
+          explanation:
+            "Electric current is defined as the rate at which charge flows.",
+        },
+        {
+          question: "Which of the following is NOT a conductor?",
+          options: ["Salt water", "Iron rod", "Glass rod", "Copper wire"],
+          answer: "Glass rod",
+          explanation:
+            "Glass is an insulator and does not conduct electricity.",
+        },
+        {
+          question:
+            "Which material is commonly used as the filament in light bulbs?",
+          options: ["Tungsten", "Copper", "Silver", "Plastic"],
+          answer: "Tungsten",
+          explanation:
+            "Tungsten is used as it has a high melting point and can withstand high temperatures.",
+        },
+        {
+          question: "A circuit is complete only when:",
+          options: [
+            "The wire is broken",
+            "All switches are open",
+            "The circuit is closed",
+            "No cell is present",
+          ],
+          answer: "The circuit is closed",
+          explanation: "Current can flow only if the circuit is closed.",
+        },
+        {
+          question: "Potential difference is required to:",
+          options: [
+            "Initiate the flow of current",
+            "Stop the flow of current",
+            "Connect the wires",
+            "Store electric charge",
+          ],
+          answer: "Initiate the flow of current",
+          explanation:
+            "A potential difference between two points drives current.",
+        },
+        {
+          question: "In V = W/q, what is V?",
+          options: [
+            "Electric current",
+            "Potential difference",
+            "Heat produced",
+            "Resistance",
+          ],
+          answer: "Potential difference",
+          explanation: "V is the symbol for potential difference or voltage.",
+        },
+        {
+          question: "Which one of these actions is the most energy efficient?",
+          options: [
+            "Leaving lights on",
+            "Using LED bulbs",
+            "Running electric heaters all day",
+            "Using multiple appliances unnecessarily",
+          ],
+          answer: "Using LED bulbs",
+          explanation:
+            "LED bulbs use less energy and are more efficient than traditional bulbs.",
+        },
+        {
+          question: "Which device supplies electricity to your doorbell?",
+          options: ["Accumulator", "Cell", "Transformer", "Solar panel"],
+          answer: "Cell",
+          explanation:
+            "Most domestic doorbells use dry cells as power sources.",
+        },
+        {
+          question:
+            "Why should electrical appliances not be touched with wet hands?",
+          options: [
+            "Water is an insulator",
+            "Water is a conductor",
+            "Wet hands increase resistance",
+            "It is not dangerous",
+          ],
+          answer: "Water is a conductor",
+          explanation:
+            "Water conducts electricity and can cause electric shock.",
+        },
+        {
+          question: "Which circuit symbol is used for a battery?",
+          options: [
+            "Alternating long and short lines",
+            "Circle with cross",
+            "Zigzag line",
+            "Square and rectangle",
+          ],
+          answer: "Alternating long and short lines",
+          explanation:
+            "A battery is drawn as alternating long and short lines in a circuit diagram.",
+        },
+        {
+          question: "What is the function of a resistance box?",
+          options: [
+            "Fix the voltage",
+            "Supply current",
+            "Vary the resistance in a circuit",
+            "Act as a switch",
+          ],
+          answer: "Vary the resistance in a circuit",
+          explanation:
+            "A resistance box allows the value of resistance to be changed as needed.",
+        },
+        {
+          question: "Which quantity is measured by a voltmeter?",
+          options: [
+            "Current",
+            "Resistance",
+            "Voltage (potential difference)",
+            "Capacitance",
+          ],
+          answer: "Voltage (potential difference)",
+          explanation:
+            "Voltmeter measures the potential difference between two points.",
+        },
+        {
+          question:
+            "Which among the following is NOT a direct source of current in daily life?",
+          options: [
+            "Car battery",
+            "Solar cell",
+            "Household AC socket",
+            "Dry cell",
+          ],
+          answer: "Household AC socket",
+          explanation: "Household sockets supply AC, not DC.",
+        },
+        {
+          question:
+            "What does the symbol for a lamp (bulb) in a circuit look like?",
+          options: [
+            "Zigzag",
+            "Circle with a cross",
+            "Rectangle",
+            "Parallel lines",
+          ],
+          answer: "Circle with a cross",
+          explanation: "A lamp is shown as a circle with a cross inside it.",
+        },
+        {
+          question: "To be eco-friendly, you should:",
+          options: [
+            "Use incandescent bulbs",
+            "Switch off lights and appliances when not needed",
+            "Keep fans running in empty rooms",
+            "Leave TV on for background noise",
+          ],
+          answer: "Switch off lights and appliances when not needed",
+          explanation:
+            "Switching off unused devices saves electricity and helps the environment.",
+        },
+        {
+          question: "Current is calculated using which equation?",
+          options: ["I = Q × t", "I = Q/t", "I = t/Q", "I = V × Q"],
+          answer: "I = Q/t",
+          explanation: "Current (I) = Charge (Q) / Time (t).",
+        },
+        {
+          question:
+            "If a device draws 2A of current for 10 seconds, the total charge used is:",
+          options: ["5 C", "20 C", "8 C", "0.2 C"],
+          answer: "20 C",
+          explanation: "Total charge = I × t = 2 × 10 = 20 coulombs.",
+        },
+        {
+          question: "Why are wires in electric circuits often made of copper?",
+          options: [
+            "Copper is an insulator",
+            "Copper is corrosion resistant",
+            "Copper is a good conductor",
+            "Copper is cheap",
+          ],
+          answer: "Copper is a good conductor",
+          explanation:
+            "Copper's high conductivity makes it ideal for use in wires.",
+        },
+        {
+          question: "An instrument used to detect small currents is a:",
+          options: ["Voltmeter", "Multimeter", "Galvanometer", "Thermometer"],
+          answer: "Galvanometer",
+          explanation: "A galvanometer detects even small amounts of current.",
+        },
+        {
+          question:
+            "Which of the following is a renewable source for generating electricity?",
+          options: ["Natural gas", "Wind energy", "Coal", "Diesel"],
+          answer: "Wind energy",
+          explanation:
+            "Wind is a renewable and eco-friendly source for electricity.",
+        },
+        {
+          question:
+            "What is the SI unit of work done when transferring electric charge?",
+          options: ["Ampere", "Joule", "Coulomb", "Volt"],
+          answer: "Joule",
+          explanation: "Work done is measured in joules.",
+        },
+        {
+          question:
+            "Which symbol best represents an ammeter in circuit diagrams?",
+          options: [
+            "A in a circle",
+            "V in a circle",
+            "Ω in a box",
+            "Rectangle",
+          ],
+          answer: "A in a circle",
+          explanation: "Ammeter is represented by A in a circle.",
+        },
+        {
+          question:
+            "Which is a good way to lower your school's electricity consumption?",
+          options: [
+            "Keep all fans and lights on during breaks",
+            "Replace conventional bulbs with LEDs",
+            "Use electricity only at night",
+            "Use many extension cords",
+          ],
+          answer: "Replace conventional bulbs with LEDs",
+          explanation:
+            "Replacing old bulbs with LEDs improves efficiency and reduces consumption.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "A person kicks a stone, and his foot hurts. This is best explained by:",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Gravity",
+            "Law of Friction",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The stone exerts an equal and opposite force on the foot, causing pain.",
+        },
+        {
+          question:
+            "When a bird pushes air downward with its wings, the bird moves upward. This is due to:",
+          options: [
+            "Buoyancy",
+            "Newton's Third Law",
+            "Gravity",
+            "Conservation of Energy",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The downward force on the air creates an upward reaction force on the bird.",
+        },
+        {
+          question:
+            "Why does a rocket accelerate upwards when it expels gases downwards?",
+          options: [
+            "Rocket engines are strong",
+            "Newton's Third Law",
+            "Gravity is weak",
+            "Air resistance",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The gases expelled downward exert an equal and opposite force on the rocket upwards.",
+        },
+        {
+          question:
+            "A bat hits a cricket ball. The ball moves forward and the bat recoils. What law applies?",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+            "Law of Friction",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "Action of bat on ball and reaction of ball on bat are equal and opposite.",
+        },
+        {
+          question:
+            "A person jumps off a raft on water. The raft moves backward. Why?",
+          options: [
+            "Water pushes the raft",
+            "Newton's Third Law",
+            "Gravity pulls the raft",
+            "Air resistance",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The jump creates an equal and opposite reaction causing the raft to move backward.",
+        },
+        {
+          question:
+            "Two bumper cars collide and move apart. What is conserved?",
+          options: ["Energy", "Momentum", "Acceleration", "Force"],
+          answer: "Momentum",
+          explanation:
+            "Total momentum before and after collision remains constant if no external force acts.",
+        },
+        {
+          question:
+            "A person pushes against a wall. The wall does not move because:",
+          options: [
+            "Friction is high",
+            "Wall exerts equal and opposite force",
+            "Wall is heavier",
+            "No force is exerted",
+          ],
+          answer: "Wall exerts equal and opposite force",
+          explanation:
+            "The wall's reaction force balances the person's push, as per Newton's Third Law.",
+        },
+        {
+          question:
+            "Why does a balloon fly in the opposite direction when air is released?",
+          options: [
+            "Gravity pulls it",
+            "Newton's Third Law",
+            "Air resistance",
+            "Energy is lost",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The action of air rushing out creates an equal and opposite reaction moving the balloon.",
+        },
+        {
+          question: "What happens to total momentum in an explosion in space?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It becomes zero",
+          ],
+          answer: "It remains constant",
+          explanation:
+            "No external force acts in space, so momentum is conserved.",
+        },
+        {
+          question:
+            "A car collides with another car at rest. After collision, both cars move. The combined momentum is:",
+          options: [
+            "Less than before",
+            "More than before",
+            "Equal to before collision",
+            "Zero",
+          ],
+          answer: "Equal to before collision",
+          explanation:
+            "Law of Conservation of Momentum: total momentum is unchanged.",
+        },
+        {
+          question:
+            "A person throws a ball downward from a stationary boat; the boat moves:",
+          options: ["Downward", "Upward", "Backward", "Forward"],
+          answer: "Backward",
+          explanation:
+            "Action-reaction force causes the boat to move in the opposite direction.",
+        },
+        {
+          question:
+            "A swimmer pushes water backward, and moves forward. Which law does this illustrate?",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Friction",
+            "Law of Gravitation",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "Action-reaction pair between swimmer's hands and water.",
+        },
+        {
+          question:
+            "If a moving trolley of mass 2kg at 5m/s hits a stationary trolley of mass 3kg, total momentum before collision is:",
+          options: ["10 kg m/s", "15 kg m/s", "5 kg m/s", "0 kg m/s"],
+          answer: "10 kg m/s",
+          explanation:
+            "Momentum = 2kg × 5m/s = 10 kg m/s; stationary trolley's momentum = 0.",
+        },
+        {
+          question:
+            "If you walk on ice and push backward with your feet, you move:",
+          options: ["Forward", "Backward", "Upward", "Stationary"],
+          answer: "Forward",
+          explanation:
+            "The ground exerts an equal and opposite reaction force forward.",
+        },
+        {
+          question:
+            "Two skaters push off each other. One skater is heavier. Who moves faster?",
+          options: ["Heavier skater", "Lighter skater", "Both same", "Neither"],
+          answer: "Lighter skater",
+          explanation:
+            "Equal and opposite momentum means lighter skater gets higher velocity.",
+        },
+        {
+          question:
+            "A bus suddenly brakes and you lurch forward. This is due to:",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Gravity",
+            "Friction",
+          ],
+          answer: "Newton's First Law",
+          explanation:
+            "Your body tries to remain in motion due to inertia, not action-reaction.",
+        },
+        {
+          question:
+            "A person paddles a canoe. The canoe moves forward because:",
+          options: [
+            "Water is pushed backward",
+            "Newton's Third Law",
+            "Gravity pulls canoe",
+            "Buoyancy",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "Action of paddle pushing water backward creates reaction moving canoe forward.",
+        },
+        {
+          question:
+            "A footballer kicks a ball. The ball moves forward and the foot experiences a force. Why?",
+          options: [
+            "Newton's Third Law",
+            "Newton's First Law",
+            "Friction",
+            "No force",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The ball exerts an equal and opposite force on the foot.",
+        },
+        {
+          question:
+            "Two cars collide head-on and come to rest. Their total momentum after collision is:",
+          options: [
+            "Zero",
+            "Greater than before",
+            "Less than before",
+            "Equal to before",
+          ],
+          answer: "Zero",
+          explanation:
+            "Equal and opposite momenta cancel, total momentum is zero.",
+        },
+        {
+          question:
+            "A stone is dropped into water. The stone pushes water down and the water pushes the stone up. This is:",
+          options: ["Buoyancy", "Newton's Third Law", "Gravity", "Friction"],
+          answer: "Newton's Third Law",
+          explanation: "Action-reaction forces between stone and water.",
+        },
+        {
+          question:
+            "A rubber ball hits the wall and bounces off. The wall exerts:",
+          options: [
+            "A force in the same direction",
+            "A force in the opposite direction",
+            "No force",
+            "A force downward",
+          ],
+          answer: "A force in the opposite direction",
+          explanation:
+            "The wall applies an equal and opposite force to the ball.",
+        },
+        {
+          question: "A man jumps out of a moving boat. The boat:",
+          options: [
+            "Moves forward",
+            "Moves backward",
+            "Remains stationary",
+            "Sinks",
+          ],
+          answer: "Moves backward",
+          explanation:
+            "Action-reaction pair causes the boat to move in the opposite direction.",
+        },
+        {
+          question: "A boxer punches a punching bag. The bag pushes back:",
+          options: [
+            "With greater force",
+            "With lesser force",
+            "With equal and opposite force",
+            "With no force",
+          ],
+          answer: "With equal and opposite force",
+          explanation: "Newton's Third Law: forces are equal and opposite.",
+        },
+        {
+          question:
+            "When a rocket launches, the gases ejected downward result in upward thrust because:",
+          options: [
+            "Gravity decreases",
+            "Newton's Third Law",
+            "Air resistance",
+            "Energy increases",
+          ],
+          answer: "Newton's Third Law",
+          explanation: "Downward action produces upward reaction force.",
+        },
+        {
+          question:
+            "A person pushes a box on a frictionless surface. The person moves:",
+          options: ["Forward", "Backward", "Upward", "Stationary"],
+          answer: "Backward",
+          explanation: "Reaction force from the box moves the person backward.",
+        },
+        {
+          question: "Why does a gun recoil when fired?",
+          options: ["Energy loss", "Newton's Third Law", "Gravity", "Friction"],
+          answer: "Newton's Third Law",
+          explanation:
+            "The forward motion of bullet is matched by backward motion of gun.",
+        },
+        {
+          question:
+            "If you pull a rope tied to a wall, the force exerted by the wall on you is:",
+          options: [
+            "Zero",
+            "Equal and opposite",
+            "Greater than your pull",
+            "Same direction as your pull",
+          ],
+          answer: "Equal and opposite",
+          explanation: "Newton's Third Law: forces are equal and opposite.",
+        },
+        {
+          question: "A person steps off a skateboard; the skateboard moves:",
+          options: ["Forward", "Backward", "Upward", "Stationary"],
+          answer: "Backward",
+          explanation:
+            "Action-reaction pair causes skateboard to move backward.",
+        },
+        {
+          question:
+            "A bird flying pushes air downward, and the air pushes the bird:",
+          options: ["Downward", "Upward", "Forward", "Backward"],
+          answer: "Upward",
+          explanation: "Action-reaction pair between wings and air.",
+        },
+        {
+          question:
+            "When a car accelerates, the tires push the road backward, and the road pushes the tires:",
+          options: ["Forward", "Backward", "Upward", "Downward"],
+          answer: "Forward",
+          explanation: "Newton's Third Law: the road pushes the tires forward.",
+        },
+        {
+          question: "A book rests on a table. The table exerts a force:",
+          options: ["Downward", "Upward", "Sideways", "No force"],
+          answer: "Upward",
+          explanation: "Reaction force balances the book's weight.",
+        },
+        {
+          question:
+            "Why does a person move backward when pushing a heavy object on wheels?",
+          options: [
+            "Object is heavy",
+            "Newton's Third Law",
+            "Friction is low",
+            "Gravity",
+          ],
+          answer: "Newton's Third Law",
+          explanation: "Action-reaction forces cause person to move backward.",
+        },
+        {
+          question: "Which situation does NOT involve Newton's Third Law?",
+          options: [
+            "Rocket launch",
+            "Ball bouncing",
+            "Book lying on a table",
+            "Leaf falling",
+          ],
+          answer: "Leaf falling",
+          explanation:
+            "Leaf falling is due to gravity, not action-reaction forces.",
+        },
+        {
+          question: "What is conserved in a closed system during a collision?",
+          options: ["Energy", "Momentum", "Force", "Acceleration"],
+          answer: "Momentum",
+          explanation: "Law of Conservation of Momentum applies.",
+        },
+        {
+          question:
+            "A person pushes a shopping cart. The cart exerts a force on:",
+          options: ["Ground", "Person", "Air", "Basket"],
+          answer: "Person",
+          explanation: "Action-reaction pair involves person and cart.",
+        },
+        {
+          question: "Which statement defines Newton's Third Law?",
+          options: [
+            "For every action, there is an equal and opposite reaction",
+            "An object remains at rest unless acted upon",
+            "Force equals mass times acceleration",
+            "Energy is conserved",
+          ],
+          answer: "For every action, there is an equal and opposite reaction",
+          explanation: "This is the definition of Newton's Third Law.",
+        },
+        {
+          question: "If a swimmer pushes water downward, the swimmer moves:",
+          options: ["Upward", "Forward", "Downward", "Backward"],
+          answer: "Forward",
+          explanation: "Water's reaction force moves swimmer forward.",
+        },
+        {
+          question:
+            "A hammer strikes a nail. The nail exerts a force on the hammer that is:",
+          options: ["Greater", "Less", "Equal", "Zero"],
+          answer: "Equal",
+          explanation: "Action-reaction forces are always equal.",
+        },
+        {
+          question:
+            "A ball is thrown against a wall and bounces back. The wall exerts a force:",
+          options: ["Forward", "Backward", "Upward", "Zero"],
+          answer: "Backward",
+          explanation: "The wall applies a backward force to the ball.",
+        },
+        {
+          question:
+            "A moving trolley collides with a stationary trolley. After collision, both move. Momentum is:",
+          options: ["Conserved", "Lost", "Gained", "Zero"],
+          answer: "Conserved",
+          explanation: "Law of Conservation of Momentum.",
+        },
+        {
+          question:
+            "A person stands on a frictionless surface and throws a ball forward. The person moves:",
+          options: ["Forward", "Backward", "Upward", "Sideways"],
+          answer: "Backward",
+          explanation:
+            "Reaction force from the ball causes person to move backward.",
+        },
+        {
+          question: "A car's tires push backward on the road, the road pushes:",
+          options: ["Forward", "Backward", "Upward", "Downward"],
+          answer: "Forward",
+          explanation: "Action-reaction pair between tires and road.",
+        },
+        {
+          question: "What is the result of action-reaction forces in swimming?",
+          options: [
+            "Swimmer moves backward",
+            "Swimmer moves forward",
+            "Swimmer stops",
+            "Swimmer sinks",
+          ],
+          answer: "Swimmer moves forward",
+          explanation: "Water's reaction pushes swimmer forward.",
+        },
+        {
+          question: "When a person pulls a rope, the rope pulls:",
+          options: ["Back", "Forward", "Up", "Down"],
+          answer: "Back",
+          explanation: "Reaction force pulls person backward.",
+        },
+        {
+          question:
+            "In a collision between two balls, total momentum after collision is:",
+          options: ["Greater", "Less", "Equal", "Zero"],
+          answer: "Equal",
+          explanation: "Momentum is conserved.",
+        },
+        {
+          question: "When a rocket expels exhaust downwards, the rocket moves:",
+          options: ["Upwards", "Downwards", "Sideways", "Stationary"],
+          answer: "Upwards",
+          explanation: "Reaction force moves rocket upwards.",
+        },
+        {
+          question: "A person pushes a wall. The wall exerts a force that is:",
+          options: ["Equal and opposite", "Greater", "Less", "Zero"],
+          answer: "Equal and opposite",
+          explanation: "Newton's Third Law applies.",
+        },
+        {
+          question: "A box rests on a table. The table exerts a force:",
+          options: ["Upward", "Downward", "Zero", "Sideways"],
+          answer: "Upward",
+          explanation: "Reaction force balances box's weight.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>
