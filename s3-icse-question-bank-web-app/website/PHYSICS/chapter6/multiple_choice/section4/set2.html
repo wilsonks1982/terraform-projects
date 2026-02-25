@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6: Heat & Energy</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6: Heat & Energy - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which process is responsible for trapping heat in the Earth's atmosphere?",
+          options: [
+            "Greenhouse effect",
+            "Evaporation",
+            "Condensation",
+            "Photosynthesis",
+          ],
+          answer: "Greenhouse effect",
+          explanation:
+            "The greenhouse effect traps heat in the atmosphere, keeping Earth warm.",
+        },
+        {
+          question:
+            "Which gas is most commonly associated with human-caused global warming?",
+          options: ["Carbon dioxide", "Argon", "Hydrogen", "Neon"],
+          answer: "Carbon dioxide",
+          explanation:
+            "Carbon dioxide is released from burning fossil fuels and contributes significantly to global warming.",
+        },
+        {
+          question:
+            "Scenario: A city replaces petrol buses with electric ones. What is the likely effect?",
+          options: [
+            "Reduction in air pollution",
+            "Increase in methane emissions",
+            "Increase in fossil fuel use",
+            "Decrease in oxygen production",
+          ],
+          answer: "Reduction in air pollution",
+          explanation:
+            "Electric buses produce less air pollution and reduce CO2 emissions.",
+        },
+        {
+          question: "Which of these gases is NOT a greenhouse gas?",
+          options: ["Nitrogen", "Methane", "Water vapor", "Carbon dioxide"],
+          answer: "Nitrogen",
+          explanation:
+            "Nitrogen, which makes up most of the atmosphere, does not trap heat like greenhouse gases.",
+        },
+        {
+          question:
+            "Global warming has led to which of the following environmental changes?",
+          options: [
+            "Rising global sea levels",
+            "Thicker ozone layer",
+            "More volcanic eruptions",
+            "Decrease in solar radiation",
+          ],
+          answer: "Rising global sea levels",
+          explanation:
+            "Global warming melts polar ice, leading to rising sea levels.",
+        },
+        {
+          question:
+            "Scenario: Farmers adopt drip irrigation and organic farming. Which impact is most likely?",
+          options: [
+            "Reduced greenhouse gas emissions",
+            "Increased soil erosion",
+            "Higher fossil fuel consumption",
+            "Increased methane emissions",
+          ],
+          answer: "Reduced greenhouse gas emissions",
+          explanation:
+            "Organic farming and drip irrigation reduce methane and nitrous oxide emissions.",
+        },
+        {
+          question: "Which is a consequence of the enhanced greenhouse effect?",
+          options: [
+            "Frequent heat waves",
+            "Constant rainfall",
+            "Lower average temperatures",
+            "Decreased atmospheric pressure",
+          ],
+          answer: "Frequent heat waves",
+          explanation:
+            "The enhanced greenhouse effect leads to more frequent and severe heat waves.",
+        },
+        {
+          question:
+            "Which action would best help reduce the greenhouse effect?",
+          options: [
+            "Switching to renewable energy",
+            "Burning more coal",
+            "Increasing deforestation",
+            "Using more plastic bags",
+          ],
+          answer: "Switching to renewable energy",
+          explanation: "Renewable energy does not emit greenhouse gases.",
+        },
+        {
+          question:
+            "Scenario: People in a town plant thousands of trees. What does this help with?",
+          options: [
+            "Reducing carbon dioxide levels",
+            "Increasing methane production",
+            "Raising temperature",
+            "Lowering oxygen levels",
+          ],
+          answer: "Reducing carbon dioxide levels",
+          explanation:
+            "Trees absorb CO2, countering the effects of global warming.",
+        },
+        {
+          question:
+            "Greenhouse gases let sunlight enter the atmosphere but trap:",
+          options: [
+            "Infrared radiation",
+            "Ultraviolet rays",
+            "Radio waves",
+            "Gamma rays",
+          ],
+          answer: "Infrared radiation",
+          explanation:
+            "Greenhouse gases trap infrared radiation, causing warming.",
+        },
+        {
+          question:
+            "Which of the following is a direct impact of global warming on wildlife?",
+          options: [
+            "Loss of habitat",
+            "Increase in oxygen supply",
+            "Formation of new species",
+            "More frequent earthquakes",
+          ],
+          answer: "Loss of habitat",
+          explanation:
+            "Global warming destroys habitats, threatening wildlife.",
+        },
+        {
+          question:
+            "Scenario: A country enforces strict emission standards for industries. What is the expected result?",
+          options: [
+            "Decrease in greenhouse gas emissions",
+            "Increase in acid rain",
+            "Decline in air quality",
+            "Rise in fossil fuel usage",
+          ],
+          answer: "Decrease in greenhouse gas emissions",
+          explanation:
+            "Stricter standards force industries to emit less greenhouse gases.",
+        },
+        {
+          question:
+            "Which human activity increases the concentration of greenhouse gases?",
+          options: [
+            "Burning fossil fuels",
+            "Recycling waste",
+            "Using wind energy",
+            "Growing plants",
+          ],
+          answer: "Burning fossil fuels",
+          explanation:
+            "Burning fossil fuels releases CO2 and other greenhouse gases.",
+        },
+        {
+          question: "Scenario: The melting of glaciers is commonly caused by:",
+          options: [
+            "Global warming",
+            "Photosynthesis",
+            "Increase in air pressure",
+            "Decrease in rainfall",
+          ],
+          answer: "Global warming",
+          explanation: "Glaciers melt due to rising global temperatures.",
+        },
+        {
+          question: "Which greenhouse gas is mainly produced by rice paddies?",
+          options: ["Methane", "CO2", "Ozone", "Nitrous oxide"],
+          answer: "Methane",
+          explanation:
+            "Rice cultivation produces methane, a potent greenhouse gas.",
+        },
+        {
+          question: "Which is NOT an effect of global warming?",
+          options: [
+            "Lower sea levels",
+            "Loss of biodiversity",
+            "Melting ice caps",
+            "More frequent extreme weather",
+          ],
+          answer: "Lower sea levels",
+          explanation: "Global warming raises, not lowers, sea levels.",
+        },
+        {
+          question:
+            "Scenario: A community uses energy-saving LED bulbs. What is the impact?",
+          options: [
+            "Reduction in energy consumption",
+            "Increase in CO2 emissions",
+            "No environmental effect",
+            "Increase in fossil fuel use",
+          ],
+          answer: "Reduction in energy consumption",
+          explanation:
+            "LED bulbs use less energy, resulting in fewer emissions.",
+        },
+        {
+          question: "Which of these is NOT a way to minimize global warming?",
+          options: [
+            "Using coal-fired power plants",
+            "Planting trees",
+            "Using solar energy",
+            "Recycling materials",
+          ],
+          answer: "Using coal-fired power plants",
+          explanation:
+            "Coal-fired plants emit large amounts of greenhouse gases.",
+        },
+        {
+          question:
+            "Which greenhouse gas is produced by livestock during digestion?",
+          options: ["Methane", "Ozone", "CO2", "Nitrous oxide"],
+          answer: "Methane",
+          explanation: "Livestock produce methane during digestion.",
+        },
+        {
+          question:
+            "Scenario: A school makes recycling mandatory. What is the environmental benefit?",
+          options: [
+            "Reduction in landfill waste",
+            "Increase in greenhouse gases",
+            "No change",
+            "Decrease in oxygen production",
+          ],
+          answer: "Reduction in landfill waste",
+          explanation: "Recycling reduces waste and emissions from landfills.",
+        },
+        {
+          question: "Which of the following helps absorb atmospheric CO2?",
+          options: [
+            "Plants",
+            "Plastic bottles",
+            "Sulfur dioxide",
+            "Nitrogen gas",
+          ],
+          answer: "Plants",
+          explanation: "Plants absorb CO2 during photosynthesis.",
+        },
+        {
+          question:
+            "Scenario: A city builds green parks and gardens. What is one effect?",
+          options: [
+            "Increase in oxygen and CO2 absorption",
+            "Higher greenhouse gas emissions",
+            "Decrease in rainfall",
+            "Increase in urban temperature",
+          ],
+          answer: "Increase in oxygen and CO2 absorption",
+          explanation: "Green parks absorb CO2 and release oxygen.",
+        },
+        {
+          question:
+            "Which of the following is a scenario-based solution to global warming?",
+          options: [
+            "Switching to electric vehicles",
+            "Using more fossil fuels",
+            "Deforestation",
+            "Burning waste openly",
+          ],
+          answer: "Switching to electric vehicles",
+          explanation:
+            "Electric vehicles reduce fossil fuel use and emissions.",
+        },
+        {
+          question: "Which process converts atmospheric CO2 into oxygen?",
+          options: [
+            "Photosynthesis",
+            "Respiration",
+            "Condensation",
+            "Evaporation",
+          ],
+          answer: "Photosynthesis",
+          explanation: "Photosynthesis converts CO2 to oxygen in plants.",
+        },
+        {
+          question:
+            "Scenario: A factory installs solar panels. What is the result?",
+          options: [
+            "Reduction in fossil fuel dependency",
+            "Increase in greenhouse gases",
+            "No change in emissions",
+            "Increase in air pollution",
+          ],
+          answer: "Reduction in fossil fuel dependency",
+          explanation:
+            "Solar panels use clean energy, reducing fossil fuel use.",
+        },
+        {
+          question: "Which is an example of renewable energy?",
+          options: ["Wind energy", "Diesel", "Coal", "Petrol"],
+          answer: "Wind energy",
+          explanation:
+            "Wind energy is renewable and does not emit greenhouse gases.",
+        },
+        {
+          question:
+            "Scenario: A farmer switches to organic fertilizers. What is the likely impact?",
+          options: [
+            "Less nitrous oxide emission",
+            "More methane emission",
+            "Increase in greenhouse gases",
+            "No change in emissions",
+          ],
+          answer: "Less nitrous oxide emission",
+          explanation:
+            "Organic fertilizers emit less nitrous oxide than chemical fertilizers.",
+        },
+        {
+          question: "Which gas is released by burning petrol and diesel?",
+          options: ["Carbon dioxide", "Hydrogen", "Ozone", "Neon"],
+          answer: "Carbon dioxide",
+          explanation:
+            "Burning petrol and diesel releases CO2 into the atmosphere.",
+        },
+        {
+          question:
+            "Scenario: A town bans open burning of waste. What is one benefit?",
+          options: [
+            "Reduced air pollution",
+            "Increase in CO2 emissions",
+            "Decrease in oxygen",
+            "Increase in fossil fuel use",
+          ],
+          answer: "Reduced air pollution",
+          explanation:
+            "Open burning produces harmful gases; banning it improves air quality.",
+        },
+        {
+          question: "Which is NOT a direct effect of global warming?",
+          options: [
+            "Formation of new continents",
+            "Melting ice caps",
+            "Rising sea levels",
+            "Loss of biodiversity",
+          ],
+          answer: "Formation of new continents",
+          explanation: "Global warming does not cause new continents to form.",
+        },
+        {
+          question:
+            "Which sector is a major source of greenhouse gas emissions?",
+          options: ["Transport", "Healthcare", "Education", "Sports"],
+          answer: "Transport",
+          explanation:
+            "Transport relies on burning fossil fuels, emitting greenhouse gases.",
+        },
+        {
+          question:
+            "Scenario: People use bicycles for daily transport. What is one impact?",
+          options: [
+            "Reduced CO2 emissions",
+            "Increase in air pollution",
+            "More fuel consumption",
+            "No change",
+          ],
+          answer: "Reduced CO2 emissions",
+          explanation: "Bicycles do not emit CO2, decreasing pollution.",
+        },
+        {
+          question:
+            "Which gas is a major contributor to the greenhouse effect, besides CO2?",
+          options: ["Methane", "Oxygen", "Argon", "Neon"],
+          answer: "Methane",
+          explanation: "Methane is a potent greenhouse gas.",
+        },
+        {
+          question:
+            "Scenario: A country invests in wind farms. What is the environmental benefit?",
+          options: [
+            "Clean, renewable energy",
+            "Increase in CO2 emissions",
+            "Decrease in oxygen levels",
+            "Increase in fossil fuel use",
+          ],
+          answer: "Clean, renewable energy",
+          explanation: "Wind farms provide energy without greenhouse gases.",
+        },
+        {
+          question: "Which is a way to reduce the impact of global warming?",
+          options: [
+            "Public transportation",
+            "Deforestation",
+            "Burning waste",
+            "Using more plastic",
+          ],
+          answer: "Public transportation",
+          explanation:
+            "Public transport reduces the number of vehicles and emissions.",
+        },
+        {
+          question:
+            "Scenario: A region experiences frequent droughts. What could be a cause?",
+          options: [
+            "Global warming changing rainfall patterns",
+            "More trees being planted",
+            "Increase in oxygen",
+            "Decrease in sunlight",
+          ],
+          answer: "Global warming changing rainfall patterns",
+          explanation:
+            "Global warming can alter rainfall patterns, causing droughts.",
+        },
+        {
+          question: "Which of the following is NOT a greenhouse gas?",
+          options: ["Oxygen", "Methane", "CO2", "Nitrous oxide"],
+          answer: "Oxygen",
+          explanation: "Oxygen is not a greenhouse gas.",
+        },
+        {
+          question:
+            "Scenario: A household installs energy-efficient appliances. What is the result?",
+          options: [
+            "Lower energy consumption",
+            "Increase in air pollution",
+            "More greenhouse gas emissions",
+            "No change",
+          ],
+          answer: "Lower energy consumption",
+          explanation:
+            "Efficient appliances use less energy, reducing emissions.",
+        },
+        {
+          question:
+            "Which is a possible effect of global warming on human health?",
+          options: [
+            "Heat-related illnesses",
+            "Decreased oxygen supply",
+            "Improved air quality",
+            "Fewer diseases",
+          ],
+          answer: "Heat-related illnesses",
+          explanation:
+            "Global warming can cause heat stress and related illnesses.",
+        },
+        {
+          question:
+            "Scenario: A community encourages carpooling. What is one benefit?",
+          options: [
+            "Reduced greenhouse gas emissions",
+            "Increase in fossil fuel use",
+            "No effect",
+            "More air pollution",
+          ],
+          answer: "Reduced greenhouse gas emissions",
+          explanation: "Carpooling reduces the number of vehicles on the road.",
+        },
+        {
+          question: "Which activity reduces the impact of global warming?",
+          options: [
+            "Recycling",
+            "Open burning of waste",
+            "Deforestation",
+            "Burning fossil fuels",
+          ],
+          answer: "Recycling",
+          explanation: "Recycling reduces waste and energy use.",
+        },
+        {
+          question:
+            "Scenario: A city switches to LED street lights. What is one effect?",
+          options: [
+            "Lower electricity consumption",
+            "Increase in CO2 emissions",
+            "No change",
+            "Higher energy demand",
+          ],
+          answer: "Lower electricity consumption",
+          explanation: "LED lights use less energy, reducing emissions.",
+        },
+        {
+          question: "Which sector produces the most methane gas?",
+          options: ["Agriculture", "Education", "Transport", "Healthcare"],
+          answer: "Agriculture",
+          explanation:
+            "Agriculture, especially livestock and rice cultivation, produces methane.",
+        },
+        {
+          question:
+            "Scenario: A region experiences melting snow and ice. What is a possible cause?",
+          options: [
+            "Global warming",
+            "Decrease in greenhouse gases",
+            "Increase in rainfall",
+            "Formation of new glaciers",
+          ],
+          answer: "Global warming",
+          explanation:
+            "Melting snow and ice is a sign of rising global temperatures.",
+        },
+        {
+          question: "Which gas is NOT released from landfills?",
+          options: ["Ozone", "Methane", "CO2", "Nitrous oxide"],
+          answer: "Ozone",
+          explanation: "Landfills mainly release methane and CO2, not ozone.",
+        },
+        {
+          question:
+            "Scenario: A company recycles paper and plastics. What is a benefit?",
+          options: [
+            "Less landfill waste and emissions",
+            "More greenhouse gases",
+            "No change",
+            "Increase in fossil fuel use",
+          ],
+          answer: "Less landfill waste and emissions",
+          explanation:
+            "Recycling reduces the need for landfills and lowers emissions.",
+        },
+        {
+          question: "Which practice increases global warming?",
+          options: [
+            "Deforestation",
+            "Planting trees",
+            "Using solar energy",
+            "Recycling waste",
+          ],
+          answer: "Deforestation",
+          explanation:
+            "Deforestation reduces CO2 absorption, increasing warming.",
+        },
+        {
+          question:
+            "Scenario: A school organizes tree planting drives every year. What is one expected outcome?",
+          options: [
+            "Lower atmospheric CO2",
+            "Higher greenhouse gas emissions",
+            "No change",
+            "Decrease in oxygen levels",
+          ],
+          answer: "Lower atmospheric CO2",
+          explanation:
+            "Trees absorb CO2, helping reduce its concentration in the atmosphere.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

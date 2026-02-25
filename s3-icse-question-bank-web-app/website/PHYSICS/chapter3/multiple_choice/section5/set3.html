@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Numerical Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Two bodies of masses 3 kg and 6 kg are placed 2 m apart. What is the gravitational force between them? (G = 6.67 × 10⁻¹¹ N m²/kg²)",
+          options: [
+            "3.0 × 10⁻¹⁰ N",
+            "6.0 × 10⁻¹⁰ N",
+            "2.0 × 10⁻¹⁰ N",
+            "1.0 × 10⁻¹⁰ N",
+          ],
+          answer: "3.0 × 10⁻¹⁰ N",
+          explanation:
+            "F = G × (3 × 6) / (2²) = 6.67×10⁻¹¹ × 18 / 4 = 3.0×10⁻¹⁰ N",
+        },
+        {
+          question:
+            "A 5 kg object is dropped from a height of 20 m. How long does it take to reach the ground? (g = 9.8 m/s²)",
+          options: ["2.02 s", "1.43 s", "4.04 s", "3.02 s"],
+          answer: "2.02 s",
+          explanation:
+            "s = ½gt² ⇒ 20 = ½×9.8×t² ⇒ t² = 20/4.9 = 4.08 ⇒ t ≈ 2.02 s",
+        },
+        {
+          question:
+            "What is the weight of a 70 kg person on the Moon? (g on Moon = 1.6 m/s²)",
+          options: ["112 N", "70 N", "448 N", "9.8 N"],
+          answer: "112 N",
+          explanation: "Weight = mass × g = 70 × 1.6 = 112 N",
+        },
+        {
+          question:
+            "A ball is thrown vertically upward with a velocity of 19.6 m/s. How high will it rise? (g = 9.8 m/s²)",
+          options: ["19.6 m", "9.8 m", "39.2 m", "29.4 m"],
+          answer: "19.6 m",
+          explanation: "h = u²/(2g) = (19.6)²/(2×9.8) = 384.16/19.6 = 19.6 m",
+        },
+        {
+          question:
+            "A stone is dropped from a tower 45 m high. What is its speed just before hitting the ground? (g = 9.8 m/s²)",
+          options: ["29.7 m/s", "21.0 m/s", "14.9 m/s", "9.8 m/s"],
+          answer: "29.7 m/s",
+          explanation: "v² = 2gh ⇒ v = sqrt(2×9.8×45) = sqrt(882) ≈ 29.7 m/s",
+        },
+        {
+          question:
+            "The gravitational force between two objects is 10 N. If the distance between them doubles, what is the new force?",
+          options: ["2.5 N", "5 N", "20 N", "40 N"],
+          answer: "2.5 N",
+          explanation: "Force reduces to one-fourth: 10/4 = 2.5 N",
+        },
+        {
+          question:
+            "A body is thrown downwards with a velocity of 5 m/s from a height of 20 m. How long will it take to reach the ground? (g = 9.8 m/s²)",
+          options: ["1.34 s", "2.0 s", "2.62 s", "1.84 s"],
+          answer: "1.84 s",
+          explanation:
+            "Use s = ut + ½gt²: 20 = 5t + 4.9t² ⇒ 4.9t² + 5t - 20 = 0. Solving, t ≈ 1.84 s",
+        },
+        {
+          question:
+            "If the value of g at a certain place is 9.5 m/s², what is the weight of a 12 kg object there?",
+          options: ["114 N", "117.6 N", "102 N", "9.5 N"],
+          answer: "114 N",
+          explanation: "Weight = mass × g = 12 × 9.5 = 114 N",
+        },
+        {
+          question:
+            "From a height of 80 m, an object is dropped. What is its velocity after 3 s? (g = 9.8 m/s²)",
+          options: ["29.4 m/s", "19.6 m/s", "9.8 m/s", "39.2 m/s"],
+          answer: "29.4 m/s",
+          explanation: "Velocity = g × t = 9.8 × 3 = 29.4 m/s",
+        },
+        {
+          question:
+            "A ball takes 2 s to reach the ground when dropped from a certain height. What was the height? (g = 9.8 m/s²)",
+          options: ["19.6 m", "9.8 m", "4.9 m", "39.2 m"],
+          answer: "19.6 m",
+          explanation: "s = ½gt² = ½×9.8×4 = 19.6 m",
+        },
+        {
+          question:
+            "If a 50 kg object weighs 490 N on Earth, what is the value of g at that location?",
+          options: ["9.8 m/s²", "10 m/s²", "0.98 m/s²", "4.9 m/s²"],
+          answer: "9.8 m/s²",
+          explanation: "g = Weight/mass = 490/50 = 9.8 m/s²",
+        },
+        {
+          question:
+            "Two masses, 2 kg and 8 kg, are 0.5 m apart. What is the gravitational force between them? (G = 6.67 × 10⁻¹¹ N m²/kg²)",
+          options: [
+            "4.27 × 10⁻⁹ N",
+            "4.27 × 10⁻¹⁰ N",
+            "2.13 × 10⁻⁹ N",
+            "1.07 × 10⁻⁹ N",
+          ],
+          answer: "4.27 × 10⁻⁹ N",
+          explanation:
+            "F = G × (2×8)/(0.5²) = 6.67×10⁻¹¹ × 16 / 0.25 = 4.27×10⁻⁹ N",
+        },
+        {
+          question:
+            "An object falls freely from rest for 4 s. What is the distance covered? (g = 9.8 m/s²)",
+          options: ["78.4 m", "19.6 m", "39.2 m", "9.8 m"],
+          answer: "78.4 m",
+          explanation: "s = ½gt² = ½×9.8×16 = 78.4 m",
+        },
+        {
+          question:
+            "A 60 kg person would weigh how much on Mars? (g on Mars = 3.7 m/s²)",
+          options: ["222 N", "60 N", "370 N", "222 kg"],
+          answer: "222 N",
+          explanation: "Weight = mass × g = 60 × 3.7 = 222 N",
+        },
+        {
+          question:
+            "If the mass of one object is tripled, how does the gravitational force change?",
+          options: [
+            "It triples",
+            "It halves",
+            "It becomes one-third",
+            "It remains same",
+          ],
+          answer: "It triples",
+          explanation:
+            "Gravitational force is directly proportional to the product of masses.",
+        },
+        {
+          question:
+            "A stone is thrown upwards with a velocity of 14 m/s. How long will it take to reach the highest point? (g = 9.8 m/s²)",
+          options: ["1.43 s", "2.86 s", "1.0 s", "0.98 s"],
+          answer: "1.43 s",
+          explanation: "Time = u/g = 14/9.8 = 1.43 s",
+        },
+        {
+          question:
+            "A body of mass 10 kg is dropped from a height. What is its velocity after 5 seconds? (g = 9.8 m/s²)",
+          options: ["49 m/s", "9.8 m/s", "19.6 m/s", "24.5 m/s"],
+          answer: "49 m/s",
+          explanation: "Velocity = g × t = 9.8 × 5 = 49 m/s",
+        },
+        {
+          question:
+            "The acceleration due to gravity at a height equal to the radius of the Earth from the surface is:",
+          options: ["2.45 m/s²", "4.9 m/s²", "9.8 m/s²", "0 m/s²"],
+          answer: "2.45 m/s²",
+          explanation: "g' = g/4 = 9.8/4 = 2.45 m/s²",
+        },
+        {
+          question: "A body falls from rest for 3 s. Its final velocity is:",
+          options: ["29.4 m/s", "19.6 m/s", "9.8 m/s", "14.7 m/s"],
+          answer: "29.4 m/s",
+          explanation: "v = gt = 9.8×3 = 29.4 m/s",
+        },
+        {
+          question:
+            "If the gravitational force between two objects is F, and the distance is halved, what is the new force?",
+          options: ["4F", "2F", "F/2", "F/4"],
+          answer: "4F",
+          explanation: "Force increases by 4 times when distance is halved.",
+        },
+        {
+          question:
+            "A ball dropped from a height reaches the ground in 3 s. What is the height? (g = 9.8 m/s²)",
+          options: ["44.1 m", "29.4 m", "14.7 m", "9.8 m"],
+          answer: "44.1 m",
+          explanation: "s = ½gt² = ½×9.8×9 = 44.1 m",
+        },
+        {
+          question:
+            "A 1 kg object has a weight of 3.7 N on Mars. What is the value of g on Mars?",
+          options: ["3.7 m/s²", "9.8 m/s²", "1.0 m/s²", "0.37 m/s²"],
+          answer: "3.7 m/s²",
+          explanation: "g = Weight/mass = 3.7/1 = 3.7 m/s²",
+        },
+        {
+          question:
+            "If a stone is thrown up with a velocity of 9.8 m/s, what is the time taken to reach the highest point?",
+          options: ["1 s", "0.5 s", "2 s", "9.8 s"],
+          answer: "1 s",
+          explanation: "Time = u/g = 9.8/9.8 = 1 s",
+        },
+        {
+          question:
+            "A body of mass 12 kg weighs 117.6 N. What is the value of g?",
+          options: ["9.8 m/s²", "11.76 m/s²", "12 m/s²", "7.8 m/s²"],
+          answer: "9.8 m/s²",
+          explanation: "g = Weight/mass = 117.6/12 = 9.8 m/s²",
+        },
+        {
+          question:
+            "At the Earth's surface, a stone falls for 2 s. What is the distance covered?",
+          options: ["19.6 m", "9.8 m", "4.9 m", "39.2 m"],
+          answer: "19.6 m",
+          explanation: "s = ½gt² = ½×9.8×4 = 19.6 m",
+        },
+        {
+          question:
+            "An object is thrown downward with a speed of 2 m/s from a height of 18 m. How long will it take to reach the ground? (g = 9.8 m/s²)",
+          options: ["1.62 s", "2.04 s", "2.62 s", "1.84 s"],
+          answer: "1.62 s",
+          explanation:
+            "s = ut + ½gt² ⇒ 18 = 2t + 4.9t² ⇒ 4.9t² + 2t - 18 = 0. Solving, t ≈ 1.62 s",
+        },
+        {
+          question:
+            "A body of mass 5 kg is dropped from a height. What is its acceleration after 2 seconds?",
+          options: ["9.8 m/s²", "19.6 m/s²", "4.9 m/s²", "2 m/s²"],
+          answer: "9.8 m/s²",
+          explanation: "Acceleration due to gravity is constant at 9.8 m/s²",
+        },
+        {
+          question:
+            "If a ball is thrown upward with velocity 24.5 m/s, what is the maximum height reached? (g = 9.8 m/s²)",
+          options: ["30.6 m", "24.5 m", "12.25 m", "49 m"],
+          answer: "30.6 m",
+          explanation: "h = u²/(2g) = (24.5)²/(2×9.8) = 600.25/19.6 ≈ 30.6 m",
+        },
+        {
+          question:
+            "A stone is dropped from a height of 20 m. What is its speed after 2 s? (g = 9.8 m/s²)",
+          options: ["19.6 m/s", "9.8 m/s", "39.2 m/s", "29.4 m/s"],
+          answer: "19.6 m/s",
+          explanation: "v = g × t = 9.8 × 2 = 19.6 m/s",
+        },
+        {
+          question:
+            "A stone falls freely for 6 s. What is its final velocity? (g = 9.8 m/s²)",
+          options: ["58.8 m/s", "49 m/s", "39.2 m/s", "9.8 m/s"],
+          answer: "58.8 m/s",
+          explanation: "v = g × t = 9.8 × 6 = 58.8 m/s",
+        },
+        {
+          question:
+            "A body of mass 7 kg weighs 70 N at a certain place. What is the value of g there?",
+          options: ["10 m/s²", "9.8 m/s²", "7 m/s²", "1.4 m/s²"],
+          answer: "10 m/s²",
+          explanation: "g = Weight/mass = 70/7 = 10 m/s²",
+        },
+        {
+          question:
+            "If the value of g is 0 at a location, what will be the weight of a 15 kg mass there?",
+          options: ["0 N", "15 N", "9.8 N", "150 N"],
+          answer: "0 N",
+          explanation: "Weight = mass × g = 15 × 0 = 0 N",
+        },
+        {
+          question:
+            "Two bodies each of mass 1 kg are placed 1 m apart. What is the gravitational force between them? (G = 6.67 × 10⁻¹¹ N m²/kg²)",
+          options: ["6.67 × 10⁻¹¹ N", "1 N", "9.8 N", "0.98 N"],
+          answer: "6.67 × 10⁻¹¹ N",
+          explanation: "F = G × (1×1)/1² = 6.67×10⁻¹¹ N",
+        },
+        {
+          question:
+            "A ball falls freely for 7 s. What is the distance covered? (g = 9.8 m/s²)",
+          options: ["240.1 m", "49 m", "19.6 m", "123.2 m"],
+          answer: "240.1 m",
+          explanation: "s = ½gt² = ½×9.8×49 = 240.1 m",
+        },
+        {
+          question:
+            "A stone is thrown vertically upwards with velocity 14 m/s. What is the maximum height reached? (g = 9.8 m/s²)",
+          options: ["10 m", "7 m", "14 m", "20 m"],
+          answer: "10 m",
+          explanation: "h = u²/(2g) = 196/19.6 = 10 m",
+        },
+        {
+          question:
+            "If a body falls for 8 s, what is its final velocity? (g = 9.8 m/s²)",
+          options: ["78.4 m/s", "49 m/s", "19.6 m/s", "9.8 m/s"],
+          answer: "78.4 m/s",
+          explanation: "v = g × t = 9.8 × 8 = 78.4 m/s",
+        },
+        {
+          question:
+            "A body of mass 9 kg weighs 88.2 N on Earth. What is the value of g?",
+          options: ["9.8 m/s²", "88.2 m/s²", "9.0 m/s²", "10 m/s²"],
+          answer: "9.8 m/s²",
+          explanation: "g = Weight/mass = 88.2/9 = 9.8 m/s²",
+        },
+        {
+          question:
+            "If the mass of an object is doubled and the distance is halved, how does the gravitational force change?",
+          options: [
+            "Increases by 8 times",
+            "Increases by 4 times",
+            "Increases by 2 times",
+            "Decreases by 2 times",
+          ],
+          answer: "Increases by 8 times",
+          explanation:
+            "Doubling mass doubles force; halving distance increases force by 4×. Total: 2×4=8×",
+        },
+        {
+          question:
+            "A stone is dropped from a height of 36 m. How long will it take to reach the ground? (g = 9.8 m/s²)",
+          options: ["2.71 s", "3.6 s", "1.92 s", "2.0 s"],
+          answer: "2.71 s",
+          explanation:
+            "s = ½gt² ⇒ 36 = 4.9t² ⇒ t² = 36/4.9 ≈ 7.35 ⇒ t ≈ 2.71 s",
+        },
+        {
+          question:
+            "A ball is thrown upward with a velocity of 16 m/s. What is the time taken to reach the highest point? (g = 9.8 m/s²)",
+          options: ["1.63 s", "2.04 s", "2.62 s", "1.84 s"],
+          answer: "1.63 s",
+          explanation: "Time = u/g = 16/9.8 ≈ 1.63 s",
+        },
+        {
+          question:
+            "If a body falls freely for 10 s, what is its final velocity? (g = 9.8 m/s²)",
+          options: ["98 m/s", "49 m/s", "19.6 m/s", "9.8 m/s"],
+          answer: "98 m/s",
+          explanation: "v = g × t = 9.8 × 10 = 98 m/s",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

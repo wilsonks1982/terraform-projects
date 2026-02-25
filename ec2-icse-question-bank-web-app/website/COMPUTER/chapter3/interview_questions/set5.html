@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Applications Chapter 3: Values and Data Types - 25
+      Interview Questions (Stepwise Answers - Set 5)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #184e34;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #d7f7e8;
+        color: #184e34;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #31755a;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #184e34;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Applications Ch. 3 (Values & Data Types): 25 Interview
+        Questions (Stepwise Answers - Set 5)
+      </h1>
+      <h2>All questions and step-by-step answers in a scrollable table.</h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 2em">#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What is a character set? Why is it important?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: A character set is a group of characters recognized
+                  by a computer.</span
+                >
+                <span class="step"
+                  >Step 2: Includes letters, numbers, symbols, and control
+                  characters.</span
+                >
+                <span class="step"
+                  >Step 3: Important for data input, storage, and communication
+                  in computing.</span
+                >
+                <strong>Summary:</strong> Character set defines all symbols used
+                by computers.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Explain the structure and purpose of ASCII code.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: ASCII uses 7 bits to encode 128 characters
+                  (0–127).</span
+                >
+                <span class="step"
+                  >Step 2: Represents English letters, numbers, and some special
+                  symbols.</span
+                >
+                <span class="step"
+                  >Step 3: Enables computers to store and transfer text
+                  data.</span
+                >
+                <strong>Summary:</strong> ASCII = basic text encoding for
+                computers.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>What problem does Unicode solve compared to ASCII?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: ASCII only supports English and a few symbols.</span
+                >
+                <span class="step"
+                  >Step 2: Unicode covers thousands of characters from many
+                  languages.</span
+                >
+                <span class="step"
+                  >Step 3: Unicode solves internationalization and multilingual
+                  computing.</span
+                >
+                <strong>Summary:</strong> Unicode enables global language
+                support.
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>List five escape sequences and describe their function.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: \n: Newline (moves cursor to next line).</span
+                >
+                <span class="step">Step 2: \t: Tab (horizontal space).</span>
+                <span class="step">Step 3: \\: Backslash character.</span>
+                <span class="step">Step 4: \": Double quote in a string.</span>
+                <span class="step">Step 5: \': Single quote in a string.</span>
+                <strong>Summary:</strong> Escape sequences format text output.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>What is a token in programming, and why is it essential?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Token is the smallest meaningful part of code.</span
+                >
+                <span class="step"
+                  >Step 2: Helps compiler break code into understandable
+                  units.</span
+                >
+                <span class="step"
+                  >Step 3: Makes parsing and processing code possible.</span
+                >
+                <strong>Summary:</strong> Token = fundamental building block in
+                code.
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Define and give examples of keywords in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Keywords are reserved words with a special
+                  meaning.</span
+                >
+                <span class="step"
+                  >Step 2: Examples: int, class, if, else, while.</span
+                >
+                <span class="step"
+                  >Step 3: Cannot be used as variable or method names.</span
+                >
+                <strong>Summary:</strong> Keywords = special reserved words.
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>
+                What is an identifier? State two rules for naming identifiers.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Identifier is a name given by the programmer to
+                  variables, methods, etc.</span
+                >
+                <span class="step"
+                  >Step 2: Rules: (a) Cannot start with a digit. (b) Cannot use
+                  spaces or special symbols except underscore (_).</span
+                >
+                <span class="step"
+                  >Step 3: Example: studentName, marks_10.</span
+                >
+                <strong>Summary:</strong> Identifiers = programmer-chosen names.
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>What are literals? Provide three examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Literals are fixed values written directly in
+                  code.</span
+                >
+                <span class="step"
+                  >Step 2: Examples: 25 (int), 'B' (char), "ICSE"
+                  (string).</span
+                >
+                <span class="step"
+                  >Step 3: Used to initialize variables and constants.</span
+                >
+                <strong>Summary:</strong> Literal = direct value in code.
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Explain punctuators in Java and give three examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Punctuators are symbols that separate and organize
+                  code.</span
+                >
+                <span class="step"
+                  >Step 2: Examples: ; (semicolon), () (parentheses), {}
+                  (braces).</span
+                >
+                <span class="step"
+                  >Step 3: Used to end statements and group code.</span
+                >
+                <strong>Summary:</strong> Punctuators = separators in
+                programming.
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>What is an operator? List four types with examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Operator is a symbol that performs operations on
+                  data.</span
+                >
+                <span class="step"
+                  >Step 2: Types: Arithmetic (+, -), Relational (&lt;, &gt;),
+                  Logical (&&, ||), Assignment (=).</span
+                >
+                <span class="step"
+                  >Step 3: Used for calculations, decisions, assignments.</span
+                >
+                <strong>Summary:</strong> Operators = action symbols in code.
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Differentiate between a constant and a variable.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Constant’s value cannot change during program
+                  execution.</span
+                >
+                <span class="step"
+                  >Step 2: Variable’s value can change as the program
+                  runs.</span
+                >
+                <span class="step"
+                  >Step 3: Constants use 'final' keyword; variables don’t.</span
+                >
+                <strong>Summary:</strong> Constant = fixed, Variable =
+                changeable.
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>How do you declare a constant in Java? Give an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use the 'final' keyword before type.</span
+                >
+                <span class="step"
+                  >Step 2: Example: final double PI = 3.14159;</span
+                >
+                <span class="step"
+                  >Step 3: Value cannot be changed afterwards.</span
+                >
+                <strong>Summary:</strong> final double PI = 3.14159;
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>List Java’s primitive data types and their sizes.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: byte – 8 bits, short – 16 bits, int – 32 bits, long –
+                  64 bits.</span
+                >
+                <span class="step"
+                  >Step 2: float – 32 bits, double – 64 bits.</span
+                >
+                <span class="step"
+                  >Step 3: char – 16 bits, boolean – 1 bit (JVM uses 1
+                  byte).</span
+                >
+                <strong>Summary:</strong> Primitive types have fixed sizes.
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>What are non-primitive data types? Give two examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Non-primitive types are reference/user-defined
+                  types.</span
+                >
+                <span class="step"
+                  >Step 2: Examples: String, Array, Class, Interface.</span
+                >
+                <span class="step"
+                  >Step 3: Can store complex/multiple values and have
+                  methods.</span
+                >
+                <strong>Summary:</strong> Non-primitive = String, Array, Class,
+                Interface.
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>How is implicit type conversion performed in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Occurs automatically from smaller to larger type
+                  (widening).</span
+                >
+                <span class="step"
+                  >Step 2: Example: int a = 10; double b = a; // int to
+                  double.</span
+                >
+                <span class="step">Step 3: No data loss occurs.</span>
+                <strong>Summary:</strong> Automatic widening conversion.
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>What is explicit type conversion? Provide one example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Explicit conversion is manual using casting
+                  (narrowing).</span
+                >
+                <span class="step"
+                  >Step 2: Example: double d = 8.9; int i = (int)d; // double to
+                  int by cast.</span
+                >
+                <span class="step">Step 3: May lose data (fraction).</span>
+                <strong>Summary:</strong> Manual narrowing conversion.
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>How are variables declared and initialized in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Syntax: dataType variableName = value;</span
+                >
+                <span class="step">Step 2: Example: int marks = 75;</span>
+                <span class="step"
+                  >Step 3: Variable can be used in calculations and
+                  output.</span
+                >
+                <strong>Summary:</strong> int marks = 75; // declaration and
+                initialization.
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Why is type conversion necessary in programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Enables mixing of different data types in
+                  operations.</span
+                >
+                <span class="step"
+                  >Step 2: Prevents errors and ensures correct results.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Adding int and double values.</span
+                >
+                <strong>Summary:</strong> Type conversion keeps code flexible
+                and error free.
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>Explain the use of the escape sequence \' in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: \' inserts a single quote inside a string.</span
+                >
+                <span class="step"
+                  >Step 2: Example: System.out.println("It\'s fun!"); prints
+                  It's fun!</span
+                >
+                <span class="step"
+                  >Step 3: Needed for strings with single quotes.</span
+                >
+                <strong>Summary:</strong> \' = single quote in a string.
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>
+                What is the size and range of the 'long' data type in Java?
+              </td>
+              <td class="answer">
+                <span class="step">Step 1: long is 64 bits (8 bytes).</span>
+                <span class="step"
+                  >Step 2: Range is -9,223,372,036,854,775,808 to
+                  +9,223,372,036,854,775,807.</span
+                >
+                <span class="step">Step 3: Used for large integer values.</span>
+                <strong>Summary:</strong> long: 8 bytes, very large range.
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Describe the boolean data type in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: boolean is a primitive type with only two values:
+                  true and false.</span
+                >
+                <span class="step"
+                  >Step 2: Used in conditions, logical operations.</span
+                >
+                <span class="step"
+                  >Step 3: Size is 1 bit (JVM uses 1 byte).</span
+                >
+                <strong>Summary:</strong> boolean = true or false.
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>
+                What happens if you use a keyword as an identifier in Java?
+              </td>
+              <td class="answer">
+                <span class="step">Step 1: Compiler will show an error.</span>
+                <span class="step"
+                  >Step 2: Keywords are reserved and cannot be used as
+                  names.</span
+                >
+                <span class="step"
+                  >Step 3: Example: int class = 5; // Error</span
+                >
+                <strong>Summary:</strong> Using keyword as name causes error.
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How is the String data type different from char?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: char is for single characters (primitive).</span
+                >
+                <span class="step"
+                  >Step 2: String is for sequences of characters
+                  (non-primitive).</span
+                >
+                <span class="step"
+                  >Step 3: Example: char c = 'A'; String s = "Apple";</span
+                >
+                <strong>Summary:</strong> char = one letter, String = sequence
+                of letters.
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>
+                What is the result of explicit type conversion from double to
+                int?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Only integer part is kept, fraction is lost.</span
+                >
+                <span class="step">Step 2: Example: (int)7.9 = 7.</span>
+                <span class="step"
+                  >Step 3: This is called narrowing conversion.</span
+                >
+                <strong>Summary:</strong> Decimal part is removed.
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                Give an example of declaring and using a String variable in
+                Java.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Declaration: String name = "Wilson";</span
+                >
+                <span class="step"
+                  >Step 2: Usage: System.out.println(name); // prints
+                  Wilson</span
+                >
+                <span class="step"
+                  >Step 3: Strings can be concatenated and processed with
+                  methods.</span
+                >
+                <strong>Summary:</strong> String name = "Wilson"; // declaration
+                and use.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

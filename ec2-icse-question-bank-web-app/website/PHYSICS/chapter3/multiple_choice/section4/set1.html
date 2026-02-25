@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "When a gun is fired, the bullet moves forward and the gun recoils backward. This demonstrates:",
+          options: [
+            "Newton's First Law of Motion",
+            "Newton's Second Law of Motion",
+            "Newton's Third Law of Motion",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton's Third Law of Motion",
+          explanation:
+            "The forward motion of the bullet and backward recoil of the gun are action-reaction pairs as per Newton's Third Law.",
+        },
+        {
+          question:
+            "A swimmer pushes water backward with her hands. As a result, she moves forward. This is an example of:",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Conservation of Energy",
+            "Law of Friction",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The force exerted on the water (action) results in an equal and opposite force on the swimmer (reaction).",
+        },
+        {
+          question:
+            "A man jumps off a boat onto the shore. The boat moves backward. Which law is illustrated?",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+            "Law of Inertia",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The action of jumping forward leads to a reaction force pushing the boat backward.",
+        },
+        {
+          question:
+            "Two ice skaters push off against each other. What happens?",
+          options: [
+            "They move in the same direction",
+            "They move in opposite directions",
+            "They remain stationary",
+            "They move in circles",
+          ],
+          answer: "They move in opposite directions",
+          explanation:
+            "Each skater experiences an equal and opposite force, causing them to move away from each other.",
+        },
+        {
+          question: "If you push a wall, the wall pushes back with:",
+          options: [
+            "No force",
+            "Equal force in the same direction",
+            "Equal force in the opposite direction",
+            "Greater force in the opposite direction",
+          ],
+          answer: "Equal force in the opposite direction",
+          explanation:
+            "Newton's Third Law states every action has an equal and opposite reaction.",
+        },
+        {
+          question:
+            "A rocket moves upward by expelling exhaust gases downward. This is an example of:",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The downward force on the gases produces an upward reaction force on the rocket.",
+        },
+        {
+          question:
+            "When you walk, your foot pushes backward on the ground, and the ground pushes your foot forward. This is due to:",
+          options: [
+            "Friction",
+            "Newton's Third Law",
+            "Gravity",
+            "Air resistance",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The backward force (action) produces a forward force (reaction) allowing movement.",
+        },
+        {
+          question:
+            "A bird flies by pushing air downwards. The air pushes the bird upwards. Which law applies?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Conservation of Momentum",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The bird's action on the air results in an equal and opposite reaction on the bird.",
+        },
+        {
+          question:
+            "Which of the following is NOT an example of Newton's Third Law?",
+          options: [
+            "Bouncing a ball off the wall",
+            "A car accelerating on the road",
+            "Sitting on a chair",
+            "A stone falling freely",
+          ],
+          answer: "A stone falling freely",
+          explanation:
+            "A falling stone is due to gravity, not an action-reaction pair as per Newton's Third Law.",
+        },
+        {
+          question:
+            "If a force is applied by object A on object B, object B will:",
+          options: [
+            "Apply a force back to object A in the same direction",
+            "Apply a force back to object A in the opposite direction",
+            "Not apply any force",
+            "Apply a weaker force",
+          ],
+          answer: "Apply a force back to object A in the opposite direction",
+          explanation:
+            "According to Newton's Third Law, the forces are equal in magnitude and opposite in direction.",
+        },
+        {
+          question:
+            "A ball is dropped on the floor and bounces up. The upward force is due to:",
+          options: [
+            "Gravity",
+            "Normal reaction of the floor",
+            "Friction",
+            "Air resistance",
+          ],
+          answer: "Normal reaction of the floor",
+          explanation:
+            "The floor exerts an equal and opposite reaction force on the ball.",
+        },
+        {
+          question:
+            "When a person punches a wall, the wall exerts a force back on the hand. What can happen?",
+          options: [
+            "The hand feels no pain",
+            "The hand may get injured",
+            "The wall moves backward",
+            "No reaction force",
+          ],
+          answer: "The hand may get injured",
+          explanation:
+            "The reaction force from the wall acts on the hand, possibly causing injury.",
+        },
+        {
+          question:
+            "You are standing on a skateboard and push against a wall. What happens?",
+          options: [
+            "You move towards the wall",
+            "You move away from the wall",
+            "You remain stationary",
+            "The wall moves",
+          ],
+          answer: "You move away from the wall",
+          explanation:
+            "The force you exert on the wall causes an equal and opposite force on you, moving you away.",
+        },
+        {
+          question:
+            "Why does a boat move backward when a person jumps forward off it?",
+          options: [
+            "Gravity acts on the boat",
+            "Water pushes the boat",
+            "The jump creates a reaction force",
+            "The boat is heavy",
+          ],
+          answer: "The jump creates a reaction force",
+          explanation:
+            "Newton's Third Law: the forward jump is the action, the boat's backward movement is the reaction.",
+        },
+        {
+          question:
+            "In tug of war, both teams pull on the rope. The forces they apply are:",
+          options: [
+            "In the same direction",
+            "Equal and opposite",
+            "Unequal",
+            "Zero",
+          ],
+          answer: "Equal and opposite",
+          explanation:
+            "Each team applies an equal and opposite force according to Newton's Third Law.",
+        },
+        {
+          question:
+            "Which situation best illustrates conservation of momentum?",
+          options: [
+            "A car hitting a parked car and both moving together",
+            "A ball dropping from a height",
+            "A person walking",
+            "A glass falling and breaking",
+          ],
+          answer: "A car hitting a parked car and both moving together",
+          explanation:
+            "The combined momentum after collision equals the total momentum before impact.",
+        },
+        {
+          question:
+            "In a collision between two billiard balls, why do they move apart?",
+          options: [
+            "Due to gravity",
+            "Due to friction",
+            "Due to conservation of momentum",
+            "Due to frictionless surface",
+          ],
+          answer: "Due to conservation of momentum",
+          explanation:
+            "Momentum is transferred between the balls, maintaining total momentum.",
+        },
+        {
+          question:
+            "Which principle explains why a rocket accelerates in space?",
+          options: [
+            "Gravity",
+            "Newton's First Law",
+            "Conservation of Momentum",
+            "Friction",
+          ],
+          answer: "Conservation of Momentum",
+          explanation:
+            "As the rocket expels mass (gases), its momentum changes to keep total momentum constant.",
+        },
+        {
+          question:
+            "A moving car collides with a stationary car. After collision, both cars move. The total momentum after collision is:",
+          options: [
+            "Less than before",
+            "More than before",
+            "Equal to before",
+            "Zero",
+          ],
+          answer: "Equal to before",
+          explanation: "Momentum is conserved unless external forces act.",
+        },
+        {
+          question:
+            "In the absence of external forces, the total momentum of a system is:",
+          options: [
+            "Always decreasing",
+            "Always increasing",
+            "Conserved",
+            "Zero",
+          ],
+          answer: "Conserved",
+          explanation:
+            "Law of Conservation of Momentum states momentum remains constant without external forces.",
+        },
+        {
+          question:
+            "If two skaters of equal mass push each other, they move apart with:",
+          options: [
+            "Equal velocities",
+            "Unequal velocities",
+            "No velocity",
+            "Random velocities",
+          ],
+          answer: "Equal velocities",
+          explanation:
+            "They experience equal and opposite forces and accelerations resulting in equal velocities.",
+        },
+        {
+          question:
+            "A ball hits a bat and the bat moves backward. Which law is illustrated?",
+          options: [
+            "Newton's First Law",
+            "Newton's Third Law",
+            "Law of Conservation of Energy",
+            "Law of Friction",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The force exerted by the ball on the bat is matched by an equal and opposite force from the bat on the ball.",
+        },
+        {
+          question: "Why does a balloon fly away when its mouth is released?",
+          options: [
+            "Air pulls the balloon",
+            "Newton's Third Law",
+            "Gravity acts upwards",
+            "The balloon is very light",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The escaping air produces a reaction force causing the balloon to move in the opposite direction.",
+        },
+        {
+          question: "A person steps off a boat onto a dock. The boat moves:",
+          options: [
+            "Towards the dock",
+            "Away from the dock",
+            "Remains stationary",
+            "Sinks",
+          ],
+          answer: "Away from the dock",
+          explanation:
+            "The action of stepping forward creates a reaction force moving the boat backward.",
+        },
+        {
+          question:
+            "A bullet is fired from a gun. The gun moves backward because:",
+          options: [
+            "Newton's Third Law",
+            "Newton's First Law",
+            "Friction",
+            "Gravity",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The bullet's forward motion is the action, and the gun's recoil is the reaction.",
+        },
+        {
+          question: "What happens to the total momentum in an explosion?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It becomes zero",
+          ],
+          answer: "It remains constant",
+          explanation:
+            "Momentum is conserved; fragments move in opposite directions to balance total momentum.",
+        },
+        {
+          question: "Which situation is NOT an example of Newton's Third Law?",
+          options: [
+            "Rocket launch",
+            "Bird flying",
+            "Hammer striking a nail",
+            "Leaf falling from a tree",
+          ],
+          answer: "Leaf falling from a tree",
+          explanation:
+            "A leaf falling is due to gravity, not action-reaction forces.",
+        },
+        {
+          question:
+            "A footballer kicks a ball. The ball flies forward, and his foot feels a backward force. Why?",
+          options: [
+            "Newton's Third Law",
+            "Newton's First Law",
+            "Friction",
+            "Gravity",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The force on the ball is matched by an equal and opposite force on the foot.",
+        },
+        {
+          question:
+            "When a person walks on the ground, the frictional force acting on the person is:",
+          options: [
+            "In the forward direction",
+            "In the backward direction",
+            "Zero",
+            "Random",
+          ],
+          answer: "In the forward direction",
+          explanation:
+            "The ground pushes forward due to reaction force, helping movement.",
+        },
+        {
+          question:
+            "A table supports a book resting on it. The force exerted by the book on the table is:",
+          options: ["Downward", "Upward", "Horizontal", "Zero"],
+          answer: "Downward",
+          explanation:
+            "The book's weight acts downward, and the table exerts an equal and opposite upward force.",
+        },
+        {
+          question:
+            "A fish swims by pushing water backward with its tail. The fish moves forward due to:",
+          options: [
+            "Gravity",
+            "Newton's Third Law",
+            "Water resistance",
+            "Buoyancy",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "The action of pushing water backward results in a reaction force moving the fish forward.",
+        },
+        {
+          question:
+            "A person throws a ball against a wall, which bounces back. The force exerted by the wall is:",
+          options: [
+            "Greater than the force of the throw",
+            "Equal and opposite to the throw",
+            "Zero",
+            "In the same direction as the throw",
+          ],
+          answer: "Equal and opposite to the throw",
+          explanation:
+            "The wall exerts an equal and opposite reaction force causing the ball to bounce back.",
+        },
+        {
+          question:
+            "If object A of mass 2kg moves with velocity 3 m/s and collides with stationary object B of mass 1kg, what is the total momentum before collision?",
+          options: ["6 kg m/s", "3 kg m/s", "2 kg m/s", "0 kg m/s"],
+          answer: "6 kg m/s",
+          explanation:
+            "Momentum = mass × velocity = 2kg × 3m/s = 6 kg m/s; B is stationary so its momentum is 0.",
+        },
+        {
+          question:
+            "A car of mass 1000kg moving at 20m/s collides with a stationary truck of mass 2000kg. What is the total momentum before collision?",
+          options: [
+            "20,000 kg m/s",
+            "40,000 kg m/s",
+            "60,000 kg m/s",
+            "10,000 kg m/s",
+          ],
+          answer: "20,000 kg m/s",
+          explanation:
+            "Momentum = 1000kg × 20m/s = 20,000 kg m/s; truck is stationary so its momentum is 0.",
+        },
+        {
+          question:
+            "When a person steps forward from a stationary boat, the boat moves backward. This is due to:",
+          options: [
+            "Conservation of energy",
+            "Conservation of momentum",
+            "Newton's First Law",
+            "Friction",
+          ],
+          answer: "Conservation of momentum",
+          explanation:
+            "The total momentum of the system (person + boat) remains constant.",
+        },
+        {
+          question:
+            "A person jumps off a stationary skateboard. What happens to the skateboard?",
+          options: [
+            "It moves forward",
+            "It moves backward",
+            "It remains stationary",
+            "It moves sideways",
+          ],
+          answer: "It moves backward",
+          explanation:
+            "Action-reaction forces cause the skateboard to move in the opposite direction.",
+        },
+        {
+          question:
+            "Two balls of different masses collide and move apart. The total momentum after collision is:",
+          options: [
+            "Equal to before collision",
+            "Greater than before",
+            "Less than before",
+            "Zero",
+          ],
+          answer: "Equal to before collision",
+          explanation:
+            "Momentum is conserved in collisions, given no external force acts.",
+        },
+        {
+          question: "Which statement describes Newton's Third Law?",
+          options: [
+            "Every object remains at rest unless acted upon",
+            "Force equals mass times acceleration",
+            "For every action, there is an equal and opposite reaction",
+            "Energy can neither be created nor destroyed",
+          ],
+          answer: "For every action, there is an equal and opposite reaction",
+          explanation:
+            "This is the correct statement of Newton's Third Law of Motion.",
+        },
+        {
+          question: "If a swimmer pushes water backward, the swimmer moves:",
+          options: ["Backward", "Forward", "Downward", "Upward"],
+          answer: "Forward",
+          explanation:
+            "The reaction force from the water pushes the swimmer forward.",
+        },
+        {
+          question:
+            "A moving trolley collides with a stationary trolley and both move together. The new velocity can be found by:",
+          options: [
+            "Conservation of energy",
+            "Conservation of momentum",
+            "Newton's Third Law",
+            "Newton's First Law",
+          ],
+          answer: "Conservation of momentum",
+          explanation:
+            "The total momentum before collision equals total momentum after collision.",
+        },
+        {
+          question:
+            "A person jumps off a boat with velocity v. The boat moves backward with velocity:",
+          options: [
+            "Greater than v",
+            "Less than v",
+            "Equal to v",
+            "Depends on mass of person and boat",
+          ],
+          answer: "Depends on mass of person and boat",
+          explanation:
+            "Momentum is shared based on mass; velocity depends on both masses.",
+        },
+        {
+          question:
+            "When a bat strikes a ball, the ball changes direction. The force exerted by the bat is:",
+          options: [
+            "Equal and opposite to the force by the ball",
+            "Greater than the force by the ball",
+            "Less than the force by the ball",
+            "In the same direction as the ball's motion",
+          ],
+          answer: "Equal and opposite to the force by the ball",
+          explanation: "Action-reaction pairs are always equal and opposite.",
+        },
+        {
+          question: "What happens if a ball is dropped from a moving bus?",
+          options: [
+            "It falls straight down",
+            "It moves forward with the bus's speed",
+            "It moves backward",
+            "It moves sideways",
+          ],
+          answer: "It moves forward with the bus's speed",
+          explanation: "The ball retains the bus's momentum as it falls.",
+        },
+        {
+          question:
+            "Which of the following best demonstrates conservation of momentum?",
+          options: [
+            "Two skaters pushing off from each other",
+            "A ball being thrown upwards",
+            "A feather falling",
+            "A book lying on a table",
+          ],
+          answer: "Two skaters pushing off from each other",
+          explanation:
+            "Both skaters move in opposite directions to keep total momentum constant.",
+        },
+        {
+          question:
+            "If a person pushes a box on frictionless ice, the box moves forward and the person moves:",
+          options: ["Forward", "Backward", "Upward", "Remains stationary"],
+          answer: "Backward",
+          explanation:
+            "The action force on the box causes a reaction force moving the person backward.",
+        },
+        {
+          question:
+            "A hammer strikes a nail and the nail moves into the wood. The force exerted by the nail on the hammer is:",
+          options: [
+            "Equal to force exerted by hammer",
+            "Greater than force by hammer",
+            "Less than force by hammer",
+            "Zero",
+          ],
+          answer: "Equal to force exerted by hammer",
+          explanation: "Action and reaction forces are equal and opposite.",
+        },
+        {
+          question: "A person pushes a shopping cart. The reaction force acts:",
+          options: [
+            "On the cart",
+            "On the person",
+            "On the ground",
+            "On the air",
+          ],
+          answer: "On the person",
+          explanation:
+            "The cart pushes back on the person with equal and opposite force.",
+        },
+        {
+          question: "Why does a gun recoil when fired?",
+          options: [
+            "Gravity pulls it backward",
+            "The bullet pushes back on the gun",
+            "Air resistance",
+            "Friction with hand",
+          ],
+          answer: "The bullet pushes back on the gun",
+          explanation:
+            "The action force of bullet moving forward causes a reaction force moving the gun backward.",
+        },
+        {
+          question: "When a car moves forward, the road pushes the tires:",
+          options: ["Forward", "Backward", "Upward", "Downward"],
+          answer: "Forward",
+          explanation:
+            "The tires push backward, and the road reacts by pushing forward.",
+        },
+        {
+          question:
+            "A person pulls a rope tied to a wall. The wall exerts a force on the person:",
+          options: [
+            "In the same direction as the pull",
+            "In the opposite direction",
+            "Upward",
+            "Zero",
+          ],
+          answer: "In the opposite direction",
+          explanation:
+            "The wall reacts with equal and opposite force to the person's pull.",
+        },
+        {
+          question:
+            "A box is placed on a table. The box exerts a force downward. The table exerts:",
+          options: [
+            "A force upward",
+            "A force downward",
+            "No force",
+            "A force sideways",
+          ],
+          answer: "A force upward",
+          explanation:
+            "The table provides an equal and opposite reaction force upward.",
+        },
+        {
+          question: "Why is it difficult to walk on a slippery surface?",
+          options: [
+            "No reaction force",
+            "Less friction and weak reaction force",
+            "Strong reaction force",
+            "Gravity is less",
+          ],
+          answer: "Less friction and weak reaction force",
+          explanation:
+            "Friction provides the reaction force needed to move; on slippery surfaces, it's reduced.",
+        },
+        {
+          question:
+            "Which law helps explain propulsion of birds, boats, and rockets?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton's Third Law",
+          explanation:
+            "All are propelled by action-reaction forces described by Newton's Third Law.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

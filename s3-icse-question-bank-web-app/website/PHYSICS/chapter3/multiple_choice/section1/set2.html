@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "A book is kept on a table. Which force prevents it from falling through the table?",
+          options: [
+            "Frictional force",
+            "Normal reaction",
+            "Gravitational force",
+            "Electrostatic force",
+          ],
+          answer: "Normal reaction",
+          explanation:
+            "The table exerts a normal reaction force upwards, balancing gravity.",
+        },
+        {
+          question: "When you rub your hands together, they get warm due to:",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Frictional force",
+          explanation:
+            "The friction between your palms converts kinetic energy into heat.",
+        },
+        {
+          question:
+            "A ball dropped from a height accelerates downwards because of:",
+          options: ["Friction", "Gravity", "Tension", "Air resistance"],
+          answer: "Gravity",
+          explanation:
+            "Gravity pulls the ball downwards, causing it to accelerate.",
+        },
+        {
+          question: "A magnet attracts an iron nail. This is an example of:",
+          options: [
+            "Contact force",
+            "Non-contact force",
+            "Frictional force",
+            "Electrostatic force",
+          ],
+          answer: "Non-contact force",
+          explanation: "Magnetic force acts without physical contact.",
+        },
+        {
+          question:
+            "A person pushes a car that does not move. The force applied is:",
+          options: [
+            "Contact force",
+            "Non-contact force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Contact force",
+          explanation:
+            "The push requires direct contact between person and car.",
+        },
+        {
+          question: "A ball rolling on the ground slows down due to:",
+          options: ["Air resistance", "Gravity", "Friction", "Normal reaction"],
+          answer: "Friction",
+          explanation:
+            "Friction between the ball and the ground opposes its motion.",
+        },
+        {
+          question: "A charged balloon sticks to a wall. This is due to:",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Friction",
+          ],
+          answer: "Electrostatic force",
+          explanation:
+            "Electrostatic force causes attraction between the charged balloon and wall.",
+        },
+        {
+          question:
+            "A spring is stretched by hanging a weight. The force in the spring is called:",
+          options: ["Friction", "Tension", "Gravity", "Normal reaction"],
+          answer: "Tension",
+          explanation:
+            "The spring develops tension to balance the applied weight.",
+        },
+        {
+          question: "The CGS unit of mass is:",
+          options: ["Kilogram", "Gram", "Newton", "Dyne"],
+          answer: "Gram",
+          explanation: "CGS system uses grams as the unit of mass.",
+        },
+        {
+          question:
+            "What is the force acting on a stationary object placed on the ground?",
+          options: [
+            "Only gravity",
+            "Gravity and normal reaction",
+            "Only friction",
+            "Electrostatic force",
+          ],
+          answer: "Gravity and normal reaction",
+          explanation:
+            "Gravity pulls down, while ground's normal reaction pushes up.",
+        },
+        {
+          question: "A ball thrown upwards slows down because:",
+          options: [
+            "Gravity acts downwards",
+            "Friction acts upwards",
+            "Tension acts upwards",
+            "Normal force acts downwards",
+          ],
+          answer: "Gravity acts downwards",
+          explanation: "Gravity opposes the ball's motion and slows it down.",
+        },
+        {
+          question: "A coin falls freely. What is its acceleration?",
+          options: ["0 m/s²", "9.8 m/s²", "1 m/s²", "98 m/s²"],
+          answer: "9.8 m/s²",
+          explanation:
+            "Acceleration due to gravity on Earth is about 9.8 m/s².",
+        },
+        {
+          question: "Which force acts when a person pulls a cart with a rope?",
+          options: ["Tension", "Friction", "Gravity", "Electrostatic"],
+          answer: "Tension",
+          explanation:
+            "Pulling the rope creates tension transmitted to the cart.",
+        },
+        {
+          question: "A leaf falls from a tree. Which force acts on it?",
+          options: [
+            "Magnetic force",
+            "Electrostatic force",
+            "Gravitational force",
+            "Tension",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity pulls the leaf towards the earth.",
+        },
+        {
+          question:
+            "A person walking slips due to a wet floor. Which force is reduced?",
+          options: ["Friction", "Gravity", "Tension", "Magnetic force"],
+          answer: "Friction",
+          explanation:
+            "Friction between shoes and floor is reduced, causing slipping.",
+        },
+        {
+          question: "CGS unit of acceleration is:",
+          options: ["m/s²", "cm/s²", "km/h²", "mm/s²"],
+          answer: "cm/s²",
+          explanation:
+            "Acceleration in CGS is measured in centimeters per second squared.",
+        },
+        {
+          question:
+            "A stone is tied to a string and whirled in a circle. The force on the stone is:",
+          options: [
+            "Gravitational force",
+            "Tension",
+            "Electrostatic force",
+            "Friction",
+          ],
+          answer: "Tension",
+          explanation:
+            "Tension in the string provides the required centripetal force.",
+        },
+        {
+          question:
+            "A ball hits the wall and bounces back. Which law does this illustrate?",
+          options: [
+            "Newton’s first law",
+            "Newton’s second law",
+            "Newton’s third law",
+            "Law of gravitation",
+          ],
+          answer: "Newton’s third law",
+          explanation:
+            "Action: ball hits wall; Reaction: wall pushes ball back.",
+        },
+        {
+          question:
+            "A person jumps off a boat and the boat moves backward. This is due to:",
+          options: [
+            "Gravity",
+            "Friction",
+            "Newton’s third law",
+            "Electrostatic force",
+          ],
+          answer: "Newton’s third law",
+          explanation:
+            "Action-reaction pair: person jumps forward, boat moves backward.",
+        },
+        {
+          question: "A soccer player kicks a ball. The force applied is:",
+          options: [
+            "Non-contact force",
+            "Contact force",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Contact force",
+          explanation: "Kicking involves direct contact with the ball.",
+        },
+        {
+          question: "A book sliding on a sloped table slows down because of:",
+          options: ["Gravity", "Friction", "Tension", "Magnetic force"],
+          answer: "Friction",
+          explanation: "Friction between book and table opposes sliding.",
+        },
+        {
+          question:
+            "If you double the force on an object, its acceleration (mass constant) will:",
+          options: ["Halve", "Double", "Stay the same", "Become zero"],
+          answer: "Double",
+          explanation:
+            "Acceleration is directly proportional to force (F = ma).",
+        },
+        {
+          question: "Which force helps a car to move on the road?",
+          options: ["Tension", "Friction", "Gravity", "Electrostatic force"],
+          answer: "Friction",
+          explanation: "Friction between tires and road allows car to move.",
+        },
+        {
+          question: "A compass needle points north due to:",
+          options: [
+            "Gravitational force",
+            "Magnetic force",
+            "Friction",
+            "Electrostatic force",
+          ],
+          answer: "Magnetic force",
+          explanation: "Earth's magnetic field acts on the magnetic needle.",
+        },
+        {
+          question: "A parachute slows down a falling person because of:",
+          options: [
+            "Gravity",
+            "Air resistance (friction)",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Air resistance (friction)",
+          explanation:
+            "Air resistance opposes downward motion, slowing the fall.",
+        },
+        {
+          question:
+            "A ball is dropped on sand and leaves a depression. This shows:",
+          options: [
+            "Force can change shape",
+            "Gravity is a contact force",
+            "Friction can increase speed",
+            "Force cannot change shape",
+          ],
+          answer: "Force can change shape",
+          explanation: "Force of impact changes the shape of sand.",
+        },
+        {
+          question: "The SI unit of force is:",
+          options: ["Dyne", "Newton", "Joule", "Gram"],
+          answer: "Newton",
+          explanation: "The SI unit of force is the newton (N).",
+        },
+        {
+          question: "Magnetic force is strongest at:",
+          options: [
+            "Center of magnet",
+            "Poles of magnet",
+            "Everywhere equal",
+            "Edges of magnet",
+          ],
+          answer: "Poles of magnet",
+          explanation: "Magnetic force is strongest at the poles.",
+        },
+        {
+          question:
+            "A person lifts a box from the ground. The force exerted is called:",
+          options: ["Friction", "Tension", "Muscular force", "Gravity"],
+          answer: "Muscular force",
+          explanation: "Person uses muscular force to lift the box.",
+        },
+        {
+          question: "A moving bicycle stops when brakes are applied due to:",
+          options: ["Gravity", "Air resistance", "Friction", "Magnetic force"],
+          answer: "Friction",
+          explanation: "Brakes create friction between wheel and brake pads.",
+        },
+        {
+          question:
+            "A ball suspended by a string is pulled sideways. When released, it swings back due to:",
+          options: ["Gravity", "Friction", "Tension", "Magnetic force"],
+          answer: "Tension",
+          explanation: "Tension in the string restores the ball's position.",
+        },
+        {
+          question:
+            "A child slides down a smooth slide. The force opposing motion is:",
+          options: ["Gravity", "Friction", "Tension", "Electrostatic force"],
+          answer: "Friction",
+          explanation:
+            "Friction between child's body and slide opposes motion.",
+        },
+        {
+          question: "A falling object is slowed down by air. This force is:",
+          options: [
+            "Gravity",
+            "Air resistance",
+            "Magnetic force",
+            "Normal reaction",
+          ],
+          answer: "Air resistance",
+          explanation:
+            "Air resistance acts opposite to gravity, slowing the fall.",
+        },
+        {
+          question: "CGS unit of force is:",
+          options: ["Newton", "Dyne", "Joule", "Gram"],
+          answer: "Dyne",
+          explanation: "Force in CGS system is measured in dynes.",
+        },
+        {
+          question:
+            "A student pushes a box across the floor. Which force acts between box and floor?",
+          options: ["Gravity", "Friction", "Tension", "Magnetic force"],
+          answer: "Friction",
+          explanation: "Friction resists the movement of box across floor.",
+        },
+        {
+          question: "A boat floats on water because of:",
+          options: [
+            "Gravity",
+            "Buoyant force",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Buoyant force",
+          explanation: "Buoyant force acts upwards, balancing gravity.",
+        },
+        {
+          question: "If you push a wall, the wall pushes back with:",
+          options: ["Less force", "Equal force", "No force", "More force"],
+          answer: "Equal force",
+          explanation: "Newton’s third law: equal and opposite reaction.",
+        },
+        {
+          question: "A cyclist moves forward due to:",
+          options: [
+            "Friction",
+            "Gravity",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Friction",
+          explanation:
+            "Friction between tire and ground propels cyclist forward.",
+        },
+        {
+          question:
+            "A person attracts hair with a comb after combing. This is due to:",
+          options: [
+            "Electrostatic force",
+            "Gravity",
+            "Friction",
+            "Magnetic force",
+          ],
+          answer: "Electrostatic force",
+          explanation: "Combing generates static electricity, attracting hair.",
+        },
+        {
+          question: "The force which acts perpendicular to the surface is:",
+          options: ["Friction", "Normal reaction", "Tension", "Gravity"],
+          answer: "Normal reaction",
+          explanation:
+            "Normal reaction is always perpendicular to the contact surface.",
+        },
+        {
+          question: "Which of these is NOT a contact force?",
+          options: ["Friction", "Normal reaction", "Magnetic force", "Tension"],
+          answer: "Magnetic force",
+          explanation: "Magnetic force is a non-contact force.",
+        },
+        {
+          question:
+            "A child slides a toy across a table. The toy stops due to:",
+          options: ["Gravity", "Friction", "Tension", "Magnetic force"],
+          answer: "Friction",
+          explanation:
+            "Friction between toy and table slows and stops the toy.",
+        },
+        {
+          question:
+            "Two balloons with similar charge repel each other because of:",
+          options: [
+            "Gravity",
+            "Electrostatic force",
+            "Magnetic force",
+            "Friction",
+          ],
+          answer: "Electrostatic force",
+          explanation: "Like charges repel by electrostatic force.",
+        },
+        {
+          question: "A train stops when brakes are applied due to:",
+          options: [
+            "Gravity",
+            "Buoyant force",
+            "Friction",
+            "Electrostatic force",
+          ],
+          answer: "Friction",
+          explanation:
+            "Brake pads create friction with wheels, stopping train.",
+        },
+        {
+          question:
+            "A person stretches a rubber band. The force in the band is:",
+          options: ["Tension", "Friction", "Gravity", "Magnetic force"],
+          answer: "Tension",
+          explanation: "Tension is the restoring force in the stretched band.",
+        },
+        {
+          question:
+            "If a stone is thrown horizontally, it eventually falls due to:",
+          options: ["Gravity", "Friction", "Tension", "Magnetic force"],
+          answer: "Gravity",
+          explanation: "Gravity pulls the stone downward.",
+        },
+        {
+          question:
+            "A ball is dropped on a trampoline and bounces up. This is due to:",
+          options: ["Friction", "Normal reaction", "Gravity", "Tension"],
+          answer: "Normal reaction",
+          explanation: "Trampoline exerts an upward normal reaction force.",
+        },
+        {
+          question:
+            "A person pulls a suitcase with wheels. The force between wheels and ground is:",
+          options: ["Friction", "Gravity", "Tension", "Normal reaction"],
+          answer: "Friction",
+          explanation: "Friction between wheels and ground resists motion.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

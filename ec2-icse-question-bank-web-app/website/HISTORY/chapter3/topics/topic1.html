@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Compilation of Jainism and Buddhism</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which of the following is a common concept in both Jainism and Buddhism?`,
+          options: ["Ahimsa", "Sacrifice", "Monotheism", "Polytheism"],
+          answer: "Ahimsa",
+          explanation: `Both Jainism and Buddhism emphasize Ahimsa, the principle of non-violence.`,
+        },
+        {
+          question: `Who were the founders of Jainism and Buddhism, respectively?`,
+          options: [
+            "Mahavira and Buddha",
+            "Buddha and Mahavira",
+            "Ashoka and Harsha",
+            "Rishabhanatha and Nagarjuna",
+          ],
+          answer: "Mahavira and Buddha",
+          explanation: `Mahavira founded Jainism and Buddha founded Buddhism.`,
+        },
+        {
+          question: `In which century did Mahavira and Buddha live?`,
+          options: [
+            "6th century BCE",
+            "3rd century BCE",
+            "4th century CE",
+            "1st century CE",
+          ],
+          answer: "6th century BCE",
+          explanation: `Both Mahavira and Buddha lived in the 6th century BCE.`,
+        },
+        {
+          question: `Which doctrine is common to both Jainism and Buddhism?`,
+          options: ["Karma", "Bhakti", "Avatar", "Trinity"],
+          answer: "Karma",
+          explanation: `Both religions teach the law of Karma (action and its results).`,
+        },
+        {
+          question: `What is the ultimate goal in both Jainism and Buddhism?`,
+          options: [
+            "Liberation from the cycle of birth and death",
+            "Accumulation of wealth",
+            "Attainment of heaven",
+            "Union with God",
+          ],
+          answer: "Liberation from the cycle of birth and death",
+          explanation: `Both seek liberation: Nirvana in Buddhism and Moksha in Jainism.`,
+        },
+        {
+          question: `Which language were early Jain and Buddhist scriptures written in?`,
+          options: ["Prakrit", "Pali", "Sanskrit", "Tamil"],
+          answer: "Prakrit",
+          explanation: `Early scriptures of both religions were composed in Prakrit languages.`,
+        },
+        {
+          question: `Which king embraced Buddhism and helped its spread?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Harsha", "Kanishka"],
+          answer: "Ashoka",
+          explanation: `Emperor Ashoka adopted Buddhism and contributed to its spread.`,
+        },
+        {
+          question: `What is the Jain equivalent of Buddhist Nirvana?`,
+          options: ["Moksha", "Samsara", "Dukkha", "Anekantavada"],
+          answer: "Moksha",
+          explanation: `Moksha in Jainism is similar to Nirvana in Buddhism – liberation.`,
+        },
+        {
+          question: `Which concept is unique to Jainism but not found in Buddhism?`,
+          options: [
+            "Tirthankara",
+            "Bodhisattva",
+            "Eightfold Path",
+            "Four Noble Truths",
+          ],
+          answer: "Tirthankara",
+          explanation: `Tirthankaras are spiritual teachers in Jainism; Buddhism has Bodhisattvas.`,
+        },
+        {
+          question: `Which Buddhist principle rejects the existence of a permanent soul?`,
+          options: ["Anatta", "Ahimsa", "Satya", "Aparigraha"],
+          answer: "Anatta",
+          explanation: `Anatta means 'no soul' in Buddhism; Jainism believes in a permanent soul (jiva).`,
+        },
+        {
+          question: `Which Jain concept allows for multiple viewpoints of truth?`,
+          options: ["Anekantavada", "Dukkha", "Anatta", "Nirvana"],
+          answer: "Anekantavada",
+          explanation: `Anekantavada is Jainism's doctrine of manifold aspects of truth.`,
+        },
+        {
+          question: `Where did Buddha attain enlightenment?`,
+          options: ["Bodh Gaya", "Sarnath", "Kundagrama", "Vaishali"],
+          answer: "Bodh Gaya",
+          explanation: `Buddha attained enlightenment under the Bodhi tree at Bodh Gaya.`,
+        },
+        {
+          question: `Where did Mahavira attain Nirvana?`,
+          options: ["Pavapuri", "Bodh Gaya", "Lumbini", "Sarnath"],
+          answer: "Pavapuri",
+          explanation: `Mahavira attained Nirvana (liberation) at Pavapuri.`,
+        },
+        {
+          question: `What is the main ethical vow common in both Jainism and Buddhism?`,
+          options: ["Non-violence", "Prayer", "Pilgrimage", "Animal sacrifice"],
+          answer: "Non-violence",
+          explanation: `Non-violence is a key ethical vow in both Jainism and Buddhism.`,
+        },
+        {
+          question: `Which term refers to the monastic community in Buddhism?`,
+          options: ["Sangha", "Samgha", "Gana", "Sabha"],
+          answer: "Sangha",
+          explanation: `Sangha is the community of monks and nuns in Buddhism.`,
+        },
+        {
+          question: `Which festival is celebrated to mark Mahavira’s birth?`,
+          options: [
+            "Mahavir Jayanti",
+            "Buddha Purnima",
+            "Paryushana",
+            "Diwali",
+          ],
+          answer: "Mahavir Jayanti",
+          explanation: `Mahavir Jayanti marks the birth of Mahavira, Jainism’s founder.`,
+        },
+        {
+          question: `Which Buddhist festival marks Buddha’s birth, enlightenment, and death?`,
+          options: [
+            "Buddha Purnima",
+            "Mahavir Jayanti",
+            "Paryushana",
+            "Diwali",
+          ],
+          answer: "Buddha Purnima",
+          explanation: `Buddha Purnima celebrates Buddha’s birth, enlightenment, and Mahaparinirvana.`,
+        },
+        {
+          question: `Which council compiled the Buddhist Tripitaka?`,
+          options: [
+            "Third Buddhist Council",
+            "First Jain Council",
+            "Fourth Jain Council",
+            "Second Buddhist Council",
+          ],
+          answer: "Third Buddhist Council",
+          explanation: `The Third Buddhist Council compiled the Tripitaka.`,
+        },
+        {
+          question: `Which religion divides its followers into Digambara and Svetambara sects?`,
+          options: ["Jainism", "Buddhism", "Hinduism", "Sikhism"],
+          answer: "Jainism",
+          explanation: `Jainism is divided into Digambara and Svetambara sects.`,
+        },
+        {
+          question: `Which Buddhist sect is predominant in Sri Lanka and Southeast Asia?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism is followed in Sri Lanka and Southeast Asia.`,
+        },
+        {
+          question: `Which concept means “impermanence” in Buddhism?`,
+          options: ["Anicca", "Dukkha", "Anatta", "Anekantavada"],
+          answer: "Anicca",
+          explanation: `Anicca means impermanence, a key concept in Buddhism.`,
+        },
+        {
+          question: `Which path did Buddha prescribe for ending suffering?`,
+          options: [
+            "Eightfold Path",
+            "Five Vows",
+            "Ten Commandments",
+            "Three Jewels",
+          ],
+          answer: "Eightfold Path",
+          explanation: `The Eightfold Path is the way to end suffering in Buddhism.`,
+        },
+        {
+          question: `Which Jain vow forbids stealing?`,
+          options: ["Asteya", "Ahimsa", "Satya", "Aparigraha"],
+          answer: "Asteya",
+          explanation: `Asteya means non-stealing, one of the five vows in Jainism.`,
+        },
+        {
+          question: `Which of the following is NOT a Tirthankara of Jainism?`,
+          options: ["Buddha", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Buddha",
+          explanation: `Buddha is not a Tirthankara; he is the founder of Buddhism.`,
+        },
+        {
+          question: `Which of the following scriptures belongs to Buddhism?`,
+          options: ["Tripitaka", "Agamas", "Vedas", "Bhagavad Gita"],
+          answer: "Tripitaka",
+          explanation: `Tripitaka is the sacred text of Buddhism.`,
+        },
+        {
+          question: `Who was the 24th Tirthankara of Jainism?`,
+          options: ["Mahavira", "Parshvanatha", "Rishabhanatha", "Ajitnath"],
+          answer: "Mahavira",
+          explanation: `Mahavira is the 24th and last Tirthankara of Jainism.`,
+        },
+        {
+          question: `Which Buddhist council led to the split into Mahayana and Hinayana?`,
+          options: [
+            "Second Buddhist Council",
+            "First Buddhist Council",
+            "Third Buddhist Council",
+            "Fourth Buddhist Council",
+          ],
+          answer: "Second Buddhist Council",
+          explanation: `The Second Buddhist Council led to the division into Mahayana and Hinayana sects.`,
+        },
+        {
+          question: `Which Jain festival is known for seeking forgiveness?`,
+          options: [
+            "Paryushana",
+            "Mahavir Jayanti",
+            "Buddha Purnima",
+            "Diwali",
+          ],
+          answer: "Paryushana",
+          explanation: `Paryushana is a Jain festival focused on forgiveness and self-purification.`,
+        },
+        {
+          question: `Which term refers to Jain scriptural texts?`,
+          options: ["Agamas", "Tripitaka", "Vedas", "Sutras"],
+          answer: "Agamas",
+          explanation: `Agamas are the canonical scriptures of Jainism.`,
+        },
+        {
+          question: `Which of the following was a contemporary of Mahavira and Buddha?`,
+          options: ["Bimbisara", "Ashoka", "Harsha", "Chandragupta Maurya"],
+          answer: "Bimbisara",
+          explanation: `King Bimbisara was a contemporary of both Mahavira and Buddha.`,
+        },
+        {
+          question: `What does 'Jina' mean in Jainism?`,
+          options: ["Conqueror", "Teacher", "Monk", "Student"],
+          answer: "Conqueror",
+          explanation: `'Jina' means conqueror of desires, hence Jainism is the religion of the Jinas.`,
+        },
+        {
+          question: `Who propagated the concept of the Four Noble Truths?`,
+          options: ["Buddha", "Mahavira", "Ashoka", "Nagarjuna"],
+          answer: "Buddha",
+          explanation: `The Four Noble Truths are central teachings of Buddha.`,
+        },
+        {
+          question: `Which religion believes in the existence of a permanent soul?`,
+          options: ["Jainism", "Buddhism", "Christianity", "Islam"],
+          answer: "Jainism",
+          explanation: `Jainism teaches the existence of a permanent soul (jiva).`,
+        },
+        {
+          question: `Which king embraced Jainism in his later years?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Harsha", "Kanishka"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya spent his last years as a Jain ascetic.`,
+        },
+        {
+          question: `What is the Jain practice of fasting unto death called?`,
+          options: ["Sallekhana", "Upavasa", "Vrata", "Tapas"],
+          answer: "Sallekhana",
+          explanation: `Sallekhana is the Jain ritual of voluntary fasting unto death.`,
+        },
+        {
+          question: `Which Buddhist term means suffering?`,
+          options: ["Dukkha", "Anatta", "Karma", "Anekantavada"],
+          answer: "Dukkha",
+          explanation: `Dukkha means suffering, a central concept in Buddhism.`,
+        },
+        {
+          question: `Who was Buddha’s father?`,
+          options: ["Suddhodana", "Bindusara", "Ashoka", "Ajatashatru"],
+          answer: "Suddhodana",
+          explanation: `Suddhodana was the king of Kapilavastu and Buddha’s father.`,
+        },
+        {
+          question: `Who was Mahavira’s predecessor among Tirthankaras?`,
+          options: ["Parshvanatha", "Rishabhanatha", "Ajitnath", "Sumatinath"],
+          answer: "Parshvanatha",
+          explanation: `Parshvanatha was the 23rd Tirthankara and Mahavira’s predecessor.`,
+        },
+        {
+          question: `Which Buddhist text contains Buddha’s previous births?`,
+          options: ["Jataka tales", "Tripitaka", "Agamas", "Bhagavad Gita"],
+          answer: "Jataka tales",
+          explanation: `Jataka tales narrate the previous births of Buddha.`,
+        },
+        {
+          question: `Which Buddhist king sent missionaries to Sri Lanka?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Harsha", "Bindusara"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent Buddhist missionaries to Sri Lanka.`,
+        },
+        {
+          question: `What is the Jain vow of non-possession called?`,
+          options: ["Aparigraha", "Ahimsa", "Satya", "Asteya"],
+          answer: "Aparigraha",
+          explanation: `Aparigraha is the principle of non-possession in Jainism.`,
+        },
+        {
+          question: `Which Buddhist community is known for strict monastic discipline?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism emphasizes strict monastic discipline.`,
+        },
+        {
+          question: `Which term refers to Jain monks who do not wear clothes?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara Jain monks practice nudity as a sign of renunciation.`,
+        },
+        {
+          question: `Which king built the Sanchi Stupa?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Harsha", "Kanishka"],
+          answer: "Ashoka",
+          explanation: `Ashoka built the Great Stupa at Sanchi, a Buddhist monument.`,
+        },
+        {
+          question: `Which Buddhist principle means “not-self”?`,
+          options: ["Anatta", "Ahimsa", "Satya", "Aparigraha"],
+          answer: "Anatta",
+          explanation: `Anatta is the Buddhist doctrine of non-self.`,
+        },
+        {
+          question: `Which is the oldest Buddhist scripture?`,
+          options: ["Vinaya Pitaka", "Abhidhamma Pitaka", "Agamas", "Jataka"],
+          answer: "Vinaya Pitaka",
+          explanation: `Vinaya Pitaka is considered the oldest Buddhist scripture.`,
+        },
+        {
+          question: `Which Jain principle encourages truthfulness?`,
+          options: ["Satya", "Ahimsa", "Aparigraha", "Asteya"],
+          answer: "Satya",
+          explanation: `Satya means truthfulness, one of the five vows in Jainism.`,
+        },
+        {
+          question: `Which Buddhist term means “cycle of birth and death”?`,
+          options: ["Samsara", "Nirvana", "Dukkha", "Karma"],
+          answer: "Samsara",
+          explanation: `Samsara refers to the cycle of birth, death, and rebirth in Buddhism.`,
+        },
+      ];
+      // --- Utility: Shuffle ---
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

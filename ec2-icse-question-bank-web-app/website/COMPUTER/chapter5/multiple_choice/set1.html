@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 5. Inputs in Java</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 5. Inputs in Java - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Initialization
+        {
+          question: "What does initialization mean in Java?",
+          options: [
+            "Assigning a value to a variable before execution",
+            "Declaring a variable",
+            "Reading input from user",
+            "Printing output",
+          ],
+          answer: "Assigning a value to a variable before execution",
+          explanation:
+            "Initialization means setting an initial value before the program runs.",
+        },
+        {
+          question: "Which of the following is an example of initialization?",
+          options: [
+            "int age = 15;",
+            "int age;",
+            "age = sc.nextInt();",
+            "System.out.println(age);",
+          ],
+          answer: "int age = 15;",
+          explanation: "Here, the variable age is initialized with 15.",
+        },
+        {
+          question: "Why is initialization important?",
+          options: [
+            "It prevents using variables with undefined values",
+            "It increases runtime speed",
+            "It is required by the compiler",
+            "It hides errors",
+          ],
+          answer: "It prevents using variables with undefined values",
+          explanation:
+            "Initialization avoids errors due to uninitialized variables.",
+        },
+        {
+          question: "When does initialization occur?",
+          options: [
+            "Before program execution",
+            "At the time of execution",
+            "During output",
+            "After execution",
+          ],
+          answer: "Before program execution",
+          explanation: "Initialization is done before the program starts.",
+        },
+        {
+          question: "Which statement shows initialization?",
+          options: [
+            "double pi = 3.14;",
+            "double pi;",
+            "Scanner sc = new Scanner(System.in);",
+            "System.out.println(pi);",
+          ],
+          answer: "double pi = 3.14;",
+          explanation: "pi is initialized with 3.14.",
+        },
+
+        // Parameters
+        {
+          question: "What is a parameter in Java?",
+          options: [
+            "A variable passed to a method at execution",
+            "A variable declared globally",
+            "A value given before execution",
+            "A type of operator",
+          ],
+          answer: "A variable passed to a method at execution",
+          explanation: "Parameters are inputs to methods/functions.",
+        },
+        {
+          question: "Which line shows a parameter in a method?",
+          options: [
+            "void sum(int a, int b)",
+            "int a = 5;",
+            "System.out.println(b);",
+            "Scanner sc = new Scanner(System.in);",
+          ],
+          answer: "void sum(int a, int b)",
+          explanation: "a and b are parameters for the method.",
+        },
+        {
+          question: "When are parameters passed to methods?",
+          options: [
+            "At the time of execution",
+            "Before program execution",
+            "During output",
+            "After execution",
+          ],
+          answer: "At the time of execution",
+          explanation: "Parameters are provided when methods are called.",
+        },
+        {
+          question: "Which of the following is a correct parameter passing?",
+          options: [
+            "sum(10, 20);",
+            "int sum = 10 + 20;",
+            "Scanner sc = new Scanner(System.in);",
+            "System.out.println(sum);",
+          ],
+          answer: "sum(10, 20);",
+          explanation: "10 and 20 are parameters passed to sum.",
+        },
+        {
+          question: "Parameters are used to:",
+          options: [
+            "Provide input to methods/functions",
+            "Initialize variables",
+            "Declare classes",
+            "Print output",
+          ],
+          answer: "Provide input to methods/functions",
+          explanation: "Parameters supply data for method operations.",
+        },
+
+        // Packages
+        {
+          question: "What is a package in Java?",
+          options: [
+            "A group of related classes",
+            "A type of variable",
+            "A type of operator",
+            "A single method",
+          ],
+          answer: "A group of related classes",
+          explanation: "Packages organize related classes.",
+        },
+        {
+          question: "Which statement imports a package?",
+          options: [
+            "import java.util.Scanner;",
+            "Scanner sc = new Scanner(System.in);",
+            "int a = 5;",
+            "System.out.println(a);",
+          ],
+          answer: "import java.util.Scanner;",
+          explanation: "This imports the Scanner class from java.util package.",
+        },
+        {
+          question: "Which package is commonly used for input in Java?",
+          options: ["java.util", "java.lang", "java.io", "java.math"],
+          answer: "java.util",
+          explanation: "Scanner class is in java.util package.",
+        },
+        {
+          question: "What is the main advantage of using packages?",
+          options: [
+            "Organize classes and avoid naming conflicts",
+            "Increase speed",
+            "Reduce memory usage",
+            "Provide output",
+          ],
+          answer: "Organize classes and avoid naming conflicts",
+          explanation: "Packages help organize code.",
+        },
+        {
+          question: "How do you declare a package in Java?",
+          options: [
+            "package mypackage;",
+            "import mypackage;",
+            "Scanner sc = new Scanner(System.in);",
+            "class mypackage {}",
+          ],
+          answer: "package mypackage;",
+          explanation: "This declares a package.",
+        },
+
+        // Scanner class and Input Streams
+        {
+          question: "Which class is used for input in Java?",
+          options: ["Scanner", "InputStream", "OutputStream", "Reader"],
+          answer: "Scanner",
+          explanation: "Scanner class reads input from user.",
+        },
+        {
+          question: "What is the correct way to create a Scanner object?",
+          options: [
+            "Scanner sc = new Scanner(System.in);",
+            "Scanner sc();",
+            "new Scanner = sc;",
+            "Scanner sc = Scanner();",
+          ],
+          answer: "Scanner sc = new Scanner(System.in);",
+          explanation: "This creates a Scanner object.",
+        },
+        {
+          question: "Which method reads an integer value from input?",
+          options: ["nextInt()", "nextDouble()", "nextLine()", "next()"],
+          answer: "nextInt()",
+          explanation: "nextInt() reads integer values.",
+        },
+        {
+          question: "Which method reads a string input?",
+          options: ["nextLine()", "nextInt()", "nextFloat()", "nextDouble()"],
+          answer: "nextLine()",
+          explanation: "nextLine() reads a full line as string.",
+        },
+        {
+          question: "Which method reads only the next word?",
+          options: ["next()", "nextLine()", "nextInt()", "nextDouble()"],
+          answer: "next()",
+          explanation: "next() reads the next token/word.",
+        },
+
+        // Methods of Scanner class
+        {
+          question: "To read a short value, which Scanner method is used?",
+          options: ["nextShort()", "nextInt()", "nextFloat()", "nextDouble()"],
+          answer: "nextShort()",
+          explanation: "nextShort() reads short values.",
+        },
+        {
+          question: "Which Scanner method reads a long integer?",
+          options: ["nextLong()", "nextInt()", "nextFloat()", "nextDouble()"],
+          answer: "nextLong()",
+          explanation: "nextLong() reads long integers.",
+        },
+        {
+          question: "What does nextFloat() method return?",
+          options: [
+            "A float value",
+            "An integer value",
+            "A string value",
+            "A boolean value",
+          ],
+          answer: "A float value",
+          explanation: "nextFloat() returns float.",
+        },
+        {
+          question:
+            "Which method would you use to read a character from input?",
+          options: [
+            "next().charAt(0)",
+            "nextChar()",
+            "nextCharacter()",
+            "nextInt().charAt(0)",
+          ],
+          answer: "next().charAt(0)",
+          explanation: "next() reads word, charAt(0) gets first character.",
+        },
+        {
+          question: "Which method reads a double value?",
+          options: ["nextDouble()", "nextInt()", "nextFloat()", "nextShort()"],
+          answer: "nextDouble()",
+          explanation: "nextDouble() reads double values.",
+        },
+
+        // Types of errors
+        {
+          question: "Which error occurs during compilation?",
+          options: [
+            "Syntax error",
+            "Runtime error",
+            "Logical error",
+            "Output error",
+          ],
+          answer: "Syntax error",
+          explanation: "Syntax errors are detected during compilation.",
+        },
+        {
+          question: "Which error occurs during program execution?",
+          options: [
+            "Runtime error",
+            "Syntax error",
+            "Logical error",
+            "Compile error",
+          ],
+          answer: "Runtime error",
+          explanation: "Runtime errors happen when program is running.",
+        },
+        {
+          question: "Which error is caused by incorrect logic?",
+          options: [
+            "Logical error",
+            "Syntax error",
+            "Runtime error",
+            "Compile error",
+          ],
+          answer: "Logical error",
+          explanation: "Logical errors are mistakes in logic.",
+        },
+        {
+          question: "Which of the following is a syntax error?",
+          options: [
+            "Missing semicolon",
+            "Dividing by zero",
+            "Wrong output",
+            "Incorrect calculation",
+          ],
+          answer: "Missing semicolon",
+          explanation: "Syntax errors include missing punctuation.",
+        },
+        {
+          question: "Which of the following is a runtime error?",
+          options: [
+            "Dividing by zero",
+            "Spelling mistake",
+            "Incorrect logic",
+            "Output mismatch",
+          ],
+          answer: "Dividing by zero",
+          explanation: "Division by zero causes runtime error.",
+        },
+
+        // Types of comments
+        {
+          question: "Which symbol starts a single line comment in Java?",
+          options: ["//", "/*", "*/", "#"],
+          answer: "//",
+          explanation: "// starts a single line comment.",
+        },
+        {
+          question: "How do you start a multiline comment in Java?",
+          options: ["/*", "//", "#", "<!--"],
+          answer: "/*",
+          explanation: "/* starts a multiline comment.",
+        },
+        {
+          question: "How do you end a multiline comment in Java?",
+          options: ["*/", "//", "#", "-->"],
+          answer: "*/",
+          explanation: "*/ ends a multiline comment.",
+        },
+        {
+          question: "Which of the following is a correct single line comment?",
+          options: [
+            "// This is a comment",
+            "/* This is a comment",
+            "# This is a comment",
+            "-- This is a comment",
+          ],
+          answer: "// This is a comment",
+          explanation: "// is used for single line comments.",
+        },
+        {
+          question: "Which of the following is a correct multiline comment?",
+          options: [
+            "/* This is a comment */",
+            "// This is a comment",
+            "# This is a comment",
+            "-- This is a comment",
+          ],
+          answer: "/* This is a comment */",
+          explanation: "/* ... */ is used for multiline comments.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                            <div class="question-title">${
+                              idx + 1
+                            }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                            <div class="options">
+                              ${q.options
+                                .map(
+                                  (opt) =>
+                                    `<label>
+                                  <input type="radio" name="q${idx}" value="${opt}" required>
+                                  ${opt}
+                                </label>`
+                                )
+                                .join("")}
+                            </div>
+                          `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                            <summary>
+                              <span class="${
+                                userAnswer === q.answer
+                                  ? "correct"
+                                  : "incorrect"
+                              }">
+                                ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                              </span>
+                            </summary>
+                            <div>
+                              Your answer: <b>${
+                                userAnswer !== null
+                                  ? userAnswer
+                                  : "No answer selected"
+                              }</b><br>
+                              Correct answer: <b>${q.answer}</b><br>
+                              <span>${
+                                userAnswer === q.answer
+                                  ? '<span style="color:green;">✔ Correct</span>'
+                                  : '<span style="color: #a40;">✘ Incorrect</span>'
+                              }</span>
+                              <br>
+                              <div><b>Explanation:</b> ${q.explanation}</div>
+                            </div>
+                          `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

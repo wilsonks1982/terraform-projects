@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JULIUS CAESAR SCENE 2 ACT 2</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>JULIUS CAESAR SCENE 2 ACT 2 - SET 5</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "What does Calpurnia ask Caesar to do after her disturbing dream?",
+          options: [
+            "Go to the Senate as planned",
+            "Stay home for her sake",
+            "Send a messenger to the Senate",
+            "Consult Brutus",
+          ],
+          answer: "Stay home for her sake",
+          explanation:
+            "Calpurnia pleads with Caesar to stay home because she fears for his safety after her dream.",
+        },
+        {
+          question: "How does Caesar initially respond to Calpurnia’s fears?",
+          options: [
+            "He dismisses them as foolish",
+            "He gets angry",
+            "He agrees to stay home",
+            "He asks for advice from Cassius",
+          ],
+          answer: "He agrees to stay home",
+          explanation:
+            "At first, Caesar is persuaded by Calpurnia's concern and agrees to stay home.",
+        },
+        {
+          question:
+            "Who reinterprets Calpurnia’s dream to convince Caesar to go out?",
+          options: ["Cassius", "Decius", "Brutus", "Antony"],
+          answer: "Decius",
+          explanation:
+            "Decius flatters Caesar and gives a positive interpretation of the dream, persuading him to leave.",
+        },
+        {
+          question:
+            "What does Decius say Caesar’s statue spouting blood represents?",
+          options: [
+            "Caesar's defeat",
+            "A warning from the gods",
+            "Caesar giving new life to Rome",
+            "Rome's destruction",
+          ],
+          answer: "Caesar giving new life to Rome",
+          explanation:
+            "Decius claims that Romans bathing in Caesar’s blood is a sign of Caesar's greatness and the renewal of Rome.",
+        },
+        {
+          question: "What does Caesar say about cowards and death?",
+          options: [
+            "Cowards die only once",
+            "Cowards die many times before their death",
+            "Cowards never die",
+            "Only cowards fear death",
+          ],
+          answer: "Cowards die many times before their death",
+          explanation:
+            "Caesar says, 'Cowards die many times before their deaths; the valiant never taste of death but once.'",
+        },
+        {
+          question:
+            "What do the priests discover when they sacrifice an animal for Caesar?",
+          options: [
+            "It is bleeding",
+            "It has no heart",
+            "It has two heads",
+            "It is a rare animal",
+          ],
+          answer: "It has no heart",
+          explanation:
+            "The priests find the animal has no heart, which is seen as a bad omen.",
+        },
+        {
+          question:
+            "What reason does Decius give for Caesar not to tell the Senate he is staying home?",
+          options: [
+            "They will be angry",
+            "They will postpone the meeting",
+            "They will mock him for superstition",
+            "They will send for Antony",
+          ],
+          answer: "They will mock him for superstition",
+          explanation:
+            "Decius warns that the Senate will ridicule Caesar for being superstitious.",
+        },
+        {
+          question:
+            "Who is NOT present among the group that comes to escort Caesar?",
+          options: ["Brutus", "Cassius", "Decius", "Antony"],
+          answer: "Antony",
+          explanation:
+            "Antony is not part of the group; he is loyal to Caesar.",
+        },
+        {
+          question: "What does Calpurnia say she never stands on?",
+          options: [
+            "Ceremonies",
+            "Tradition",
+            "Superstition",
+            "Her own beliefs",
+          ],
+          answer: "Ceremonies",
+          explanation:
+            "Calpurnia admits she is not usually superstitious: 'I never stood on ceremonies.'",
+        },
+        {
+          question: "Which sign does Calpurnia mention as an omen?",
+          options: [
+            "Lightning striking the Capitol",
+            "Graves opening",
+            "A raven flying over the palace",
+            "A storm destroying the city",
+          ],
+          answer: "Graves opening",
+          explanation:
+            "Calpurnia mentions graves opening and the dead walking as omens.",
+        },
+        {
+          question:
+            "How does Caesar twist the meaning of the missing heart in the sacrifice?",
+          options: [
+            "He says he should stay home",
+            "He says he would be heartless to stay home",
+            "He says it means bad luck",
+            "He ignores it",
+          ],
+          answer: "He says he would be heartless to stay home",
+          explanation: "Caesar reinterprets the omen to suit his pride.",
+        },
+        {
+          question:
+            "What does Decius say the Senate will do if Caesar does not attend?",
+          options: [
+            "Elect a new leader",
+            "Cancel the meeting",
+            "Think Caesar is afraid",
+            "Send soldiers",
+          ],
+          answer: "Think Caesar is afraid",
+          explanation:
+            "Decius says Caesar’s absence will be seen as cowardice.",
+        },
+        {
+          question:
+            "What is the main emotion shown by Calpurnia in this scene?",
+          options: ["Anger", "Fear", "Joy", "Excitement"],
+          answer: "Fear",
+          explanation: "Calpurnia is deeply afraid for Caesar's safety.",
+        },
+        {
+          question: "What does Caesar say about fate?",
+          options: [
+            "It can be avoided",
+            "It is inescapable",
+            "It is decided by the Senate",
+            "It is a myth",
+          ],
+          answer: "It is inescapable",
+          explanation: "Caesar believes fate cannot be avoided.",
+        },
+        {
+          question: "How does Decius persuade Caesar to leave for the Senate?",
+          options: [
+            "By threatening him",
+            "By offering money",
+            "By flattering him and reinterpreting the dream",
+            "By mocking Calpurnia",
+          ],
+          answer: "By flattering him and reinterpreting the dream",
+          explanation:
+            "Decius uses flattery and gives a positive meaning to Calpurnia’s dream.",
+        },
+        {
+          question: "What does Calpurnia hope to achieve by persuading Caesar?",
+          options: [
+            "To protect Rome",
+            "To keep Caesar safe",
+            "To gain favor with the Senate",
+            "To fulfill her own ambitions",
+          ],
+          answer: "To keep Caesar safe",
+          explanation: "Calpurnia’s only concern is Caesar's safety.",
+        },
+        {
+          question: "What does Caesar believe about omens?",
+          options: [
+            "They are always true",
+            "They are for the weak",
+            "He ignores them",
+            "He believes they would be clearer if meant for him",
+          ],
+          answer: "He believes they would be clearer if meant for him",
+          explanation:
+            "Caesar dismisses the omens, saying the gods would have sent clearer warnings.",
+        },
+        {
+          question: "Who says, 'Your wisdom is consumed in confidence'?",
+          options: ["Calpurnia", "Decius", "Cassius", "Brutus"],
+          answer: "Calpurnia",
+          explanation:
+            "Calpurnia tries to warn Caesar that his pride clouds his judgment.",
+        },
+        {
+          question: "What does Decius claim the Senate plans to do that day?",
+          options: [
+            "Crown Caesar",
+            "Exile Caesar",
+            "Elect Brutus",
+            "Cancel the meeting",
+          ],
+          answer: "Crown Caesar",
+          explanation: "Decius says the Senate will offer Caesar a crown.",
+        },
+        {
+          question: "Which theme is most evident in this scene?",
+          options: ["Jealousy", "Fate vs. Free Will", "Revenge", "Friendship"],
+          answer: "Fate vs. Free Will",
+          explanation:
+            "The tension between fate and Caesar's choices is central.",
+        },
+        {
+          question: "What does Caesar say about his own nature?",
+          options: [
+            "He is fearful",
+            "He is constant as the northern star",
+            "He is easily persuaded",
+            "He is superstitious",
+          ],
+          answer: "He is constant as the northern star",
+          explanation: "Caesar claims he is resolute and unchanging.",
+        },
+        {
+          question: "What is the effect of the omens on the mood of the scene?",
+          options: ["Joyful", "Light-hearted", "Ominous and tense", "Comical"],
+          answer: "Ominous and tense",
+          explanation: "The omens create a suspenseful and dark atmosphere.",
+        },
+        {
+          question: "What does Caesar fear people will think if he stays home?",
+          options: [
+            "He is ill",
+            "He is afraid",
+            "He is superstitious",
+            "He is wise",
+          ],
+          answer: "He is afraid",
+          explanation:
+            "Caesar's pride makes him worry about appearing cowardly.",
+        },
+        {
+          question: "Who is the most persuasive character in this scene?",
+          options: ["Calpurnia", "Decius", "Brutus", "Cassius"],
+          answer: "Decius",
+          explanation: "Decius’s arguments and flattery win over Caesar.",
+        },
+        {
+          question: "How does Caesar react to the arrival of the conspirators?",
+          options: [
+            "He is suspicious",
+            "He welcomes them",
+            "He asks them to leave",
+            "He sends Calpurnia away",
+          ],
+          answer: "He welcomes them",
+          explanation:
+            "Caesar greets the conspirators warmly, unaware of their intentions.",
+        },
+        {
+          question: "What is Caesar’s final decision in this scene?",
+          options: [
+            "He stays home",
+            "He sends a messenger",
+            "He goes to the Senate",
+            "He asks for another omen",
+          ],
+          answer: "He goes to the Senate",
+          explanation:
+            "Caesar is convinced to leave, setting the stage for his assassination.",
+        },
+        {
+          question:
+            "Which literary device is most prominent in Calpurnia’s dream?",
+          options: ["Simile", "Metaphor", "Alliteration", "Onomatopoeia"],
+          answer: "Metaphor",
+          explanation: "The bleeding statue is a metaphor for Caesar's fate.",
+        },
+        {
+          question: "How does Decius use Caesar’s ambition against him?",
+          options: [
+            "He offers him money",
+            "He reminds him of the crown",
+            "He threatens him",
+            "He flatters Calpurnia",
+          ],
+          answer: "He reminds him of the crown",
+          explanation:
+            "Decius says Caesar must go or risk losing the chance to be crowned.",
+        },
+        {
+          question: "What is the dramatic irony in this scene?",
+          options: [
+            "Caesar knows he will be crowned",
+            "The audience knows Caesar will be killed",
+            "Calpurnia is a conspirator",
+            "Decius is loyal to Caesar",
+          ],
+          answer: "The audience knows Caesar will be killed",
+          explanation:
+            "The audience is aware of the plot against Caesar, but he is not.",
+        },
+        {
+          question: "How does Calpurnia view her own fears?",
+          options: [
+            "As foolish",
+            "As justified",
+            "As disrespectful",
+            "As signs of power",
+          ],
+          answer: "As foolish",
+          explanation:
+            "Calpurnia says she never stands on ceremonies, but her fears are strong now.",
+        },
+        {
+          question: "What does Caesar say about the gods and omens?",
+          options: [
+            "They always warn clearly",
+            "He doubts them",
+            "He ignores them",
+            "They are for the weak",
+          ],
+          answer: "They always warn clearly",
+          explanation:
+            "Caesar believes the gods would send unmistakable signs if they wanted to warn him.",
+        },
+        {
+          question: "Which animal is NOT mentioned in Calpurnia’s description?",
+          options: ["Lioness", "Bull", "Owl", "Horse"],
+          answer: "Horse",
+          explanation:
+            "Calpurnia mentions lioness, bull, and owl, but not horse.",
+        },
+        {
+          question: "How does Caesar view the opinions of others?",
+          options: [
+            "He listens carefully",
+            "He disregards them",
+            "He is easily influenced",
+            "He is fearful",
+          ],
+          answer: "He disregards them",
+          explanation: "Caesar is stubborn and dismisses the advice of others.",
+        },
+        {
+          question:
+            "What does the missing heart in the sacrificial animal symbolize?",
+          options: ["Strength", "Cowardice", "Victory", "Love"],
+          answer: "Cowardice",
+          explanation: "A missing heart is considered a sign of cowardice.",
+        },
+        {
+          question:
+            "Why does Decius say Caesar should not stay home because of Calpurnia’s dream?",
+          options: [
+            "It will insult the Senate",
+            "It will show disrespect to Calpurnia",
+            "It will make him look weak",
+            "It will anger the gods",
+          ],
+          answer: "It will make him look weak",
+          explanation:
+            "Decius claims Caesar’s absence will be seen as cowardice.",
+        },
+        {
+          question:
+            "What does Caesar’s decision to leave despite warnings show about his character?",
+          options: [
+            "He is wise",
+            "He is arrogant",
+            "He is fearful",
+            "He is superstitious",
+          ],
+          answer: "He is arrogant",
+          explanation: "Caesar’s pride leads him to ignore all warnings.",
+        },
+        {
+          question:
+            "How does this scene contribute to the overall tragedy of Julius Caesar?",
+          options: [
+            "It resolves the conflict",
+            "It foreshadows Caesar’s death",
+            "It introduces new characters",
+            "It ends happily",
+          ],
+          answer: "It foreshadows Caesar’s death",
+          explanation: "The scene sets up Caesar's assassination and downfall.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

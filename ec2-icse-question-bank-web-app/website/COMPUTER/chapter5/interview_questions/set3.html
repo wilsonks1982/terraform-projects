@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Applications Chapter 5: Input in Java - 25 Interview
+      Questions (Stepwise Answers - Set 3)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #184e34;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #d7f7e8;
+        color: #184e34;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.08em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #31755a;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #184e34;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Applications Ch. 5 (Input in Java): 25 Interview Questions
+        (Stepwise Answers - Set 3)
+      </h1>
+      <h2>All questions and step-by-step answers in a scrollable table.</h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 2em">#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Define initialization with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Initialization is the process of giving a variable a
+                  value when it is declared.</span
+                >
+                <span class="step"
+                  >Step 2: This value is set before execution starts.</span
+                >
+                <span class="step">Step 3: Example: int total = 100;</span>
+                <strong>Summary:</strong> Initialization = setting value at
+                declaration.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>What is meant by a parameter in Java? Give an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: A parameter is a variable used to pass information to
+                  a method during execution.</span
+                >
+                <span class="step"
+                  >Step 2: It receives a value when the method is called.</span
+                >
+                <span class="step"
+                  >Step 3: Example: void showMarks(int marks) { ... }</span
+                >
+                <strong>Summary:</strong> Parameter = method input at runtime.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>How is input provided to a Java program during execution?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Input is provided using input streams from devices
+                  like keyboard.</span
+                >
+                <span class="step"
+                  >Step 2: Scanner class reads input from System.in
+                  (keyboard).</span
+                >
+                <span class="step"
+                  >Step 3: User enters data when prompted during program
+                  execution.</span
+                >
+                <strong>Summary:</strong> Input = user data entry during
+                runtime.
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>What is the role of the Scanner class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Scanner class enables reading user input from
+                  console.</span
+                >
+                <span class="step"
+                  >Step 2: It is part of java.util package.</span
+                >
+                <span class="step"
+                  >Step 3: Scanner provides methods for input of various data
+                  types.</span
+                >
+                <strong>Summary:</strong> Scanner = tool for user input.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>List four Scanner class methods and their use.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: nextInt(): reads integer input.</span
+                >
+                <span class="step"
+                  >Step 2: nextFloat(): reads float input.</span
+                >
+                <span class="step"
+                  >Step 3: nextLine(): reads entire line as String.</span
+                >
+                <span class="step"
+                  >Step 4: next(): reads a single word as String.</span
+                >
+                <strong>Summary:</strong> Common input methods: nextInt(),
+                nextFloat(), nextLine(), next().
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>How do you read a short value using Scanner?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use nextShort() method of Scanner class.</span
+                >
+                <span class="step"
+                  >Step 2: Example: short s = sc.nextShort();</span
+                >
+                <span class="step"
+                  >Step 3: Waits for user to enter a short integer.</span
+                >
+                <strong>Summary:</strong> nextShort() reads a short integer.
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Explain the use of nextDouble() method.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: nextDouble() reads a double (decimal) value from
+                  input.</span
+                >
+                <span class="step"
+                  >Step 2: Example: double d = sc.nextDouble();</span
+                >
+                <span class="step"
+                  >Step 3: Used for precise decimal input.</span
+                >
+                <strong>Summary:</strong> nextDouble() reads a double value.
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>How can you read a character from input in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use next() to read a word/string.</span
+                >
+                <span class="step"
+                  >Step 2: Use .charAt(0) to get the first character.</span
+                >
+                <span class="step"
+                  >Step 3: Example: char ch = sc.next().charAt(0);</span
+                >
+                <strong>Summary:</strong> next().charAt(0) gets a character.
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>
+                What is a package in Java? Name the package for Scanner class.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: A package is a collection of related classes.</span
+                >
+                <span class="step"
+                  >Step 2: Packages organize and manage Java classes.</span
+                >
+                <span class="step"
+                  >Step 3: Scanner class is in java.util package.</span
+                >
+                <strong>Summary:</strong> Scanner is in java.util package.
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Describe the process to use Scanner for input in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Import Scanner class (import
+                  java.util.Scanner;).</span
+                >
+                <span class="step"
+                  >Step 2: Create Scanner object: Scanner sc = new
+                  Scanner(System.in);</span
+                >
+                <span class="step"
+                  >Step 3: Read input using methods like sc.nextInt().</span
+                >
+                <strong>Summary:</strong> Import, create object, use input
+                methods.
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>What is a syntax error? Give an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Syntax error is a mistake in the rules/grammar of
+                  Java.</span
+                >
+                <span class="step"
+                  >Step 2: Example: int x = ; // missing value</span
+                >
+                <span class="step"
+                  >Step 3: Prevents program from compiling.</span
+                >
+                <strong>Summary:</strong> Syntax error = rule violation in code.
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Explain runtime errors with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Runtime errors occur when program is running.</span
+                >
+                <span class="step"
+                  >Step 2: Example: dividing by zero, accessing invalid array
+                  index.</span
+                >
+                <span class="step"
+                  >Step 3: Program compiles but crashes at runtime.</span
+                >
+                <strong>Summary:</strong> Runtime error = crash during
+                execution.
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>What is a logical error and how can it be detected?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Logical error is a mistake in program
+                  logic/algorithm.</span
+                >
+                <span class="step"
+                  >Step 2: Program runs but produces incorrect output.</span
+                >
+                <span class="step"
+                  >Step 3: Detected by testing and comparing expected
+                  results.</span
+                >
+                <strong>Summary:</strong> Logical error = wrong output, needs
+                testing.
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>How are syntax errors different from runtime errors?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Syntax errors prevent compilation; runtime errors
+                  occur during execution.</span
+                >
+                <span class="step"
+                  >Step 2: Syntax: rule mistakes; Runtime: operation mistakes
+                  (like divide by zero).</span
+                >
+                <span class="step"
+                  >Step 3: Both must be fixed for successful program run.</span
+                >
+                <strong>Summary:</strong> Syntax = before run, Runtime = during
+                run.
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>How do you write a single-line comment in Java?</td>
+              <td class="answer">
+                <span class="step">Step 1: Use // before comment text.</span>
+                <span class="step">Step 2: Example: // This is a comment</span>
+                <span class="step"
+                  >Step 3: Compiler ignores everything after // on the
+                  line.</span
+                >
+                <strong>Summary:</strong> Use // for single-line comment.
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How do you write a multi-line comment in Java?</td>
+              <td class="answer">
+                <span class="step">Step 1: Start with /* and end with */.</span>
+                <span class="step"
+                  >Step 2: Example: /* This is a multi-line comment */</span
+                >
+                <span class="step"
+                  >Step 3: Compiler ignores all text between /* and */.</span
+                >
+                <strong>Summary:</strong> Use /* ... */ for multi-line comments.
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Why are comments used in programs?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Comments explain code for programmers.</span
+                >
+                <span class="step"
+                  >Step 2: Help with understanding and maintaining code.</span
+                >
+                <span class="step"
+                  >Step 3: Ignored by compiler, only for humans.</span
+                >
+                <strong>Summary:</strong> Comments = documentation in code.
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>How can you avoid runtime errors in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Validate user input before using.</span
+                >
+                <span class="step"
+                  >Step 2: Use try-catch blocks to handle exceptions.</span
+                >
+                <span class="step"
+                  >Step 3: Test program with various inputs.</span
+                >
+                <strong>Summary:</strong> Input checks and exception handling
+                avoid runtime errors.
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>How do you read multiple words as a single input?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use nextLine() to read an entire line including
+                  spaces.</span
+                >
+                <span class="step"
+                  >Step 2: Example: String address = sc.nextLine();</span
+                >
+                <span class="step"
+                  >Step 3: Suitable for sentences, addresses, etc.</span
+                >
+                <strong>Summary:</strong> nextLine() reads multi-word input.
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>What happens if you enter a non-integer for nextInt()?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Scanner throws InputMismatchException.</span
+                >
+                <span class="step"
+                  >Step 2: Program may crash unless handled.</span
+                >
+                <span class="step"
+                  >Step 3: Use sc.hasNextInt() to check input before
+                  reading.</span
+                >
+                <strong>Summary:</strong> Wrong type causes input error.
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>How do you import the Scanner class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Type import java.util.Scanner; at the top of your
+                  code.</span
+                >
+                <span class="step"
+                  >Step 2: This allows access to Scanner and its methods.</span
+                >
+                <span class="step">Step 3: Required for input handling.</span>
+                <strong>Summary:</strong> import java.util.Scanner; is needed.
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>How is a logical error different from other errors?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Logical errors don't stop program execution.</span
+                >
+                <span class="step"
+                  >Step 2: Program runs but gives incorrect output.</span
+                >
+                <span class="step"
+                  >Step 3: Hard to detect, needs careful testing.</span
+                >
+                <strong>Summary:</strong> Logical: wrong output, not crash.
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>Write a Java statement to read a float from the user.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use nextFloat() method of Scanner class.</span
+                >
+                <span class="step"
+                  >Step 2: Example: float value = sc.nextFloat();</span
+                >
+                <span class="step">Step 3: Prompt user before input.</span>
+                <strong>Summary:</strong> float value = sc.nextFloat();
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>What does next() method do in Scanner class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: next() reads a single word from input.</span
+                >
+                <span class="step"
+                  >Step 2: Stops reading at a space or newline.</span
+                >
+                <span class="step">Step 3: Stores input as String.</span>
+                <strong>Summary:</strong> next() for single word input.
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>How do you comment out code for testing in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use // for single lines or /* ... */ for multiple
+                  lines.</span
+                >
+                <span class="step"
+                  >Step 2: Compiler ignores commented code, so it's not
+                  executed.</span
+                >
+                <span class="step"
+                  >Step 3: Useful for debugging or explanations.</span
+                >
+                <strong>Summary:</strong> Use comments to disable code during
+                testing.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Indian Constitution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Indian Constitution</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which is the longest written Constitution in the world?`,
+          options: ["USA", "UK", "India", "France"],
+          answer: "India",
+          explanation: `The Indian Constitution is the longest written Constitution in the world.`,
+        },
+        {
+          question: `The Indian Constitution was adopted on:`,
+          options: [
+            "15th August 1947",
+            "26th November 1949",
+            "26th January 1950",
+            "2nd October 1948",
+          ],
+          answer: "26th November 1949",
+          explanation: `The Constitution was adopted on 26th November 1949 and came into force on 26th January 1950.`,
+        },
+        {
+          question: `Which committee prepared the first draft of the Indian Constitution?`,
+          options: [
+            "Drafting Committee",
+            "Union Powers Committee",
+            "States Committee",
+            "Steering Committee",
+          ],
+          answer: "Drafting Committee",
+          explanation: `The Drafting Committee prepared the first draft of the Indian Constitution.`,
+        },
+        {
+          question: `The Indian Constitution provides for a:`,
+          options: [
+            "Unitary system",
+            "Federal system",
+            "Confederation",
+            "Monarchy",
+          ],
+          answer: "Federal system",
+          explanation: `India has a federal system of government.`,
+        },
+        {
+          question: `Who was the first Prime Minister of independent India?`,
+          options: [
+            "Dr. Rajendra Prasad",
+            "Jawaharlal Nehru",
+            "Sardar Patel",
+            "Dr. B.R. Ambedkar",
+          ],
+          answer: "Jawaharlal Nehru",
+          explanation: `Jawaharlal Nehru was the first Prime Minister of India.`,
+        },
+        {
+          question: `The concept of Fundamental Rights in India was borrowed from:`,
+          options: ["Canada", "USA", "UK", "Australia"],
+          answer: "USA",
+          explanation: `The concept of Fundamental Rights was borrowed from the USA.`,
+        },
+        {
+          question: `The term 'Secular' was added to the Preamble by which amendment?`,
+          options: ["42nd", "44th", "73rd", "86th"],
+          answer: "42nd",
+          explanation: `The 42nd amendment added 'Secular' and 'Socialist' to the Preamble.`,
+        },
+        {
+          question: `Which article deals with the abolition of untouchability?`,
+          options: ["Article 15", "Article 17", "Article 21", "Article 23"],
+          answer: "Article 17",
+          explanation: `Article 17 abolishes untouchability in India.`,
+        },
+        {
+          question: `How many schedules are there in the Indian Constitution?`,
+          options: ["10", "12", "8", "14"],
+          answer: "12",
+          explanation: `Currently, the Indian Constitution has 12 schedules.`,
+        },
+        {
+          question: `Which organ of government is responsible for the enforcement of laws?`,
+          options: ["Legislature", "Executive", "Judiciary", "Public"],
+          answer: "Executive",
+          explanation: `The Executive enforces the laws passed by the Legislature.`,
+        },
+        {
+          question: `The Preamble declares India as:`,
+          options: ["Monarchy", "Republic", "Confederation", "Colony"],
+          answer: "Republic",
+          explanation: `India is declared a Sovereign, Socialist, Secular, Democratic Republic in the Preamble.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the Union Government?`,
+          options: ["Part V", "Part VI", "Part VII", "Part VIII"],
+          answer: "Part V",
+          explanation: `Part V deals with the Union Government.`,
+        },
+        {
+          question: `Who was the Vice-President of the Constituent Assembly?`,
+          options: [
+            "Dr. B.R. Ambedkar",
+            "Jawaharlal Nehru",
+            "H.C. Mukherjee",
+            "Sardar Patel",
+          ],
+          answer: "H.C. Mukherjee",
+          explanation: `H.C. Mukherjee was the Vice-President of the Constituent Assembly.`,
+        },
+        {
+          question: `Which feature was borrowed from the British Constitution?`,
+          options: [
+            "Fundamental Rights",
+            "Parliamentary System",
+            "Directive Principles",
+            "Judicial Review",
+          ],
+          answer: "Parliamentary System",
+          explanation: `The Parliamentary system was borrowed from the British Constitution.`,
+        },
+        {
+          question: `Which article of the Constitution deals with the right to life and personal liberty?`,
+          options: ["Article 19", "Article 21", "Article 22", "Article 23"],
+          answer: "Article 21",
+          explanation: `Article 21 deals with the right to life and personal liberty.`,
+        },
+        {
+          question: `The President of India is elected for a term of:`,
+          options: ["3 years", "4 years", "5 years", "6 years"],
+          answer: "5 years",
+          explanation: `The President is elected for a term of 5 years.`,
+        },
+        {
+          question: `The Supreme Court of India consists of:`,
+          options: [
+            "Chief Justice and 10 Judges",
+            "Chief Justice and 20 Judges",
+            "Chief Justice and 30 Judges",
+            "Chief Justice and other Judges as prescribed by law",
+          ],
+          answer: "Chief Justice and other Judges as prescribed by law",
+          explanation: `The number of Judges is prescribed by law and can be changed.`,
+        },
+        {
+          question: `The Indian Constitution is divided into how many parts?`,
+          options: ["22", "25", "20", "30"],
+          answer: "22",
+          explanation: `The Indian Constitution is divided into 22 parts.`,
+        },
+        {
+          question: `The Fundamental Duties were added to the Constitution by which amendment?`,
+          options: ["42nd", "44th", "86th", "73rd"],
+          answer: "42nd",
+          explanation: `Fundamental Duties were added by the 42nd amendment.`,
+        },
+        {
+          question: `Who is the head of the State Government?`,
+          options: ["Chief Minister", "Governor", "Speaker", "President"],
+          answer: "Governor",
+          explanation: `The Governor is the constitutional head of the State Government.`,
+        },
+        {
+          question: `Which article gives the Parliament the power to amend the Constitution?`,
+          options: ["Article 368", "Article 370", "Article 32", "Article 352"],
+          answer: "Article 368",
+          explanation: `Article 368 provides the procedure for amendment of the Constitution.`,
+        },
+        {
+          question: `The idea of single citizenship in India was borrowed from:`,
+          options: ["USA", "UK", "Australia", "Japan"],
+          answer: "UK",
+          explanation: `Single citizenship was borrowed from the UK.`,
+        },
+        {
+          question: `Which article deals with the right to freedom of religion?`,
+          options: ["Article 14", "Article 19", "Article 21", "Article 25"],
+          answer: "Article 25",
+          explanation: `Article 25 guarantees freedom of religion.`,
+        },
+        {
+          question: `Which schedule contains anti-defection provisions?`,
+          options: ["Tenth", "Seventh", "Eighth", "Twelfth"],
+          answer: "Tenth",
+          explanation: `The Tenth Schedule contains anti-defection provisions.`,
+        },
+        {
+          question: `The first session of the Constituent Assembly was held on:`,
+          options: [
+            "9th December 1946",
+            "26th January 1947",
+            "15th August 1947",
+            "26th January 1950",
+          ],
+          answer: "9th December 1946",
+          explanation: `The first session was held on 9th December 1946.`,
+        },
+        {
+          question: `The President can declare Emergency under which article?`,
+          options: ["Article 352", "Article 368", "Article 370", "Article 14"],
+          answer: "Article 352",
+          explanation: `National Emergency can be declared under Article 352.`,
+        },
+        {
+          question: `The Indian Constitution has borrowed the idea of Judicial Review from:`,
+          options: ["UK", "USA", "France", "Japan"],
+          answer: "USA",
+          explanation: `Judicial Review was borrowed from the USA Constitution.`,
+        },
+        {
+          question: `Fundamental Rights can be suspended during:`,
+          options: [
+            "Normal times",
+            "War",
+            "Financial Emergency",
+            "Presidential Rule",
+          ],
+          answer: "War",
+          explanation: `During a National Emergency (war), some Fundamental Rights can be suspended.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of minorities?`,
+          options: ["Article 29", "Article 32", "Article 21", "Article 19"],
+          answer: "Article 29",
+          explanation: `Article 29 protects the interests of minorities.`,
+        },
+        {
+          question: `Which body elects the Vice-President of India?`,
+          options: [
+            "Lok Sabha",
+            "Rajya Sabha",
+            "Parliament",
+            "Electoral College consisting of members of both Houses of Parliament",
+          ],
+          answer:
+            "Electoral College consisting of members of both Houses of Parliament",
+          explanation: `The Vice-President is elected by members of both Houses of Parliament.`,
+        },
+        {
+          question: `Which fundamental right is described as the "heart and soul" of the Constitution by Dr. Ambedkar?`,
+          options: [
+            "Right to Equality",
+            "Right to Freedom",
+            "Right to Constitutional Remedies",
+            "Right against Exploitation",
+          ],
+          answer: "Right to Constitutional Remedies",
+          explanation: `Dr. Ambedkar called the right to constitutional remedies the "heart and soul" of the Constitution (Article 32).`,
+        },
+        {
+          question: `Which article prohibits child labor in India?`,
+          options: ["Article 17", "Article 21", "Article 23", "Article 24"],
+          answer: "Article 24",
+          explanation: `Article 24 prohibits employment of children below 14 years in factories, mines, etc.`,
+        },
+        {
+          question: `Who presides over the meetings of the Lok Sabha?`,
+          options: ["President", "Speaker", "Prime Minister", "Chief Justice"],
+          answer: "Speaker",
+          explanation: `The Speaker presides over Lok Sabha meetings.`,
+        },
+        {
+          question: `The Union List contains:`,
+          options: [
+            "Subjects under State control",
+            "Subjects under Union control",
+            "Concurrent subjects",
+            "Local subjects",
+          ],
+          answer: "Subjects under Union control",
+          explanation: `Union List contains subjects under the control of the Union Government.`,
+        },
+        {
+          question: `Which part of the Constitution is considered non-justiciable?`,
+          options: [
+            "Fundamental Rights",
+            "Directive Principles",
+            "Preamble",
+            "Schedules",
+          ],
+          answer: "Directive Principles",
+          explanation: `Directive Principles are non-justiciable but fundamental to governance.`,
+        },
+        {
+          question: `Who can dissolve the Lok Sabha?`,
+          options: ["Prime Minister", "President", "Speaker", "Chief Justice"],
+          answer: "President",
+          explanation: `The President can dissolve the Lok Sabha on the advice of the Prime Minister.`,
+        },
+        {
+          question: `Which article deals with the right to education?`,
+          options: ["Article 21A", "Article 29", "Article 32", "Article 19"],
+          answer: "Article 21A",
+          explanation: `Article 21A guarantees the Right to Education.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the relationship between the Union and the States?`,
+          options: ["Part X", "Part XI", "Part XII", "Part XIII"],
+          answer: "Part XI",
+          explanation: `Part XI deals with Centre-State relations.`,
+        },
+        {
+          question: `How many languages are recognized in the Eighth Schedule?`,
+          options: ["18", "22", "15", "14"],
+          answer: "22",
+          explanation: `The Eighth Schedule recognizes 22 languages.`,
+        },
+        {
+          question: `Who has the power to pardon a death sentence in India?`,
+          options: ["Prime Minister", "Chief Justice", "Governor", "President"],
+          answer: "President",
+          explanation: `The President can pardon a death sentence.`,
+        },
+        {
+          question: `Which amendment reduced the voting age from 21 to 18?`,
+          options: ["42nd", "44th", "61st", "73rd"],
+          answer: "61st",
+          explanation: `The 61st Amendment reduced the voting age from 21 to 18.`,
+        },
+        {
+          question: `Which article provides for the protection of monuments and places of national importance?`,
+          options: ["Article 49", "Article 44", "Article 32", "Article 21"],
+          answer: "Article 49",
+          explanation: `Article 49 protects monuments and places of national importance.`,
+        },
+        {
+          question: `The concept of Residual Powers was borrowed from:`,
+          options: ["USA", "UK", "France", "Canada"],
+          answer: "Canada",
+          explanation: `Residual Powers were borrowed from Canada.`,
+        },
+        {
+          question: `Which amendment is known as the "Mini Constitution"?`,
+          options: ["42nd", "44th", "61st", "86th"],
+          answer: "42nd",
+          explanation: `The 42nd Amendment is called the "Mini Constitution" due to its sweeping changes.`,
+        },
+        {
+          question: `Who administers the oath of office to the President of India?`,
+          options: [
+            "Prime Minister",
+            "Speaker",
+            "Vice President",
+            "Chief Justice of India",
+          ],
+          answer: "Chief Justice of India",
+          explanation: `The Chief Justice of India administers the oath to the President.`,
+        },
+        {
+          question: `The word "Socialist" in the Preamble means:`,
+          options: [
+            "Equality of all religions",
+            "Government ownership of means of production",
+            "Equal distribution of wealth",
+            "Social equality",
+          ],
+          answer: "Equal distribution of wealth",
+          explanation: `"Socialist" refers to the equal distribution of wealth and resources.`,
+        },
+        {
+          question: `The writ of 'Habeas Corpus' is issued for:`,
+          options: [
+            "Release from illegal detention",
+            "Production of documents",
+            "Arrest of criminals",
+            "Transfer of case",
+          ],
+          answer: "Release from illegal detention",
+          explanation: `Habeas Corpus is issued for release from illegal detention.`,
+        },
+        {
+          question: `Which Fundamental Duty relates to the environment?`,
+          options: [
+            "Respect the national flag",
+            "Value and preserve heritage",
+            "Protect environment",
+            "Develop scientific temper",
+          ],
+          answer: "Protect environment",
+          explanation: `It is a Fundamental Duty to protect and improve the natural environment.`,
+        },
+        {
+          question: `Which article deals with the appointment of the Prime Minister?`,
+          options: ["Article 74", "Article 75", "Article 76", "Article 77"],
+          answer: "Article 75",
+          explanation: `Article 75 deals with the appointment of the Prime Minister.`,
+        },
+        {
+          question: `How many types of emergencies are envisaged by the Constitution?`,
+          options: ["One", "Two", "Three", "Four"],
+          answer: "Three",
+          explanation: `National, State, and Financial emergencies are envisaged.`,
+        },
+        {
+          question: `Which article deals with the official language of the Union?`,
+          options: ["Article 343", "Article 350", "Article 370", "Article 356"],
+          answer: "Article 343",
+          explanation: `Article 343 deals with the official language (Hindi) of the Union.`,
+        },
+        {
+          question: `Who appoints the judges of the Supreme Court?`,
+          options: ["Prime Minister", "President", "Chief Justice", "Speaker"],
+          answer: "President",
+          explanation: `Supreme Court judges are appointed by the President.`,
+        },
+        {
+          question: `The Constitution of India was signed by how many women members?`,
+          options: ["10", "15", "20", "30"],
+          answer: "15",
+          explanation: `15 women signed the Constitution of India.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of Scheduled Castes and Tribes?`,
+          options: ["Article 15", "Article 46", "Article 21", "Article 19"],
+          answer: "Article 46",
+          explanation: `Article 46 promotes interests of Scheduled Castes and Tribes.`,
+        },
+        {
+          question: `What is the maximum strength of the Lok Sabha?`,
+          options: ["500", "545", "552", "600"],
+          answer: "552",
+          explanation: `The maximum strength of Lok Sabha is 552 members.`,
+        },
+        {
+          question: `The Indian Constitution was printed at:`,
+          options: ["Delhi", "Mumbai", "Chennai", "Dehradun"],
+          answer: "Dehradun",
+          explanation: `The original Constitution was printed at Dehradun.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

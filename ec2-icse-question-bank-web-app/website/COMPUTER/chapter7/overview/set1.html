@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE 9 Computer Chapter 7: Conditional Constructs in Java – High-Quality
+      Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE 9 Computer Chapter 7: Conditional Constructs in Java</h1>
+      <h2>
+        Comprehensive Flashcards – if, if-else, switch-case, Menu Driven
+        Programs & More
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- if statement -->
+          <tr>
+            <td class="concept">if Statement</td>
+            <td class="definition">Executes a block if a condition is true.</td>
+            <td class="formula">
+              <code>if (marks >= 40) { System.out.println("Pass"); }</code>
+            </td>
+            <td class="explanation">
+              Used for single condition checking.<br />
+              <span class="example"
+                >Example: Checking if a number is positive.</span
+              >
+            </td>
+          </tr>
+          <!-- if-else statement -->
+          <tr>
+            <td class="concept">if-else Statement</td>
+            <td class="definition">
+              Executes one block if condition is true, otherwise another block.
+            </td>
+            <td class="formula">
+              <code>if (age >= 18) { ... } else { ... }</code>
+            </td>
+            <td class="explanation">
+              Used for binary decision making.<br />
+              <span class="example">Example: Eligibility for voting.</span>
+            </td>
+          </tr>
+          <!-- if-else-if ladder -->
+          <tr>
+            <td class="concept">if-else-if Ladder</td>
+            <td class="definition">Tests multiple conditions in sequence.</td>
+            <td class="formula">
+              <code>
+                if (score >= 90) { ... } else if (score >= 75) { ... } else if
+                (score >= 50) { ... } else { ... }
+              </code>
+            </td>
+            <td class="explanation">
+              Used to select among several options.<br />
+              <span class="example"
+                >Example: Assigning grades based on marks.</span
+              >
+            </td>
+          </tr>
+          <!-- Nested if -->
+          <tr>
+            <td class="concept">Nested if</td>
+            <td class="definition">
+              An if or if-else within another if or if-else block.
+            </td>
+            <td class="formula">
+              <code> if (a > 0) { if (a % 2 == 0) { ... } } </code>
+            </td>
+            <td class="explanation">
+              Used for compound conditions.<br />
+              <span class="example"
+                >Example: Checking number is positive and even.</span
+              >
+            </td>
+          </tr>
+          <!-- switch-case -->
+          <tr>
+            <td class="concept">switch-case Statement</td>
+            <td class="definition">
+              Selects code to execute based on value of an expression (int,
+              char, String).
+            </td>
+            <td class="formula">
+              <code>
+                switch(choice) { case 1: ...; break; case 2: ...; break;
+                default: ...; }
+              </code>
+            </td>
+            <td class="explanation">
+              Useful for menu-driven programs and multiple discrete choices.<br />
+              <span class="example">Example: Calculator menu.</span>
+            </td>
+          </tr>
+          <!-- break statement -->
+          <tr>
+            <td class="concept">break Statement</td>
+            <td class="definition">
+              Exits from switch-case or loop immediately.
+            </td>
+            <td class="formula">
+              <code>break;</code>
+            </td>
+            <td class="explanation">
+              Prevents fall through in switch-case.<br />
+              <span class="example"
+                >Example: Stops after executing matched case.</span
+              >
+            </td>
+          </tr>
+          <!-- default case -->
+          <tr>
+            <td class="concept">default Case</td>
+            <td class="definition">
+              Executes when none of the cases in switch match.
+            </td>
+            <td class="formula">
+              <code>default: System.out.println("Invalid choice");</code>
+            </td>
+            <td class="explanation">
+              Provides fallback behavior.<br />
+              <span class="example"
+                >Example: Handling incorrect menu input.</span
+              >
+            </td>
+          </tr>
+          <!-- Fall through condition -->
+          <tr>
+            <td class="concept">Fall Through in Switch-Case</td>
+            <td class="definition">
+              Occurs when break is omitted; control passes to next case.
+            </td>
+            <td class="formula">
+              <code>
+                switch(n) { case 1: case 2: System.out.println("One or Two");
+                break; }
+              </code>
+            </td>
+            <td class="explanation">
+              Can be used for grouping cases.<br />
+              <span class="example"
+                >Example: Cases 1 and 2 print same message.</span
+              >
+            </td>
+          </tr>
+          <!-- Menu Driven Programs -->
+          <tr>
+            <td class="concept">Menu Driven Program</td>
+            <td class="definition">
+              Program presents options to user, uses switch-case or if-else to
+              select action.
+            </td>
+            <td class="formula">
+              <code>
+                switch(menuOption) { case 1: // Add case 2: // Subtract ... }
+              </code>
+            </td>
+            <td class="explanation">
+              Used in calculators, games, utilities.<br />
+              <span class="example">Example: Simple calculator with menu.</span>
+            </td>
+          </tr>
+          <!-- System.exit(0) -->
+          <tr>
+            <td class="concept">System.exit(0)</td>
+            <td class="definition">Terminates the Java program immediately.</td>
+            <td class="formula">
+              <code>System.exit(0);</code>
+            </td>
+            <td class="explanation">
+              Used to exit from menu-driven programs.<br />
+              <span class="example"
+                >Example: "Exit" option in menu calls
+                <code>System.exit(0)</code>.</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for conditional constructs -->
+        <img
+          src="../images/java_if_else_flowchart.png"
+          height="600px"
+          alt="Java if-else Flowchart"
+        />
+        <img
+          src="../images/java_switch_case_diagram.png"
+          height="600px"
+          alt="Java switch-case Diagram"
+        />
+        <img
+          src="../images/menu_driven_program.png"
+          height="600px"
+          alt="Menu Driven Program Example"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>if, else, break, switch, default:</b> Java keywords</li>
+          <li><b>System.exit(0):</b> Terminates program</li>
+          <li><b>case:</b> Used in switch-case</li>
+        </ul>
+        <h3>Common Data Types</h3>
+        <ul>
+          <li><b>int:</b> Integer (whole number)</li>
+          <li><b>char:</b> Character</li>
+          <li><b>String:</b> Sequence of characters</li>
+        </ul>
+        <h3>Units</h3>
+        <ul>
+          <li><b>Option:</b> menu selection integer (1, 2, ...)</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

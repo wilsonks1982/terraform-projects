@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 1. Pure Arithmetic</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 1. Pure Arithmetic - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which of the following is NOT a rational number?`,
+          options: ["3/4", "0.5", "√2", "5"],
+          answer: "√2",
+          explanation: "√2 cannot be expressed as a ratio of two integers.",
+        },
+        {
+          question: `The decimal representation of an irrational number is:`,
+          options: [
+            "Terminating",
+            "Repeating",
+            "Non-terminating and non-repeating",
+            "Always zero",
+          ],
+          answer: "Non-terminating and non-repeating",
+          explanation:
+            "Irrational numbers have non-terminating, non-repeating decimals.",
+        },
+        {
+          question: `Which of these is a surd?`,
+          options: ["√3", "2", "1/5", "4"],
+          answer: "√3",
+          explanation: "A surd is an irrational root.",
+        },
+        {
+          question: `What is the rationalized form of 1/√5?`,
+          options: ["√5/5", "1/5", "5/√5", "√5"],
+          answer: "√5/5",
+          explanation: "Multiply numerator and denominator by √5.",
+        },
+        {
+          question: `Which of the following is an example of a rational number between 0 and 1?`,
+          options: ["√2", "π", "3/5", "e"],
+          answer: "3/5",
+          explanation: "3/5 is a rational number between 0 and 1.",
+        },
+        {
+          question: `Which number is irrational?`,
+          options: ["4/7", "2.25", "√7", "0.5"],
+          answer: "√7",
+          explanation: "√7 is irrational.",
+        },
+        {
+          question: `What is the result of rationalizing the denominator of 2/(√2)?`,
+          options: ["2√2/2", "√2", "2/2", "2/√2"],
+          answer: "√2",
+          explanation: "2/(√2) × (√2/√2) = 2√2/2 = √2",
+        },
+        {
+          question: `Which of the following can be exactly represented on the number line?`,
+          options: ["√3", "π", "0.75", "√2"],
+          answer: "0.75",
+          explanation: "Rational numbers can be exactly represented.",
+        },
+        {
+          question: `Which is NOT a surd?`,
+          options: ["√9", "√2", "√5", "√7"],
+          answer: "√9",
+          explanation: "√9 = 3, which is rational.",
+        },
+        {
+          question: `Representing √5 on the number line involves:`,
+          options: [
+            "Using the Pythagoras theorem",
+            "Finding midpoint of 0 and 5",
+            "Marking 5 units from 0",
+            "Drawing a square of side 5",
+          ],
+          answer: "Using the Pythagoras theorem",
+          explanation: "Draw a segment of length √5 using a right triangle.",
+        },
+        {
+          question: `Which of the following is NOT a real number?`,
+          options: ["√2", "π", "−3", "√−1"],
+          answer: "√−1",
+          explanation: "√−1 is imaginary.",
+        },
+        {
+          question: `If x = √2, x is:`,
+          options: ["Rational", "Irrational", "Integer", "Negative"],
+          answer: "Irrational",
+          explanation: "√2 is irrational.",
+        },
+        {
+          question: `The sum of two rational numbers is:`,
+          options: [
+            "Always rational",
+            "Always irrational",
+            "Always integer",
+            "Always zero",
+          ],
+          answer: "Always rational",
+          explanation: "Sum of two rationals is always rational.",
+        },
+        {
+          question: `The product of two irrational numbers can be:`,
+          options: [
+            "Only irrational",
+            "Only rational",
+            "Either rational or irrational",
+            "Always integer",
+          ],
+          answer: "Either rational or irrational",
+          explanation:
+            "Example: √2 × √2 = 2 (rational); √2 × √3 is irrational.",
+        },
+        {
+          question: `Which of the following is a terminating decimal?`,
+          options: ["1/8", "√2", "π", "1/3"],
+          answer: "1/8",
+          explanation: "1/8 = 0.125 terminates.",
+        },
+        {
+          question: `Proof of irrationality of √2 uses:`,
+          options: [
+            "Contradiction",
+            "Direct calculation",
+            "Decimal expansion",
+            "Construction",
+          ],
+          answer: "Contradiction",
+          explanation: "Assume rational, derive contradiction.",
+        },
+        {
+          question: `Which of the following is a repeating decimal?`,
+          options: ["1/7", "√2", "π", "0.5"],
+          answer: "1/7",
+          explanation: "1/7 = 0.142857... (repeats).",
+        },
+        {
+          question: `Which number is NOT rational?`,
+          options: ["2/9", "−5", "√3", "0"],
+          answer: "√3",
+          explanation: "√3 cannot be expressed as a fraction.",
+        },
+        {
+          question: `The decimal expansion of a rational number must be:`,
+          options: [
+            "Terminating or repeating",
+            "Non-terminating and non-repeating",
+            "Irrational",
+            "Always zero",
+          ],
+          answer: "Terminating or repeating",
+          explanation: "Rationals have terminating or repeating decimals.",
+        },
+        {
+          question: `Which number is both real and irrational?`,
+          options: ["1", "√2", "2/3", "0"],
+          answer: "√2",
+          explanation: "√2 is irrational but real.",
+        },
+        {
+          question: `The sum of a rational and an irrational number is:`,
+          options: [
+            "Always rational",
+            "Always irrational",
+            "Always integer",
+            "Always zero",
+          ],
+          answer: "Always irrational",
+          explanation: "Sum of rational and irrational is irrational.",
+        },
+        {
+          question: `Which of the following can be written as a fraction of two integers?`,
+          options: ["π", "√2", "0.6", "e"],
+          answer: "0.6",
+          explanation: "0.6 = 6/10",
+        },
+        {
+          question: `Rationalize the denominator of 1/(√2 + 1):`,
+          options: ["(√2 − 1)/1", "(√2 − 1)/2", "(√2 + 1)/2", "(√2 + 1)/1"],
+          answer: "(√2 − 1)/1",
+          explanation: "Multiply by (√2 − 1)",
+        },
+        {
+          question: `Which of the following is a surd and irrational?`,
+          options: ["√5", "3", "−2", "1/4"],
+          answer: "√5",
+          explanation: "√5 is a surd and irrational.",
+        },
+        {
+          question: `What is the place of irrational numbers in the number system?`,
+          options: [
+            "They are not real",
+            "They are part of real numbers",
+            "They are only integers",
+            "They are only decimals",
+          ],
+          answer: "They are part of real numbers",
+          explanation: "Irrationals are real numbers.",
+        },
+        {
+          question: `Which of the following is not a surd?`,
+          options: ["√4", "√2", "√7", "√3"],
+          answer: "√4",
+          explanation: "√4 = 2, rational.",
+        },
+        {
+          question: `What is the rationalized form of 1/(√3 − 1)?`,
+          options: ["(√3 + 1)/2", "(√3 − 1)/2", "2/(√3 + 1)", "√3/(√3 − 1)"],
+          answer: "(√3 + 1)/2",
+          explanation: "Multiply numerator/denominator by (√3 + 1).",
+        },
+        {
+          question: `What is the simplified form of (√2 + 1)(√2 − 1)?`,
+          options: ["1", "2", "√2", "0"],
+          answer: "1",
+          explanation: "a² − b² = 2 − 1 = 1",
+        },
+        {
+          question: `Which is a correct proof for the irrationality of √5?`,
+          options: [
+            "Assume √5 is rational, derive a contradiction",
+            "Show √5 is a fraction",
+            "Find integer solution for x² = 5",
+            "Show √5 is a terminating decimal",
+          ],
+          answer: "Assume √5 is rational, derive a contradiction",
+          explanation: "Proof by contradiction.",
+        },
+        {
+          question: `Which number is NOT irrational?`,
+          options: ["√3", "π", "2", "e"],
+          answer: "2",
+          explanation: "2 is rational.",
+        },
+        {
+          question: `Which of the following is a rational number less than zero?`,
+          options: ["−1/2", "√2", "π", "√5"],
+          answer: "−1/2",
+          explanation: "−1/2 is rational and negative.",
+        },
+        {
+          question: `Which decimal is non-terminating and non-repeating?`,
+          options: ["0.333...", "0.25", "√2", "1/7"],
+          answer: "√2",
+          explanation:
+            "√2 is irrational, so its decimal never repeats or terminates.",
+        },
+        {
+          question: `Which of the following is a rational number between √2 and √3?`,
+          options: ["1.5", "√2.5", "π", "e"],
+          answer: "1.5",
+          explanation: "1.5 is rational and between √2 ≈ 1.414 and √3 ≈ 1.732.",
+        },
+        {
+          question: `Which statement is true?`,
+          options: [
+            "Every surd is irrational",
+            "Every irrational number is a surd",
+            "Every rational number is a surd",
+            "Every surd is rational",
+          ],
+          answer: "Every surd is irrational",
+          explanation: "Surds are irrational roots.",
+        },
+        {
+          question: `If x = √2 + √3, then x is:`,
+          options: ["Rational", "Irrational", "Integer", "Surd"],
+          answer: "Irrational",
+          explanation: "Sum of two surds is irrational.",
+        },
+        {
+          question: `What is the simplified value of (√3 + √2) × (√3 − √2)?`,
+          options: ["1", "√3", "2", "0"],
+          answer: "1",
+          explanation: "a² − b² = 3 − 2 = 1",
+        },
+        {
+          question: `What is the rationalized form of 2/(√3)?`,
+          options: ["2√3/3", "2/3", "√3/2", "3/√3"],
+          answer: "2√3/3",
+          explanation: "Multiply numerator and denominator by √3.",
+        },
+        {
+          question: `Which of the following is NOT a real number?`,
+          options: ["π", "√−4", "√7", "3.14"],
+          answer: "√−4",
+          explanation: "√−4 is imaginary.",
+        },
+        {
+          question: `Which of the following is a repeating decimal?`,
+          options: ["1/7", "√2", "π", "0.25"],
+          answer: "1/7",
+          explanation: "1/7 repeats.",
+        },
+        {
+          question: `If √a is irrational, what can you say about a?`,
+          options: [
+            "a is not a perfect square",
+            "a is even",
+            "a is rational",
+            "a is an integer",
+          ],
+          answer: "a is not a perfect square",
+          explanation: "If a is a perfect square, √a is rational.",
+        },
+        {
+          question: `Which number is irrational but not a surd?`,
+          options: ["π", "√2", "√3", "√5"],
+          answer: "π",
+          explanation: "π is irrational but not a root.",
+        },
+        {
+          question: `What is the result of rationalizing the denominator of 1/(√7)?`,
+          options: ["√7/7", "1/√7", "7/√7", "√7"],
+          answer: "√7/7",
+          explanation: "Multiply numerator and denominator by √7.",
+        },
+        {
+          question: `Which of the following is an irrational number?`,
+          options: ["2/3", "π", "−4", "1.75"],
+          answer: "π",
+          explanation: "π is irrational.",
+        },
+        {
+          question: `Which statement is true about surds?`,
+          options: [
+            "All surds are irrational",
+            "All surds are rational",
+            "All surds are integers",
+            "All surds are terminating decimals",
+          ],
+          answer: "All surds are irrational",
+          explanation: "Surds are irrational roots.",
+        },
+        {
+          question: `Which of the following is a terminating decimal?`,
+          options: ["1/4", "√2", "π", "√3"],
+          answer: "1/4",
+          explanation: "1/4 = 0.25",
+        },
+        {
+          question: `Which of the following is both real and rational?`,
+          options: ["√2", "π", "e", "−7/2"],
+          answer: "−7/2",
+          explanation: "−7/2 is rational.",
+        },
+        {
+          question: `What is the place of rational numbers in the number system?`,
+          options: [
+            "They are part of real numbers",
+            "They are only integers",
+            "They are only decimals",
+            "They are only positive numbers",
+          ],
+          answer: "They are part of real numbers",
+          explanation: "Rationals are a subset of real numbers.",
+        },
+        {
+          question: `Which of the following is a rational number between 0 and 1?`,
+          options: ["π", "√3", "1/2", "e"],
+          answer: "1/2",
+          explanation: "1/2 is rational and between 0 and 1.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

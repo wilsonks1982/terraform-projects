@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3. Jainism and Buddhism</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3. Jainism and Buddhism - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Who was Buddha's father?`,
+          options: ["Suddhodana", "Bindusara", "Ashoka", "Ajatashatru"],
+          answer: "Suddhodana",
+          explanation: `Suddhodana was the king of Kapilavastu and father of Buddha.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a lotus?`,
+          options: ["Padmaprabha", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Padmaprabha",
+          explanation: `Padmaprabha's symbol is the lotus.`,
+        },
+        {
+          question: `Which Buddhist council was held at Rajgir shortly after Buddha's death?`,
+          options: ["First", "Second", "Third", "Fourth"],
+          answer: "First",
+          explanation: `The First Buddhist Council was held at Rajgir.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a crocodile?`,
+          options: ["Suparshvanatha", "Shitalanatha", "Mahavira", "Ajitnath"],
+          answer: "Shitalanatha",
+          explanation: `Shitalanatha's symbol is the crocodile.`,
+        },
+        {
+          question: `What is the term for Buddhist teachings or doctrine?`,
+          options: ["Sangha", "Dhamma", "Vinaya", "Stupa"],
+          answer: "Dhamma",
+          explanation: `Dhamma refers to the teachings of Buddha.`,
+        },
+        {
+          question: `Who was Buddha's wife?`,
+          options: ["Yashodhara", "Mahaprajapati Gautami", "Trishala", "Khema"],
+          answer: "Yashodhara",
+          explanation: `Yashodhara was Buddha’s wife.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a goat?`,
+          options: ["Vimalanatha", "Rishabhanatha", "Ajitnath", "Parshvanatha"],
+          answer: "Vimalanatha",
+          explanation: `Vimalanatha's symbol is the goat.`,
+        },
+        {
+          question: `Which Buddhist concept means “the chain of cause and effect”?`,
+          options: ["Pratityasamutpada", "Karma", "Dukkha", "Anatta"],
+          answer: "Pratityasamutpada",
+          explanation: `Pratityasamutpada refers to dependent origination.`,
+        },
+        {
+          question: `Who was the first disciple to join Buddha after enlightenment?`,
+          options: ["Ananda", "Sariputta", "Kondanna", "Rahula"],
+          answer: "Kondanna",
+          explanation: `Kondanna was the first to understand Buddha's teaching.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is the owl?`,
+          options: ["Naminatha", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Naminatha",
+          explanation: `Naminatha's symbol is the owl.`,
+        },
+        {
+          question: `What is the meaning of “Uposatha” in Buddhism?`,
+          options: ["Fasting", "Meditation", "Observance day", "Birth"],
+          answer: "Observance day",
+          explanation: `Uposatha is a Buddhist day of observance.`,
+        },
+        {
+          question: `Who was Buddha's cousin and a chief disciple?`,
+          options: ["Ananda", "Devadatta", "Rahula", "Sariputta"],
+          answer: "Ananda",
+          explanation: `Ananda was Buddha’s cousin and attendant.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a peacock?`,
+          options: [
+            "Suparshvanatha",
+            "Rishabhanatha",
+            "Mahavira",
+            "Parshvanatha",
+          ],
+          answer: "Suparshvanatha",
+          explanation: `Suparshvanatha's symbol is the peacock.`,
+        },
+        {
+          question: `Where did Buddha deliver his first sermon?`,
+          options: ["Sarnath", "Bodh Gaya", "Lumbini", "Kushinagar"],
+          answer: "Sarnath",
+          explanation: `Buddha delivered his first sermon at Sarnath.`,
+        },
+        {
+          question: `Which Jain sect believes monks must give up all possessions including clothing?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara monks give up all possessions, including clothing.`,
+        },
+        {
+          question: `Who was Buddha’s foster mother?`,
+          options: ["Mahaprajapati Gautami", "Trishala", "Yashodhara", "Khema"],
+          answer: "Mahaprajapati Gautami",
+          explanation: `Mahaprajapati Gautami was Buddha’s foster mother.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is the deer?`,
+          options: [
+            "Shreyansanatha",
+            "Rishabhanatha",
+            "Ajitnath",
+            "Parshvanatha",
+          ],
+          answer: "Shreyansanatha",
+          explanation: `Shreyansanatha's symbol is the deer.`,
+        },
+        {
+          question: `Which Buddhist text contains verses on ethics and wisdom?`,
+          options: [
+            "Dhammapada",
+            "Vinaya Pitaka",
+            "Sutta Pitaka",
+            "Jataka Tales",
+          ],
+          answer: "Dhammapada",
+          explanation: `Dhammapada contains Buddha’s ethical teachings.`,
+        },
+        {
+          question: `Which Jain festival is associated with confession and forgiveness?`,
+          options: [
+            "Paryushana",
+            "Mahavir Jayanti",
+            "Diwali",
+            "Akshaya Tritiya",
+          ],
+          answer: "Paryushana",
+          explanation: `Paryushana focuses on confession and forgiveness.`,
+        },
+        {
+          question: `Where did Mahavira attain Nirvana?`,
+          options: ["Pawapuri", "Rajgir", "Vaishali", "Sarnath"],
+          answer: "Pawapuri",
+          explanation: `Mahavira attained Nirvana at Pawapuri.`,
+        },
+        {
+          question: `Which Buddhist emperor sent his daughter Sanghamitta to Sri Lanka?`,
+          options: ["Ashoka", "Kanishka", "Harsha", "Ajatashatru"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent Sanghamitta to Sri Lanka.`,
+        },
+        {
+          question: `What is the meaning of “Tirthankara” in Jainism?`,
+          options: ["Bridge builder", "Teacher", "Monk", "Disciple"],
+          answer: "Bridge builder",
+          explanation: `Tirthankara means “ford-maker” or “bridge builder”.`,
+        },
+        {
+          question: `Which Buddhist concept teaches the impermanence of all things?`,
+          options: ["Anicca", "Karma", "Dukkha", "Nirvana"],
+          answer: "Anicca",
+          explanation: `Anicca means impermanence.`,
+        },
+        {
+          question: `Who wrote the Buddhist text “Visuddhimagga”?`,
+          options: ["Buddhaghosa", "Nagarjuna", "Ashvaghosha", "Vasubandhu"],
+          answer: "Buddhaghosa",
+          explanation: `Buddhaghosa wrote Visuddhimagga.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a hawk?`,
+          options: ["Aranatha", "Mahavira", "Rishabhanatha", "Parshvanatha"],
+          answer: "Aranatha",
+          explanation: `Aranatha's symbol is the hawk.`,
+        },
+        {
+          question: `Which Buddhist doctrine teaches “no permanent self”?`,
+          options: ["Anatta", "Dukkha", "Karma", "Sangha"],
+          answer: "Anatta",
+          explanation: `Anatta denies a permanent self.`,
+        },
+        {
+          question: `Who was the first Jain Tirthankara?`,
+          options: ["Rishabhanatha", "Mahavira", "Parshvanatha", "Ajitnath"],
+          answer: "Rishabhanatha",
+          explanation: `Rishabhanatha is the first Tirthankara.`,
+        },
+        {
+          question: `Which Buddhist sect is known for strict monastic discipline?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Hinayana"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism is known for strict discipline.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a garland?`,
+          options: ["Munisuvrata", "Mahavira", "Rishabhanatha", "Parshvanatha"],
+          answer: "Munisuvrata",
+          explanation: `Munisuvrata's symbol is a garland.`,
+        },
+        {
+          question: `What is the Buddhist term for “blowing out” or liberation from suffering?`,
+          options: ["Nirvana", "Dukkha", "Karma", "Vinaya"],
+          answer: "Nirvana",
+          explanation: `Nirvana means extinction of suffering.`,
+        },
+        {
+          question: `Who presided over the Fourth Buddhist Council?`,
+          options: ["Vasumitra", "Ashoka", "Nagarjuna", "Sariputta"],
+          answer: "Vasumitra",
+          explanation: `Vasumitra presided over the council in Kashmir.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a water pot?`,
+          options: [
+            "Abhinandannatha",
+            "Mahavira",
+            "Rishabhanatha",
+            "Parshvanatha",
+          ],
+          answer: "Abhinandannatha",
+          explanation: `Abhinandannatha's symbol is the water pot.`,
+        },
+        {
+          question: `What is the Buddhist term for “mental training”?`,
+          options: ["Bhavana", "Samadhi", "Dukkha", "Sangha"],
+          answer: "Bhavana",
+          explanation: `Bhavana refers to mental cultivation/training.`,
+        },
+        {
+          question: `Who was Buddha’s main antagonist among the monks?`,
+          options: ["Devadatta", "Ananda", "Sariputta", "Rahula"],
+          answer: "Devadatta",
+          explanation: `Devadatta often challenged Buddha's authority.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a dolphin?`,
+          options: ["Pushpadanta", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Pushpadanta",
+          explanation: `Pushpadanta's symbol is the dolphin.`,
+        },
+        {
+          question: `What is the main aim of meditation in Buddhism?`,
+          options: ["Moksha", "Enlightenment", "Wealth", "Power"],
+          answer: "Enlightenment",
+          explanation: `Meditation leads to enlightenment in Buddhism.`,
+        },
+        {
+          question: `Who founded the Mahayana school of Buddhism?`,
+          options: ["Nagarjuna", "Ashoka", "Vasubandhu", "Sariputta"],
+          answer: "Nagarjuna",
+          explanation: `Nagarjuna is considered the founder of Mahayana philosophy.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a conch shell?`,
+          options: ["Vasupujya", "Mahavira", "Rishabhanatha", "Parshvanatha"],
+          answer: "Vasupujya",
+          explanation: `Vasupujya's symbol is the conch shell.`,
+        },
+        {
+          question: `What is the Buddhist term for “loving-kindness”?`,
+          options: ["Metta", "Karma", "Dukkha", "Samadhi"],
+          answer: "Metta",
+          explanation: `Metta means loving-kindness.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a monkey?`,
+          options: ["Anantnatha", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Anantnatha",
+          explanation: `Anantnatha’s symbol is the monkey.`,
+        },
+        {
+          question: `Which Buddhist concept is the “truth of the end of suffering”?`,
+          options: ["Nirodha", "Dukkha", "Karma", "Sangha"],
+          answer: "Nirodha",
+          explanation: `Nirodha is the cessation of suffering.`,
+        },
+        {
+          question: `Who was Buddha’s son?`,
+          options: ["Rahula", "Ananda", "Nanda", "Devadatta"],
+          answer: "Rahula",
+          explanation: `Rahula was Buddha's son.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a horse?`,
+          options: [
+            "Sambhavanatha",
+            "Mahavira",
+            "Rishabhanatha",
+            "Parshvanatha",
+          ],
+          answer: "Sambhavanatha",
+          explanation: `Sambhavanatha’s symbol is the horse.`,
+        },
+        {
+          question: `Which Buddhist text contains philosophical analysis?`,
+          options: [
+            "Abhidhamma Pitaka",
+            "Dhammapada",
+            "Sutta Pitaka",
+            "Vinaya Pitaka",
+          ],
+          answer: "Abhidhamma Pitaka",
+          explanation: `Abhidhamma Pitaka contains philosophical analysis.`,
+        },
+        {
+          question: `Which Jain Tirthankara's symbol is a buffalo?`,
+          options: ["Vasupujya", "Mahavira", "Rishabhanatha", "Parshvanatha"],
+          answer: "Vasupujya",
+          explanation: `Vasupujya’s symbol is the buffalo.`,
+        },
+        {
+          question: `Who was the first woman to become a Jain nun?`,
+          options: [
+            "Chandana",
+            "Trishala",
+            "Mahaprajapati Gautami",
+            "Yashodhara",
+          ],
+          answer: "Chandana",
+          explanation: `Chandana was the first Jain nun.`,
+        },
+        {
+          question: `What is the Buddhist term for “compassion”?`,
+          options: ["Karuna", "Metta", "Samadhi", "Dukkha"],
+          answer: "Karuna",
+          explanation: `Karuna means compassion.`,
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

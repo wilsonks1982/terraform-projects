@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6: Heat & Energy</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6: Heat & Energy - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "Which of the following best defines heat?",
+          options: [
+            "A measure of the degree of hotness of a body",
+            "A form of energy transferred between bodies due to temperature difference",
+            "The amount of matter in a body",
+            "A force acting on a body",
+          ],
+          answer:
+            "A form of energy transferred between bodies due to temperature difference",
+          explanation:
+            "Heat is energy in transit from a hotter object to a cooler one due to their temperature difference.",
+        },
+        {
+          question: "Which instrument is commonly used to measure temperature?",
+          options: ["Barometer", "Thermometer", "Hygrometer", "Calorimeter"],
+          answer: "Thermometer",
+          explanation:
+            "A thermometer is specifically designed to measure temperature.",
+        },
+        {
+          question: "The SI unit of heat is:",
+          options: ["Celsius", "Kelvin", "Joule", "Calorie"],
+          answer: "Joule",
+          explanation:
+            "Heat is measured in joules in the SI system, though calories are also used.",
+        },
+        {
+          question: "The SI unit of temperature is:",
+          options: ["Celsius", "Kelvin", "Fahrenheit", "Joule"],
+          answer: "Kelvin",
+          explanation: "Kelvin is the SI unit of temperature.",
+        },
+        {
+          question: "When a solid is heated, it usually:",
+          options: [
+            "Contracts",
+            "Expands",
+            "Remains unchanged",
+            "Turns into a liquid",
+          ],
+          answer: "Expands",
+          explanation:
+            "Most solids expand when heated due to increased molecular vibrations.",
+        },
+        {
+          question:
+            "Which of the following is an example of thermal expansion?",
+          options: [
+            "Water freezing in a pipe",
+            "Railway tracks bending in summer",
+            "Ice melting into water",
+            "Water boiling at 100°C",
+          ],
+          answer: "Railway tracks bending in summer",
+          explanation:
+            "Railway tracks expand in hot weather because of thermal expansion.",
+        },
+        {
+          question:
+            "Which phenomenon is observed in water between 0°C and 4°C?",
+          options: [
+            "Normal expansion",
+            "Anomalous expansion",
+            "No expansion",
+            "Contraction only",
+          ],
+          answer: "Anomalous expansion",
+          explanation:
+            "Water shows anomalous expansion, contracting as it's heated from 0°C to 4°C.",
+        },
+        {
+          question: "At what temperature does water have maximum density?",
+          options: ["0°C", "2°C", "4°C", "10°C"],
+          answer: "4°C",
+          explanation:
+            "Water is densest at 4°C due to its anomalous expansion properties.",
+        },
+        {
+          question:
+            "Which experiment demonstrates anomalous expansion of water?",
+          options: [
+            "Boyle's experiment",
+            "Hope's experiment",
+            "Joule's experiment",
+            "Newton's experiment",
+          ],
+          answer: "Hope's experiment",
+          explanation:
+            "Hope's experiment shows water's anomalous expansion by observing cooling in a vessel.",
+        },
+        {
+          question:
+            "In Hope's experiment, ice is placed at the middle of the vessel. What is observed?",
+          options: [
+            "Temperature remains constant throughout",
+            "Temperature falls faster at the middle than at the bottom",
+            "Temperature at the bottom falls below 4°C",
+            "Temperature at the bottom remains at 4°C for a longer time",
+          ],
+          answer: "Temperature at the bottom remains at 4°C for a longer time",
+          explanation:
+            "Due to maximum density at 4°C, water at the bottom stays at this temperature longer.",
+        },
+        {
+          question: "Why does ice float on water?",
+          options: [
+            "Ice is denser than water",
+            "Ice is less dense than water",
+            "Ice contains air bubbles",
+            "Ice is heavier than water",
+          ],
+          answer: "Ice is less dense than water",
+          explanation: "Ice floats because it is less dense than liquid water.",
+        },
+        {
+          question:
+            "Which of the following is a consequence of anomalous expansion of water?",
+          options: [
+            "Rivers freeze from the bottom up",
+            "Lakes freeze at the surface first",
+            "Water pipes burst in summer",
+            "No effect on aquatic life",
+          ],
+          answer: "Lakes freeze at the surface first",
+          explanation:
+            "Due to anomalous expansion, lakes freeze from the top, protecting aquatic life below.",
+        },
+        {
+          question:
+            "What happens to the volume of water as it is cooled from 4°C to 0°C?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It first increases then decreases",
+          ],
+          answer: "It increases",
+          explanation:
+            "Water expands as it cools below 4°C due to anomalous expansion.",
+        },
+        {
+          question: "Which statement is true about heat and temperature?",
+          options: [
+            "Heat and temperature are the same",
+            "Heat is a measure of temperature",
+            "Temperature is a measure of heat energy",
+            "Heat is energy while temperature is the degree of hotness",
+          ],
+          answer: "Heat is energy while temperature is the degree of hotness",
+          explanation:
+            "Heat is energy in transit, temperature expresses how hot or cold a body is.",
+        },
+        {
+          question:
+            "A beaker contains water at 4°C. If a small amount of ice at 0°C is added, what happens?",
+          options: [
+            "Ice sinks to the bottom",
+            "Ice floats at the top",
+            "Ice dissolves instantly",
+            "Water temperature rises",
+          ],
+          answer: "Ice floats at the top",
+          explanation: "Ice remains less dense than water at 4°C and floats.",
+        },
+        {
+          question: "Which of these is NOT a unit of temperature?",
+          options: ["Kelvin", "Celsius", "Fahrenheit", "Joule"],
+          answer: "Joule",
+          explanation: "Joule is a unit of energy, not temperature.",
+        },
+        {
+          question: "When heat is supplied to a body, its molecules:",
+          options: ["Move slower", "Vibrate faster", "Stop moving", "Shrink"],
+          answer: "Vibrate faster",
+          explanation:
+            "Heat increases molecular motion, causing vibration and expansion.",
+        },
+        {
+          question: "What is thermal expansion?",
+          options: [
+            "Increase in mass due to heating",
+            "Increase in volume due to heating",
+            "Decrease in volume due to cooling",
+            "Change in color due to heating",
+          ],
+          answer: "Increase in volume due to heating",
+          explanation:
+            "Thermal expansion is the increase in volume of a substance when heated.",
+        },
+        {
+          question:
+            "Which of the following substances shows anomalous expansion?",
+          options: ["Copper", "Water", "Mercury", "Aluminium"],
+          answer: "Water",
+          explanation: "Water uniquely expands on cooling below 4°C.",
+        },
+        {
+          question: "The density of water is maximum at:",
+          options: ["0°C", "2°C", "4°C", "100°C"],
+          answer: "4°C",
+          explanation:
+            "Water is densest at 4°C due to its anomalous expansion.",
+        },
+        {
+          question:
+            "If a pond is cooling during winter, which layer stays at 4°C the longest?",
+          options: ["Top layer", "Middle layer", "Bottom layer", "All layers"],
+          answer: "Bottom layer",
+          explanation: "Water at 4°C sinks to the bottom due to high density.",
+        },
+        {
+          question:
+            "In Hope’s experiment, why does water at the bottom remain at 4°C?",
+          options: [
+            "Warm water rises",
+            "Water at 4°C is the least dense",
+            "Water at 4°C is the most dense",
+            "Cold water rises",
+          ],
+          answer: "Water at 4°C is the most dense",
+          explanation: "Maximum density at 4°C keeps that layer at the bottom.",
+        },
+        {
+          question:
+            "Which is a scenario-based consequence of the anomalous expansion of water?",
+          options: [
+            "Underwater pipes burst in tropical climates",
+            "Fish survive in lakes during winter",
+            "Boats sink in cold water",
+            "Rainwater evaporates quickly in winter",
+          ],
+          answer: "Fish survive in lakes during winter",
+          explanation:
+            "Surface freezes first, insulating lower layers and allowing aquatic life to survive.",
+        },
+        {
+          question:
+            "Which property allows water to maintain aquatic life during freezing conditions?",
+          options: [
+            "Low boiling point",
+            "Anomalous expansion",
+            "High heat capacity",
+            "Transparency",
+          ],
+          answer: "Anomalous expansion",
+          explanation:
+            "Water's anomalous expansion causes surface ice, preserving liquid water below.",
+        },
+        {
+          question:
+            "What is the effect of anomalous expansion of water on climate?",
+          options: [
+            "No effect",
+            "Helps moderate temperatures",
+            "Causes deserts",
+            "Increases rainfall",
+          ],
+          answer: "Helps moderate temperatures",
+          explanation:
+            "Anomalous expansion helps regulate temperatures in aquatic environments.",
+        },
+        {
+          question: "Why do water pipes sometimes burst in cold climates?",
+          options: [
+            "Water contracts on freezing",
+            "Water expands below 4°C",
+            "Pipes expand in cold",
+            "Water evaporates",
+          ],
+          answer: "Water expands below 4°C",
+          explanation:
+            "Expansion on freezing exerts pressure, causing pipes to burst.",
+        },
+        {
+          question:
+            "Which of the following best explains the difference between heat and temperature?",
+          options: [
+            "Heat is a form of energy, temperature is a measure of energy concentration",
+            "Heat and temperature always increase together",
+            "Heat is measured in Kelvin, temperature in Joules",
+            "Temperature is the total energy in a body",
+          ],
+          answer:
+            "Heat is a form of energy, temperature is a measure of energy concentration",
+          explanation:
+            "Heat is energy; temperature is an indicator of how concentrated that energy is.",
+        },
+        {
+          question:
+            "What happens to the density of water as it is cooled from 20°C to 4°C?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It fluctuates",
+          ],
+          answer: "It increases",
+          explanation:
+            "Density increases as water cools to 4°C, then decreases below 4°C.",
+        },
+        {
+          question:
+            "Which of the following is true about the expansion of water from 0°C to 4°C?",
+          options: ["It expands", "It contracts", "No change", "It freezes"],
+          answer: "It contracts",
+          explanation: "Water contracts as it is heated from 0°C to 4°C.",
+        },
+        {
+          question:
+            "In Hope's experiment, which part of the vessel cools the fastest initially?",
+          options: ["Top", "Middle", "Bottom", "All cool equally"],
+          answer: "Middle",
+          explanation:
+            "Ice placed at the middle cools that region fastest initially.",
+        },
+        {
+          question:
+            "What is the reason for using water as a coolant in car radiators?",
+          options: [
+            "High density",
+            "Low heat capacity",
+            "Anomalous expansion",
+            "High specific heat",
+          ],
+          answer: "High specific heat",
+          explanation:
+            "Water absorbs a lot of heat without a large temperature rise owing to its high specific heat.",
+        },
+        {
+          question: "Which is most affected by thermal expansion?",
+          options: ["Solids", "Liquids", "Gases", "All equally"],
+          answer: "Gases",
+          explanation: "Gases expand the most with temperature increase.",
+        },
+        {
+          question:
+            "In scenario-based terms, why do lakes rarely freeze completely?",
+          options: [
+            "Surface ice insulates lower water",
+            "All water freezes at once",
+            "Bottom water is colder than surface",
+            "Wind prevents freezing",
+          ],
+          answer: "Surface ice insulates lower water",
+          explanation:
+            "Surface ice prevents heat loss from lower layers due to anomalous expansion.",
+        },
+        {
+          question: "During winter, fish survive under ice in lakes because:",
+          options: [
+            "They produce heat",
+            "Water below ice is at 0°C",
+            "Water below ice remains at 4°C",
+            "They hibernate",
+          ],
+          answer: "Water below ice remains at 4°C",
+          explanation:
+            "Water at 4°C stays at the bottom, supporting aquatic life.",
+        },
+        {
+          question: "Why does water overflow from a bottle if frozen?",
+          options: [
+            "Water contracts on freezing",
+            "Water expands on freezing",
+            "Bottle shrinks",
+            "Air pressure increases",
+          ],
+          answer: "Water expands on freezing",
+          explanation: "Expansion causes overflow, unlike most substances.",
+        },
+        {
+          question: "Which of the following does NOT show anomalous expansion?",
+          options: ["Ice", "Water", "Mercury", "Liquid nitrogen"],
+          answer: "Mercury",
+          explanation: "Mercury expands normally with temperature.",
+        },
+        {
+          question:
+            "What would you observe if water at 0°C is gradually heated in a closed vessel?",
+          options: [
+            "It contracts until 4°C, then expands",
+            "It expands continuously",
+            "It contracts continuously",
+            "No change",
+          ],
+          answer: "It contracts until 4°C, then expands",
+          explanation:
+            "Water contracts up to 4°C (anomalous), then expands normally.",
+        },
+        {
+          question:
+            "Which concept is demonstrated when a steel ball fits snugly at room temperature but not after heating?",
+          options: [
+            "Thermal expansion",
+            "Anomalous expansion",
+            "Evaporation",
+            "Condensation",
+          ],
+          answer: "Thermal expansion",
+          explanation:
+            "Heating causes expansion, preventing the ball from fitting.",
+        },
+        {
+          question:
+            "Choose the correct statement regarding anomalous expansion of water:",
+          options: [
+            "Water expands when cooled from 4°C to 0°C",
+            "Water contracts when heated above 4°C",
+            "Water is least dense at 4°C",
+            "Water is most dense at 0°C",
+          ],
+          answer: "Water expands when cooled from 4°C to 0°C",
+          explanation:
+            "Water expands as it cools below 4°C, a unique property.",
+        },
+        {
+          question:
+            "Which scenario best illustrates the importance of anomalous expansion in nature?",
+          options: [
+            "Formation of glaciers",
+            "Survival of aquatic organisms in frozen lakes",
+            "Growth of plants in summer",
+            "Melting snow in mountains",
+          ],
+          answer: "Survival of aquatic organisms in frozen lakes",
+          explanation:
+            "Anomalous expansion allows water below ice to remain liquid and habitable.",
+        },
+        {
+          question:
+            "Which of the following is a correct consequence of anomalous expansion?",
+          options: [
+            "Water pipes expand in summer",
+            "Ice sinks in water",
+            "Surface ice protects aquatic life",
+            "Water boils at a lower temperature",
+          ],
+          answer: "Surface ice protects aquatic life",
+          explanation:
+            "Surface ice insulates the water below, aiding aquatic life survival.",
+        },
+        {
+          question: "Hope's experiment uses which arrangement?",
+          options: [
+            "Ice at the top",
+            "Ice at the middle",
+            "Ice at the bottom",
+            "No ice",
+          ],
+          answer: "Ice at the middle",
+          explanation:
+            "Ice is placed at the middle to observe cooling and anomalous expansion.",
+        },
+        {
+          question:
+            "Which of these is NOT a consequence of anomalous expansion?",
+          options: [
+            "Formation of icebergs",
+            "Bursting of water pipes in winter",
+            "Surface freezing of lakes",
+            "Increase in boiling point of water",
+          ],
+          answer: "Increase in boiling point of water",
+          explanation: "Anomalous expansion doesn't affect boiling point.",
+        },
+        {
+          question:
+            "If a lake is cooling, which temperature layer settles at the bottom?",
+          options: ["0°C", "2°C", "4°C", "10°C"],
+          answer: "4°C",
+          explanation:
+            "Maximum density at 4°C causes this layer to settle at the bottom.",
+        },
+        {
+          question: "Thermal expansion is greatest in which state of matter?",
+          options: ["Solid", "Liquid", "Gas", "Plasma"],
+          answer: "Gas",
+          explanation:
+            "Gases exhibit the greatest expansion with temperature increase.",
+        },
+        {
+          question: "Why do bridges have gaps at joints?",
+          options: [
+            "For water drainage",
+            "For thermal expansion",
+            "For aesthetic reasons",
+            "To reduce friction",
+          ],
+          answer: "For thermal expansion",
+          explanation:
+            "Gaps allow for expansion and contraction due to temperature changes.",
+        },
+        {
+          question:
+            "Scenario: You fill a bottle to the brim with water and seal it. After placing it in a freezer, what happens?",
+          options: [
+            "Water contracts and bottle remains intact",
+            "Water expands and bottle may crack",
+            "Water evaporates",
+            "Bottle shrinks",
+          ],
+          answer: "Water expands and bottle may crack",
+          explanation:
+            "Water expands on freezing, possibly cracking the bottle.",
+        },
+        {
+          question:
+            "If the temperature of water is decreased from 10°C to 4°C, what happens to its volume?",
+          options: [
+            "It increases",
+            "It decreases",
+            "It remains the same",
+            "It first increases then decreases",
+          ],
+          answer: "It decreases",
+          explanation: "Water contracts and becomes denser down to 4°C.",
+        },
+        {
+          question: "Why is Hope’s experiment important in Physics?",
+          options: [
+            "It demonstrates thermal expansion of solids",
+            "It proves water has maximum density at 4°C",
+            "It shows water boils at 100°C",
+            "It displays condensation",
+          ],
+          answer: "It proves water has maximum density at 4°C",
+          explanation:
+            "Hope’s experiment confirms the density maximum at 4°C due to anomalous expansion.",
+        },
+        {
+          question:
+            "How does the anomalous expansion of water affect aquatic life in cold climates?",
+          options: [
+            "It causes fish to freeze",
+            "It keeps water at the bottom warmer",
+            "It increases oxygen levels",
+            "It decreases water density",
+          ],
+          answer: "It keeps water at the bottom warmer",
+          explanation:
+            "Anomalous expansion keeps lower layers at 4°C, supporting aquatic life.",
+        },
+        {
+          question: "Which is a correct statement regarding water and ice?",
+          options: [
+            "Ice is denser than water",
+            "Water contracts when cooled below 4°C",
+            "Ice floats due to lower density",
+            "Water expands above 4°C",
+          ],
+          answer: "Ice floats due to lower density",
+          explanation: "Ice is less dense than water, so it floats.",
+        },
+        {
+          question: "Thermal expansion of solids is used in which scenario?",
+          options: [
+            "Setting railway tracks",
+            "Freezing lakes",
+            "Making ice cubes",
+            "Evaporating water",
+          ],
+          answer: "Setting railway tracks",
+          explanation: "Gaps are left between rails to accommodate expansion.",
+        },
+        {
+          question:
+            "Which layer of water in a lake is the coldest during winter?",
+          options: [
+            "Top layer",
+            "Middle layer",
+            "Bottom layer",
+            "All layers are equally cold",
+          ],
+          answer: "Top layer",
+          explanation:
+            "Surface water cools first and freezes, bottom remains at 4°C.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

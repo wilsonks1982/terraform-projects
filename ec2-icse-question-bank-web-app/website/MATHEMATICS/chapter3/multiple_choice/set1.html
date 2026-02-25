@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3. Algebra</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3. Algebra - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Expansions
+        {
+          question: "What is the expansion of (a + b)^2?",
+          options: [
+            "a^2 + 2ab + b^2",
+            "a^2 + b^2",
+            "a^2 + ab + b^2",
+            "a^2 + 4ab + b^2",
+          ],
+          answer: "a^2 + 2ab + b^2",
+          explanation: "Use the formula (a + b)^2 = a^2 + 2ab + b^2.",
+        },
+        {
+          question: "Expand (x - 3)^2.",
+          options: [
+            "x^2 - 6x + 9",
+            "x^2 + 6x + 9",
+            "x^2 - 3x + 9",
+            "x^2 - 9x + 9",
+          ],
+          answer: "x^2 - 6x + 9",
+          explanation: "(x - 3)^2 = x^2 - 2*3x + 9 = x^2 - 6x + 9.",
+        },
+        {
+          question: "What is the expansion of (a - b)^3?",
+          options: [
+            "a^3 - 3a^2b + 3ab^2 - b^3",
+            "a^3 + 3a^2b + 3ab^2 + b^3",
+            "a^3 - b^3",
+            "a^3 - 3ab^2 + 3a^2b - b^3",
+          ],
+          answer: "a^3 - 3a^2b + 3ab^2 - b^3",
+          explanation: "Use the formula for (a-b)^3.",
+        },
+        {
+          question: "Expand (x + 2)(x - 5).",
+          options: [
+            "x^2 - 3x - 10",
+            "x^2 + 7x - 10",
+            "x^2 - 3x + 10",
+            "x^2 - 5x + 2x - 10",
+          ],
+          answer: "x^2 - 3x - 10",
+          explanation: "(x + 2)(x - 5) = x^2 - 5x + 2x - 10 = x^2 - 3x - 10.",
+        },
+        {
+          question: "Expand (a + b + c)^2.",
+          options: [
+            "a^2 + b^2 + c^2 + 2ab + 2bc + 2ca",
+            "a^2 + b^2 + c^2 + ab + bc + ca",
+            "a^2 + b^2 + c^2 + 2ab + 2bc - 2ca",
+            "a^2 + 2b^2 + 2c^2 + 2ab + 2bc + 2ca",
+          ],
+          answer: "a^2 + b^2 + c^2 + 2ab + 2bc + 2ca",
+          explanation: "Each pair gets a 2 as coefficient in cross terms.",
+        },
+        // Factorisation
+        {
+          question: "Factorise a^2 - b^2.",
+          options: ["(a + b)(a - b)", "(a - b)^2", "(a + b)^2", "(a^2 + b^2)"],
+          answer: "(a + b)(a - b)",
+          explanation: "This is the difference of squares.",
+        },
+        {
+          question: "Factorise x^2 + 5x + 6.",
+          options: [
+            "(x + 2)(x + 3)",
+            "(x + 1)(x + 6)",
+            "(x - 2)(x - 3)",
+            "(x + 3)(x - 2)",
+          ],
+          answer: "(x + 2)(x + 3)",
+          explanation: "Split middle term and factor.",
+        },
+        {
+          question: "Factorise a^3 + b^3.",
+          options: [
+            "(a + b)(a^2 - ab + b^2)",
+            "(a + b)(a^2 + ab + b^2)",
+            "(a - b)(a^2 + ab + b^2)",
+            "(a - b)(a^2 - ab + b^2)",
+          ],
+          answer: "(a + b)(a^2 - ab + b^2)",
+          explanation: "Formula for sum of cubes.",
+        },
+        {
+          question: "Factorise x^2 - 7x + 12.",
+          options: [
+            "(x - 3)(x - 4)",
+            "(x - 6)(x - 2)",
+            "(x + 3)(x + 4)",
+            "(x + 6)(x + 2)",
+          ],
+          answer: "(x - 3)(x - 4)",
+          explanation:
+            "Split middle term: -3 and -4 add up to -7, multiply to 12.",
+        },
+        {
+          question: "Factorise a^3 - b^3.",
+          options: [
+            "(a - b)(a^2 + ab + b^2)",
+            "(a + b)(a^2 - ab + b^2)",
+            "(a - b)(a^2 - ab + b^2)",
+            "(a + b)(a^2 + ab + b^2)",
+          ],
+          answer: "(a - b)(a^2 + ab + b^2)",
+          explanation: "Formula for difference of cubes.",
+        },
+        // Simultaneous Equations
+        {
+          question: "Solve: 2x + 3y = 13, x + y = 5. What is x?",
+          options: ["2", "3", "4", "5"],
+          answer: "4",
+          explanation: "x + y = 5 → x = 5 - y; Substitute in first equation.",
+        },
+        {
+          question: "Solve: 2x + 3y = 13, x + y = 5. What is y?",
+          options: ["2", "3", "4", "5"],
+          answer: "3",
+          explanation: "From previous, y = 3.",
+        },
+        {
+          question:
+            "Which method involves adding or subtracting equations to eliminate a variable?",
+          options: [
+            "Elimination",
+            "Substitution",
+            "Cross Multiplication",
+            "Factorisation",
+          ],
+          answer: "Elimination",
+          explanation: "Elimination removes one variable.",
+        },
+        {
+          question:
+            "What is the value of x in the system: x - y = 2, x + y = 8?",
+          options: ["5", "6", "7", "8"],
+          answer: "5",
+          explanation: "Add equations: 2x = 10 → x = 5.",
+        },
+        {
+          question:
+            "Which method involves replacing one variable with an expression from another equation?",
+          options: [
+            "Substitution",
+            "Elimination",
+            "Cross Multiplication",
+            "Expansion",
+          ],
+          answer: "Substitution",
+          explanation:
+            "Substitute one variable from one equation into the other.",
+        },
+        // Indices/Exponents
+        {
+          question: "What is a^0 equal to?",
+          options: ["a", "0", "1", "a^1"],
+          answer: "1",
+          explanation: "Any nonzero number to the power zero is 1.",
+        },
+        {
+          question: "Simplify a^m × a^n.",
+          options: ["a^(m + n)", "a^(m - n)", "a^(mn)", "a^(m × n)"],
+          answer: "a^(m + n)",
+          explanation: "Add the exponents when multiplying.",
+        },
+        {
+          question: "Simplify a^m ÷ a^n.",
+          options: ["a^(m - n)", "a^(m + n)", "a^(mn)", "a^(n - m)"],
+          answer: "a^(m - n)",
+          explanation: "Subtract exponents when dividing.",
+        },
+        {
+          question: "Simplify (a^m)^n.",
+          options: ["a^(mn)", "a^(m + n)", "a^(m / n)", "a^(n - m)"],
+          answer: "a^(mn)",
+          explanation:
+            "Multiply exponents when raising a power to another power.",
+        },
+        {
+          question: "What is a^(1/2) equal to?",
+          options: ["a^2", "√a", "a", "1"],
+          answer: "√a",
+          explanation: "Fractional index: a^(1/2) = √a.",
+        },
+        // Laws of Exponents
+        {
+          question: "Simplify: a^3 × a^0 × a^2.",
+          options: ["a^5", "a^3", "a^6", "a^0"],
+          answer: "a^5",
+          explanation: "a^3 × a^0 × a^2 = a^(3+0+2) = a^5.",
+        },
+        {
+          question: "Simplify: (a^3)^4.",
+          options: ["a^12", "a^7", "a^1", "a^10"],
+          answer: "a^12",
+          explanation: "(a^3)^4 = a^(3×4) = a^12.",
+        },
+        {
+          question: "Simplify: a^7 ÷ a^2.",
+          options: ["a^5", "a^9", "a^3", "a^2"],
+          answer: "a^5",
+          explanation: "Subtract exponents: a^(7-2) = a^5.",
+        },
+        {
+          question: "Simplify: (a^2b^3)^4.",
+          options: ["a^8b^12", "a^6b^7", "a^8b^7", "a^4b^12"],
+          answer: "a^8b^12",
+          explanation: "Each exponent is multiplied by 4.",
+        },
+        {
+          question: "Simplify: a^-3.",
+          options: ["1/a^3", "a^3", "0", "-a^3"],
+          answer: "1/a^3",
+          explanation: "Negative exponent means reciprocal.",
+        },
+        // Logarithms
+        {
+          question: "If log_2 8 = x, what is x?",
+          options: ["2", "3", "4", "8"],
+          answer: "3",
+          explanation: "2^3 = 8, so log_2 8 = 3.",
+        },
+        {
+          question: "Convert to exponential form: log_5 25 = 2.",
+          options: ["5^2 = 25", "2^5 = 25", "25^2 = 5", "2^25 = 5"],
+          answer: "5^2 = 25",
+          explanation: "log_b a = c → b^c = a.",
+        },
+        {
+          question: "Which law of logarithms applies: log(ab) = log a + log b?",
+          options: [
+            "Product law",
+            "Quotient law",
+            "Power law",
+            "Base change law",
+          ],
+          answer: "Product law",
+          explanation: "Product inside log becomes sum.",
+        },
+        {
+          question:
+            "Which law of logarithms applies: log(a/b) = log a - log b?",
+          options: [
+            "Quotient law",
+            "Product law",
+            "Power law",
+            "Base change law",
+          ],
+          answer: "Quotient law",
+          explanation: "Quotient inside log becomes difference.",
+        },
+        {
+          question: "Which law of logarithms applies: log(a^n) = n log a?",
+          options: [
+            "Power law",
+            "Product law",
+            "Quotient law",
+            "Base change law",
+          ],
+          answer: "Power law",
+          explanation: "Exponent inside log comes out as coefficient.",
+        },
+        {
+          question: "Expand log(y), where y = a^4b^2/c^3.",
+          options: [
+            "4 log a + 2 log b - 3 log c",
+            "4 log a + 2 log b + 3 log c",
+            "log a + log b - log c",
+            "4 log a - 2 log b + 3 log c",
+          ],
+          answer: "4 log a + 2 log b - 3 log c",
+          explanation: "Use product, quotient, and power laws.",
+        },
+        // Exponents and Logarithms
+        {
+          question: "If 2^x = 8, find x.",
+          options: ["2", "3", "4", "8"],
+          answer: "3",
+          explanation: "2^3 = 8, so x = 3.",
+        },
+        {
+          question: "If log_10 1000 = y, what is y?",
+          options: ["2", "3", "4", "1000"],
+          answer: "3",
+          explanation: "10^3 = 1000, so log_10 1000 = 3.",
+        },
+        {
+          question: "Simplify: a^5 × a^-2.",
+          options: ["a^3", "a^7", "a^-7", "a^2"],
+          answer: "a^3",
+          explanation: "a^(5 + (-2)) = a^3.",
+        },
+        {
+          question: "Simplify: (a^2b^-3)^3.",
+          options: ["a^6b^-9", "a^5b^6", "a^6b^9", "a^3b^-6"],
+          answer: "a^6b^-9",
+          explanation: "Multiply exponents: 2×3=6, -3×3=-9.",
+        },
+        {
+          question: "If log_2 x = 5, what is x?",
+          options: ["32", "16", "10", "25"],
+          answer: "32",
+          explanation: "2^5 = 32, so x = 32.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

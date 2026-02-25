@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Religious beliefs of Asoka</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which is considered the earliest epic of Sangam literature?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Tolkappiyam",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram is the oldest and most celebrated epic of Sangam literature.`,
+        },
+        {
+          question: `Who is the author of the epic Silappadikaram?`,
+          options: ["Ilango Adigal", "Sattanar", "Thiruvalluvar", "Kapilar"],
+          answer: "Ilango Adigal",
+          explanation: `Ilango Adigal authored the epic Silappadikaram.`,
+        },
+        {
+          question: `Which Sangam epic narrates the story of Kannagi and Kovalan?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Purananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram tells the tale of Kannagi and Kovalan.`,
+        },
+        {
+          question: `Who is the heroine of Silappadikaram?`,
+          options: ["Kannagi", "Manimekalai", "Madhavi", "Avvaiyar"],
+          answer: "Kannagi",
+          explanation: `Kannagi is the central character of Silappadikaram.`,
+        },
+        {
+          question: `Which epic is considered a sequel to Silappadikaram?`,
+          options: [
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Tolkappiyam",
+            "Purananuru",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai is regarded as the sequel to Silappadikaram.`,
+        },
+        {
+          question: `Who composed the epic Manimekalai?`,
+          options: ["Sattanar", "Ilango Adigal", "Thiruvalluvar", "Kapilar"],
+          answer: "Sattanar",
+          explanation: `Manimekalai was written by Sattanar.`,
+        },
+        {
+          question: `What is the central theme of Manimekalai?`,
+          options: ["Buddhism", "Jainism", "Heroism", "Love"],
+          answer: "Buddhism",
+          explanation: `Manimekalai mainly propagates Buddhist philosophy.`,
+        },
+        {
+          question: `Which Sangam epic highlights the concept of chastity and justice?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Akananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram emphasizes chastity and justice through Kannagi.`,
+        },
+        {
+          question: `Which city is prominently featured in Silappadikaram?`,
+          options: ["Madurai", "Puhar", "Uraiyur", "Kanchipuram"],
+          answer: "Madurai",
+          explanation: `The city of Madurai plays a central role in Silappadikaram.`,
+        },
+        {
+          question: `Which Sangam epic describes the conversion of a princess to Buddhism?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Akananuru",
+            "Civaka Cintamani",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai narrates the conversion of Manimekalai to Buddhism.`,
+        },
+        {
+          question: `Who was Kovalan’s first wife in Silappadikaram?`,
+          options: ["Kannagi", "Manimekalai", "Madhavi", "Avvaiyar"],
+          answer: "Kannagi",
+          explanation: `Kannagi was Kovalan’s lawful wife.`,
+        },
+        {
+          question: `Who was Kovalan’s lover in Silappadikaram?`,
+          options: ["Madhavi", "Kannagi", "Manimekalai", "Avvaiyar"],
+          answer: "Madhavi",
+          explanation: `Madhavi was the dancer and Kovalan’s lover.`,
+        },
+        {
+          question: `Which Sangam epic is known for its detailed description of urban life and administration?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Akananuru",
+            "Civaka Cintamani",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram describes urban life and the administration of ancient Tamil cities.`,
+        },
+        {
+          question: `Manimekalai is written in how many cantos?`,
+          options: ["30", "25", "13", "42"],
+          answer: "30",
+          explanation: `Manimekalai consists of 30 cantos.`,
+        },
+        {
+          question: `Which Sangam epic is considered the first Tamil Buddhist epic?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Civaka Cintamani",
+            "Tirukkural",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai is the first Tamil epic with Buddhist themes.`,
+        },
+        {
+          question: `Which Sangam epic ends with the heroine attaining enlightenment?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Akananuru",
+            "Civaka Cintamani",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai attains enlightenment at the end of Manimekalai.`,
+        },
+        {
+          question: `Which Sangam epic depicts the story of a woman’s fight for justice?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Purananuru",
+            "Civaka Cintamani",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Kannagi fights for justice in Silappadikaram.`,
+        },
+        {
+          question: `Which Sangam epic describes the festival of Indra Vizha?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Akananuru",
+            "Civaka Cintamani",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Indra Vizha festival is described in Silappadikaram.`,
+        },
+        {
+          question: `Which Sangam epic portrays the values of Jainism through its hero?`,
+          options: [
+            "Civaka Cintamani",
+            "Manimekalai",
+            "Silappadikaram",
+            "Tolkappiyam",
+          ],
+          answer: "Civaka Cintamani",
+          explanation: `Civaka Cintamani is noted for its Jain themes.`,
+        },
+        {
+          question: `Who is the hero of Civaka Cintamani?`,
+          options: ["Civakan", "Kovalan", "Manimekalai", "Kapilar"],
+          answer: "Civakan",
+          explanation: `Civakan is the hero of Civaka Cintamani.`,
+        },
+        {
+          question: `Which Sangam epic is renowned for its vivid portrayal of ancient Tamil customs and traditions?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Akananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram portrays various Tamil customs and traditions.`,
+        },
+        {
+          question: `Which Sangam epic is also known as "The Epic of the Anklet"?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Tolkappiyam",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram is called "The Epic of the Anklet".`,
+        },
+        {
+          question: `Which Sangam epic is set in the city of Kaveripattinam?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Civaka Cintamani",
+            "Akananuru",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai is mainly set in Kaveripattinam.`,
+        },
+        {
+          question: `Which Sangam epic is considered an important source for ancient Tamil music and dance?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Purananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram contains references to music and dance.`,
+        },
+        {
+          question: `Who was the king of Madurai in Silappadikaram?`,
+          options: [
+            "Nedunchezhiyan",
+            "Karikala",
+            "Senguttuvan",
+            "Uthiyan Cheralathan",
+          ],
+          answer: "Nedunchezhiyan",
+          explanation: `King Nedunchezhiyan ruled Madurai in Silappadikaram.`,
+        },
+        {
+          question: `Which Sangam epic highlights the importance of compassion and charity?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Civaka Cintamani",
+            "Akananuru",
+          ],
+          answer: "Manimekalai",
+          explanation: `Compassion and charity are central themes of Manimekalai.`,
+        },
+        {
+          question: `Which Sangam epic is based on Jain philosophy?`,
+          options: [
+            "Civaka Cintamani",
+            "Silappadikaram",
+            "Manimekalai",
+            "Tolkappiyam",
+          ],
+          answer: "Civaka Cintamani",
+          explanation: `Civaka Cintamani is based on Jain philosophy.`,
+        },
+        {
+          question: `Which Sangam epic was translated into several Indian languages?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Tolkappiyam",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram has been translated into many Indian languages.`,
+        },
+        {
+          question: `Which epic is considered a landmark in Tamil literary history?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Purananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram is a landmark of Tamil literature.`,
+        },
+        {
+          question: `Which Sangam epic contains the story of Chola, Pandya, and Chera dynasties?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Civaka Cintamani",
+            "Tolkappiyam",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram features all three Tamil dynasties.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9: Jainism and Budhism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Eightfold Path of Buddhism</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `What is the Eightfold Path in Buddhism?`,
+          options: [
+            "A guide to end suffering",
+            "A list of gods",
+            "A ritual practice",
+            "A set of prayers",
+          ],
+          answer: "A guide to end suffering",
+          explanation: `The Eightfold Path is a guide to end suffering and achieve Nirvana.`,
+        },
+        {
+          question: `Which element of the Eightfold Path relates to correct understanding of reality?`,
+          options: [
+            "Right View",
+            "Right Speech",
+            "Right Action",
+            "Right Effort",
+          ],
+          answer: "Right View",
+          explanation: `Right View is about seeing reality as it truly is.`,
+        },
+        {
+          question: `Right Intention in the Eightfold Path refers to which of the following?`,
+          options: [
+            "Commitment to ethical and mental self-improvement",
+            "Performing rituals",
+            "Giving charity",
+            "Meditation only",
+          ],
+          answer: "Commitment to ethical and mental self-improvement",
+          explanation: `Right Intention involves commitment to ethical and mental development.`,
+        },
+        {
+          question: `Which aspect of the Eightfold Path emphasizes speaking truthfully and kindly?`,
+          options: [
+            "Right Speech",
+            "Right Livelihood",
+            "Right Action",
+            "Right View",
+          ],
+          answer: "Right Speech",
+          explanation: `Right Speech recommends truthfulness and kindness in communication.`,
+        },
+        {
+          question: `Right Action emphasizes what?`,
+          options: [
+            "Moral conduct",
+            "Wealth accumulation",
+            "Physical strength",
+            "Religious conversion",
+          ],
+          answer: "Moral conduct",
+          explanation: `Right Action encourages behaving in ways that are morally upright.`,
+        },
+        {
+          question: `Which step advises earning a living in a non-harmful way?`,
+          options: [
+            "Right Livelihood",
+            "Right View",
+            "Right Effort",
+            "Right Concentration",
+          ],
+          answer: "Right Livelihood",
+          explanation: `Right Livelihood means earning by means that do not harm others.`,
+        },
+        {
+          question: `Which factor of the Eightfold Path involves making a persistent effort to improve?`,
+          options: [
+            "Right Effort",
+            "Right Speech",
+            "Right Mindfulness",
+            "Right Concentration",
+          ],
+          answer: "Right Effort",
+          explanation: `Right Effort is about making a continuous effort to develop good qualities.`,
+        },
+        {
+          question: `Which aspect focuses on awareness and attention to one's thoughts, feelings, and actions?`,
+          options: [
+            "Right Mindfulness",
+            "Right View",
+            "Right Speech",
+            "Right Action",
+          ],
+          answer: "Right Mindfulness",
+          explanation: `Right Mindfulness is being aware and attentive to one's thoughts and actions.`,
+        },
+        {
+          question: `What does Right Concentration refer to in the Eightfold Path?`,
+          options: [
+            "Deep meditation",
+            "Physical exercise",
+            "Charity work",
+            "Ritual chanting",
+          ],
+          answer: "Deep meditation",
+          explanation: `Right Concentration is the practice of deep meditation for mental development.`,
+        },
+        {
+          question: `How many components are there in the Eightfold Path?`,
+          options: ["Eight", "Ten", "Four", "Seven"],
+          answer: "Eight",
+          explanation: `There are eight components in the Eightfold Path.`,
+        },
+        {
+          question: `Which component of the Eightfold Path helps in overcoming wrong thoughts and emotions?`,
+          options: [
+            "Right Effort",
+            "Right Speech",
+            "Right Action",
+            "Right Livelihood",
+          ],
+          answer: "Right Effort",
+          explanation: `Right Effort helps in overcoming negative thoughts and emotions.`,
+        },
+        {
+          question: `Right Speech prohibits which of the following?`,
+          options: ["Lying", "Kindness", "Meditation", "Charity"],
+          answer: "Lying",
+          explanation: `Right Speech prohibits lying and harsh words.`,
+        },
+        {
+          question: `Which factor of the Eightfold Path involves refraining from harmful occupations?`,
+          options: [
+            "Right Livelihood",
+            "Right View",
+            "Right Intention",
+            "Right Action",
+          ],
+          answer: "Right Livelihood",
+          explanation: `Right Livelihood means not engaging in harmful jobs.`,
+        },
+        {
+          question: `Which aspect of the Eightfold Path is associated with wisdom?`,
+          options: [
+            "Right View and Right Intention",
+            "Right Speech and Right Action",
+            "Right Livelihood and Right Effort",
+            "Right Mindfulness and Right Concentration",
+          ],
+          answer: "Right View and Right Intention",
+          explanation: `Right View and Right Intention are categorized as wisdom.`,
+        },
+        {
+          question: `Right Mindfulness is essential for which practice?`,
+          options: ["Meditation", "Rituals", "Charity", "Prayers"],
+          answer: "Meditation",
+          explanation: `Right Mindfulness is essential for successful meditation.`,
+        },
+        {
+          question: `Which element of the Eightfold Path relates to ethical conduct?`,
+          options: [
+            "Right Speech, Right Action, Right Livelihood",
+            "Right View, Right Intention, Right Effort",
+            "Right Concentration, Right Mindfulness",
+            "Right Intention, Right Livelihood",
+          ],
+          answer: "Right Speech, Right Action, Right Livelihood",
+          explanation: `Ethical conduct includes Right Speech, Right Action, and Right Livelihood.`,
+        },
+        {
+          question: `Which aspect of the Eightfold Path is focused on developing mental discipline?`,
+          options: [
+            "Right Effort, Right Mindfulness, Right Concentration",
+            "Right Speech, Right Action",
+            "Right View, Right Intention",
+            "Right Livelihood, Right Intention",
+          ],
+          answer: "Right Effort, Right Mindfulness, Right Concentration",
+          explanation: `Mental discipline covers Right Effort, Mindfulness, and Concentration.`,
+        },
+        {
+          question: `What is the ultimate goal of following the Eightfold Path?`,
+          options: [
+            "Attaining Nirvana",
+            "Gaining wealth",
+            "Achieving power",
+            "Becoming a priest",
+          ],
+          answer: "Attaining Nirvana",
+          explanation: `The Eightfold Path is designed to help attain Nirvana.`,
+        },
+        {
+          question: `Which of the following is NOT part of the Eightfold Path?`,
+          options: [
+            "Right Charity",
+            "Right Speech",
+            "Right Mindfulness",
+            "Right Effort",
+          ],
+          answer: "Right Charity",
+          explanation: `Right Charity is not a component of the Eightfold Path.`,
+        },
+        {
+          question: `Right View involves understanding which concept?`,
+          options: [
+            "Four Noble Truths",
+            "Rebirth only",
+            "Karma only",
+            "Meditation only",
+          ],
+          answer: "Four Noble Truths",
+          explanation: `Right View means understanding the Four Noble Truths.`,
+        },
+        {
+          question: `Which category does Right Speech belong to in the Eightfold Path?`,
+          options: [
+            "Ethical conduct",
+            "Mental discipline",
+            "Wisdom",
+            "Charity",
+          ],
+          answer: "Ethical conduct",
+          explanation: `Right Speech is part of ethical conduct.`,
+        },
+        {
+          question: `What does Right Intention encourage?`,
+          options: [
+            "Renouncing desire and ill-will",
+            "Accumulating wealth",
+            "Seeking power",
+            "Avoiding meditation",
+          ],
+          answer: "Renouncing desire and ill-will",
+          explanation: `Right Intention encourages renunciation of desire and ill-will.`,
+        },
+        {
+          question: `What does Right Action include?`,
+          options: [
+            "Avoiding killing, stealing, and sexual misconduct",
+            "Performing rituals",
+            "Charity work",
+            "Meditation only",
+          ],
+          answer: "Avoiding killing, stealing, and sexual misconduct",
+          explanation: `Right Action means refraining from killing, stealing, and sexual misconduct.`,
+        },
+        {
+          question: `Right Livelihood excludes which type of jobs?`,
+          options: [
+            "Harmful jobs like dealing in weapons",
+            "Teaching",
+            "Farming",
+            "Medicine",
+          ],
+          answer: "Harmful jobs like dealing in weapons",
+          explanation: `Right Livelihood forbids jobs that harm others.`,
+        },
+        {
+          question: `Which aspect of the Eightfold Path helps in controlling one's mind and emotions?`,
+          options: [
+            "Right Mindfulness",
+            "Right Intention",
+            "Right Speech",
+            "Right Livelihood",
+          ],
+          answer: "Right Mindfulness",
+          explanation: `Right Mindfulness helps in controlling mind and emotions.`,
+        },
+        {
+          question: `What is required in Right Effort?`,
+          options: [
+            "Diligence to prevent and remove evil thoughts",
+            "Doing rituals",
+            "Donating money",
+            "Performing prayers",
+          ],
+          answer: "Diligence to prevent and remove evil thoughts",
+          explanation: `Right Effort requires diligence to prevent and remove evil thoughts and cultivate good thoughts.`,
+        },
+        {
+          question: `Right Concentration is closely related to which practice?`,
+          options: ["Meditation", "Rituals", "Charity", "Speech"],
+          answer: "Meditation",
+          explanation: `Right Concentration refers to focusing the mind during meditation.`,
+        },
+        {
+          question: `Which two factors of the Eightfold Path are considered wisdom?`,
+          options: [
+            "Right View and Right Intention",
+            "Right Speech and Right Action",
+            "Right Mindfulness and Right Concentration",
+            "Right Livelihood and Right Effort",
+          ],
+          answer: "Right View and Right Intention",
+          explanation: `Right View and Right Intention constitute wisdom in the Eightfold Path.`,
+        },
+        {
+          question: `Which factor of the Eightfold Path encourages speaking truth and avoiding gossip?`,
+          options: [
+            "Right Speech",
+            "Right Action",
+            "Right View",
+            "Right Mindfulness",
+          ],
+          answer: "Right Speech",
+          explanation: `Right Speech means speaking truthfully and avoiding gossip or harsh words.`,
+        },
+        {
+          question: `Which aspect of the Eightfold Path involves avoiding intoxicants and harmful substances?`,
+          options: [
+            "Right Action",
+            "Right Speech",
+            "Right View",
+            "Right Effort",
+          ],
+          answer: "Right Action",
+          explanation: `Right Action involves avoiding intoxicants and actions that harm oneself or others.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

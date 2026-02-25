@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Indian Constitution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Indian Constitution</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which institution is called the guardian of the Constitution of India?`,
+          options: [
+            "Parliament",
+            "President",
+            "Supreme Court",
+            "Prime Minister",
+          ],
+          answer: "Supreme Court",
+          explanation: `The Supreme Court is known as the guardian of the Constitution.`,
+        },
+        {
+          question: `Who was the first Law Minister of independent India?`,
+          options: [
+            "Dr. B.R. Ambedkar",
+            "Jawaharlal Nehru",
+            "Sardar Patel",
+            "Rajendra Prasad",
+          ],
+          answer: "Dr. B.R. Ambedkar",
+          explanation: `Dr. B.R. Ambedkar was India's first Law Minister.`,
+        },
+        {
+          question: `Which section of society is given special protection under Article 15(4)?`,
+          options: [
+            "Minorities",
+            "Women",
+            "Scheduled Castes and Tribes",
+            "Elderly",
+          ],
+          answer: "Scheduled Castes and Tribes",
+          explanation: `Article 15(4) allows special provisions for SCs and STs.`,
+        },
+        {
+          question: `Which schedule of the Constitution lists the states and union territories?`,
+          options: ["First", "Second", "Seventh", "Tenth"],
+          answer: "First",
+          explanation: `The First Schedule lists the states and union territories of India.`,
+        },
+        {
+          question: `Who has the power to promulgate ordinances when Parliament is not in session?`,
+          options: ["Prime Minister", "President", "Chief Justice", "Speaker"],
+          answer: "President",
+          explanation: `The President can issue ordinances when Parliament is not in session.`,
+        },
+        {
+          question: `Which Fundamental Right protects the practice and propagation of religion?`,
+          options: [
+            "Right to Equality",
+            "Right to Freedom",
+            "Right to Freedom of Religion",
+            "Right against Exploitation",
+          ],
+          answer: "Right to Freedom of Religion",
+          explanation: `The Right to Freedom of Religion covers practice and propagation.`,
+        },
+        {
+          question: `Which article deals with the right to form associations?`,
+          options: ["Article 19", "Article 21", "Article 32", "Article 25"],
+          answer: "Article 19",
+          explanation: `Article 19 allows citizens to form associations or unions.`,
+        },
+        {
+          question: `Who decides disputes regarding the election of the President of India?`,
+          options: [
+            "Lok Sabha",
+            "Rajya Sabha",
+            "Supreme Court",
+            "Election Commission",
+          ],
+          answer: "Supreme Court",
+          explanation: `The Supreme Court decides disputes about the President's election.`,
+        },
+        {
+          question: `How many types of writs can the Supreme Court issue?`,
+          options: ["3", "4", "5", "6"],
+          answer: "5",
+          explanation: `The Supreme Court can issue five types of writs.`,
+        },
+        {
+          question: `Which article deals with the protection of the interests of minorities?`,
+          options: ["Article 15", "Article 29", "Article 32", "Article 46"],
+          answer: "Article 29",
+          explanation: `Article 29 protects minorities' interests.`,
+        },
+        {
+          question: `Who can remove the President of India from office?`,
+          options: [
+            "Prime Minister",
+            "Supreme Court",
+            "Parliament",
+            "Vice President",
+          ],
+          answer: "Parliament",
+          explanation: `The President can be impeached by Parliament.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the powers of the President?`,
+          options: ["Part IV", "Part V", "Part VI", "Part VII"],
+          answer: "Part V",
+          explanation: `Part V deals with the Union Government, including the President.`,
+        },
+        {
+          question: `Which article provides for the establishment of the Supreme Court?`,
+          options: ["Article 124", "Article 32", "Article 368", "Article 74"],
+          answer: "Article 124",
+          explanation: `Article 124 provides for the Supreme Court's establishment.`,
+        },
+        {
+          question: `Who has the authority to declare war and peace under the Indian Constitution?`,
+          options: [
+            "Prime Minister",
+            "President",
+            "Parliament",
+            "Supreme Court",
+          ],
+          answer: "President",
+          explanation: `The President declares war and peace.`,
+        },
+        {
+          question: `Which article of the Constitution deals with the protection against arrest and detention in certain cases?`,
+          options: ["Article 21", "Article 22", "Article 19", "Article 32"],
+          answer: "Article 22",
+          explanation: `Article 22 protects against arbitrary arrest and detention.`,
+        },
+        {
+          question: `Which schedule deals with the division of powers between the Union and States?`,
+          options: ["First", "Second", "Seventh", "Twelfth"],
+          answer: "Seventh",
+          explanation: `The Seventh Schedule divides powers between the Union and States.`,
+        },
+        {
+          question: `Which article allows the President to grant pardons?`,
+          options: ["Article 72", "Article 74", "Article 76", "Article 78"],
+          answer: "Article 72",
+          explanation: `Article 72 gives the President the power to grant pardons.`,
+        },
+        {
+          question: `The Constitution of India describes India as a:`,
+          options: [
+            "Federation",
+            "Confederation",
+            "Union of States",
+            "Republic",
+          ],
+          answer: "Union of States",
+          explanation: `India is described as a Union of States.`,
+        },
+        {
+          question: `Which article provides for the appointment of a Governor in each State?`,
+          options: ["Article 153", "Article 155", "Article 156", "Article 152"],
+          answer: "Article 153",
+          explanation: `Article 153 provides for a Governor in each State.`,
+        },
+        {
+          question: `Which amendment made education a Fundamental Right for children aged 6-14?`,
+          options: ["42nd", "86th", "44th", "61st"],
+          answer: "86th",
+          explanation: `The 86th Amendment made education a Fundamental Right for children aged 6-14.`,
+        },
+        {
+          question: `Which article deals with the right to freedom of speech and expression?`,
+          options: ["Article 14", "Article 19", "Article 21", "Article 22"],
+          answer: "Article 19",
+          explanation: `Article 19 deals with freedom of speech and expression.`,
+        },
+        {
+          question: `The Constitution describes India as a:`,
+          options: ["Secular", "Monarchy", "Unitary", "Confederation"],
+          answer: "Secular",
+          explanation: `India is described as a secular nation in the Preamble.`,
+        },
+        {
+          question: `How many members does the Rajya Sabha have currently?`,
+          options: ["250", "245", "238", "200"],
+          answer: "245",
+          explanation: `The Rajya Sabha currently has 245 members.`,
+        },
+        {
+          question: `Which article deals with the abolition of titles?`,
+          options: ["Article 18", "Article 19", "Article 21", "Article 23"],
+          answer: "Article 18",
+          explanation: `Article 18 abolishes titles except military and academic distinctions.`,
+        },
+        {
+          question: `India borrowed the idea of Concurrent List from which country?`,
+          options: ["Canada", "USA", "Australia", "UK"],
+          answer: "Australia",
+          explanation: `India borrowed the Concurrent List from Australia.`,
+        },
+        {
+          question: `Who appoints the Chief Justice of India?`,
+          options: [
+            "Prime Minister",
+            "President",
+            "Supreme Court",
+            "Lok Sabha",
+          ],
+          answer: "President",
+          explanation: `The President appoints the Chief Justice of India.`,
+        },
+        {
+          question: `Which article deals with the right to move freely throughout the territory of India?`,
+          options: ["Article 14", "Article 19", "Article 21", "Article 22"],
+          answer: "Article 19",
+          explanation: `Article 19 guarantees the right to move freely throughout India.`,
+        },
+        {
+          question: `Which article of the Constitution protects the interests of religious and linguistic minorities?`,
+          options: ["Article 29", "Article 30", "Article 32", "Article 34"],
+          answer: "Article 30",
+          explanation: `Article 30 protects religious and linguistic minorities.`,
+        },
+        {
+          question: `Which part of the Constitution contains emergency provisions?`,
+          options: ["Part XVIII", "Part XVII", "Part XVI", "Part XV"],
+          answer: "Part XVIII",
+          explanation: `Emergency provisions are in Part XVIII.`,
+        },
+        {
+          question: `Which article allows the Supreme Court to review its own judgments?`,
+          options: ["Article 137", "Article 124", "Article 32", "Article 142"],
+          answer: "Article 137",
+          explanation: `Article 137 allows the Supreme Court to review its own judgments.`,
+        },
+        {
+          question: `Who can amend the boundaries of States in India?`,
+          options: [
+            "Prime Minister",
+            "President",
+            "Parliament",
+            "Supreme Court",
+          ],
+          answer: "Parliament",
+          explanation: `Only Parliament can alter state boundaries.`,
+        },
+        {
+          question: `Which article deals with the protection against double jeopardy?`,
+          options: ["Article 20", "Article 21", "Article 22", "Article 23"],
+          answer: "Article 20",
+          explanation: `Article 20 protects against double jeopardy.`,
+        },
+        {
+          question: `Which language is used for communication between the Union and States according to the Constitution?`,
+          options: [
+            "Hindi",
+            "English",
+            "Both Hindi and English",
+            "State Languages",
+          ],
+          answer: "Both Hindi and English",
+          explanation: `Both Hindi and English are used for official communication.`,
+        },
+        {
+          question: `Which article provides for the appointment of a Finance Commission?`,
+          options: ["Article 280", "Article 360", "Article 370", "Article 340"],
+          answer: "Article 280",
+          explanation: `Article 280 provides for a Finance Commission.`,
+        },
+        {
+          question: `Which article deals with the right to protection of life and personal liberty?`,
+          options: ["Article 21", "Article 20", "Article 22", "Article 23"],
+          answer: "Article 21",
+          explanation: `Article 21 deals with protection of life and personal liberty.`,
+        },
+        {
+          question: `Which amendment gave constitutional status to urban local bodies (Municipalities)?`,
+          options: ["73rd", "74th", "42nd", "86th"],
+          answer: "74th",
+          explanation: `The 74th Amendment gave constitutional status to urban local bodies.`,
+        },
+        {
+          question: `Which article empowers the President to appoint the Prime Minister?`,
+          options: ["Article 75", "Article 74", "Article 76", "Article 77"],
+          answer: "Article 75",
+          explanation: `Article 75 empowers the President to appoint the Prime Minister.`,
+        },
+        {
+          question: `Which article provides for the establishment of High Courts in States?`,
+          options: ["Article 214", "Article 217", "Article 226", "Article 230"],
+          answer: "Article 214",
+          explanation: `Article 214 provides for High Courts in States.`,
+        },
+        {
+          question: `The real executive power in the Indian Union is exercised by:`,
+          options: ["President", "Prime Minister", "Cabinet", "Parliament"],
+          answer: "Cabinet",
+          explanation: `The Cabinet, led by the Prime Minister, exercises real executive power.`,
+        },
+        {
+          question: `Who can recommend the imposition of President's Rule in a State?`,
+          options: ["Prime Minister", "Governor", "Chief Minister", "Speaker"],
+          answer: "Governor",
+          explanation: `The Governor can recommend President's Rule in a State.`,
+        },
+        {
+          question: `The system of Panchayati Raj was recommended by:`,
+          options: [
+            "Nehru Committee",
+            "Balwant Rai Mehta Committee",
+            "Sachar Committee",
+            "Mandal Commission",
+          ],
+          answer: "Balwant Rai Mehta Committee",
+          explanation: `Balwant Rai Mehta Committee recommended Panchayati Raj.`,
+        },
+        {
+          question: `Which article deals with the powers of the Parliament to legislate on State List matters under certain circumstances?`,
+          options: ["Article 249", "Article 250", "Article 252", "Article 253"],
+          answer: "Article 249",
+          explanation: `Article 249 allows Parliament to legislate on State List matters.`,
+        },
+        {
+          question: `Which article allows the Parliament to create new states?`,
+          options: ["Article 2", "Article 3", "Article 4", "Article 5"],
+          answer: "Article 3",
+          explanation: `Article 3 allows Parliament to create new states.`,
+        },
+        {
+          question: `Which article deals with the appointment of the Comptroller and Auditor-General of India?`,
+          options: ["Article 148", "Article 149", "Article 150", "Article 151"],
+          answer: "Article 148",
+          explanation: `Article 148 deals with Comptroller and Auditor-General's appointment.`,
+        },
+        {
+          question: `Which article deals with the right to constitutional remedies?`,
+          options: ["Article 32", "Article 21", "Article 19", "Article 14"],
+          answer: "Article 32",
+          explanation: `Article 32 deals with the right to constitutional remedies.`,
+        },
+        {
+          question: `The concept of Judicial Review in India is borrowed from:`,
+          options: ["UK", "USA", "France", "Japan"],
+          answer: "USA",
+          explanation: `Judicial Review was borrowed from the USA.`,
+        },
+        {
+          question: `Who is the first citizen of India?`,
+          options: ["Prime Minister", "President", "Chief Justice", "Speaker"],
+          answer: "President",
+          explanation: `The President is regarded as the first citizen of India.`,
+        },
+        {
+          question: `Which article deals with the protection of the environment?`,
+          options: ["Article 48A", "Article 49", "Article 51A", "Article 53"],
+          answer: "Article 48A",
+          explanation: `Article 48A deals with protection and improvement of the environment.`,
+        },
+        {
+          question: `The Constitution of India guarantees the right to practice any profession under:`,
+          options: ["Article 14", "Article 19", "Article 21", "Article 22"],
+          answer: "Article 19",
+          explanation: `Article 19 guarantees the right to practice any profession.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

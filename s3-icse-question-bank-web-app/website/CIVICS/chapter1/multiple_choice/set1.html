@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Indian Constitution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Indian Constitution</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Who is known as the chief architect of the Indian Constitution?`,
+          options: [
+            "Jawaharlal Nehru",
+            "Dr. B.R. Ambedkar",
+            "Mahatma Gandhi",
+            "Sardar Patel",
+          ],
+          answer: "Dr. B.R. Ambedkar",
+          explanation: `Dr. B.R. Ambedkar was the Chairman of the Drafting Committee and is regarded as the chief architect of the Indian Constitution.`,
+        },
+        {
+          question: `When did the Indian Constitution come into force?`,
+          options: [
+            "26th January 1947",
+            "15th August 1947",
+            "26th January 1950",
+            "2nd October 1949",
+          ],
+          answer: "26th January 1950",
+          explanation: `The Indian Constitution came into effect on 26th January 1950.`,
+        },
+        {
+          question: `Which body was responsible for drafting the Indian Constitution?`,
+          options: [
+            "Parliament",
+            "Constituent Assembly",
+            "Lok Sabha",
+            "Supreme Court",
+          ],
+          answer: "Constituent Assembly",
+          explanation: `The Constituent Assembly was formed in 1946 to frame the Indian Constitution.`,
+        },
+        {
+          question: `How many members signed the original Constitution of India?`,
+          options: ["284", "308", "150", "200"],
+          answer: "284",
+          explanation: `284 members of the Constituent Assembly signed the original Constitution.`,
+        },
+        {
+          question: `Which part of the Constitution deals with Fundamental Rights?`,
+          options: ["Part I", "Part II", "Part III", "Part IV"],
+          answer: "Part III",
+          explanation: `Fundamental Rights are enshrined in Part III of the Indian Constitution.`,
+        },
+        {
+          question: `What is the preamble of the Constitution?`,
+          options: ["Introduction", "Schedule", "Directive", "Article"],
+          answer: "Introduction",
+          explanation: `The preamble serves as an introduction and states the ideals and objectives of the Constitution.`,
+        },
+        {
+          question: `Which of the following is NOT a Fundamental Right?`,
+          options: [
+            "Right to Education",
+            "Right to Property",
+            "Right to Equality",
+            "Right to Freedom",
+          ],
+          answer: "Right to Property",
+          explanation: `Right to Property was removed from the list of Fundamental Rights by the 44th Amendment.`,
+        },
+        {
+          question: `Who elects the President of India?`,
+          options: [
+            "Prime Minister",
+            "Parliament",
+            "Electoral College",
+            "Supreme Court",
+          ],
+          answer: "Electoral College",
+          explanation: `The President of India is elected by an Electoral College consisting of elected members of Parliament and State Legislative Assemblies.`,
+        },
+        {
+          question: `The Constitution of India is written in which languages originally?`,
+          options: [
+            "Hindi and Urdu",
+            "Hindi and Sanskrit",
+            "Hindi and English",
+            "English and Sanskrit",
+          ],
+          answer: "Hindi and English",
+          explanation: `The original Constitution was drafted in both Hindi and English.`,
+        },
+        {
+          question: `Which article of the Constitution deals with equality before law?`,
+          options: ["Article 14", "Article 16", "Article 19", "Article 21"],
+          answer: "Article 14",
+          explanation: `Article 14 ensures equality before law for all citizens.`,
+        },
+        {
+          question: `Who was the President of the Constituent Assembly?`,
+          options: [
+            "Dr. Rajendra Prasad",
+            "Dr. B.R. Ambedkar",
+            "Jawaharlal Nehru",
+            "Sardar Patel",
+          ],
+          answer: "Dr. Rajendra Prasad",
+          explanation: `Dr. Rajendra Prasad was the President of the Constituent Assembly.`,
+        },
+        {
+          question: `Which body interprets the Indian Constitution?`,
+          options: [
+            "Parliament",
+            "President",
+            "Supreme Court",
+            "Prime Minister",
+          ],
+          answer: "Supreme Court",
+          explanation: `The Supreme Court is the highest body for the interpretation of the Constitution.`,
+        },
+        {
+          question: `The Indian Constitution is described as:`,
+          options: ["Rigid", "Flexible", "Rigid and Flexible", "Unwritten"],
+          answer: "Rigid and Flexible",
+          explanation: `The Indian Constitution is a blend of rigidity and flexibility.`,
+        },
+        {
+          question: `Which principle is NOT mentioned in the Preamble?`,
+          options: ["Secularism", "Socialism", "Federalism", "Justice"],
+          answer: "Federalism",
+          explanation: `Federalism is not mentioned explicitly in the Preamble, though the Constitution is federal in nature.`,
+        },
+        {
+          question: `Which Fundamental Right protects against discrimination?`,
+          options: [
+            "Right to Freedom",
+            "Right to Equality",
+            "Right against Exploitation",
+            "Right to Constitutional Remedies",
+          ],
+          answer: "Right to Equality",
+          explanation: `Right to Equality protects citizens from discrimination on grounds of religion, race, caste, sex or place of birth.`,
+        },
+        {
+          question: `Directive Principles of State Policy are mentioned in which part?`,
+          options: ["Part II", "Part III", "Part IV", "Part V"],
+          answer: "Part IV",
+          explanation: `Directive Principles are included in Part IV of the Indian Constitution.`,
+        },
+        {
+          question: `Who can amend the Indian Constitution?`,
+          options: [
+            "President",
+            "Prime Minister",
+            "Parliament",
+            "Supreme Court",
+          ],
+          answer: "Parliament",
+          explanation: `Amendments to the Constitution can only be made by the Parliament.`,
+        },
+        {
+          question: `Which schedule of the Constitution deals with the allocation of powers between the Union and States?`,
+          options: ["First", "Second", "Seventh", "Tenth"],
+          answer: "Seventh",
+          explanation: `The Seventh Schedule divides subjects between Union and State Lists.`,
+        },
+        {
+          question: `How many Fundamental Duties are mentioned in the Constitution?`,
+          options: ["8", "10", "11", "12"],
+          answer: "11",
+          explanation: `There are 11 Fundamental Duties listed in the Indian Constitution.`,
+        },
+        {
+          question: `The idea of the Directive Principles of State Policy was borrowed from:`,
+          options: ["USA", "Ireland", "UK", "Australia"],
+          answer: "Ireland",
+          explanation: `Directive Principles were inspired by the Irish Constitution.`,
+        },
+        {
+          question: `Which part of the Constitution deals with Citizenship?`,
+          options: ["Part I", "Part II", "Part III", "Part IV"],
+          answer: "Part II",
+          explanation: `Citizenship provisions are described in Part II.`,
+        },
+        {
+          question: `Who appoints the Prime Minister of India?`,
+          options: ["President", "Lok Sabha", "Rajya Sabha", "Supreme Court"],
+          answer: "President",
+          explanation: `The President appoints the Prime Minister of India.`,
+        },
+        {
+          question: `"We, the people of India..." is the beginning of which part of the Constitution?`,
+          options: [
+            "Directive Principles",
+            "Preamble",
+            "Fundamental Rights",
+            "Schedules",
+          ],
+          answer: "Preamble",
+          explanation: `The Preamble to the Indian Constitution begins with "We, the people of India..."`,
+        },
+        {
+          question: `Which amendment gave constitutional status to Panchayati Raj institutions?`,
+          options: ["42nd", "44th", "73rd", "86th"],
+          answer: "73rd",
+          explanation: `The 73rd Amendment Act, 1992 gave constitutional status to Panchayati Raj.`,
+        },
+        {
+          question: `Which Article provides the Right to Constitutional Remedies?`,
+          options: ["Article 32", "Article 21", "Article 14", "Article 19"],
+          answer: "Article 32",
+          explanation: `Article 32 allows citizens to move the Supreme Court for the enforcement of Fundamental Rights.`,
+        },
+        {
+          question: `The concept of "Secularism" in the Indian Constitution means:`,
+          options: [
+            "State religion",
+            "No religion",
+            "Equal treatment of all religions",
+            "Majority religion dominance",
+          ],
+          answer: "Equal treatment of all religions",
+          explanation: `Secularism in India means that the state treats all religions equally without favoring any particular one.`,
+        },
+        {
+          question: `Which of the following is NOT a feature of the Indian Constitution?`,
+          options: [
+            "Federalism",
+            "Parliamentary System",
+            "Presidential System",
+            "Independent Judiciary",
+          ],
+          answer: "Presidential System",
+          explanation: `India follows a Parliamentary system, not a Presidential system.`,
+        },
+        {
+          question: `The Constitution of India provides for how many types of emergencies?`,
+          options: ["1", "2", "3", "4"],
+          answer: "3",
+          explanation: `The Constitution provides for three types of emergencies: National, State, and Financial.`,
+        },
+        {
+          question: `Which article of the Constitution deals with the abolition of untouchability?`,
+          options: ["Article 15", "Article 17", "Article 19", "Article 21"],
+          answer: "Article 17",
+          explanation: `Article 17 abolishes untouchability and forbids its practice in any form.`,
+        },
+        {
+          question: `The Indian Constitution is the longest written constitution in the world. Approximately how many articles does it contain?`,
+          options: ["100", "200", "300", "450"],
+          answer: "450",
+          explanation: `The Indian Constitution originally had 395 articles; now it has around 450 articles after various amendments.`,
+        },
+        {
+          question: `Which of the following is a feature of the Indian Constitution?`,
+          options: [
+            "Unitary System",
+            "Direct Democracy",
+            "Single Citizenship",
+            "No Fundamental Rights",
+          ],
+          answer: "Single Citizenship",
+          explanation: `India has a single citizenship system, meaning all citizens are citizens of India only.`,
+        },
+        {
+          question: `The power to amend the Constitution is vested in:`,
+          options: [
+            "Supreme Court",
+            "President",
+            "Parliament",
+            "Prime Minister",
+          ],
+          answer: "Parliament",
+          explanation: `The Parliament has the authority to amend the Constitution as per Article 368.`,
+        },
+        {
+          question: `Which of the following is NOT a Fundamental Right under the Indian Constitution?`,
+          options: [
+            "Right to Freedom of Speech",
+            "Right to Education",
+            "Right to Property",
+            "Right to Equality",
+          ],
+          answer: "Right to Property",
+          explanation: `The Right to Property was removed from the list of Fundamental Rights by the 44th Amendment in 1978.`,
+        },
+        {
+          question: `The Directive Principles of State Policy are:`,
+          options: [
+            "Justiciable",
+            "Non-justiciable",
+            "Fundamental Rights",
+            "Part of Preamble",
+          ],
+          answer: "Non-justiciable",
+          explanation: `Directive Principles are guidelines for the government and are non-justiciable, meaning they cannot be enforced by any court.`,
+        },
+        {
+          question: `The Constitution of India was adopted on:`,
+          options: [
+            "26th January 1950",
+            "15th August 1947",
+            "26th November 1949",
+            "2nd October 1949",
+          ],
+          answer: "26th November 1949",
+          explanation: `The Constitution was adopted on 26th November 1949 and came into effect on 26th January 1950.`,
+        },
+        {
+          question: `Which of the following is NOT a part of the Indian Constitution?`,
+          options: ["Preamble", "Schedules", "Articles", "Bills"],
+          answer: "Bills",
+          explanation: `Bills are proposed laws and are not a part of the Constitution itself.`,
+        },
+        {
+          question: `The concept of "Judicial Review" in the Indian Constitution allows:`,
+          options: [
+            "Parliament to review laws",
+            "President to review laws",
+            "Supreme Court to review laws",
+            "Prime Minister to review laws",
+          ],
+          answer: "Supreme Court to review laws",
+          explanation: `Judicial Review allows the Supreme Court to examine the constitutionality of legislative acts and executive orders.`,
+        },
+        {
+          question: `The Indian Constitution provides for which type of government?`,
+          options: ["Unitary", "Federal", "Confederal", "Quasi-federal"],
+          answer: "Quasi-federal",
+          explanation: `The Indian Constitution is considered quasi-federal as it has features of both federal and unitary systems.`,
+        },
+        {
+          question: `Which article of the Constitution guarantees the Right to Freedom of Religion?`,
+          options: ["Article 14", "Article 19", "Article 25", "Article 21"],
+          answer: "Article 25",
+          explanation: `Article 25 guarantees the Right to Freedom of Religion to all citizens.`,
+        },
+        {
+          question: `The Constitution of India was influenced by the constitution of which country?`,
+          options: ["USA", "UK", "Canada", "Ireland"],
+          answer: "USA",
+          explanation: `The Indian Constitution drew inspiration from various sources, including the USA Constitution, especially for Fundamental Rights and the concept of federalism.`,
+        },
+        {
+          question: `The President of India can be removed from office by:`,
+          options: [
+            "Impeachment by Parliament",
+            "Vote of No Confidence",
+            "Supreme Court Order",
+            "Prime Minister's Decision",
+          ],
+          answer: "Impeachment by Parliament",
+          explanation: `The President can be removed through impeachment by a two-thirds majority in both Houses of Parliament.`,
+        },
+        {
+          question: `The Indian Constitution provides for how many types of citizenship?`,
+          options: ["1", "2", "3", "4"],
+          answer: "3",
+          explanation: `The Constitution provides for citizenship by birth, descent, and registration/naturalization.`,
+        },
+        {
+          question: `Which of the following is NOT a feature of the Indian Constitution?`,
+          options: [
+            "Parliamentary System",
+            "Single Citizenship",
+            "Direct Democracy",
+            "Independent Judiciary",
+          ],
+          answer: "Direct Democracy",
+          explanation: `India follows a representative democracy, not direct democracy.`,
+        },
+        {
+          question: `The Constitution of India was drafted by:`,
+          options: [
+            "Constituent Assembly",
+            "Parliament",
+            "Supreme Court",
+            "President",
+          ],
+          answer: "Constituent Assembly",
+          explanation: `The Constituent Assembly was responsible for drafting the Indian Constitution.`,
+        },
+        {
+          question: `The Indian Constitution provides for which of the following types of emergencies?`,
+          options: ["National", "State", "Financial", "All of the above"],
+          answer: "All of the above",
+          explanation: `The Constitution provides for National, State, and Financial emergencies.`,
+        },
+        {
+          question: `The Right to Education was made a Fundamental Right by which amendment?`,
+          options: ["42nd", "44th", "86th", "91st"],
+          answer: "86th",
+          explanation: `The 86th Amendment in 2002 made the Right to Education a Fundamental Right.`,
+        },
+        {
+          question: `The Constitution of India is the longest written constitution in the world. Approximately how many articles does it contain?`,
+          options: ["100", "200", "300", "450"],
+          answer: "450",
+          explanation: `The Indian Constitution originally had 395 articles; now it has around 450 articles after various amendments.`,
+        },
+        {
+          question: `Which of the following is a feature of the Indian Constitution?`,
+          options: [
+            "Unitary System",
+            "Direct Democracy",
+            "Single Citizenship",
+            "No Fundamental Rights",
+          ],
+          answer: "Single Citizenship",
+          explanation: `India has a single citizenship system, meaning all citizens are citizens of India only.`,
+        },
+        {
+          question: `The power to amend the Constitution is vested in:`,
+          options: [
+            "Supreme Court",
+            "President",
+            "Parliament",
+            "Prime Minister",
+          ],
+          answer: "Parliament",
+          explanation: `The Parliament has the authority to amend the Constitution as per Article 368.`,
+        },
+        {
+          question: `Which of the following is NOT a Fundamental Right under the Indian Constitution?`,
+          options: [
+            "Right to Freedom of Speech",
+            "Right to Education",
+            "Right to Property",
+            "Right to Equality",
+          ],
+          answer: "Right to Property",
+          explanation: `The Right to Property was removed from the list of Fundamental Rights by the 44th Amendment in 1978.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

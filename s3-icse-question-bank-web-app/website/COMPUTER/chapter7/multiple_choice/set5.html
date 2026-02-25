@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Computer Chapter 7: Conditional Constructs in Java</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Computer Chapter 7: Conditional Constructs in Java</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which Java statement checks if a condition is true before executing a block of code?`,
+          options: ["if", "switch", "break", "default"],
+          answer: "if",
+          explanation: `The 'if' statement checks a condition and executes code if it's true.`,
+        },
+        {
+          question: `What does the else clause in an if-else statement do?`,
+          options: [
+            "Executes when the if condition is true",
+            "Executes when the if condition is false",
+            "Always executes",
+            "Skips all code",
+          ],
+          answer: "Executes when the if condition is false",
+          explanation: `The else block only runs if the if block’s condition is false.`,
+        },
+        {
+          question: `Which construct is used for checking several mutually exclusive conditions in sequence?`,
+          options: [
+            "switch-case",
+            "if-else-if ladder",
+            "break statement",
+            "default",
+          ],
+          answer: "if-else-if ladder",
+          explanation: `if-else-if ladders are ideal for checking mutually exclusive conditions one after another.`,
+        },
+        {
+          question: `What is the role of the default keyword in a switch-case statement?`,
+          options: [
+            "Marks the first case",
+            "Executes if no case matches",
+            "Breaks the switch",
+            "Executes only if break is present",
+          ],
+          answer: "Executes if no case matches",
+          explanation: `default provides a fallback when no case matches.`,
+        },
+        {
+          question: `Which statement is used to exit a switch block after a case is executed?`,
+          options: ["break", "continue", "exit", "return"],
+          answer: "break",
+          explanation: `break exits a switch-case or loop after execution.`,
+        },
+        {
+          question: `What happens if break is omitted in a switch-case statement?`,
+          options: [
+            "Only matched case executes",
+            "All following cases execute (fall through)",
+            "Program terminates",
+            "Error is thrown",
+          ],
+          answer: "All following cases execute (fall through)",
+          explanation: `Omitting break causes fall through to subsequent cases.`,
+        },
+        {
+          question: `Which construct is commonly used for menu-driven programs in Java?`,
+          options: ["if-else", "switch-case", "break", "default"],
+          answer: "switch-case",
+          explanation: `switch-case is preferred for menu-driven programs.`,
+        },
+        {
+          question: `Which statement terminates a Java program immediately?`,
+          options: ["break", "continue", "System.exit(0)", "default"],
+          answer: "System.exit(0)",
+          explanation: `System.exit(0) stops the JVM and exits the program.`,
+        },
+        {
+          question: `Which construct allows you to check a condition inside another conditional block?`,
+          options: ["nested if", "switch-case", "break", "return"],
+          answer: "nested if",
+          explanation: `nested if enables checks inside another if.`,
+        },
+        {
+          question: `What will this code print?\nif (false)\n  System.out.println("A");\nSystem.out.println("B");`,
+          options: ["A", "B", "AB", "No output"],
+          answer: "B",
+          explanation: `if(false) skips "A"; "B" prints regardless.`,
+        },
+        {
+          question: `What is the output?\nswitch(1) {\n  case 1: System.out.print("One");\n  case 2: System.out.print("Two");\n  default: System.out.print("Default");\n}`,
+          options: ["One", "OneTwoDefault", "TwoDefault", "Default"],
+          answer: "OneTwoDefault",
+          explanation: `No break, so all cases after match execute.`,
+        },
+        {
+          question: `Which statement is used to skip the current iteration in a loop?`,
+          options: ["break", "continue", "return", "default"],
+          answer: "continue",
+          explanation: `continue skips the rest of the current loop iteration.`,
+        },
+        {
+          question: `What does the following code output?\nif (5 == 5)\n  System.out.println("Equal");\nelse\n  System.out.println("Not Equal");`,
+          options: ["Equal", "Not Equal", "Error", "No output"],
+          answer: "Equal",
+          explanation: `5 == 5 is true so "Equal" prints.`,
+        },
+        {
+          question: `Which type cannot be used in a switch-case statement?`,
+          options: ["int", "char", "String", "boolean"],
+          answer: "boolean",
+          explanation: `boolean is not supported in switch-case statements.`,
+        },
+        {
+          question: `Which keyword starts a switch-case block in Java?`,
+          options: ["switch", "case", "default", "break"],
+          answer: "switch",
+          explanation: `switch opens the switch-case block.`,
+        },
+        {
+          question: `What is the output?\nint x = 2;\nswitch(x) {\n  case 1: System.out.print("A"); break;\n  case 2: System.out.print("B"); break;\n  default: System.out.print("C"); break;\n}`,
+          options: ["A", "B", "C", "No output"],
+          answer: "B",
+          explanation: `Case 2 matches, prints "B", break exits.`,
+        },
+        {
+          question: `Which operator tests equality in if statements?`,
+          options: ["=", "==", "!=", "<="],
+          answer: "==",
+          explanation: `== tests equality in Java conditions.`,
+        },
+        {
+          question: `Which construct is best for checking a range of values (e.g. grades)?`,
+          options: ["if-else-if ladder", "switch-case", "nested if", "default"],
+          answer: "if-else-if ladder",
+          explanation: `if-else-if ladder is ideal for range checks.`,
+        },
+        {
+          question: `How do you terminate only the current loop in Java?`,
+          options: ["break", "continue", "System.exit(0)", "return"],
+          answer: "break",
+          explanation: `break exits only the current loop.`,
+        },
+        {
+          question: `Which block in switch-case is executed if no case matches?`,
+          options: ["case", "default", "break", "continue"],
+          answer: "default",
+          explanation: `default provides fallback when no case matches.`,
+        },
+        {
+          question: `Which construct is used for multi-way branching based on a single value?`,
+          options: ["switch-case", "if-else", "break", "default"],
+          answer: "switch-case",
+          explanation: `switch-case is designed for multi-way branching.`,
+        },
+        {
+          question: `What is the output?\nif (false)\n  System.out.print("Yes");\nelse\n  System.out.print("No");`,
+          options: ["Yes", "No", "Error", "No output"],
+          answer: "No",
+          explanation: `if is false, so else executes.`,
+        },
+        {
+          question: `Which statement continues to the next iteration in a loop, skipping the rest?`,
+          options: ["continue", "break", "return", "default"],
+          answer: "continue",
+          explanation: `continue goes to the next iteration.`,
+        },
+        {
+          question: `What is the output?\nint y = 3;\nif (y > 5)\n  System.out.print("Big");\nelse if (y > 0)\n  System.out.print("Small");\nelse\n  System.out.print("Zero");`,
+          options: ["Big", "Small", "Zero", "No output"],
+          answer: "Small",
+          explanation: `y > 0 is true, so "Small" prints.`,
+        },
+        {
+          question: `Which construct is best for fixed menu options?`,
+          options: ["switch-case", "if-else-if ladder", "break", "continue"],
+          answer: "switch-case",
+          explanation: `switch-case is ideal for fixed menu options.`,
+        },
+        {
+          question: `Which statement is used for unconditional termination of the program?`,
+          options: ["System.exit(0)", "break", "continue", "return"],
+          answer: "System.exit(0)",
+          explanation: `System.exit(0) ends the program immediately.`,
+        },
+        {
+          question: `How do you transfer control back to the caller from a method?`,
+          options: ["return", "break", "continue", "System.exit(0)"],
+          answer: "return",
+          explanation: `return sends control back to the method caller.`,
+        },
+        {
+          question: `Which construct is best for mutually exclusive conditions?`,
+          options: ["if-else-if ladder", "switch-case", "break", "continue"],
+          answer: "if-else-if ladder",
+          explanation: `if-else-if ladder is best for mutually exclusive sequential checks.`,
+        },
+        {
+          question: `What is the output?\nif (true)\n  if (false)\n    System.out.print("Hello");\n  else\n    System.out.print("World");`,
+          options: ["Hello", "World", "No output", "Error"],
+          answer: "World",
+          explanation: `Inner if is false, so else executes.`,
+        },
+        {
+          question: `Which keyword is used to test multiple values of a single variable efficiently?`,
+          options: ["switch", "if", "case", "break"],
+          answer: "switch",
+          explanation: `switch efficiently tests a variable against multiple values.`,
+        },
+        {
+          question: `Which construct is used for multi-way selection of actions?`,
+          options: ["switch-case", "if-else-if ladder", "break", "default"],
+          answer: "switch-case",
+          explanation: `switch-case is used for multi-way selection.`,
+        },
+        {
+          question: `What is the output?\nint n = 5;\nif (n < 0)\n  System.out.print("Negative");\nelse if (n == 0)\n  System.out.print("Zero");\nelse\n  System.out.print("Positive");`,
+          options: ["Negative", "Zero", "Positive", "Error"],
+          answer: "Positive",
+          explanation: `n is 5, so else executes.`,
+        },
+        {
+          question: `What will happen if you use break outside of a loop or switch-case?`,
+          options: [
+            "No effect",
+            "Compile error",
+            "Exits the method",
+            "Skips the next statement",
+          ],
+          answer: "Compile error",
+          explanation: `break outside of loop/switch-case causes a compile error.`,
+        },
+        {
+          question: `Which block in switch-case always executes if no case matches?`,
+          options: ["case", "default", "break", "continue"],
+          answer: "default",
+          explanation: `default executes if no case matches.`,
+        },
+        {
+          question: `Which construct is used for menu-driven selection in Java programs?`,
+          options: ["switch-case", "if-else-if ladder", "break", "continue"],
+          answer: "switch-case",
+          explanation: `switch-case is ideal for menu-driven programs.`,
+        },
+        {
+          question: `What is the output?\nint x = 0;\nif (x == 0)\n  System.out.print("Zero");\nelse\n  System.out.print("Non-zero");`,
+          options: ["Zero", "Non-zero", "Error", "No output"],
+          answer: "Zero",
+          explanation: `x == 0 is true so "Zero" prints.`,
+        },
+        {
+          question: `Which statement is used to terminate a method and return control to the caller?`,
+          options: ["return", "break", "continue", "System.exit(0)"],
+          answer: "return",
+          explanation: `return exits a method and returns control to the caller.`,
+        },
+        {
+          question: `What is the output?\nif (false)\n  System.out.print("X");\nelse if (false)\n  System.out.print("Y");\nelse\n  System.out.print("Z");`,
+          options: ["X", "Y", "Z", "No output"],
+          answer: "Z",
+          explanation: `Both conditions are false, so else executes.`,
+        },
+        {
+          question: `Which statement is used to terminate only the current loop, not the whole program?`,
+          options: ["break", "System.exit(0)", "continue", "return"],
+          answer: "break",
+          explanation: `break exits the current loop only.`,
+        },
+        {
+          question: `What is the output?\nif (false)\n  System.out.print("A");\nSystem.out.print("B");`,
+          options: ["A", "B", "AB", "No output"],
+          answer: "B",
+          explanation: `if is false so only "B" prints.`,
+        },
+        {
+          question: `Which is true for switch-case statements?`,
+          options: [
+            "Cases may be in any order",
+            "Cases must be in ascending order",
+            "Default must be first",
+            "Only one case is allowed",
+          ],
+          answer: "Cases may be in any order",
+          explanation: `Cases and default can be placed in any order in switch-case.`,
+        },
+        {
+          question: `Which construct is best for a single condition check?`,
+          options: ["if", "switch-case", "break", "continue"],
+          answer: "if",
+          explanation: `if is used for single condition checks.`,
+        },
+        {
+          question: `Which statement is used for multi-way branching based on an expression?`,
+          options: ["switch-case", "if-else-if ladder", "break", "default"],
+          answer: "switch-case",
+          explanation: `switch-case is used for multi-way branching.`,
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

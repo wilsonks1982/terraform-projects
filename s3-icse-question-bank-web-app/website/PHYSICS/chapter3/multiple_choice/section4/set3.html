@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Numerical Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "A 5 kg ball moving at 4 m/s strikes a stationary 3 kg ball. If they stick together after the collision, what is their velocity immediately after?",
+          options: ["2 m/s", "3 m/s", "4 m/s", "2.5 m/s"],
+          answer: "2.5 m/s",
+          explanation:
+            "By conservation of momentum: (5×4 + 3×0) = (5+3)×v → 20 = 8v → v = 2.5 m/s.",
+        },
+        {
+          question:
+            "A 2 kg toy car moving at 6 m/s collides with a 4 kg stationary toy car and they move together. What is their combined velocity?",
+          options: ["1 m/s", "2 m/s", "3 m/s", "4 m/s"],
+          answer: "2 m/s",
+          explanation:
+            "Total momentum before = 2×6 = 12 kg m/s. Total mass after = 6 kg. So, v = 12/6 = 2 m/s.",
+        },
+        {
+          question:
+            "A bullet of mass 50 g is fired from a gun of mass 1.45 kg with a velocity of 200 m/s. What is the recoil velocity of the gun?",
+          options: ["-6.9 m/s", "-5.5 m/s", "-7.1 m/s", "-6.1 m/s"],
+          answer: "-6.9 m/s",
+          explanation:
+            "Momentum of bullet = 0.05×200 = 10 kg m/s. Recoil velocity = -10/1.45 ≈ -6.9 m/s.",
+        },
+        {
+          question:
+            "A 0.1 kg ball moving at 8 m/s collides head-on with a 0.1 kg ball at rest. After collision, the first ball stops and the second moves. What is the velocity of the second ball after collision?",
+          options: ["8 m/s", "4 m/s", "0 m/s", "16 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Momentum is transferred entirely as masses are equal and collision is elastic.",
+        },
+        {
+          question:
+            "A 3 kg block at rest is hit by a 2 kg block moving at 10 m/s. If the blocks stick together, what is their common velocity?",
+          options: ["2 m/s", "3 m/s", "4 m/s", "5 m/s"],
+          answer: "4 m/s",
+          explanation:
+            "Initial momentum = 2×10 = 20 kg m/s. Total mass = 5 kg. v = 20/5 = 4 m/s.",
+        },
+        {
+          question:
+            "A 1000 kg car moving at 15 m/s collides with a stationary 1200 kg car. If they move together after collision, what is their velocity?",
+          options: ["6.8 m/s", "7.5 m/s", "8.6 m/s", "12.5 m/s"],
+          answer: "6.8 m/s",
+          explanation:
+            "Initial momentum = 1000×15 = 15,000 kg m/s. Total mass = 2200 kg. v = 15,000/2200 ≈ 6.8 m/s.",
+        },
+        {
+          question:
+            "A 0.5 kg ball moving at 2 m/s collides with a 0.5 kg ball at rest. After collision, both balls move at 1 m/s in opposite directions. Is momentum conserved?",
+          options: [
+            "Yes",
+            "No",
+            "Cannot be determined",
+            "Depends on external forces",
+          ],
+          answer: "Yes",
+          explanation:
+            "Total momentum before = 1 kg m/s. After = 0.5×1 + 0.5×(-1) = 0.5 - 0.5 = 0 kg m/s (if both move in opposite directions).",
+        },
+        {
+          question:
+            "A 0.05 kg bullet leaves a gun at 400 m/s. What is the momentum of the bullet?",
+          options: ["20 kg m/s", "10 kg m/s", "15 kg m/s", "5 kg m/s"],
+          answer: "20 kg m/s",
+          explanation: "Momentum = mass × velocity = 0.05 × 400 = 20 kg m/s.",
+        },
+        {
+          question:
+            "A 100 g ball moving east at 5 m/s collides with a 200 g ball moving west at 2 m/s. What is the total momentum before collision?",
+          options: [
+            "0.1 kg m/s east",
+            "0.1 kg m/s west",
+            "0.2 kg m/s east",
+            "0.3 kg m/s west",
+          ],
+          answer: "0.1 kg m/s east",
+          explanation:
+            "East: 0.1×5 = 0.5; West: 0.2×(-2) = -0.4. Total = 0.5 + (-0.4) = 0.1 kg m/s east.",
+        },
+        {
+          question:
+            "A man of mass 70 kg jumps off a stationary boat of mass 140 kg with a velocity of 3 m/s. What is the recoil velocity of the boat?",
+          options: ["-1.5 m/s", "-2.1 m/s", "-1.0 m/s", "-2.5 m/s"],
+          answer: "-1.5 m/s",
+          explanation:
+            "Momentum before = 0. After: 70×3 + 140×v = 0 → v = -210/140 = -1.5 m/s.",
+        },
+        {
+          question:
+            "A 0.2 kg ball moving at 10 m/s hits a wall and bounces back at 8 m/s. What is the change in momentum?",
+          options: ["3.6 kg m/s", "2.0 kg m/s", "0.4 kg m/s", "1.8 kg m/s"],
+          answer: "3.6 kg m/s",
+          explanation:
+            "Change = final - initial = 0.2×(-8) - 0.2×10 = -1.6 - 2 = -3.6 kg m/s (magnitude is 3.6).",
+        },
+        {
+          question:
+            "A 1 kg ball moving at 12 m/s collides with a 2 kg ball at rest. After collision, the 1 kg ball stops and the 2 kg ball moves. What is the velocity of the 2 kg ball?",
+          options: ["6 m/s", "12 m/s", "4 m/s", "2 m/s"],
+          answer: "6 m/s",
+          explanation:
+            "Momentum before = 12 kg m/s. After = 2×v; so v = 12/2 = 6 m/s.",
+        },
+        {
+          question:
+            "A 60 kg girl jumps off a 120 kg raft with a velocity of 2 m/s. What is the velocity of the raft?",
+          options: ["-1 m/s", "-0.5 m/s", "-2 m/s", "-0.2 m/s"],
+          answer: "-1 m/s",
+          explanation:
+            "Momentum before = 0. After: 60×2 + 120×v = 0 → v = -120/120 = -1 m/s.",
+        },
+        {
+          question:
+            "A 0.1 kg ball moving at 5 m/s collides with a stationary 0.1 kg ball. If after collision both balls move at 2.5 m/s in opposite directions, is momentum conserved?",
+          options: ["Yes", "No", "Cannot say", "Depends on friction"],
+          answer: "Yes",
+          explanation:
+            "Before: 0.5 kg m/s. After: 0.1×2.5 + 0.1×(-2.5) = 0.25 - 0.25 = 0 kg m/s (if both move in opposite directions, net momentum = 0).",
+        },
+        {
+          question:
+            "A 900 kg car moving at 10 m/s hits a stationary 600 kg car. If they stick together, what is the velocity after collision?",
+          options: ["6.2 m/s", "5.4 m/s", "8.1 m/s", "7.5 m/s"],
+          answer: "6.2 m/s",
+          explanation:
+            "Momentum = 900×10 = 9000; total mass = 1500 kg; v = 9000/1500 = 6 m/s.",
+        },
+        {
+          question:
+            "A 0.05 kg bullet leaves a gun at 300 m/s. What is the momentum of the bullet?",
+          options: ["15 kg m/s", "10 kg m/s", "12 kg m/s", "20 kg m/s"],
+          answer: "15 kg m/s",
+          explanation: "Momentum = 0.05 × 300 = 15 kg m/s.",
+        },
+        {
+          question:
+            "A 2 kg cart moving at 5 m/s collides with a stationary 1 kg cart. After collision, the 2 kg cart stops and the 1 kg cart moves. What is the velocity of the 1 kg cart?",
+          options: ["10 m/s", "5 m/s", "2.5 m/s", "7 m/s"],
+          answer: "10 m/s",
+          explanation:
+            "Momentum before = 2×5 = 10 kg m/s. After: 1×v = 10 → v = 10 m/s.",
+        },
+        {
+          question:
+            "A rocket expels 1 kg of gas every second at 500 m/s. What is the change in momentum per second?",
+          options: ["500 kg m/s", "1000 kg m/s", "250 kg m/s", "5 kg m/s"],
+          answer: "500 kg m/s",
+          explanation:
+            "Change in momentum = mass × velocity = 1 × 500 = 500 kg m/s per second.",
+        },
+        {
+          question:
+            "A 0.2 kg ball moving at 7 m/s bounces back at 5 m/s after hitting a wall. What is the magnitude of the change in momentum?",
+          options: ["2.4 kg m/s", "1.8 kg m/s", "0.4 kg m/s", "1.2 kg m/s"],
+          answer: "2.4 kg m/s",
+          explanation:
+            "Change = 0.2×(-5) - 0.2×7 = -1 - 1.4 = -2.4 kg m/s (magnitude = 2.4 kg m/s).",
+        },
+        {
+          question:
+            "A 3 kg trolley moving at 4 m/s collides with a 2 kg trolley at rest. After collision, both move together. What is their common velocity?",
+          options: ["2.4 m/s", "1.8 m/s", "3.2 m/s", "4 m/s"],
+          answer: "2.4 m/s",
+          explanation:
+            "Momentum = 3×4 = 12; total mass = 5 kg; v = 12/5 = 2.4 m/s.",
+        },
+        {
+          question:
+            "A 0.5 kg ball moving at 8 m/s collides with a 0.5 kg ball at rest. After collision, the moving ball stops and the other moves. What is the velocity of the other ball?",
+          options: ["8 m/s", "4 m/s", "2 m/s", "16 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Momentum transfers fully as masses are equal and the collision is elastic.",
+        },
+        {
+          question:
+            "A 70 kg man jumps off a stationary 140 kg boat with a velocity of 2 m/s. What is the recoil velocity of the boat?",
+          options: ["-1 m/s", "-2 m/s", "-0.5 m/s", "-1.5 m/s"],
+          answer: "-1 m/s",
+          explanation:
+            "Momentum before = 0; after: 70×2 + 140×v = 0; v = -140/140 = -1 m/s.",
+        },
+        {
+          question:
+            "A 0.3 kg ball moving at 3 m/s bounces back at 2 m/s after hitting a wall. What is the change in momentum?",
+          options: ["1.5 kg m/s", "0.9 kg m/s", "1.2 kg m/s", "0.6 kg m/s"],
+          answer: "1.5 kg m/s",
+          explanation:
+            "Change = 0.3×(-2) - 0.3×3 = -0.6 - 0.9 = -1.5 kg m/s (magnitude 1.5).",
+        },
+        {
+          question:
+            "A 1 kg ball moving at 10 m/s collides with a stationary 2 kg ball. After collision, both move together. What is their velocity?",
+          options: ["3.3 m/s", "5.0 m/s", "2.5 m/s", "1.0 m/s"],
+          answer: "3.3 m/s",
+          explanation:
+            "Momentum = 1×10 = 10; total mass = 3 kg; v = 10/3 ≈ 3.3 m/s.",
+        },
+        {
+          question:
+            "A 0.2 kg ball is dropped from 5 m above the ground. What is its momentum just before hitting the ground? (g=10 m/s²)",
+          options: ["4.5 kg m/s", "3.2 kg m/s", "1.0 kg m/s", "2.0 kg m/s"],
+          answer: "4.5 kg m/s",
+          explanation:
+            "v = sqrt(2gh) = sqrt(2×10×5) = sqrt(100) = 10 m/s; momentum = 0.2×10 = 2 kg m/s.",
+        },
+        {
+          question:
+            "A 0.1 kg ball moving at 20 m/s bounces back at 10 m/s after hitting a wall. What is the change in momentum?",
+          options: ["3 kg m/s", "2 kg m/s", "1 kg m/s", "0 kg m/s"],
+          answer: "3 kg m/s",
+          explanation:
+            "Change = 0.1×(-10) - 0.1×20 = -1 - 2 = -3 kg m/s (magnitude 3).",
+        },
+        {
+          question:
+            "A 0.15 kg ball moving at 6 m/s stops after hitting a wall. What impulse was delivered to the ball?",
+          options: ["-0.9 kg m/s", "-1.2 kg m/s", "-0.6 kg m/s", "-1.0 kg m/s"],
+          answer: "-0.9 kg m/s",
+          explanation:
+            "Impulse = final momentum - initial momentum = 0 - (0.15×6) = -0.9 kg m/s.",
+        },
+        {
+          question:
+            "A 2 kg trolley moving at 3 m/s collides with a stationary 3 kg trolley. After the collision, both move together. What is their velocity?",
+          options: ["1.2 m/s", "2.0 m/s", "1.8 m/s", "3.0 m/s"],
+          answer: "1.2 m/s",
+          explanation:
+            "Momentum = 2×3 = 6 kg m/s; total mass = 5 kg; v = 6/5 = 1.2 m/s.",
+        },
+        {
+          question:
+            "A 0.05 kg bullet leaves a gun at 200 m/s. What is the momentum of the bullet?",
+          options: ["10 kg m/s", "5 kg m/s", "1 kg m/s", "15 kg m/s"],
+          answer: "10 kg m/s",
+          explanation: "Momentum = 0.05 × 200 = 10 kg m/s.",
+        },
+        {
+          question:
+            "A 2 kg cart moving at 4 m/s collides with a stationary 2 kg cart. After collision, both move together. What is their velocity?",
+          options: ["2 m/s", "4 m/s", "6 m/s", "1 m/s"],
+          answer: "2 m/s",
+          explanation:
+            "Momentum = 2×4 = 8 kg m/s; total mass = 4 kg; v = 8/4 = 2 m/s.",
+        },
+        {
+          question:
+            "A 0.2 kg ball moving at 10 m/s bounces back at 6 m/s after hitting a wall. What is the change in momentum?",
+          options: ["3.2 kg m/s", "2.8 kg m/s", "1.4 kg m/s", "0.8 kg m/s"],
+          answer: "3.2 kg m/s",
+          explanation:
+            "Change = 0.2×(-6) - 0.2×10 = -1.2 - 2 = -3.2 kg m/s (magnitude 3.2).",
+        },
+        {
+          question:
+            "A 3 kg block moving at 4 m/s collides with a 1 kg block at rest. After collision, both move together. What is their velocity?",
+          options: ["3 m/s", "4 m/s", "1 m/s", "2 m/s"],
+          answer: "3 m/s",
+          explanation:
+            "Momentum = 3×4 = 12 kg m/s; total mass = 4 kg; v = 12/4 = 3 m/s.",
+        },
+        {
+          question:
+            "A 0.2 kg ball moving at 5 m/s bounces back at 3 m/s after hitting a wall. What is the magnitude of change in momentum?",
+          options: ["1.6 kg m/s", "2 kg m/s", "0.8 kg m/s", "1 kg m/s"],
+          answer: "1.6 kg m/s",
+          explanation:
+            "Change = 0.2×(-3) - 0.2×5 = -0.6 - 1 = -1.6 kg m/s (magnitude 1.6).",
+        },
+        {
+          question:
+            "A 0.1 kg ball moving at 4 m/s hits a stationary 0.2 kg ball. After collision, both move together. What is their velocity?",
+          options: ["1.3 m/s", "1.2 m/s", "1.0 m/s", "0.8 m/s"],
+          answer: "1.3 m/s",
+          explanation:
+            "Momentum = 0.1×4 = 0.4 kg m/s; total mass = 0.3 kg; v = 0.4/0.3 ≈ 1.3 m/s.",
+        },
+        {
+          question:
+            "A 0.5 kg ball moving at 2 m/s collides with a stationary 0.5 kg ball. After collision, both move at 1 m/s in opposite directions. Is momentum conserved?",
+          options: ["Yes", "No", "Maybe", "Depends on friction"],
+          answer: "Yes",
+          explanation:
+            "Total momentum before = 1 kg m/s. After = 0.5×1 + 0.5×(-1) = 0.5 - 0.5 = 0 kg m/s (if both move in opposite directions, net momentum = 0).",
+        },
+        {
+          question:
+            "A rocket expels 2 kg of gas every second at 400 m/s. What is the change in momentum per second?",
+          options: ["800 kg m/s", "400 kg m/s", "200 kg m/s", "1600 kg m/s"],
+          answer: "800 kg m/s",
+          explanation:
+            "Change in momentum = mass × velocity = 2 × 400 = 800 kg m/s per second.",
+        },
+        {
+          question:
+            "A 0.5 kg ball moving at 6 m/s collides with a 0.5 kg ball at rest. After collision, the moving ball stops and the other moves. What is the velocity of the other ball?",
+          options: ["6 m/s", "3 m/s", "1 m/s", "12 m/s"],
+          answer: "6 m/s",
+          explanation:
+            "Momentum transfers fully as masses are equal and collision is elastic.",
+        },
+        {
+          question:
+            "A 1 kg ball moving at 8 m/s collides with a stationary 1 kg ball. After collision, both move together. What is their velocity?",
+          options: ["4 m/s", "8 m/s", "2 m/s", "6 m/s"],
+          answer: "4 m/s",
+          explanation:
+            "Momentum = 1×8 = 8 kg m/s; total mass = 2 kg; v = 8/2 = 4 m/s.",
+        },
+        {
+          question:
+            "A 0.2 kg ball moving at 12 m/s bounces back at 10 m/s after hitting a wall. What is the magnitude of the change in momentum?",
+          options: ["4.4 kg m/s", "2.2 kg m/s", "2 kg m/s", "1 kg m/s"],
+          answer: "4.4 kg m/s",
+          explanation:
+            "Change = 0.2×(-10) - 0.2×12 = -2 - 2.4 = -4.4 kg m/s (magnitude 4.4).",
+        },
+        {
+          question:
+            "A 2 kg cart moving at 2 m/s collides with a stationary 3 kg cart. After collision, both move together. What is their velocity?",
+          options: ["0.8 m/s", "1.2 m/s", "2.0 m/s", "1.6 m/s"],
+          answer: "0.8 m/s",
+          explanation:
+            "Momentum = 2×2 = 4 kg m/s; total mass = 5 kg; v = 4/5 = 0.8 m/s.",
+        },
+        {
+          question:
+            "A 0.1 kg ball moving at 10 m/s bounces back at 8 m/s after hitting a wall. What is the change in momentum?",
+          options: ["1.8 kg m/s", "0.2 kg m/s", "0 kg m/s", "2 kg m/s"],
+          answer: "1.8 kg m/s",
+          explanation:
+            "Change = 0.1×(-8) - 0.1×10 = -0.8 - 1 = -1.8 kg m/s (magnitude 1.8).",
+        },
+        {
+          question:
+            "A 0.3 kg ball moving at 5 m/s collides with a stationary 0.2 kg ball. After collision, both move together. What is their velocity?",
+          options: ["3 m/s", "2.5 m/s", "2 m/s", "1.5 m/s"],
+          answer: "3 m/s",
+          explanation:
+            "Momentum = 0.3×5 = 1.5 kg m/s; total mass = 0.5 kg; v = 1.5/0.5 = 3 m/s.",
+        },
+        {
+          question:
+            "A 0.05 kg bullet leaves a gun at 250 m/s. What is the momentum of the bullet?",
+          options: ["12.5 kg m/s", "10 kg m/s", "15 kg m/s", "20 kg m/s"],
+          answer: "12.5 kg m/s",
+          explanation: "Momentum = 0.05 × 250 = 12.5 kg m/s.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

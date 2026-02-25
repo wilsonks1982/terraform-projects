@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6: Heat & Energy</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6: Heat & Energy - Set 3</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "In a food chain, if 10,000 Joules of energy are captured by plants, how much energy would typically be available to secondary consumers?",
+          options: ["100 Joules", "10,000 Joules", "1,000 Joules", "10 Joules"],
+          answer: "100 Joules",
+          explanation:
+            "Only about 10% of energy is transferred at each trophic level: 10,000 → 1,000 (primary) → 100 (secondary).",
+        },
+        {
+          question:
+            "Which type of organism is primarily responsible for converting solar energy into usable chemical energy in an ecosystem?",
+          options: [
+            "Producers (plants)",
+            "Primary consumers",
+            "Decomposers",
+            "Secondary consumers",
+          ],
+          answer: "Producers (plants)",
+          explanation:
+            "Producers, such as plants, use photosynthesis to convert solar energy into chemical energy.",
+        },
+        {
+          question:
+            "A hawk eats a snake, which ate a frog, which ate an insect. What happens to the available energy as you move up this food chain?",
+          options: [
+            "It decreases at each step",
+            "It increases at each step",
+            "It remains constant",
+            "It cycles back to producers",
+          ],
+          answer: "It decreases at each step",
+          explanation:
+            "Energy is lost as heat at each trophic level due to metabolic processes.",
+        },
+        {
+          question:
+            "Why is the flow of energy through an ecosystem described as 'unidirectional'?",
+          options: [
+            "Energy flows from sun → producers → consumers → decomposers and is lost as heat",
+            "Energy can move backwards in a food chain",
+            "Energy is recycled indefinitely",
+            "Energy is stored at each trophic level",
+          ],
+          answer:
+            "Energy flows from sun → producers → consumers → decomposers and is lost as heat",
+          explanation:
+            "Energy moves in one direction and is ultimately lost as heat.",
+        },
+        {
+          question:
+            "Which law of thermodynamics states that energy transformations are not 100% efficient and some energy is lost as heat?",
+          options: [
+            "Second law of thermodynamics",
+            "First law of thermodynamics",
+            "Third law of thermodynamics",
+            "Law of conservation of mass",
+          ],
+          answer: "Second law of thermodynamics",
+          explanation:
+            "The second law explains the inefficiency and heat loss during energy transfer.",
+        },
+        {
+          question:
+            "What is the primary reason food chains rarely exceed 4-5 trophic levels?",
+          options: [
+            "Energy is lost at each transfer",
+            "Top predators grow slowly",
+            "Producers are in short supply",
+            "Carnivores do not eat herbivores",
+          ],
+          answer: "Energy is lost at each transfer",
+          explanation:
+            "Significant energy loss limits the number of trophic levels.",
+        },
+        {
+          question:
+            "Scenario: If grasshoppers in a grassland ecosystem decline sharply, what is the immediate effect on frogs and energy flow?",
+          options: [
+            "Frog population decreases due to less available energy",
+            "Frog population increases",
+            "Energy flow is unaffected",
+            "Grasshopper decline increases energy for frogs",
+          ],
+          answer: "Frog population decreases due to less available energy",
+          explanation: "Frogs rely on grasshoppers as a food (energy) source.",
+        },
+        {
+          question:
+            "Which process in animals converts chemical energy from food into heat energy?",
+          options: [
+            "Respiration",
+            "Photosynthesis",
+            "Transpiration",
+            "Germination",
+          ],
+          answer: "Respiration",
+          explanation:
+            "During respiration, chemical energy is released as heat and used for body functions.",
+        },
+        {
+          question:
+            "If a pond ecosystem receives less sunlight due to cloud cover, what is the likely effect on fish populations?",
+          options: [
+            "Fish populations decrease due to less energy available",
+            "Fish populations increase",
+            "No effect",
+            "Fish become primary producers",
+          ],
+          answer: "Fish populations decrease due to less energy available",
+          explanation:
+            "Less sunlight means less energy for producers, reducing energy flow to higher levels.",
+        },
+        {
+          question:
+            "Which trophic level contains the largest amount of stored energy?",
+          options: [
+            "Producers",
+            "Primary consumers",
+            "Secondary consumers",
+            "Tertiary consumers",
+          ],
+          answer: "Producers",
+          explanation:
+            "Producers convert solar energy and store the most energy in an ecosystem.",
+        },
+        {
+          question:
+            "How does the first law of thermodynamics apply to energy flow in an ecosystem?",
+          options: [
+            "Energy is transformed but not created or destroyed",
+            "Energy is always lost",
+            "Energy can be created by decomposers",
+            "Energy cycles endlessly",
+          ],
+          answer: "Energy is transformed but not created or destroyed",
+          explanation:
+            "Energy changes form (e.g., light to chemical), but total energy remains constant.",
+        },
+        {
+          question:
+            "Which scenario best shows why direct plant consumption is more energy efficient for humans?",
+          options: [
+            "Eating plants involves fewer energy transfers and less loss",
+            "Eating animals increases energy",
+            "Plants store less energy",
+            "Animals recycle energy",
+          ],
+          answer: "Eating plants involves fewer energy transfers and less loss",
+          explanation:
+            "Fewer trophic levels means less energy is lost as heat.",
+        },
+        {
+          question:
+            "What is the typical efficiency of energy transfer between trophic levels?",
+          options: ["10%", "1%", "100%", "50%"],
+          answer: "10%",
+          explanation:
+            "On average, only about 10% of energy is transferred to the next level.",
+        },
+        {
+          question:
+            "Which scenario would increase the complexity of energy flow in an ecosystem?",
+          options: [
+            "More omnivores present",
+            "Fewer producers",
+            "All consumers removed",
+            "Energy lost at each level",
+          ],
+          answer: "More omnivores present",
+          explanation:
+            "Omnivores feed at multiple levels, creating complex food webs.",
+        },
+        {
+          question:
+            "How does the second law of thermodynamics explain the need for continuous input of solar energy into ecosystems?",
+          options: [
+            "Energy is lost as heat and cannot be recycled",
+            "Producers cannot store energy",
+            "Energy cycles back to the sun",
+            "Solar energy destroys nutrients",
+          ],
+          answer: "Energy is lost as heat and cannot be recycled",
+          explanation: "Continuous input compensates for energy lost as heat.",
+        },
+        {
+          question:
+            "Which organism acts as a decomposer, releasing energy from dead matter?",
+          options: ["Fungi", "Grass", "Rabbit", "Snake"],
+          answer: "Fungi",
+          explanation:
+            "Fungi break down dead organisms and release energy and nutrients.",
+        },
+        {
+          question:
+            "Scenario: If a pesticide kills most insects in a field, what happens to energy flow to birds?",
+          options: [
+            "It decreases due to reduced food supply",
+            "It increases",
+            "No effect",
+            "Birds become herbivores",
+          ],
+          answer: "It decreases due to reduced food supply",
+          explanation:
+            "Fewer insects mean less energy available to birds higher up the food chain.",
+        },
+        {
+          question:
+            "Which of the following is NOT an abiotic factor affecting energy flow?",
+          options: ["Decomposers", "Sunlight", "Temperature", "Water"],
+          answer: "Decomposers",
+          explanation: "Decomposers are biotic (living) factors.",
+        },
+        {
+          question:
+            "Why are decomposers crucial for energy flow in ecosystems?",
+          options: [
+            "Release stored energy from dead organisms",
+            "Increase energy at the producer level",
+            "Convert sunlight to energy",
+            "Reduce energy loss",
+          ],
+          answer: "Release stored energy from dead organisms",
+          explanation:
+            "Decomposers recycle energy and nutrients by breaking down dead matter.",
+        },
+        {
+          question:
+            "What happens to energy not transferred to the next trophic level?",
+          options: [
+            "It is lost as heat",
+            "It is stored forever",
+            "It cycles back to the sun",
+            "It increases at higher levels",
+          ],
+          answer: "It is lost as heat",
+          explanation: "Most energy is lost as heat in metabolic processes.",
+        },
+        {
+          question:
+            "Scenario: In a balanced food web, what would happen if primary consumers disappeared?",
+          options: [
+            "Producers would increase",
+            "Producers would decrease",
+            "Secondary consumers would increase",
+            "Energy flow would increase",
+          ],
+          answer: "Producers would increase",
+          explanation:
+            "With fewer primary consumers, producers are consumed less and can grow.",
+        },
+        {
+          question:
+            "Why does entropy increase as energy flows through an ecosystem?",
+          options: [
+            "Energy transformations are inefficient",
+            "Energy is recycled",
+            "Energy accumulates at the top",
+            "Energy is destroyed",
+          ],
+          answer: "Energy transformations are inefficient",
+          explanation:
+            "Every transformation increases disorder (entropy), as some energy is lost as heat.",
+        },
+        {
+          question:
+            "Which process demonstrates the conversion of light energy to chemical energy?",
+          options: [
+            "Photosynthesis",
+            "Respiration",
+            "Transpiration",
+            "Germination",
+          ],
+          answer: "Photosynthesis",
+          explanation:
+            "Plants convert sunlight into chemical energy during photosynthesis.",
+        },
+        {
+          question:
+            "How does energy flow affect population size in an ecosystem?",
+          options: [
+            "Less available energy limits population size",
+            "Population size always increases",
+            "No effect",
+            "Energy flow destroys population",
+          ],
+          answer: "Less available energy limits population size",
+          explanation:
+            "Energy availability determines how many organisms can be supported.",
+        },
+        {
+          question:
+            "Scenario: If a forest receives more rainfall, what happens to energy flow?",
+          options: [
+            "Energy flow increases due to more producer growth",
+            "Energy flow decreases",
+            "No effect",
+            "Energy is destroyed",
+          ],
+          answer: "Energy flow increases due to more producer growth",
+          explanation:
+            "Rainfall promotes plant growth, increasing energy for all trophic levels.",
+        },
+        {
+          question: "Which energy transformation occurs in respiration?",
+          options: [
+            "Chemical energy to heat and kinetic energy",
+            "Light energy to chemical energy",
+            "Heat energy to electrical energy",
+            "Mechanical energy to nuclear energy",
+          ],
+          answer: "Chemical energy to heat and kinetic energy",
+          explanation:
+            "Respiration releases stored chemical energy as heat and kinetic energy.",
+        },
+        {
+          question:
+            "If a lake receives less sunlight, what is the effect on algae and energy flow?",
+          options: [
+            "Algae decrease, reducing energy for consumers",
+            "Algae increase",
+            "No effect",
+            "Energy increases",
+          ],
+          answer: "Algae decrease, reducing energy for consumers",
+          explanation:
+            "Less sunlight means less energy for algae, reducing energy for higher levels.",
+        },
+        {
+          question:
+            "Which scenario best demonstrates the application of the first law of thermodynamics?",
+          options: [
+            "Energy from food is used for movement and heat",
+            "Energy is lost forever",
+            "Energy is destroyed",
+            "Energy cycles endlessly",
+          ],
+          answer: "Energy from food is used for movement and heat",
+          explanation: "Energy is transformed, not destroyed.",
+        },
+        {
+          question: "Why do top predators require large hunting territories?",
+          options: [
+            "Limited energy at higher trophic levels",
+            "Sunlight is blocked",
+            "Producers grow slowly",
+            "Herbivores run fast",
+          ],
+          answer: "Limited energy at higher trophic levels",
+          explanation:
+            "Because energy is lost at each transfer, top predators need larger areas to find enough food.",
+        },
+        {
+          question:
+            "Which of the following is NOT a pathway for energy flow in ecosystems?",
+          options: [
+            "Nutrient cycling",
+            "Food chain",
+            "Food web",
+            "Photosynthesis",
+          ],
+          answer: "Nutrient cycling",
+          explanation: "Nutrient cycling involves matter, not energy flow.",
+        },
+        {
+          question:
+            "If producers in an ecosystem decline, what happens to energy available to consumers?",
+          options: [
+            "It decreases",
+            "It increases",
+            "No effect",
+            "Consumers become producers",
+          ],
+          answer: "It decreases",
+          explanation:
+            "Fewer producers mean less energy enters the food chain.",
+        },
+        {
+          question:
+            "Which of the following best describes why energy pyramids are always upright?",
+          options: [
+            "Energy decreases with each transfer",
+            "Top predators have most energy",
+            "Producers have least energy",
+            "Energy cycles back to the base",
+          ],
+          answer: "Energy decreases with each transfer",
+          explanation:
+            "Significant energy loss means less energy at higher levels.",
+        },
+        {
+          question:
+            "How does the flow of energy differ from the cycling of nutrients?",
+          options: [
+            "Energy flows one way; nutrients cycle",
+            "Both are cyclic",
+            "Energy cycles; nutrients flow one way",
+            "Both are unidirectional",
+          ],
+          answer: "Energy flows one way; nutrients cycle",
+          explanation: "Energy is lost as heat and does not cycle back.",
+        },
+        {
+          question:
+            "If carnivore populations increase, what happens to energy flow to herbivores?",
+          options: [
+            "It decreases due to more predation",
+            "It increases",
+            "No effect",
+            "Herbivores become producers",
+          ],
+          answer: "It decreases due to more predation",
+          explanation:
+            "More carnivores consume more herbivores, reducing energy at lower levels.",
+        },
+        {
+          question:
+            "Which process leads to energy loss as heat in living organisms?",
+          options: [
+            "Metabolism",
+            "Photosynthesis",
+            "Absorption",
+            "Condensation",
+          ],
+          answer: "Metabolism",
+          explanation: "Metabolic activities release energy as heat.",
+        },
+        {
+          question:
+            "Why is the sun considered the ultimate source of energy for ecosystems?",
+          options: [
+            "It provides energy for photosynthesis",
+            "It produces oxygen",
+            "It cycles water",
+            "It recycles nutrients",
+          ],
+          answer: "It provides energy for photosynthesis",
+          explanation:
+            "All energy in ecosystems ultimately comes from the sun.",
+        },
+        {
+          question:
+            "If decomposers disappeared from an ecosystem, what would happen?",
+          options: [
+            "Energy recycling would stop",
+            "Energy flow would increase",
+            "More energy for consumers",
+            "Sunlight would increase",
+          ],
+          answer: "Energy recycling would stop",
+          explanation:
+            "Decomposers are needed to release energy from dead organisms.",
+        },
+        {
+          question:
+            "Why is energy transfer from plants to herbivores not 100% efficient?",
+          options: [
+            "Some energy is lost as heat",
+            "Herbivores do not eat all plants",
+            "Plants store all energy",
+            "Energy is destroyed",
+          ],
+          answer: "Some energy is lost as heat",
+          explanation: "Energy is lost as heat in metabolic processes.",
+        },
+        {
+          question:
+            "What is the main reason energy flow is important for ecosystem stability?",
+          options: [
+            "It supports life processes",
+            "It destroys habitats",
+            "It increases entropy infinitely",
+            "It stops nutrient cycling",
+          ],
+          answer: "It supports life processes",
+          explanation: "Energy flow is essential for survival and growth.",
+        },
+        {
+          question:
+            "Scenario: If rainfall increases in a grassland, what is likely effect on herbivore populations?",
+          options: [
+            "Herbivore populations increase due to more producer biomass",
+            "Herbivore populations decrease",
+            "No effect",
+            "Herbivores become carnivores",
+          ],
+          answer: "Herbivore populations increase due to more producer biomass",
+          explanation:
+            "More rain supports more plants, providing more energy for herbivores.",
+        },
+        {
+          question: "Why do omnivores create more complex food webs?",
+          options: [
+            "They feed at multiple trophic levels",
+            "They produce energy",
+            "They replace producers",
+            "They reduce energy flow",
+          ],
+          answer: "They feed at multiple trophic levels",
+          explanation:
+            "Omnivores eat both plants and animals, increasing complexity.",
+        },
+        {
+          question:
+            "Which trophic level receives energy directly from the sun?",
+          options: [
+            "Producers",
+            "Primary consumers",
+            "Secondary consumers",
+            "Decomposers",
+          ],
+          answer: "Producers",
+          explanation: "Producers capture solar energy through photosynthesis.",
+        },
+        {
+          question:
+            "Which of the following best explains the effect of entropy on energy flow?",
+          options: [
+            "Disorder increases, so energy is lost as heat",
+            "Order increases",
+            "Energy cycles endlessly",
+            "Energy accumulates at top levels",
+          ],
+          answer: "Disorder increases, so energy is lost as heat",
+          explanation:
+            "Entropy leads to inefficient energy transfer and heat loss.",
+        },
+        {
+          question:
+            "Scenario: In an aquarium, if algae are removed, what happens to energy flow to fish?",
+          options: [
+            "Energy flow decreases",
+            "Energy flow increases",
+            "No effect",
+            "Fish produce their own energy",
+          ],
+          answer: "Energy flow decreases",
+          explanation:
+            "Algae are producers; less algae means less energy for fish.",
+        },
+        {
+          question:
+            "How does the application of thermodynamics laws affect farming efficiency?",
+          options: [
+            "Direct plant consumption is more energy efficient",
+            "Feeding animals increases energy",
+            "Energy is created during farming",
+            "All processes are 100% efficient",
+          ],
+          answer: "Direct plant consumption is more energy efficient",
+          explanation: "Fewer energy transfers mean less energy loss.",
+        },
+        {
+          question:
+            "Which is a scenario-based example of energy flow disruption?",
+          options: [
+            "Pesticide application reduces insect population",
+            "Balanced seasonal growth",
+            "Stable predator-prey ratio",
+            "Stable energy input",
+          ],
+          answer: "Pesticide application reduces insect population",
+          explanation:
+            "Reduced insects disrupt energy flow to higher trophic levels.",
+        },
+        {
+          question:
+            "If sunlight input to Earth decreased, what would happen to ecosystem energy flow?",
+          options: [
+            "It would decrease",
+            "It would increase",
+            "No change",
+            "It would become cyclic",
+          ],
+          answer: "It would decrease",
+          explanation:
+            "Less solar energy means less energy for producers and the whole ecosystem.",
+        },
+        {
+          question: "Why do energy pyramids taper towards the top?",
+          options: [
+            "Less energy is available at higher trophic levels",
+            "More energy is produced at each level",
+            "Producers are fewer than consumers",
+            "Top predators store more energy",
+          ],
+          answer: "Less energy is available at higher trophic levels",
+          explanation:
+            "Energy is lost at each level, so less is available at the top.",
+        },
+        {
+          question:
+            "Scenario: If lion populations suddenly increase, what happens to herbivores and energy flow?",
+          options: [
+            "Herbivore populations decrease, energy flow to higher levels increases",
+            "Herbivore populations increase",
+            "Energy flow decreases overall",
+            "No effect",
+          ],
+          answer:
+            "Herbivore populations decrease, energy flow to higher levels increases",
+          explanation:
+            "More lions eat more herbivores, increasing energy flow to top consumers.",
+        },
+        {
+          question:
+            "What is the main reason energy flow is important for ecosystem stability?",
+          options: [
+            "It supports the survival and growth of organisms",
+            "It destroys habitats",
+            "It increases entropy infinitely",
+            "It stops nutrient cycling",
+          ],
+          answer: "It supports the survival and growth of organisms",
+          explanation:
+            "Energy flow is essential for life processes and ecosystem stability.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 4: Operators in Java – 25 Interview
+      Questions (Stepwise Answers, Set 4)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #204b74;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #cbeaff;
+        color: #204b74;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #204b74;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch.4 (Operators in Java): 25 Interview Questions (Stepwise
+        Answers, Set 4)
+      </h1>
+      <h2>
+        Operator Forms, Types, Precedence, Counters, Accumulators, new & dot,
+        Output
+      </h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What are the three forms of operators in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Operators are classified by the number of operands they
+                  use.</span
+                >
+                <span class="step"
+                  >Unary: acts on one operand (e.g., -x, ++x).</span
+                >
+                <span class="step"
+                  >Binary: acts on two operands (e.g., x + y).</span
+                >
+                <span class="step"
+                  >Ternary: acts on three operands (e.g., cond ? a : b).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Explain the types of operators in Java with examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Arithmetic: +, -, *, /, % (math calculations).</span
+                >
+                <span class="step"
+                  >Relational: >, <, ==, !=, >=, <= (compare values).</span
+                >
+                <span class="step"
+                  >Logical: &&, ||, ! (combine or invert conditions).</span
+                >
+                <span class="step">Assignment: = (assign values).</span>
+                <span class="step"
+                  >Increment/Decrement: ++, -- (add/subtract 1).</span
+                >
+                <span class="step"
+                  >Short hand: +=, -=, *=, /=, %= (compound assignment).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>What does a counter do in a program?</td>
+              <td class="answer">
+                <span class="step"
+                  >A counter keeps track of the number of times an event
+                  occurs.</span
+                >
+                <span class="step"
+                  >It is incremented or decremented, often in loops.</span
+                >
+                <span class="step">Example: count++ in a for loop.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>What is an accumulator and where is it used?</td>
+              <td class="answer">
+                <span class="step"
+                  >An accumulator stores a running total or sum.</span
+                >
+                <span class="step"
+                  >It is updated by adding values, typically in loops.</span
+                >
+                <span class="step">Example: sum += value;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Define operator precedence and its importance.</td>
+              <td class="answer">
+                <span class="step"
+                  >Operator precedence decides which operator is evaluated first
+                  in an expression.</span
+                >
+                <span class="step"
+                  >It ensures correct calculation results.</span
+                >
+                <span class="step"
+                  >Example: * and / have higher precedence than + and -.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>What is operator associativity?</td>
+              <td class="answer">
+                <span class="step"
+                  >Associativity determines the order in which operators of the
+                  same precedence are evaluated.</span
+                >
+                <span class="step"
+                  >Most operators are left-to-right, assignment is
+                  right-to-left.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>
+                Describe the difference between prefix and postfix increment.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Prefix (++x): increments before using the value.</span
+                >
+                <span class="step"
+                  >Postfix (x++): uses the value, then increments.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>What does the 'new' operator do in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >The 'new' operator allocates dynamic memory and creates
+                  objects or arrays.</span
+                >
+                <span class="step">Example: Student s = new Student();</span>
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>How is the dot ( . ) operator used in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >The dot operator accesses members (fields/methods) of a class
+                  or object.</span
+                >
+                <span class="step">Example: obj.value, obj.display();</span>
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>List all arithmetic operators and their functions.</td>
+              <td class="answer">
+                <span class="step">+ : addition</span>
+                <span class="step">- : subtraction</span>
+                <span class="step">* : multiplication</span>
+                <span class="step">/ : division</span>
+                <span class="step">% : remainder/modulus</span>
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Give examples of relational operators and their use.</td>
+              <td class="answer">
+                <span class="step">== : equal to</span>
+                <span class="step">!= : not equal to</span>
+                <span class="step">> : greater than</span>
+                <span class="step">< : less than</span>
+                <span class="step">>= : greater than or equal to</span>
+                <span class="step"><= : less than or equal to</span>
+                <span class="step">Used in comparisons, e.g. if (x > y)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>How do logical operators work? List them.</td>
+              <td class="answer">
+                <span class="step"
+                  >Logical operators combine or invert boolean conditions.</span
+                >
+                <span class="step">&& : AND (both true)</span>
+                <span class="step">|| : OR (at least one true)</span>
+                <span class="step">! : NOT (inverts value)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Explain the assignment operator.</td>
+              <td class="answer">
+                <span class="step"
+                  >The assignment operator (=) assigns a value to a
+                  variable.</span
+                >
+                <span class="step">Example: int marks = 80;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>What are short hand operators? Give two examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Short hand operators combine assignment with another
+                  operation.</span
+                >
+                <span class="step"
+                  >Examples: x += 3 (x = x + 3), x *= 2 (x = x * 2).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>
+                Describe increment and decrement operators with prefix/postfix
+                forms.
+              </td>
+              <td class="answer">
+                <span class="step">Increment (++): adds 1</span>
+                <span class="step">Decrement (--): subtracts 1</span>
+                <span class="step">Prefix: ++x, --y; Postfix: x++, y--</span>
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How does the ternary operator simplify conditional code?</td>
+              <td class="answer">
+                <span class="step"
+                  >It replaces if-else statements with a single line.</span
+                >
+                <span class="step">Syntax: cond ? value1 : value2</span>
+                <span class="step"
+                  >Example: String result = (x > y) ? "Max" : "Min";</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>How do you create dynamic memory for an array?</td>
+              <td class="answer">
+                <span class="step"
+                  >Use the 'new' operator to allocate memory.</span
+                >
+                <span class="step">Example: int[] arr = new int[5];</span>
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>How do you invoke a class member using the dot operator?</td>
+              <td class="answer">
+                <span class="step">Write objectName.memberName;</span>
+                <span class="step">For methods: objectName.methodName();</span>
+                <span class="step">For fields: objectName.fieldName;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>Describe System.out.println() and System.out.print()</td>
+              <td class="answer">
+                <span class="step"
+                  >System.out.println() prints output and moves to the next
+                  line.</span
+                >
+                <span class="step"
+                  >System.out.print() prints output but stays on the same
+                  line.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Why is operator hierarchy important in expressions?</td>
+              <td class="answer">
+                <span class="step"
+                  >It controls the order of evaluation, ensuring correct
+                  results.</span
+                >
+                <span class="step"
+                  >Example: In 4 + 3 * 2, multiplication happens before addition
+                  (result = 10).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>How do counters and accumulators differ?</td>
+              <td class="answer">
+                <span class="step"
+                  >Counter: tracks number of events (count++).</span
+                >
+                <span class="step"
+                  >Accumulator: adds up values (sum += value).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>
+                Give a Java code example using increment, accumulator, and
+                output.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >int sum = 0; for(int i = 1; i <= 5; i++) { sum += i; }</span
+                >
+                <span class="step"
+                  >System.out.println("Sum: " + sum); // prints 15</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>Show how prefix and postfix increment differ in output.</td>
+              <td class="answer">
+                <span class="step"
+                  >int x = 5; System.out.println(++x); // prints 6, then
+                  x=6</span
+                >
+                <span class="step"
+                  >int y = 5; System.out.println(y++); // prints 5, then
+                  y=6</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>How is the dot operator used in System.out.println()?</td>
+              <td class="answer">
+                <span class="step"
+                  >System is a class, out is its object, println() is a
+                  method.</span
+                >
+                <span class="step"
+                  >Dot operator links them: System.out.println("Hello");</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                How does operator associativity affect assignment in Java?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Assignment (=) operators are right-to-left associative.</span
+                >
+                <span class="step"
+                  >Example: a = b = c = 10; assigns 10 to c, then b, then
+                  a.</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

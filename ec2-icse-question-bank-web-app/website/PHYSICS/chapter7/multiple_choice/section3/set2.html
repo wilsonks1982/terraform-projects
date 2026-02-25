@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 7: Reflection Of Light - Spherical Mirrors (Set 2)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 7: Reflection Of Light - Spherical Mirrors (Set 2)</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "In a concave mirror, if an object is placed between the pole and focus, the image formed is:",
+          options: [
+            "Real, inverted, diminished",
+            "Virtual, erect, magnified",
+            "Virtual, inverted, magnified",
+            "Real, erect, diminished",
+          ],
+          answer: "Virtual, erect, magnified",
+          explanation:
+            "Concave mirrors produce virtual, erect, and magnified images when the object is between the pole and focus.",
+        },
+        {
+          question:
+            "For which position of the object does a concave mirror produce an image at infinity?",
+          options: [
+            "At focus",
+            "At pole",
+            "At center of curvature",
+            "At twice the focal length",
+          ],
+          answer: "At focus",
+          explanation:
+            "When the object is at the focus of a concave mirror, the reflected rays are parallel and the image forms at infinity.",
+        },
+        {
+          question:
+            "Which term refers to the midpoint of the reflecting surface of a spherical mirror?",
+          options: ["Focus", "Pole", "Aperture", "Center of curvature"],
+          answer: "Pole",
+          explanation:
+            "The pole is the geometric center of the mirror's reflecting surface.",
+        },
+        {
+          question:
+            "What is the nature of the image formed by a convex mirror for any object position?",
+          options: [
+            "Real and inverted",
+            "Virtual, erect, diminished",
+            "Real, erect, magnified",
+            "Virtual, inverted, diminished",
+          ],
+          answer: "Virtual, erect, diminished",
+          explanation:
+            "Images from convex mirrors are always virtual, erect, and diminished.",
+        },
+        {
+          question:
+            "If the focal length of a convex mirror is 20 cm, what is its radius of curvature?",
+          options: ["10 cm", "40 cm", "20 cm", "5 cm"],
+          answer: "40 cm",
+          explanation: "Radius of curvature R = 2f = 2 × 20 cm = 40 cm.",
+        },
+        {
+          question: "The formula 1/f = 1/v + 1/u applies to:",
+          options: [
+            "Plane mirrors only",
+            "Both concave and convex mirrors",
+            "Convex mirrors only",
+            "Concave mirrors only",
+          ],
+          answer: "Both concave and convex mirrors",
+          explanation:
+            "The mirror formula is valid for both concave and convex mirrors.",
+        },
+        {
+          question: "Which of the following is not a use of a concave mirror?",
+          options: [
+            "Headlights of vehicles",
+            "Solar furnace",
+            "Makeup mirrors",
+            "Rear-view mirrors",
+          ],
+          answer: "Rear-view mirrors",
+          explanation:
+            "Convex mirrors are used for rear-view mirrors, not concave mirrors.",
+        },
+        {
+          question: "The reflecting surface of a convex mirror is:",
+          options: [
+            "Curved inward",
+            "Curved outward",
+            "Flat",
+            "Both inward and outward",
+          ],
+          answer: "Curved outward",
+          explanation:
+            "Convex mirrors have an outwardly curved reflecting surface.",
+        },
+        {
+          question:
+            "A ray passing through the center of curvature of a spherical mirror:",
+          options: [
+            "Reflects through the focus",
+            "Passes undeviated after reflection",
+            "Reflects through the pole",
+            "Is refracted",
+          ],
+          answer: "Passes undeviated after reflection",
+          explanation:
+            "A ray through the center of curvature is normal to the surface and is reflected back along its path.",
+        },
+        {
+          question: "The aperture of a spherical mirror is:",
+          options: [
+            "Distance between pole and focus",
+            "Distance between pole and center of curvature",
+            "Diameter of the mirror’s reflecting surface",
+            "Radius of curvature",
+          ],
+          answer: "Diameter of the mirror’s reflecting surface",
+          explanation:
+            "Aperture is the diameter of the mirror’s reflecting surface.",
+        },
+        {
+          question:
+            "Which mirror is used in solar furnaces to concentrate sunlight?",
+          options: [
+            "Convex mirror",
+            "Plane mirror",
+            "Concave mirror",
+            "None of these",
+          ],
+          answer: "Concave mirror",
+          explanation:
+            "Concave mirrors concentrate parallel rays to a focus, ideal for solar furnaces.",
+        },
+        {
+          question:
+            "If an object is placed far from a concave mirror, the image formed is:",
+          options: [
+            "At focus, real and diminished",
+            "At infinity, virtual and magnified",
+            "Between focus and pole, virtual",
+            "Between C and F, real and diminished",
+          ],
+          answer: "At focus, real and diminished",
+          explanation:
+            "When the object is far from a concave mirror, the image is formed at the focus, real and highly diminished.",
+        },
+        {
+          question: "Which of the following statements is true?",
+          options: [
+            "Convex mirrors can form real images",
+            "Concave mirrors can form both real and virtual images",
+            "Plane mirrors form real images",
+            "All spherical mirrors form only virtual images",
+          ],
+          answer: "Concave mirrors can form both real and virtual images",
+          explanation:
+            "Concave mirrors can produce both real and virtual images depending on object position.",
+        },
+        {
+          question: "For a convex mirror, image distance (v) is always:",
+          options: ["Negative", "Zero", "Positive", "Imaginary"],
+          answer: "Positive",
+          explanation:
+            "According to sign conventions, for convex mirrors, image distance is taken as positive.",
+        },
+        {
+          question:
+            "In the mirror formula, which variable is negative for real objects?",
+          options: [
+            "Focal length",
+            "Object distance",
+            "Image distance",
+            "Radius of curvature",
+          ],
+          answer: "Object distance",
+          explanation:
+            "Object distance (u) is negative for real objects as per the New Cartesian Sign Convention.",
+        },
+        {
+          question:
+            "Which mirror makes objects appear smaller and covers a wider field of view?",
+          options: [
+            "Plane mirror",
+            "Concave mirror",
+            "Convex mirror",
+            "None of these",
+          ],
+          answer: "Convex mirror",
+          explanation:
+            "Convex mirrors make objects appear smaller and give a wide field of view, useful for security and vehicles.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

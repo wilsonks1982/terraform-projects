@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Computer Chapter 8. Iterative constructs in Java</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Computer Chapter 8. Iterative constructs in Java</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `What is an iterative construct in Java?`,
+          options: [
+            "A way to repeat code using loops",
+            "A way to create variables",
+            "A way to declare functions",
+            "A way to handle exceptions",
+          ],
+          answer: "A way to repeat code using loops",
+          explanation: `Iterative constructs (loops) are used to repeat code multiple times.`,
+        },
+        {
+          question: `Which of the following is an entry-controlled loop in Java?`,
+          options: ["do-while", "for", "while", "both for and while"],
+          answer: "both for and while",
+          explanation: `for and while loops check the condition before entering the loop (entry-controlled).`,
+        },
+        {
+          question: `Which loop is an exit-controlled loop in Java?`,
+          options: ["for", "while", "do-while", "if-else"],
+          answer: "do-while",
+          explanation: `do-while checks its condition after executing the loop body once (exit-controlled).`,
+        },
+        {
+          question: `What is the minimum number of times the body of a do-while loop is executed?`,
+          options: ["Zero", "One", "Depends on the condition", "Infinite"],
+          answer: "One",
+          explanation: `do-while loops always execute the body at least once before checking the condition.`,
+        },
+        {
+          question: `Which statement is used to prematurely exit a loop in Java?`,
+          options: ["continue", "break", "return", "exit"],
+          answer: "break",
+          explanation: `break exits the loop immediately.`,
+        },
+        {
+          question: `Which statement skips the current iteration and continues with the next in a loop?`,
+          options: ["continue", "break", "return", "exit"],
+          answer: "continue",
+          explanation: `continue skips the rest of the current iteration and moves to the next.`,
+        },
+        {
+          question: `Which of the following is the correct syntax for a for loop in Java?`,
+          options: [
+            "for (int i = 0; i < 5; i++) { }",
+            "for i = 0 to 5 { }",
+            "for (i < 5; i++; int i = 0) { }",
+            "for (int i = 0; i < 5) { }",
+          ],
+          answer: "for (int i = 0; i < 5; i++) { }",
+          explanation: `The correct syntax for a for loop is for(initialization; condition; update) { body }`,
+        },
+        {
+          question: `How many times will the following loop run?\nfor(int i=1; i<=3; i++) { System.out.print(i); }`,
+          options: ["2", "3", "4", "1"],
+          answer: "3",
+          explanation: `i takes values 1, 2, 3, so the loop runs 3 times.`,
+        },
+        {
+          question: `Which loop is best suited when the number of iterations is known?`,
+          options: ["while", "do-while", "for", "if-else"],
+          answer: "for",
+          explanation: `for loop is best when you know how many times you want to repeat.`,
+        },
+        {
+          question: `Which of the following loops will always run infinitely?`,
+          options: [
+            "for(;;)",
+            "while(true)",
+            "do { } while(true);",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation: `All these loops have no terminating condition and run infinitely.`,
+        },
+        {
+          question: `What is the initial value of the counter variable in\nfor(int i = 0; i < 10; i++) { }`,
+          options: ["0", "1", "10", "i"],
+          answer: "0",
+          explanation: `i is initialized to 0.`,
+        },
+        {
+          question: `Which of the following is a valid while loop syntax in Java?`,
+          options: [
+            "while(i < 5) { }",
+            "while i < 5 { }",
+            "while (i < 5): { }",
+            "while (i < 5) []",
+          ],
+          answer: "while(i < 5) { }",
+          explanation: `while(condition) { body } is correct syntax.`,
+        },
+        {
+          question: `Which looping construct checks the condition after executing the loop body?`,
+          options: ["for", "while", "do-while", "if"],
+          answer: "do-while",
+          explanation: `do-while is exit controlled, so the condition is checked after the body runs.`,
+        },
+        {
+          question: `How can you convert a for loop to a while loop?`,
+          options: [
+            "Move initialization before the loop, condition in while(), and increment inside loop body",
+            "Put everything in the while() condition",
+            "Remove the condition",
+            "It is not possible",
+          ],
+          answer:
+            "Move initialization before the loop, condition in while(), and increment inside loop body",
+          explanation: `That's the standard conversion method from for to while.`,
+        },
+        {
+          question: `Which of the following is true about entry controlled loops?`,
+          options: [
+            "Condition is checked before entering the loop body",
+            "Condition is checked after executing the loop body",
+            "They always run infinitely",
+            "They do not use counter variables",
+          ],
+          answer: "Condition is checked before entering the loop body",
+          explanation: `Entry controlled loops (for, while) check condition before entering the loop body.`,
+        },
+        {
+          question: `What is the output of the following code?\nint i = 2;\ndo {\n  System.out.print(i);\n  i++;\n} while(i < 2);`,
+          options: ["No output", "2", "2 3", "Infinite output"],
+          answer: "2",
+          explanation: `do-while executes once, prints 2, then i=3, loop ends.`,
+        },
+        {
+          question: `Which loop is best for running until a condition becomes false, but you don't know how many times?`,
+          options: ["for", "while", "do-while", "switch"],
+          answer: "while",
+          explanation: `while loop is best when the number of iterations is not known beforehand.`,
+        },
+        {
+          question: `What is a jump statement in Java?`,
+          options: [
+            "A statement that changes normal sequence of execution",
+            "A statement that repeats code",
+            "A statement that declares variables",
+            "A statement that prints output",
+          ],
+          answer: "A statement that changes normal sequence of execution",
+          explanation: `Jump statements: break, continue, and return change control flow.`,
+        },
+        {
+          question: `Which is correct for a do-while loop in Java?`,
+          options: [
+            "do { } while(condition);",
+            "do (condition) { }",
+            "while { } do(condition);",
+            "do { } if(condition);",
+          ],
+          answer: "do { } while(condition);",
+          explanation: `do {body} while(condition); is correct syntax.`,
+        },
+        {
+          question: `Which statement causes a delay in a loop in Java?`,
+          options: ["Thread.sleep()", "break", "continue", "wait()"],
+          answer: "Thread.sleep()",
+          explanation: `Thread.sleep(milliseconds) can be used to pause execution temporarily.`,
+        },
+        {
+          question: `What will be the output?\nfor(int i=1; i<=5; i++) {\n  if(i==3) break;\n  System.out.print(i);\n}`,
+          options: ["1 2 3 4 5", "1 2", "1 2 3", "1"],
+          answer: "1 2",
+          explanation: `Loop breaks when i==3, so only 1 and 2 print.`,
+        },
+        {
+          question: `What is the output?\nfor(int i=1; i<=3; i++) {\n  if(i==2) continue;\n  System.out.print(i);\n}`,
+          options: ["1 2 3", "1 3", "2 3", "1 2"],
+          answer: "1 3",
+          explanation: `Loop skips printing when i==2, so only 1 and 3 print.`,
+        },
+        {
+          question: `Which loop can be used with multiple counter variables?`,
+          options: ["for", "while", "do-while", "All of them"],
+          answer: "for",
+          explanation: `for loops can initialize and update multiple counters.`,
+        },
+        {
+          question: `Which of the following creates an infinite while loop?`,
+          options: [
+            "while(true) { }",
+            "while(false) { }",
+            "for(;;) { }",
+            "do { } while(false);",
+          ],
+          answer: "while(true) { }",
+          explanation: `while(true) { } keeps running forever.`,
+        },
+        {
+          question: `How many times does the following loop execute?\nint i = 10; while(i < 10) { i++; }`,
+          options: ["0", "1", "10", "Infinite"],
+          answer: "0",
+          explanation: `i=10; i < 10 is false, so loop never runs.`,
+        },
+        {
+          question: `What is the output?\nint i=1; do { System.out.print(i); i++; } while(i<1);`,
+          options: ["No output", "1", "Infinite", "2"],
+          answer: "1",
+          explanation: `do-while always runs once, so 1 is printed.`,
+        },
+        {
+          question: `Which is NOT a type of looping statement in Java?`,
+          options: ["for", "while", "do-while", "if"],
+          answer: "if",
+          explanation: `if is a conditional, not a looping statement.`,
+        },
+        {
+          question: `Which is the correct syntax for initializing two variables in a for loop?`,
+          options: [
+            "for(int i=0, j=0; i<5; i++, j++) { }",
+            "for(int i=0; int j=0; i<5; i++, j++) { }",
+            "for(int i=0; i<5; i++, int j=0) { }",
+            "for(int i=0; i<5, j<5; i++, j++) { }",
+          ],
+          answer: "for(int i=0, j=0; i<5; i++, j++) { }",
+          explanation: `Variables can be declared and updated together in a for loop.`,
+        },
+        {
+          question: `What type of loop is best for validating user input until correct?`,
+          options: ["while", "for", "do-while", "switch"],
+          answer: "do-while",
+          explanation: `do-while is best, as it always runs once before checking condition.`,
+        },
+        {
+          question: `Which loop is entry-controlled?`,
+          options: ["for", "while", "do-while", "Both for and while"],
+          answer: "Both for and while",
+          explanation: `For and while check the condition before entering the loop.`,
+        },
+        {
+          question: `What is the update part of a for loop used for?`,
+          options: [
+            "To update counter variable after each iteration",
+            "To declare variables",
+            "To check condition",
+            "To print output",
+          ],
+          answer: "To update counter variable after each iteration",
+          explanation: `Update part changes the counter variable after each iteration.`,
+        },
+        {
+          question: `What is the output?\nfor(int i = 0; i < 2; i++) { for(int j = 0; j < 2; j++) { System.out.print(i + "," + j + " "); } }`,
+          options: ["0,0 0,1 1,0 1,1 ", "0,0 1,1 ", "0,1 1,0 ", "0,0 "],
+          answer: "0,0 0,1 1,0 1,1 ",
+          explanation: `Nested loops, all combinations printed.`,
+        },
+        {
+          question: `Which statement is used to terminate the innermost loop only?`,
+          options: ["break", "continue", "return", "exit"],
+          answer: "break",
+          explanation: `break only affects the innermost loop in nested loops.`,
+        },
+        {
+          question: `How can you delay execution in a loop for 1 second in Java?`,
+          options: [
+            "Thread.sleep(1000);",
+            "break;",
+            "continue;",
+            "wait(1000);",
+          ],
+          answer: "Thread.sleep(1000);",
+          explanation: `Thread.sleep(1000) pauses for 1 second.`,
+        },
+        {
+          question: `Which loop guarantees that the body will execute at least once?`,
+          options: ["for", "while", "do-while", "None"],
+          answer: "do-while",
+          explanation: `do-while always executes its body at least once.`,
+        },
+        {
+          question: `Which is the correct way to convert a while loop to a for loop?`,
+          options: [
+            "Move initialization, condition, and update into for() statement",
+            "Remove the condition",
+            "Put the update in the while() condition",
+            "It cannot be converted",
+          ],
+          answer:
+            "Move initialization, condition, and update into for() statement",
+          explanation: `for(initialization; condition; update) is equivalent to while.`,
+        },
+        {
+          question: `What is the output?\nint k = 1;\nwhile(k < 4) { System.out.print(k); k++; }`,
+          options: ["1 2 3", "1 2 3 4", "2 3 4", "1 2 3 4"],
+          answer: "1 2 3",
+          explanation: `k takes values 1,2,3.`,
+        },
+        {
+          question: `Which loop is NOT entry controlled?`,
+          options: ["for", "while", "do-while", "All are entry controlled"],
+          answer: "do-while",
+          explanation: `do-while is exit controlled.`,
+        },
+        {
+          question: `Which jump statement skips the current iteration of a loop and continues with the next?`,
+          options: ["continue", "break", "return", "exit"],
+          answer: "continue",
+          explanation: `continue skips current iteration.`,
+        },
+        {
+          question: `What is the output?\nfor(int i = 0; i < 5; i++) { if(i == 3) break; System.out.print(i); }`,
+          options: ["01234", "0123", "012", "0134"],
+          answer: "012",
+          explanation: `Loop prints 0,1,2 then breaks at i==3.`,
+        },
+        {
+          question: `Which loop is best for implementing a finite loop with a known number of iterations?`,
+          options: ["for", "while", "do-while", "if"],
+          answer: "for",
+          explanation: `for is best for finite, known iterations.`,
+        },
+        {
+          question: `Which statement is used to exit the loop and move to the next statement outside the loop?`,
+          options: ["break", "continue", "return", "exit"],
+          answer: "break",
+          explanation: `break moves execution out of the loop.`,
+        },
+        {
+          question: `What is the output?\nint i = 1;\ndo {\n  System.out.print(i);\n  i++;\n} while(i <= 3);`,
+          options: ["1 2 3", "1 2", "1", "2 3"],
+          answer: "1 2 3",
+          explanation: `do-while prints 1,2,3 before i > 3.`,
+        },
+        {
+          question: `Which of the following can cause an infinite loop?`,
+          options: [
+            "for(;;)",
+            "while(true)",
+            "do { } while(true);",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation: `All these loops have no terminating condition.`,
+        },
+        {
+          question: `Which statement is used to declare multiple counter variables in a for loop?`,
+          options: [
+            "for(int i = 0, j = 0; i < 5; i++, j++) { }",
+            "for(int i = 0; j = 0; i < 5; i++, j++) { }",
+            "for(int i = 0; i < 5; i++, int j = 0) { }",
+            "for(int i = 0; i < 5, j < 5; i++, j++) { }",
+          ],
+          answer: "for(int i = 0, j = 0; i < 5; i++, j++) { }",
+          explanation: `Multiple variables can be initialized and updated in for loops.`,
+        },
+        {
+          question: `Which of the following is NOT a jump statement in Java?`,
+          options: ["break", "continue", "return", "switch"],
+          answer: "switch",
+          explanation: `switch is not a jump statement.`,
+        },
+        {
+          question: `What is the output?\nfor(int i=1; i<=5; i++) {\n  if(i==4) continue;\n  System.out.print(i);\n}`,
+          options: ["1 2 3 4 5", "1 2 3 5", "1 2 3 4", "2 3 4 5"],
+          answer: "1 2 3 5",
+          explanation: `When i==4, continue skips printing, so 1,2,3,5 print.`,
+        },
+        {
+          question: `Which type of loop is best for unknown number of iterations?`,
+          options: ["while", "do-while", "for", "switch"],
+          answer: "while",
+          explanation: `while is best for unknown iterations.`,
+        },
+        {
+          question: `How do you ensure a loop runs at least once?`,
+          options: [
+            "Use do-while",
+            "Use while",
+            "Use for",
+            "Use break statement",
+          ],
+          answer: "Use do-while",
+          explanation: `do-while always runs once.`,
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

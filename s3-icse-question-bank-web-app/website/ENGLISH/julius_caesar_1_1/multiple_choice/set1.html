@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JULIUS CAESAR SCENE 1 ACT I</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>JULIUS CAESAR SCENE 1 ACT I - SET 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Who are the two tribunes present in Act 1, Scene 1 of Julius Caesar?`,
+          options: [
+            "Flavius and Marullus",
+            "Brutus and Cassius",
+            "Caesar and Antony",
+            "Cicero and Casca",
+          ],
+          answer: "Flavius and Marullus",
+          explanation: `Flavius and Marullus are the tribunes who confront the commoners in the opening scene.`,
+        },
+        {
+          question: `Why are the commoners celebrating in the streets of Rome?`,
+          options: [
+            "Caesar's birthday",
+            "Caesar's victory over Pompey",
+            "The founding of Rome",
+            "A public holiday",
+          ],
+          answer: "Caesar's victory over Pompey",
+          explanation: `The commoners celebrate Caesar's return after defeating Pompey.`,
+        },
+        {
+          question: `What occupation does the witty commoner claim to have?`,
+          options: ["Cobbler", "Carpenter", "Blacksmith", "Merchant"],
+          answer: "Cobbler",
+          explanation: `The witty commoner is a cobbler, which he humorously describes to the tribunes.`,
+        },
+        {
+          question: `How do Flavius and Marullus feel about the commoners’ celebrations?`,
+          options: ["Joyful", "Angry", "Indifferent", "Confused"],
+          answer: "Angry",
+          explanation: `They are angry at the commoners for celebrating Caesar and forgetting Pompey.`,
+        },
+        {
+          question: `What does Marullus call the commoners to express his frustration?`,
+          options: [
+            "You blocks, you stones, you worse than senseless things!",
+            "O Romans, wise and noble!",
+            "You clever citizens of Rome!",
+            "You pillars of the city!",
+          ],
+          answer: "You blocks, you stones, you worse than senseless things!",
+          explanation: `Marullus scolds the crowd using this phrase to show their lack of loyalty.`,
+        },
+        {
+          question: `Which former leader did the commoners once celebrate?`,
+          options: ["Pompey", "Brutus", "Cassius", "Antony"],
+          answer: "Pompey",
+          explanation: `Marullus reminds the commoners that they once cheered Pompey, whom Caesar has now defeated.`,
+        },
+        {
+          question: `What do Flavius and Marullus instruct the commoners to do?`,
+          options: [
+            "Go home and pray",
+            "Return to work",
+            "Cheer louder for Caesar",
+            "Prepare for a feast",
+          ],
+          answer: "Return to work",
+          explanation: `They tell the people to go back to their trades and not celebrate idly.`,
+        },
+        {
+          question: `What do Flavius and Marullus plan to do to the decorations on Caesar’s statues?`,
+          options: [
+            "Add more decorations",
+            "Remove the decorations",
+            "Burn them",
+            "Ignore them",
+          ],
+          answer: "Remove the decorations",
+          explanation: `They plan to remove the decorations as a sign of protest against Caesar’s growing power.`,
+        },
+        {
+          question: `What literary device is used in the cobbler’s dialogue with the tribunes?`,
+          options: ["Pun", "Metaphor", "Simile", "Alliteration"],
+          answer: "Pun",
+          explanation: `The cobbler’s witty responses are full of puns and wordplay.`,
+        },
+        {
+          question: `What does the cobbler mean when he says he is a "mender of bad soles"?`,
+          options: [
+            "He repairs shoes",
+            "He heals people's spirits",
+            "He fixes the roads",
+            "He is a priest",
+          ],
+          answer: "He repairs shoes",
+          explanation: `He makes a pun on 'soles,' meaning both shoes and spirits.`,
+        },
+        {
+          question: `Why do Flavius and Marullus fear Caesar’s popularity?`,
+          options: [
+            "They worry he will become king",
+            "They dislike celebrations",
+            "They support Pompey",
+            "They want power for themselves",
+          ],
+          answer: "They worry he will become king",
+          explanation: `They are concerned that Caesar’s growing support could lead to tyranny.`,
+        },
+        {
+          question: `What does the crowd’s behavior suggest about the Roman public?`,
+          options: [
+            "They are loyal only to Caesar",
+            "They are easily swayed",
+            "They dislike celebrations",
+            "They are all cobblers",
+          ],
+          answer: "They are easily swayed",
+          explanation: `The tribunes criticize the crowd for quickly changing their loyalties.`,
+        },
+        {
+          question: `How do the tribunes feel about the people’s forgetfulness towards Pompey?`,
+          options: ["Disappointed", "Pleased", "Relieved", "Amused"],
+          answer: "Disappointed",
+          explanation: `Flavius and Marullus are disappointed and angry that the people forgot Pompey so quickly.`,
+        },
+        {
+          question: `Which theme is introduced in Act 1, Scene 1?`,
+          options: [
+            "Fickleness of the masses",
+            "Love and romance",
+            "War and peace",
+            "Magic and supernatural",
+          ],
+          answer: "Fickleness of the masses",
+          explanation: `The scene introduces the theme of how public opinion can change rapidly.`,
+        },
+        {
+          question: `What is Marullus’ attitude towards Caesar?`,
+          options: ["Jealous", "Supportive", "Hostile", "Indifferent"],
+          answer: "Hostile",
+          explanation: `Marullus is openly hostile towards Caesar’s rise to power.`,
+        },
+        {
+          question: `What day is being celebrated by the commoners?`,
+          options: [
+            "Lupercal",
+            "The Ides of March",
+            "Caesar’s birthday",
+            "Saturnalia",
+          ],
+          answer: "Lupercal",
+          explanation: `The feast of Lupercal is the occasion for the celebration.`,
+        },
+        {
+          question: `How do the tribunes try to change the crowd’s behavior?`,
+          options: [
+            "By praising Caesar",
+            "By scolding and shaming",
+            "By offering gifts",
+            "By joining the celebrations",
+          ],
+          answer: "By scolding and shaming",
+          explanation: `They attempt to shame the crowd into returning to work.`,
+        },
+        {
+          question: `What does Flavius mean by “These growing feathers plucked from Caesar’s wing”?`,
+          options: [
+            "Removing supporters will reduce Caesar’s power",
+            "Caesar will fly higher",
+            "Decorations are like wings",
+            "The crowd should support Pompey",
+          ],
+          answer: "Removing supporters will reduce Caesar’s power",
+          explanation: `He wants to weaken Caesar by reducing his public support.`,
+        },
+        {
+          question: `What is the cobbler’s main tool according to his pun-filled explanation?`,
+          options: ["Awl", "Hammer", "Sole", "Knife"],
+          answer: "Awl",
+          explanation: `He repeatedly refers to his awl (a tool for piercing leather) in a humorous way.`,
+        },
+        {
+          question: `What do Flavius and Marullus represent in this scene?`,
+          options: [
+            "Order and authority",
+            "Chaos and disorder",
+            "Magic and prophecy",
+            "Friendship and loyalty",
+          ],
+          answer: "Order and authority",
+          explanation: `They represent the voice of law and order, opposing the crowd’s excitement.`,
+        },
+        {
+          question: `Which character uses wordplay and humor to evade the tribunes’ questions?`,
+          options: ["The cobbler", "Flavius", "Marullus", "Caesar"],
+          answer: "The cobbler",
+          explanation: `The cobbler uses puns to confuse and amuse the tribunes.`,
+        },
+        {
+          question: `What does Marullus urge the commoners to do with regard to Pompey?`,
+          options: [
+            "Remember and mourn him",
+            "Forget him forever",
+            "Help him escape",
+            "Cheer for him",
+          ],
+          answer: "Remember and mourn him",
+          explanation: `Marullus wants the people to regret turning away from Pompey.`,
+        },
+        {
+          question: `What is the general mood of the commoners at the start of the scene?`,
+          options: [
+            "Festive and joyful",
+            "Sad and mourning",
+            "Angry and rebellious",
+            "Fearful and anxious",
+          ],
+          answer: "Festive and joyful",
+          explanation: `The commoners are celebrating in the streets.`,
+        },
+        {
+          question: `How do Flavius and Marullus react to the decorated statues?`,
+          options: [
+            "They remove the decorations",
+            "They add more decorations",
+            "They ignore them",
+            "They order them to be cleaned",
+          ],
+          answer: "They remove the decorations",
+          explanation: `They want to remove any signs of celebration for Caesar.`,
+        },
+        {
+          question: `What does the cobbler say he will do if the tribunes are out of work?`,
+          options: [
+            "Mend their shoes",
+            "Give them money",
+            "Cheer for Caesar",
+            "Go home",
+          ],
+          answer: "Mend their shoes",
+          explanation: `He jokes that he will fix their shoes, continuing his pun-filled responses.`,
+        },
+        {
+          question: `Why is Act 1, Scene 1 important in Julius Caesar?`,
+          options: [
+            "It sets the political tension",
+            "It introduces Caesar’s assassination",
+            "It shows Caesar’s coronation",
+            "It ends the play",
+          ],
+          answer: "It sets the political tension",
+          explanation: `The scene establishes the conflict and unrest in Rome.`,
+        },
+        {
+          question: `Which of the following best describes Flavius and Marullus’s attitude toward Caesar’s rise?`,
+          options: [
+            "Suspicious and resentful",
+            "Excited and supportive",
+            "Unconcerned",
+            "Joyful",
+          ],
+          answer: "Suspicious and resentful",
+          explanation: `They are worried and displeased by Caesar’s increasing popularity.`,
+        },
+        {
+          question: `How does the cobbler justify the holiday to the tribunes?`,
+          options: [
+            "He claims they are celebrating Caesar’s victory",
+            "He says it is a day off for repairs",
+            "He says it is a religious festival",
+            "He claims ignorance",
+          ],
+          answer: "He claims they are celebrating Caesar’s victory",
+          explanation: `He says they are celebrating Caesar’s triumph over Pompey.`,
+        },
+        {
+          question: `What does Marullus accuse the commoners of being?`,
+          options: [
+            "Disloyal and ungrateful",
+            "Honest citizens",
+            "Wise and noble",
+            "Hardworking",
+          ],
+          answer: "Disloyal and ungrateful",
+          explanation: `He is angry at their shift in loyalty from Pompey to Caesar.`,
+        },
+        {
+          question: `What do the tribunes hope to achieve by removing the decorations?`,
+          options: [
+            "Undermine Caesar’s popularity",
+            "Honor Pompey",
+            "Win favor with the crowd",
+            "Create chaos",
+          ],
+          answer: "Undermine Caesar’s popularity",
+          explanation: `They want to reduce public support for Caesar.`,
+        },
+        {
+          question: `Which social class is represented by the commoners in the scene?`,
+          options: ["Working class", "Nobility", "Patricians", "Senators"],
+          answer: "Working class",
+          explanation: `The commoners are tradesmen and laborers.`,
+        },
+        {
+          question: `How does Shakespeare characterize the Roman crowd?`,
+          options: [
+            "Fickle and easily influenced",
+            "Wise and loyal",
+            "Silent and obedient",
+            "Violent and rebellious",
+          ],
+          answer: "Fickle and easily influenced",
+          explanation: `The crowd’s shifting loyalties are a key theme.`,
+        },
+        {
+          question: `Which of the following is a sign of Caesar’s growing power in Act 1, Scene 1?`,
+          options: [
+            "Public decorations",
+            "Pompey’s return",
+            "A new law",
+            "Brutus’s speech",
+          ],
+          answer: "Public decorations",
+          explanation: `The streets and statues are decorated to celebrate Caesar.`,
+        },
+        {
+          question: `What reason does the cobbler give for the crowd’s absence from work?`,
+          options: [
+            "They are celebrating Caesar",
+            "They are protesting",
+            "They are waiting for Pompey",
+            "They are lost",
+          ],
+          answer: "They are celebrating Caesar",
+          explanation: `He says they are out to see Caesar and celebrate his victory.`,
+        },
+        {
+          question: `What effect do Flavius and Marullus hope their actions will have on Caesar?`,
+          options: [
+            "Limit his ambition",
+            "Make him more popular",
+            "Encourage him to leave Rome",
+            "Help him become king",
+          ],
+          answer: "Limit his ambition",
+          explanation: `They want to prevent Caesar from becoming too powerful.`,
+        },
+        {
+          question: `What does Marullus suggest the people do to show remorse for their ingratitude?`,
+          options: [
+            "Pray to the gods",
+            "Go to the Tiber and cry",
+            "Write a letter to Caesar",
+            "Celebrate Pompey",
+          ],
+          answer: "Go to the Tiber and cry",
+          explanation: `He tells them to cry into the Tiber river as penance.`,
+        },
+        {
+          question: `How does Act 1, Scene 1 foreshadow later events in the play?`,
+          options: [
+            "It hints at Caesar’s downfall",
+            "It describes Caesar’s assassination",
+            "It reveals Antony’s plans",
+            "It shows Brutus’s loyalty",
+          ],
+          answer: "It hints at Caesar’s downfall",
+          explanation: `Political unrest and public opinion foreshadow future conflict.`,
+        },
+        {
+          question: `Which of the following best summarizes the tribunes’ message to the commoners?`,
+          options: [
+            "Don’t blindly follow popular leaders",
+            "Celebrate Caesar always",
+            "Forget Pompey",
+            "Ignore politics",
+          ],
+          answer: "Don’t blindly follow popular leaders",
+          explanation: `They caution the crowd against fickle loyalties.`,
+        },
+        {
+          question: `What does the cobbler say he does for a living?`,
+          options: [
+            "A mender of bad soles",
+            "A merchant of leather",
+            "A builder",
+            "A soldier",
+          ],
+          answer: "A mender of bad soles",
+          explanation: `He uses a pun to describe his profession as a cobbler.`,
+        },
+        {
+          question: `Why are Flavius and Marullus considered antagonists in this scene?`,
+          options: [
+            "They oppose Caesar's celebration",
+            "They support Caesar",
+            "They join the commoners",
+            "They help decorate the city",
+          ],
+          answer: "They oppose Caesar's celebration",
+          explanation: `They act against the popular enthusiasm for Caesar.`,
+        },
+        {
+          question: `What do the tribunes believe will happen if Caesar’s popularity continues to grow?`,
+          options: [
+            "He will become king",
+            "The people will revolt",
+            "Rome will prosper",
+            "Pompey will return",
+          ],
+          answer: "He will become king",
+          explanation: `They fear Caesar’s ambition may lead to monarchy.`,
+        },
+        {
+          question: `What aspect of Roman society does Shakespeare critique in Act 1, Scene 1?`,
+          options: [
+            "Political instability",
+            "Religious belief",
+            "Military power",
+            "Economic prosperity",
+          ],
+          answer: "Political instability",
+          explanation: `He highlights the shifting nature of public opinion and leadership.`,
+        },
+        {
+          question: `What is the primary conflict in Act 1, Scene 1?`,
+          options: [
+            "Tribunes vs. commoners",
+            "Caesar vs. Pompey",
+            "Brutus vs. Cassius",
+            "Antony vs. the Senate",
+          ],
+          answer: "Tribunes vs. commoners",
+          explanation: `The scene focuses on the tension between authority and the masses.`,
+        },
+        {
+          question: `What does Flavius mean by “Make Caesar fly an ordinary pitch”?`,
+          options: [
+            "Keep Caesar from rising too high",
+            "Help Caesar become king",
+            "Let Caesar rule Rome",
+            "Send Caesar away",
+          ],
+          answer: "Keep Caesar from rising too high",
+          explanation: `He wants to limit Caesar’s ambition and power.`,
+        },
+        {
+          question: `How do the tribunes plan to “pluck the growing feathers from Caesar’s wing”?`,
+          options: [
+            "Remove decorations and support",
+            "Give Caesar advice",
+            "Support Pompey",
+            "Spread rumors",
+          ],
+          answer: "Remove decorations and support",
+          explanation: `They want to reduce signs of celebration for Caesar.`,
+        },
+        {
+          question: `What does Marullus imply about the crowd’s loyalty to Pompey?`,
+          options: [
+            "It was strong but easily forgotten",
+            "It was always weak",
+            "It never existed",
+            "It is stronger than Caesar’s support",
+          ],
+          answer: "It was strong but easily forgotten",
+          explanation: `He scolds them for forgetting Pompey so quickly.`,
+        },
+        {
+          question: `What do the tribunes instruct the crowd to do as they leave?`,
+          options: [
+            "Go home and pray",
+            "Return to their jobs",
+            "Stay and celebrate",
+            "Follow Caesar",
+          ],
+          answer: "Return to their jobs",
+          explanation: `They urge the crowd to stop idling and go back to work.`,
+        },
+        {
+          question: `What type of dramatic opening does Act 1, Scene 1 provide?`,
+          options: [
+            "Public confrontation",
+            "Private plotting",
+            "Battle scene",
+            "Romantic dialogue",
+          ],
+          answer: "Public confrontation",
+          explanation: `The scene opens with a confrontation between authority and the public.`,
+        },
+        {
+          question: `Which of the following is NOT an action taken by Flavius and Marullus?`,
+          options: [
+            "Joining the celebration",
+            "Scolding the crowd",
+            "Removing decorations",
+            "Questioning the commoners",
+          ],
+          answer: "Joining the celebration",
+          explanation: `They do not participate in the celebration but instead try to stop it.`,
+        },
+        {
+          question: `What does the scene highlight about the role of tribunes in Roman society?`,
+          options: [
+            "They uphold law and order",
+            "They organize celebrations",
+            "They serve as military leaders",
+            "They entertain the crowd",
+          ],
+          answer: "They uphold law and order",
+          explanation: `Tribunes are responsible for maintaining civic order.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

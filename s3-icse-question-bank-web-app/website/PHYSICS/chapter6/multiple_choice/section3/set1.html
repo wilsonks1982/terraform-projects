@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6: Heat & Energy</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6: Heat & Energy - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following is considered a renewable source of energy?",
+          options: ["Coal", "Solar energy", "Petroleum", "Natural gas"],
+          answer: "Solar energy",
+          explanation:
+            "Solar energy is continuously replenished by the sun and is therefore renewable.",
+        },
+        {
+          question: "Hydroelectric power is produced using:",
+          options: [
+            "Wind turbines",
+            "Flowing water",
+            "Solar panels",
+            "Nuclear reactors",
+          ],
+          answer: "Flowing water",
+          explanation:
+            "Hydroelectric power harnesses the energy from flowing water to generate electricity.",
+        },
+        {
+          question:
+            "Which of the following is NOT a non-renewable source of energy?",
+          options: ["Natural gas", "Coal", "Wind energy", "Petroleum"],
+          answer: "Wind energy",
+          explanation:
+            "Wind energy is renewable as it is derived from wind, which is inexhaustible.",
+        },
+        {
+          question:
+            "The main disadvantage of non-renewable sources of energy is that they:",
+          options: [
+            "Are expensive",
+            "Cause pollution",
+            "Are unlimited",
+            "Require large land area",
+          ],
+          answer: "Cause pollution",
+          explanation:
+            "Non-renewable sources like coal and petroleum cause environmental pollution.",
+        },
+        {
+          question:
+            "Which source of energy is most commonly used for cooking in rural areas of India?",
+          options: ["Kerosene", "Biogas", "Electricity", "Coal"],
+          answer: "Biogas",
+          explanation:
+            "Biogas is widely used for cooking in rural India due to availability of organic waste.",
+        },
+        {
+          question: "Solar cells convert solar energy directly into:",
+          options: [
+            "Mechanical energy",
+            "Electrical energy",
+            "Chemical energy",
+            "Heat energy",
+          ],
+          answer: "Electrical energy",
+          explanation:
+            "Solar cells, also called photovoltaic cells, convert sunlight into electricity.",
+        },
+        {
+          question:
+            "What is the main reason for the judicious use of energy resources?",
+          options: [
+            "To increase pollution",
+            "To deplete resources faster",
+            "To conserve resources for future generations",
+            "To generate more heat",
+          ],
+          answer: "To conserve resources for future generations",
+          explanation:
+            "Judicious use ensures that resources are available for future use and reduces waste.",
+        },
+        {
+          question:
+            "Which of the following is an example of energy degradation?",
+          options: [
+            "Conversion of electrical energy to heat in a resistor",
+            "Conversion of solar energy to electricity",
+            "Conversion of wind energy to mechanical energy",
+            "Conversion of chemical energy to light",
+          ],
+          answer: "Conversion of electrical energy to heat in a resistor",
+          explanation:
+            "Energy degradation refers to conversion of energy into less useful forms, such as heat.",
+        },
+        {
+          question: "Nuclear energy is obtained by:",
+          options: [
+            "Burning wood",
+            "Fusion or fission of atomic nuclei",
+            "Using solar panels",
+            "Rotation of turbines",
+          ],
+          answer: "Fusion or fission of atomic nuclei",
+          explanation:
+            "Nuclear energy is released during the fusion or fission of atoms.",
+        },
+        {
+          question:
+            "Which process releases more energy: nuclear fission or burning coal?",
+          options: [
+            "Burning coal",
+            "Nuclear fission",
+            "Both release the same",
+            "Cannot be compared",
+          ],
+          answer: "Nuclear fission",
+          explanation:
+            "Nuclear fission releases far more energy per unit mass than burning coal.",
+        },
+        {
+          question: "Wind energy is converted to electrical energy by:",
+          options: [
+            "Windmills",
+            "Generators connected to wind turbines",
+            "Solar panels",
+            "Water wheels",
+          ],
+          answer: "Generators connected to wind turbines",
+          explanation:
+            "The kinetic energy of wind rotates turbine blades, generating electricity via generators.",
+        },
+        {
+          question:
+            "Which of these is a reason why solar energy is not widely used everywhere?",
+          options: [
+            "Solar panels are very cheap",
+            "Solar energy is available at night",
+            "Cloudy weather reduces efficiency",
+            "Solar energy cannot generate electricity",
+          ],
+          answer: "Cloudy weather reduces efficiency",
+          explanation:
+            "Solar energy generation depends on sunlight; clouds reduce availability and efficiency.",
+        },
+        {
+          question: "Choose the correct statement about hydroelectric power:",
+          options: [
+            "It requires fossil fuels",
+            "It produces greenhouse gases",
+            "It uses water stored at height",
+            "It is a non-renewable source",
+          ],
+          answer: "It uses water stored at height",
+          explanation:
+            "Hydroelectric plants use gravitational potential energy of elevated water.",
+        },
+        {
+          question:
+            "A scenario: A village uses windmills to pump water. Which source of energy are they using?",
+          options: [
+            "Wind energy",
+            "Solar energy",
+            "Geothermal energy",
+            "Nuclear energy",
+          ],
+          answer: "Wind energy",
+          explanation: "Windmills harness wind energy to pump water.",
+        },
+        {
+          question:
+            "Why should non-renewable energy sources be used carefully?",
+          options: [
+            "They are inexhaustible",
+            "They replenish quickly",
+            "They are limited and cause pollution",
+            "They are renewable",
+          ],
+          answer: "They are limited and cause pollution",
+          explanation:
+            "Non-renewable sources can be exhausted and are major sources of pollution.",
+        },
+        {
+          question: "Which of the following is NOT a renewable source?",
+          options: ["Biogas", "Wind energy", "Coal", "Solar energy"],
+          answer: "Coal",
+          explanation:
+            "Coal is a fossil fuel and takes millions of years to form, so is non-renewable.",
+        },
+        {
+          question: "A solar cooker uses which form of energy?",
+          options: [
+            "Electrical energy",
+            "Wind energy",
+            "Solar energy",
+            "Nuclear energy",
+          ],
+          answer: "Solar energy",
+          explanation:
+            "Solar cookers use heat energy from the sun to cook food.",
+        },
+        {
+          question:
+            "Scenario: A city installs solar panels on rooftops. What will be the impact?",
+          options: [
+            "Increase in fossil fuel use",
+            "Reduction in electricity bills",
+            "Increase in greenhouse gases",
+            "Decrease in renewable energy use",
+          ],
+          answer: "Reduction in electricity bills",
+          explanation:
+            "Solar panels help generate electricity and reduce dependence on grid supply.",
+        },
+        {
+          question:
+            "Which of the following is NOT an example of judicious use of energy?",
+          options: [
+            "Switching off lights when not needed",
+            "Using energy-efficient appliances",
+            "Leaving fans on in empty rooms",
+            "Carpooling to reduce fuel consumption",
+          ],
+          answer: "Leaving fans on in empty rooms",
+          explanation: "Leaving fans on wastes energy and is not judicious.",
+        },
+        {
+          question: "Which energy source does not contribute to air pollution?",
+          options: ["Petroleum", "Coal", "Solar energy", "Natural gas"],
+          answer: "Solar energy",
+          explanation:
+            "Solar energy is clean and does not produce air pollutants.",
+        },
+        {
+          question:
+            "Scenario: A hydroelectric dam is built across a river. What is converted into electricity?",
+          options: [
+            "Magnetic energy",
+            "Chemical energy",
+            "Potential energy of water",
+            "Solar energy",
+          ],
+          answer: "Potential energy of water",
+          explanation:
+            "Water stored at a height has potential energy, which is converted to electricity.",
+        },
+        {
+          question:
+            "Which of the following is a disadvantage of nuclear energy?",
+          options: [
+            "Low energy output",
+            "No radioactive waste",
+            "Risk of radioactive contamination",
+            "High greenhouse gas emission",
+          ],
+          answer: "Risk of radioactive contamination",
+          explanation:
+            "Nuclear energy produces radioactive waste that must be handled carefully.",
+        },
+        {
+          question: "Energy obtained from the heat of the Earth is called:",
+          options: [
+            "Wind energy",
+            "Hydroenergy",
+            "Geothermal energy",
+            "Solar energy",
+          ],
+          answer: "Geothermal energy",
+          explanation:
+            "Geothermal energy comes from the heat stored inside the Earth's crust.",
+        },
+        {
+          question:
+            "Which of the following is a conventional source of energy?",
+          options: ["Solar energy", "Wind energy", "Coal", "Biogas"],
+          answer: "Coal",
+          explanation:
+            "Coal is a traditional source, used for centuries, and is non-renewable.",
+        },
+        {
+          question:
+            "Scenario: A factory switches from coal to solar energy. What is a likely benefit?",
+          options: [
+            "Increased air pollution",
+            "Depletion of fossil fuels",
+            "Reduction in carbon emissions",
+            "Increase in greenhouse gases",
+          ],
+          answer: "Reduction in carbon emissions",
+          explanation:
+            "Solar energy does not produce CO2, reducing carbon emissions.",
+        },
+        {
+          question:
+            "The process of converting wind energy to electricity is called:",
+          options: [
+            "Windification",
+            "Wind electrification",
+            "Wind power generation",
+            "Wind conversion",
+          ],
+          answer: "Wind power generation",
+          explanation:
+            "Wind power generation is the process of converting kinetic energy of wind to electricity.",
+        },
+        {
+          question: "Which form of energy is degraded when a car engine runs?",
+          options: [
+            "Electrical energy",
+            "Mechanical energy",
+            "Heat energy",
+            "Wind energy",
+          ],
+          answer: "Mechanical energy",
+          explanation:
+            "Mechanical energy from fuel is partially degraded to heat due to friction.",
+        },
+        {
+          question:
+            "Which of the following is NOT a source of non-renewable energy?",
+          options: ["Natural gas", "Coal", "Biogas", "Petroleum"],
+          answer: "Biogas",
+          explanation:
+            "Biogas is renewable as it can be produced continuously using organic waste.",
+        },
+        {
+          question: "The main component of biogas is:",
+          options: ["Carbon dioxide", "Methane", "Oxygen", "Nitrogen"],
+          answer: "Methane",
+          explanation:
+            "Methane is the primary component that makes biogas combustible.",
+        },
+        {
+          question: "Energy degradation refers to:",
+          options: [
+            "Conversion of energy to more useful forms",
+            "Loss of energy as heat",
+            "Increase in available energy",
+            "Creation of energy",
+          ],
+          answer: "Loss of energy as heat",
+          explanation:
+            "Energy degradation is the process where energy becomes less useful, often as heat.",
+        },
+        {
+          question: "Which of these is a non-conventional source of energy?",
+          options: ["Solar energy", "Coal", "Petroleum", "Natural gas"],
+          answer: "Solar energy",
+          explanation:
+            "Solar energy is a non-conventional source as it is relatively new and renewable.",
+        },
+        {
+          question:
+            "Scenario: A school installs a wind turbine. Which energy transformation occurs?",
+          options: [
+            "Wind to electrical",
+            "Solar to mechanical",
+            "Electrical to heat",
+            "Chemical to mechanical",
+          ],
+          answer: "Wind to electrical",
+          explanation:
+            "Wind turbines convert wind's kinetic energy to electrical energy.",
+        },
+        {
+          question:
+            "Which of the following is NOT a method to produce electricity?",
+          options: [
+            "Solar panels",
+            "Wind turbines",
+            "Burning fossil fuels",
+            "Using magnets only",
+          ],
+          answer: "Using magnets only",
+          explanation:
+            "Magnets alone cannot generate electricity; they are used in generators with motion.",
+        },
+        {
+          question: "Why is energy from flowing water considered renewable?",
+          options: [
+            "It is produced from fossil fuels",
+            "Water cycle replenishes it continuously",
+            "It produces pollution",
+            "It uses non-renewable resources",
+          ],
+          answer: "Water cycle replenishes it continuously",
+          explanation:
+            "The water cycle ensures a continuous supply, making it renewable.",
+        },
+        {
+          question: "Which of these is a disadvantage of wind energy?",
+          options: [
+            "It causes air pollution",
+            "It is inexhaustible",
+            "It is location dependent",
+            "It is renewable",
+          ],
+          answer: "It is location dependent",
+          explanation:
+            "Wind energy requires a location with consistent strong winds.",
+        },
+        {
+          question:
+            "Scenario: A region uses geothermal energy for heating. What is the source?",
+          options: ["Sun", "Earth's internal heat", "Wind", "Water"],
+          answer: "Earth's internal heat",
+          explanation:
+            "Geothermal energy is derived from heat inside the Earth.",
+        },
+        {
+          question: "Which of the following energy sources is exhaustible?",
+          options: ["Wind energy", "Solar energy", "Coal", "Hydroenergy"],
+          answer: "Coal",
+          explanation:
+            "Coal reserves can be exhausted as they take millions of years to form.",
+        },
+        {
+          question: "Which is a direct consequence of using fossil fuels?",
+          options: [
+            "Reduction in greenhouse gases",
+            "Increase in renewable energy",
+            "Increase in pollution",
+            "Decrease in energy degradation",
+          ],
+          answer: "Increase in pollution",
+          explanation:
+            "Fossil fuel combustion releases pollutants into the atmosphere.",
+        },
+        {
+          question:
+            "The energy transformation in a hydroelectric power plant is:",
+          options: [
+            "Potential → Electrical",
+            "Chemical → Electrical",
+            "Solar → Mechanical",
+            "Mechanical → Chemical",
+          ],
+          answer: "Potential → Electrical",
+          explanation:
+            "Gravitational potential energy of water is converted to electricity.",
+        },
+        {
+          question:
+            "Scenario: A train is powered by electricity generated from a wind farm. What is the original source of energy?",
+          options: ["Wind", "Solar", "Coal", "Geothermal"],
+          answer: "Wind",
+          explanation:
+            "The electricity comes from wind energy converted at the wind farm.",
+        },
+        {
+          question: "Why is judicious use of energy resources important?",
+          options: [
+            "To waste more energy",
+            "To reduce costs and conserve resources",
+            "To increase pollution",
+            "To encourage fossil fuel use",
+          ],
+          answer: "To reduce costs and conserve resources",
+          explanation:
+            "Judicious use helps save money and ensures resources last longer.",
+        },
+        {
+          question:
+            "Which is the best example of a non-conventional energy source?",
+          options: ["Coal", "Petroleum", "Tidal energy", "Natural gas"],
+          answer: "Tidal energy",
+          explanation:
+            "Tidal energy is a non-conventional, renewable source harnessed from ocean tides.",
+        },
+        {
+          question: "Energy from biomass is considered renewable because:",
+          options: [
+            "It releases no energy",
+            "Biomass can be grown again",
+            "It is always available",
+            "It comes from fossil fuels",
+          ],
+          answer: "Biomass can be grown again",
+          explanation:
+            "Biomass sources can be replanted or regenerated, making them renewable.",
+        },
+        {
+          question: "Which of the following does NOT degrade energy?",
+          options: [
+            "Running a car engine",
+            "Heating a resistor",
+            "Using solar panels",
+            "Burning coal",
+          ],
+          answer: "Using solar panels",
+          explanation:
+            "Solar panels convert solar energy directly into electricity without much degradation.",
+        },
+        {
+          question:
+            "Scenario: An island uses only solar and wind energy for electricity. Which statement is correct?",
+          options: [
+            "It relies on renewable sources",
+            "It will run out of energy soon",
+            "It does not use any renewable energy",
+            "It cannot produce electricity",
+          ],
+          answer: "It relies on renewable sources",
+          explanation: "Solar and wind are both renewable sources.",
+        },
+        {
+          question:
+            "Which energy source is best for remote areas without grid connection?",
+          options: ["Coal", "Solar energy", "Natural gas", "Petroleum"],
+          answer: "Solar energy",
+          explanation:
+            "Solar energy is ideal for remote areas as it does not require grid infrastructure.",
+        },
+        {
+          question:
+            "Which of the following is an example of energy conservation?",
+          options: [
+            "Leaving lights on",
+            "Using LED bulbs",
+            "Running old appliances",
+            "Using coal for heating",
+          ],
+          answer: "Using LED bulbs",
+          explanation:
+            "LED bulbs use less energy and help conserve electricity.",
+        },
+        {
+          question: "Which is NOT a benefit of renewable energy sources?",
+          options: [
+            "Sustainable supply",
+            "Low pollution",
+            "High greenhouse gas emission",
+            "Reduces reliance on fossil fuels",
+          ],
+          answer: "High greenhouse gas emission",
+          explanation:
+            "Renewable sources produce little or no greenhouse gases.",
+        },
+        {
+          question: "Judicious use of energy helps in:",
+          options: [
+            "Depleting resources",
+            "Saving resources and money",
+            "Increasing wastage",
+            "Increasing pollution",
+          ],
+          answer: "Saving resources and money",
+          explanation:
+            "Judicious use ensures efficient utilization and conservation of resources.",
+        },
+        {
+          question:
+            "Which of the following is a reason for the increasing use of renewable energy?",
+          options: [
+            "Renewable sources are limited",
+            "They cause more pollution",
+            "They are inexhaustible and eco-friendly",
+            "They produce less energy",
+          ],
+          answer: "They are inexhaustible and eco-friendly",
+          explanation:
+            "Renewable energy is sustainable and less harmful to the environment.",
+        },
+        {
+          question:
+            "Scenario: A dam is constructed for hydroelectric power. What is essential for its operation?",
+          options: [
+            "Strong winds",
+            "Continuous water flow",
+            "Sunlight",
+            "Coal",
+          ],
+          answer: "Continuous water flow",
+          explanation:
+            "Hydroelectric dams require a steady flow of water to generate electricity.",
+        },
+        {
+          question:
+            "Which of the following is NOT an example of energy transformation?",
+          options: [
+            "Solar cell converting sunlight to electricity",
+            "Wind turbine generating electricity",
+            "Coal burning to produce heat",
+            "Storing coal in a warehouse",
+          ],
+          answer: "Storing coal in a warehouse",
+          explanation: "Storing coal does not involve energy transformation.",
+        },
+        {
+          question: "Which is a potential hazard of nuclear energy?",
+          options: [
+            "Air pollution",
+            "Radioactive waste",
+            "Water pollution",
+            "Noise pollution",
+          ],
+          answer: "Radioactive waste",
+          explanation:
+            "Nuclear energy produces radioactive waste which needs safe disposal.",
+        },
+        {
+          question:
+            "Which is an example of a scenario where energy is degraded?",
+          options: [
+            "Electricity converted to heat in a filament bulb",
+            "Water stored in a dam",
+            "Solar panel generating electricity",
+            "Wind turning a turbine",
+          ],
+          answer: "Electricity converted to heat in a filament bulb",
+          explanation:
+            "Useful electrical energy is degraded to heat in a filament bulb.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

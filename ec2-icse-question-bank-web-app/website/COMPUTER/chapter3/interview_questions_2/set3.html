@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 3: Values and Data Types – 25 Interview
+      Questions (Stepwise Answers, Set 3)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #204b74;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #cbeaff;
+        color: #204b74;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #204b74;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #204b74;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch.3 (Values & Data Types): 25 Interview Questions
+        (Stepwise Answers, Set 3)
+      </h1>
+      <h2>
+        ASCII, Unicode, Escape Sequences, Tokens, Constants, Variables, Data
+        Types, Type Conversion
+      </h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What is the importance of a character set in computers?</td>
+              <td class="answer">
+                <span class="step"
+                  >A character set allows computers to represent, store, and
+                  process text data.</span
+                >
+                <span class="step"
+                  >It assigns numeric codes to each character for encoding and
+                  decoding.</span
+                >
+                <span class="step">Examples: ASCII, Unicode.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>How does ASCII code work?</td>
+              <td class="answer">
+                <span class="step"
+                  >ASCII uses 7 bits to represent 128 characters, including
+                  English letters, digits, and symbols.</span
+                >
+                <span class="step"
+                  >Each character is mapped to a number (e.g., 'A' is 65).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>What are the advantages of Unicode over ASCII?</td>
+              <td class="answer">
+                <span class="step"
+                  >Unicode supports thousands of characters from many
+                  languages.</span
+                >
+                <span class="step"
+                  >It eliminates limitations of ASCII, which works only for
+                  basic English.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>List five escape sequences and their meanings.</td>
+              <td class="answer">
+                <span class="step"
+                  >\n: Newline (moves cursor to next line)</span
+                >
+                <span class="step">\t: Tab (inserts tab space)</span>
+                <span class="step">\\: Prints a backslash</span>
+                <span class="step">\": Prints a double quote</span>
+                <span class="step">\': Prints a single quote</span>
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>What is a token in programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >A token is the smallest unit in a program that has meaning
+                  for the compiler.</span
+                >
+                <span class="step"
+                  >Examples: keywords, identifiers, literals, operators,
+                  punctuators.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Distinguish between keywords and identifiers.</td>
+              <td class="answer">
+                <span class="step"
+                  >Keywords: Reserved words with special meaning (e.g., int,
+                  class).</span
+                >
+                <span class="step"
+                  >Identifiers: User-defined names for variables, classes,
+                  methods (e.g., rollNo, studentName).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>What are literals? Give examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Literals are fixed values written directly in code.</span
+                >
+                <span class="step"
+                  >Examples: 12 (integer), 3.5 (float), 'a' (char), "hello"
+                  (string).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Define punctuators with examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Punctuators are symbols used to organize or separate
+                  code.</span
+                >
+                <span class="step"
+                  >Examples: ; (semicolon), {} (curly braces), ()
+                  (parentheses).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>What are operators? Name four types.</td>
+              <td class="answer">
+                <span class="step"
+                  >Operators perform operations on values.</span
+                >
+                <span class="step"
+                  >Types: Arithmetic (+, -), Relational (==, >), Logical (&&,
+                  ||), Assignment (=).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>What is a constant? How is it different from a variable?</td>
+              <td class="answer">
+                <span class="step"
+                  >A constant has a fixed value that doesn’t change during
+                  execution.</span
+                >
+                <span class="step"
+                  >A variable’s value can change during execution.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Give examples of constants and variables.</td>
+              <td class="answer">
+                <span class="step"
+                  >Constant: final int MAX = 100; (MAX is 100 always)</span
+                >
+                <span class="step"
+                  >Variable: int age = 16; (age can change)</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Why are data types important in programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >Data types tell the compiler what kind of data can be stored
+                  and how much space to reserve.</span
+                >
+                <span class="step"
+                  >They ensure correct operations and prevent errors.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>What are primitive data types in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Primitive types are basic types built into Java: byte, short,
+                  int, long, float, double, char, boolean.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>
+                List the size in bits and bytes for each primitive type in Java.
+              </td>
+              <td class="answer">
+                <span class="step">byte: 8 bits (1 byte)</span>
+                <span class="step">short: 16 bits (2 bytes)</span>
+                <span class="step">int: 32 bits (4 bytes)</span>
+                <span class="step">long: 64 bits (8 bytes)</span>
+                <span class="step">float: 32 bits (4 bytes)</span>
+                <span class="step">double: 64 bits (8 bytes)</span>
+                <span class="step">char: 16 bits (2 bytes)</span>
+                <span class="step">boolean: 1 bit (size varies with JVM)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>What are non-primitive data types? Give two examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Non-primitive types are reference or user-defined
+                  types.</span
+                >
+                <span class="step">Examples: String, Array, Class.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>What is implicit type conversion?</td>
+              <td class="answer">
+                <span class="step"
+                  >Implicit conversion happens automatically when data is
+                  converted to a compatible type.</span
+                >
+                <span class="step"
+                  >Example: int x = 5; double y = x; // x is converted to double
+                  automatically.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>What is explicit type conversion?</td>
+              <td class="answer">
+                <span class="step"
+                  >Explicit conversion (casting) is done by the programmer to
+                  change data type.</span
+                >
+                <span class="step"
+                  >Example: double d = 6.7; int i = (int)d; // d is cast to
+                  int.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>
+                Explain the difference between ASCII and Unicode with examples.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >ASCII: 7 bits, 128 characters, e.g. 'A' is 65.</span
+                >
+                <span class="step"
+                  >Unicode: Up to 32 bits, thousands of characters, e.g. 'अ'
+                  (Hindi) is U+0905.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>What does the escape sequence \\ do?</td>
+              <td class="answer">
+                <span class="step"
+                  >It prints a single backslash in output.</span
+                >
+                <span class="step"
+                  >Example: System.out.println("C:\\Java") prints C:\Java</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Can a keyword be used as an identifier?</td>
+              <td class="answer">
+                <span class="step"
+                  >No, keywords are reserved words and cannot be used as names
+                  for variables, classes, etc.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Write two examples of literals.</td>
+              <td class="answer">
+                <span class="step"
+                  >100 (integer literal), "ICSE" (string literal)</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Describe four types of tokens in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Keywords: Reserved words (public, void)</span
+                >
+                <span class="step"
+                  >Identifiers: Names for variables, classes (count,
+                  Student)</span
+                >
+                <span class="step">Literals: Fixed values (10, 'b')</span>
+                <span class="step">Operators: Symbols (+, -, *, /)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>What does the escape sequence \" do?</td>
+              <td class="answer">
+                <span class="step"
+                  >It prints a double quote inside a string.</span
+                >
+                <span class="step">Example: "He said, \"Hello\""</span>
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>Why is type conversion necessary in programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >It allows different data types to interact, ensures
+                  calculations are correct, and prevents errors.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                What is the role of escape sequences in output formatting?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Escape sequences control how text is displayed (new lines,
+                  tabs, special symbols).</span
+                >
+                <span class="step"
+                  >They improve readability and formatting in output.</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

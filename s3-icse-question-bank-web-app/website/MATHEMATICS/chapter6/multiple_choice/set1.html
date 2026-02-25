@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6. Mensuration</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6. Mensuration - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Area and Perimeter of Triangles
+        {
+          question:
+            "What is the formula for the area of a triangle given base b and height h?",
+          options: [
+            "1/2 × base × height",
+            "base × height",
+            "base + height",
+            "base^2 + height^2",
+          ],
+          answer: "1/2 × base × height",
+          explanation: "Area = 1/2 × base × height.",
+        },
+        {
+          question:
+            "Which formula is known as Heron's formula for area of triangle?",
+          options: [
+            "√[s(s-a)(s-b)(s-c)]",
+            "a × b × c",
+            "1/2 × base × height",
+            "πr^2",
+          ],
+          answer: "√[s(s-a)(s-b)(s-c)]",
+          explanation:
+            "Heron's formula: s = (a+b+c)/2; area = √[s(s-a)(s-b)(s-c)].",
+        },
+        {
+          question:
+            "The perimeter of a triangle with sides 5 cm, 6 cm, and 7 cm is:",
+          options: ["18 cm", "16 cm", "17 cm", "15 cm"],
+          answer: "18 cm",
+          explanation: "Perimeter = sum of all sides = 5+6+7 = 18 cm.",
+        },
+        {
+          question: "Which of the following is NOT a type of triangle?",
+          options: ["Equilateral", "Isosceles", "Right-angled", "Pentagon"],
+          answer: "Pentagon",
+          explanation: "Pentagon is a five-sided figure, not a triangle.",
+        },
+        {
+          question:
+            "A triangle has sides 7 cm, 8 cm, and 9 cm. What is its perimeter?",
+          options: ["24 cm", "25 cm", "26 cm", "27 cm"],
+          answer: "24 cm",
+          explanation: "Perimeter = 7 + 8 + 9 = 24 cm.",
+        },
+
+        // Area and Perimeter of Quadrilaterals
+        {
+          question:
+            "What is the perimeter of a rectangle with length 10 cm and breadth 6 cm?",
+          options: ["32 cm", "30 cm", "16 cm", "60 cm"],
+          answer: "32 cm",
+          explanation: "Perimeter = 2 × (length + breadth) = 2×(10+6) = 32 cm.",
+        },
+        {
+          question: "Area of a square with side 5 cm is:",
+          options: ["25 cm²", "20 cm²", "10 cm²", "15 cm²"],
+          answer: "25 cm²",
+          explanation: "Area = side × side = 5×5=25 cm².",
+        },
+        {
+          question: "Perimeter of a square with side 6 cm is:",
+          options: ["24 cm", "12 cm", "36 cm", "18 cm"],
+          answer: "24 cm",
+          explanation: "Perimeter = 4 × side = 4×6=24 cm.",
+        },
+        {
+          question: "Area of a rectangle with length 8 cm and width 4 cm:",
+          options: ["32 cm²", "24 cm²", "12 cm²", "16 cm²"],
+          answer: "32 cm²",
+          explanation: "Area = length × width = 8×4=32 cm².",
+        },
+        {
+          question: "Area of a parallelogram is calculated as:",
+          options: [
+            "Base × Height",
+            "1/2 × Base × Height",
+            "Base × Side",
+            "Height × Side",
+          ],
+          answer: "Base × Height",
+          explanation: "Area of parallelogram = base × height.",
+        },
+
+        // Circle: Area and Circumference
+        {
+          question:
+            "What is the formula for the circumference of a circle with radius r?",
+          options: ["2πr", "πr^2", "πd", "r^2"],
+          answer: "2πr",
+          explanation: "Circumference = 2πr.",
+        },
+        {
+          question: "What is the area of a circle with radius r?",
+          options: ["πr^2", "2πr", "πd", "r^2"],
+          answer: "πr^2",
+          explanation: "Area = πr^2.",
+        },
+        {
+          question: "If the diameter of a circle is 10 cm, its radius is:",
+          options: ["5 cm", "10 cm", "20 cm", "2 cm"],
+          answer: "5 cm",
+          explanation: "Radius = diameter ÷ 2 = 10÷2=5 cm.",
+        },
+        {
+          question: "Area of a circle with diameter 14 cm is:",
+          options: ["49π cm²", "154 cm²", "77 cm²", "196 cm²"],
+          answer: "49π cm²",
+          explanation: "Radius = 7 cm; area = π×7×7=49π cm².",
+        },
+        {
+          question:
+            "Outer area between two concentric circles (radii R and r) is:",
+          options: ["π(R² - r²)", "πR² + πr²", "πR² × πr²", "2π(R + r)"],
+          answer: "π(R² - r²)",
+          explanation:
+            "Outer area = area of larger - area of smaller = π(R² - r²).",
+        },
+
+        // Cube & Cuboid: Surface Area & Volume
+        {
+          question: "Surface area of a cube with side a is:",
+          options: ["6a²", "4a²", "a³", "2a²"],
+          answer: "6a²",
+          explanation: "Cube has 6 faces; area = 6a².",
+        },
+        {
+          question: "Volume of a cube with side a is:",
+          options: ["a³", "6a²", "a²", "4a³"],
+          answer: "a³",
+          explanation: "Volume = a × a × a = a³.",
+        },
+        {
+          question:
+            "Surface area of a cuboid with length l, breadth b, height h:",
+          options: [
+            "2(lb + bh + hl)",
+            "l × b × h",
+            "lb + bh + hl",
+            "l + b + h",
+          ],
+          answer: "2(lb + bh + hl)",
+          explanation: "Surface area = 2(lb + bh + hl).",
+        },
+        {
+          question: "Volume of a cuboid with length l, breadth b, height h is:",
+          options: [
+            "l × b × h",
+            "2(lb + bh + hl)",
+            "lb + bh + hl",
+            "l + b + h",
+          ],
+          answer: "l × b × h",
+          explanation: "Volume = l × b × h.",
+        },
+        {
+          question: "If the length of a cuboid is doubled, its volume:",
+          options: ["Doubles", "Triples", "Quadruples", "Halves"],
+          answer: "Doubles",
+          explanation: "Volume increases in proportion to length.",
+        },
+
+        // Cost and Application Problems
+        {
+          question:
+            "If the surface area of a box is 120 cm² and painting costs Rs. 5 per cm², total cost is:",
+          options: ["Rs. 600", "Rs. 24", "Rs. 125", "Rs. 20"],
+          answer: "Rs. 600",
+          explanation: "Total cost = 120 × 5 = Rs. 600.",
+        },
+        {
+          question:
+            "If a cuboid tank has external dimensions 10 × 8 × 6 m and wall thickness 1 m, what is the internal length?",
+          options: ["8 m", "9 m", "10 m", "7 m"],
+          answer: "8 m",
+          explanation:
+            "Internal length = 10 - 2×1 = 8 m (subtract thickness from both ends).",
+        },
+        {
+          question: "The volume of water a tank can hold is equal to:",
+          options: [
+            "Area of base × height",
+            "Surface area × height",
+            "Height × perimeter",
+            "Area of side × length",
+          ],
+          answer: "Area of base × height",
+          explanation: "Volume = area of base × height.",
+        },
+        {
+          question: "For a closed cube, the number of faces painted is:",
+          options: ["6", "5", "4", "1"],
+          answer: "6",
+          explanation: "A cube has 6 faces.",
+        },
+        {
+          question:
+            "For an open cuboid (with no top), number of painted faces is:",
+          options: ["5", "6", "4", "3"],
+          answer: "5",
+          explanation: "Top is open, so only 5 faces are painted.",
+        },
+
+        // More Area & Perimeter Problems
+        {
+          question:
+            "Area of a trapezium with parallel sides a and b and height h:",
+          options: ["1/2 × (a+b) × h", "a × b × h", "a + b + h", "2(a+b) × h"],
+          answer: "1/2 × (a+b) × h",
+          explanation: "Area = 1/2 × (sum of parallel sides) × height.",
+        },
+        {
+          question: "Perimeter of a parallelogram with sides a and b:",
+          options: ["2(a+b)", "a+b", "ab", "a×b"],
+          answer: "2(a+b)",
+          explanation: "Perimeter = sum of all sides = 2(a+b).",
+        },
+        {
+          question: "Area of a rhombus with diagonals d1 and d2:",
+          options: ["1/2 × d1 × d2", "d1 × d2", "2 × d1 × d2", "d1 + d2"],
+          answer: "1/2 × d1 × d2",
+          explanation: "Area = 1/2 × product of diagonals.",
+        },
+        {
+          question: "Perimeter of a rectangle with length l and breadth b:",
+          options: ["2(l+b)", "l+b", "l×b", "l+b+l+b"],
+          answer: "2(l+b)",
+          explanation: "Perimeter = 2(l+b).",
+        },
+        {
+          question:
+            "Area of a rectangle is 48 cm² and breadth is 6 cm. What is the length?",
+          options: ["8 cm", "6 cm", "12 cm", "9 cm"],
+          answer: "8 cm",
+          explanation: "Length = area ÷ breadth = 48 ÷ 6 = 8 cm.",
+        },
+
+        // Circle Applications
+        {
+          question: "Circumference of a circle with diameter d is:",
+          options: ["πd", "2πd", "πr^2", "d^2"],
+          answer: "πd",
+          explanation: "Circumference = π × diameter.",
+        },
+        {
+          question:
+            "Area of shaded region between two concentric circles of radii 10 cm and 6 cm:",
+          options: [
+            "π(100 - 36) cm²",
+            "π(10 + 6) cm²",
+            "π × 16 cm²",
+            "π(10 - 6) cm²",
+          ],
+          answer: "π(100 - 36) cm²",
+          explanation: "Area = π(10² - 6²) = π(100-36) cm².",
+        },
+        {
+          question:
+            "If the circumference of a circle is 22 cm, what is its radius? (π=22/7)",
+          options: ["3.5 cm", "7 cm", "5 cm", "11 cm"],
+          answer: "3.5 cm",
+          explanation: "22 = 2πr ⇒ r = 22/(2×22/7) = 3.5 cm.",
+        },
+        {
+          question: "Area of a semicircle with radius r is:",
+          options: ["1/2 × πr²", "πr²", "2πr", "πr"],
+          answer: "1/2 × πr²",
+          explanation: "Area = half the area of a circle.",
+        },
+        {
+          question:
+            "If the area of a circle is 154 cm², what is its radius? (π=22/7)",
+          options: ["7 cm", "14 cm", "11 cm", "10 cm"],
+          answer: "7 cm",
+          explanation: "πr² = 154 ⇒ r²=154/π=49 ⇒ r=7 cm.",
+        },
+
+        // Cube & Cuboid Applications
+        {
+          question:
+            "A closed cuboid has dimensions 4 cm × 3 cm × 2 cm. Its surface area is:",
+          options: ["52 cm²", "48 cm²", "60 cm²", "24 cm²"],
+          answer: "52 cm²",
+          explanation: "Surface area = 2(lb+bh+hl)=2(12+6+8)=2×26=52 cm².",
+        },
+        {
+          question:
+            "An open box (no top) has sides 5 cm × 4 cm × 3 cm. What is its surface area?",
+          options: ["94 cm²", "86 cm²", "76 cm²", "62 cm²"],
+          answer: "94 cm²",
+          explanation:
+            "Open box: surface area = total - top; 2(lb+bh+hl) - (length×breadth).",
+        },
+        {
+          question:
+            "If cost to paint 1 cm² is Rs. 10, what is cost to paint a cube of side 4 cm?",
+          options: ["Rs. 960", "Rs. 640", "Rs. 160", "Rs. 100"],
+          answer: "Rs. 960",
+          explanation: "Surface area = 6×16=96 cm²; cost = 96×10=Rs. 960.",
+        },
+        {
+          question: "The volume of a cuboid with l=6 cm, b=5 cm, h=4 cm is:",
+          options: ["120 cm³", "60 cm³", "100 cm³", "90 cm³"],
+          answer: "120 cm³",
+          explanation: "Volume = 6×5×4=120 cm³.",
+        },
+        {
+          question: "If a cube is open at one face, what is its surface area?",
+          options: ["5a²", "6a²", "4a²", "a²"],
+          answer: "5a²",
+          explanation: "Open cube has 5 faces.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 8. Coordinate Geometry</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 8. Coordinate Geometry - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // (a) Dependent and independent variables
+        {
+          question:
+            "In the equation y = 2x + 5, which is the dependent variable?",
+          options: ["y", "x", "2", "5"],
+          answer: "y",
+          explanation: "y depends on the value of x.",
+        },
+        {
+          question: "Which variable is independent in the equation y = mx + c?",
+          options: ["x", "y", "m", "c"],
+          answer: "x",
+          explanation: "x can be chosen freely; y depends on x.",
+        },
+        {
+          question:
+            "If height depends on age, which is the independent variable?",
+          options: ["Age", "Height", "Both", "None"],
+          answer: "Age",
+          explanation: "Height depends on age; age is independent.",
+        },
+        {
+          question:
+            "In a science experiment, time is usually the ____ variable.",
+          options: ["independent", "dependent", "constant", "random"],
+          answer: "independent",
+          explanation: "Time is set and other variables depend on it.",
+        },
+        {
+          question: "Which variable is plotted on the x-axis?",
+          options: ["Independent", "Dependent", "Constant", "Random"],
+          answer: "Independent",
+          explanation: "Independent variable is plotted on x-axis.",
+        },
+
+        // (b) Ordered pairs, coordinates of points and plotting
+        {
+          question: "What is an ordered pair?",
+          options: [
+            "A pair of numbers (x, y) showing position in a plane",
+            "A pair of equations",
+            "A pair of variables",
+            "A pair of points",
+          ],
+          answer: "A pair of numbers (x, y) showing position in a plane",
+          explanation: "Ordered pair (x, y) shows location.",
+        },
+        {
+          question:
+            "What are the coordinates of origin in the Cartesian plane?",
+          options: ["(0, 0)", "(1, 1)", "(1, 0)", "(0, 1)"],
+          answer: "(0, 0)",
+          explanation: "Origin is (0, 0).",
+        },
+        {
+          question: "In the point (3, -4), what is the x-coordinate?",
+          options: ["3", "-4", "7", "1"],
+          answer: "3",
+          explanation: "First number is x-coordinate.",
+        },
+        {
+          question: "Which quadrant does the point (-2, 5) lie in?",
+          options: ["II", "I", "III", "IV"],
+          answer: "II",
+          explanation: "(-, +) is second quadrant.",
+        },
+        {
+          question: "The point (0, 3) lies on the ____.",
+          options: ["y-axis", "x-axis", "origin", "none"],
+          answer: "y-axis",
+          explanation: "x=0 means y-axis.",
+        },
+
+        // More on plotting
+        {
+          question: "Which quadrant does (4, -7) lie in?",
+          options: ["IV", "I", "II", "III"],
+          answer: "IV",
+          explanation: "(+, -) is fourth quadrant.",
+        },
+        {
+          question: "The point (-5, -2) lies in which quadrant?",
+          options: ["III", "II", "I", "IV"],
+          answer: "III",
+          explanation: "(-, -) is third quadrant.",
+        },
+        {
+          question: "If a point lies on the x-axis, what is its y-coordinate?",
+          options: ["0", "1", "-1", "It depends"],
+          answer: "0",
+          explanation: "y=0 for x-axis.",
+        },
+        {
+          question: "Which of the following is NOT a valid coordinate point?",
+          options: ["(2, 3)", "(3, 2)", "(0, 5)", "2, 3"],
+          answer: "2, 3",
+          explanation: "Must be in form (x, y).",
+        },
+        {
+          question: "The point (a, 0) always lies on the ____.",
+          options: ["x-axis", "y-axis", "origin", "none"],
+          answer: "x-axis",
+          explanation: "y=0 for x-axis.",
+        },
+
+        // (c) Solution of Simultaneous Linear Equations graphically
+        {
+          question: "What does the intersection point of two lines represent?",
+          options: [
+            "Solution to both equations",
+            "Origin",
+            "No solution",
+            "Mid-point",
+          ],
+          answer: "Solution to both equations",
+          explanation: "Point satisfies both equations.",
+        },
+        {
+          question:
+            "If two lines are parallel, how many solutions do their equations have?",
+          options: ["None", "One", "Infinite", "Two"],
+          answer: "None",
+          explanation: "Parallel lines never meet.",
+        },
+        {
+          question: "If two lines coincide, how many solutions are there?",
+          options: ["Infinite", "None", "One", "Two"],
+          answer: "Infinite",
+          explanation: "Every point on line is solution.",
+        },
+        {
+          question: "To solve equations graphically, what do you plot?",
+          options: [
+            "Both equations as lines",
+            "Both equations as points",
+            "Only one equation",
+            "Coordinates only",
+          ],
+          answer: "Both equations as lines",
+          explanation: "Intersection is solution.",
+        },
+        {
+          question: "The solution of x + y = 6 and x - y = 2 is:",
+          options: ["(4, 2)", "(2, 4)", "(3, 3)", "(6, 0)"],
+          answer: "(4, 2)",
+          explanation: "Add: 2x = 8 ⇒ x = 4, y = 2.",
+        },
+
+        // More on graphical solutions
+        {
+          question:
+            "If lines intersect at (5, -3), what is the solution to the system?",
+          options: ["(5, -3)", "(3, 5)", "(-3, 5)", "(0, 0)"],
+          answer: "(5, -3)",
+          explanation: "Intersection point is solution.",
+        },
+        {
+          question:
+            "If two lines have the same slope but different intercepts, they are ____.",
+          options: ["parallel", "coincident", "intersecting", "perpendicular"],
+          answer: "parallel",
+          explanation: "Same slope ≠ intersect.",
+        },
+        {
+          question:
+            "Graphical solution of 2x + y = 7 and x - y = 1 yields intersection at:",
+          options: ["(2, 3)", "(3, 1)", "(4, -1)", "(1, 6)"],
+          answer: "(2, 3)",
+          explanation: "Solve: x = 2, y = 3.",
+        },
+        {
+          question: "On a graph, the point of intersection is found by:",
+          options: [
+            "Finding where both lines cross",
+            "Choosing any point",
+            "Using the axes",
+            "Plotting only one line",
+          ],
+          answer: "Finding where both lines cross",
+          explanation: "Intersection is the solution.",
+        },
+        {
+          question: "The solution to x + 2y = 8 and x - y = 2 is:",
+          options: ["(4, 2)", "(2, 3)", "(5, 1.5)", "(6, 1)"],
+          answer: "(4, 2)",
+          explanation: "Solve: x = 4, y = 2.",
+        },
+
+        // (d) Distance Formula
+        {
+          question:
+            "What is the distance formula between points (x1, y1) and (x2, y2)?",
+          options: [
+            "√[(x2-x1)² + (y2-y1)²]",
+            "(x2-x1) + (y2-y1)",
+            "(x1+x2) × (y1+y2)",
+            "(x2-x1) × (y2-y1)",
+          ],
+          answer: "√[(x2-x1)² + (y2-y1)²]",
+          explanation: "Standard distance formula.",
+        },
+        {
+          question: "Find the distance between (2, 3) and (5, 7).",
+          options: ["5", "4", "3", "6"],
+          answer: "5",
+          explanation: "√[(5-2)² + (7-3)²] = √[9+16] = √25 = 5.",
+        },
+        {
+          question: "Distance between (0, 0) and (a, b) is:",
+          options: ["√(a² + b²)", "a + b", "a - b", "ab"],
+          answer: "√(a² + b²)",
+          explanation: "Plug values into formula.",
+        },
+        {
+          question: "Distance between (4, 5) and (4, -3) is:",
+          options: ["8", "9", "5", "4"],
+          answer: "8",
+          explanation: "Same x, distance = |5 - (-3)| = 8.",
+        },
+        {
+          question: "Distance between (1, 2) and (4, 6):",
+          options: ["5", "4", "3", "6"],
+          answer: "5",
+          explanation: "√[(4-1)² + (6-2)²] = √[9 + 16] = √25 = 5.",
+        },
+
+        // More on Distance Formula
+        {
+          question: "Distance between (7, 2) and (2, 2):",
+          options: ["5", "7", "2", "9"],
+          answer: "5",
+          explanation: "Same y, distance = |7 - 2| = 5.",
+        },
+        {
+          question: "Distance between (0, 0) and (3, 4):",
+          options: ["5", "7", "3", "4"],
+          answer: "5",
+          explanation: "√(9 + 16) = √25 = 5.",
+        },
+        {
+          question: "Distance between (-1, -2) and (1, 2):",
+          options: ["√20", "√16", "√8", "√18"],
+          answer: "√20",
+          explanation: "√[(1+1)² + (2+2)²] = √[4 + 16] = √20.",
+        },
+        {
+          question: "Distance between (5, 5) and (8, 9):",
+          options: ["5", "6", "4", "3"],
+          answer: "5",
+          explanation: "√[(8-5)² + (9-5)²] = √[9+16]=√25=5.",
+        },
+        {
+          question: "Distance between (2, 0) and (2, 4):",
+          options: ["4", "2", "0", "8"],
+          answer: "4",
+          explanation: "Same x, distance = |0-4|=4.",
+        },
+
+        // Mixed and Application
+        {
+          question: "Which of the following is always positive?",
+          options: [
+            "Distance between two points",
+            "x-coordinate",
+            "y-coordinate",
+            "Slope",
+          ],
+          answer: "Distance between two points",
+          explanation: "Distance cannot be negative.",
+        },
+        {
+          question: "The point (2, 0) is how many units from the origin?",
+          options: ["2", "0", "1", "√2"],
+          answer: "2",
+          explanation: "Distance on x-axis.",
+        },
+        {
+          question:
+            "Which formula is used to find the length of a line segment in a plane?",
+          options: [
+            "Distance formula",
+            "Midpoint formula",
+            "Slope formula",
+            "Area formula",
+          ],
+          answer: "Distance formula",
+          explanation: "Distance formula is used.",
+        },
+        {
+          question: "If two points have same coordinates, their distance is:",
+          options: ["0", "1", "2", "Infinite"],
+          answer: "0",
+          explanation: "Same point = zero distance.",
+        },
+        {
+          question: "What is the distance between (a, a) and (-a, -a)?",
+          options: ["2√(a² + a²)", "√(a² + a²)", "2a", "a"],
+          answer: "2√(a² + a²)",
+          explanation:
+            "√[(a + a)² + (a + a)²] = √[4a² + 4a²] = √8a² = 2√(a² + a²).",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

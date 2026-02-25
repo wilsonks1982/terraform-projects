@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 2. Commercial Mathematics</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 2. Commercial Mathematics - Set 3</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "Compound interest differs from simple interest because:",
+          options: [
+            "Interest is calculated only once",
+            "Interest is calculated on the growing principal",
+            "Interest is never added to principal",
+            "Principal remains unchanged",
+          ],
+          answer: "Interest is calculated on the growing principal",
+          explanation:
+            "Compound interest is calculated on the principal plus the interest accumulated so far.",
+        },
+        {
+          question:
+            "The amount after n years at compound interest is given by:",
+          options: ["A = P(1 + r/100)^n", "A = P + n*r", "A = Prn", "A = P/r"],
+          answer: "A = P(1 + r/100)^n",
+          explanation:
+            "This is the standard compound interest formula for amount.",
+        },
+        {
+          question: "Compound Interest (CI) is calculated as:",
+          options: ["CI = A + P", "CI = A – P", "CI = P – A", "CI = r × n"],
+          answer: "CI = A – P",
+          explanation:
+            "CI is the difference between the final amount and the original principal.",
+        },
+        {
+          question:
+            "If Rs. 2000 is invested at 10% p.a. compounded annually for 2 years, the amount is:",
+          options: ["Rs. 2420", "Rs. 2200", "Rs. 2400", "Rs. 2100"],
+          answer: "Rs. 2420",
+          explanation: "A = 2000 × (1.1)^2 = Rs. 2420.",
+        },
+        {
+          question: "Interest compounded half-yearly means:",
+          options: [
+            "Interest is compounded every month",
+            "Interest is compounded every 6 months",
+            "Interest is compounded once a year",
+            "Interest is not compounded",
+          ],
+          answer: "Interest is compounded every 6 months",
+          explanation: "Half-yearly compounding means twice a year.",
+        },
+        {
+          question: "For half-yearly compounding, the rate and time become:",
+          options: [
+            "Rate halved, time doubled",
+            "Rate doubled, time halved",
+            "Rate doubled, time doubled",
+            "No change",
+          ],
+          answer: "Rate halved, time doubled",
+          explanation: "r/2, n×2",
+        },
+        {
+          question:
+            "The difference between compound interest and simple interest increases with:",
+          options: [
+            "Increase in rate",
+            "Increase in time",
+            "Increase in principal",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation: "The difference grows as any of these increase.",
+        },
+        {
+          question:
+            "If Rs. 5000 is invested at 8% p.a. compounded yearly for 2 years, CI is:",
+          options: ["Rs. 832", "Rs. 800", "Rs. 900", "Rs. 850"],
+          answer: "Rs. 832",
+          explanation: "A = 5000 × (1.08)^2 = Rs. 5832; CI = Rs. 832.",
+        },
+        {
+          question: "For depreciation, the formula is:",
+          options: [
+            "A = P(1 – r/100)^n",
+            "A = P(1 + r/100)^n",
+            "A = P – r",
+            "A = P + r",
+          ],
+          answer: "A = P(1 – r/100)^n",
+          explanation: "Depreciation uses a negative rate.",
+        },
+        {
+          question:
+            "If a machine costing Rs. 40000 depreciates at 10% per annum for 2 years, its value is:",
+          options: ["Rs. 32400", "Rs. 36000", "Rs. 32000", "Rs. 33000"],
+          answer: "Rs. 32400",
+          explanation: "A = 40000 × (0.9)^2 = Rs. 32400.",
+        },
+        {
+          question:
+            "If Rs. 3000 is invested at 5% p.a. for 3 years, compounded yearly, the amount is:",
+          options: ["Rs. 3472.95", "Rs. 3500", "Rs. 3400", "Rs. 3450"],
+          answer: "Rs. 3472.95",
+          explanation: "A = 3000 × (1.05)^3 = Rs. 3472.95.",
+        },
+        {
+          question:
+            "If rate is 10% p.a. compounded half-yearly for 1 year, the effective annual rate is:",
+          options: ["10%", "10.25%", "11%", "9.75%"],
+          answer: "10.25%",
+          explanation: "Effective rate = (1 + 0.05)^2 – 1 = 0.1025 = 10.25%.",
+        },
+        {
+          question: "For half-yearly compounding, n is:",
+          options: ["Halved", "Doubled", "Unchanged", "Tripled"],
+          answer: "Doubled",
+          explanation: "Number of periods is doubled.",
+        },
+        {
+          question:
+            "The compound interest on Rs. 4000 at 6% p.a. for 2 years is:",
+          options: ["Rs. 491.36", "Rs. 480", "Rs. 492", "Rs. 500"],
+          answer: "Rs. 491.36",
+          explanation: "A = 4000 × (1.06)^2 = Rs. 4491.36; CI = Rs. 491.36.",
+        },
+        {
+          question: "If A = Rs. 2420, P = Rs. 2000, CI is:",
+          options: ["Rs. 420", "Rs. 2420", "Rs. 2000", "Rs. 220"],
+          answer: "Rs. 420",
+          explanation: "CI = 2420 – 2000 = Rs. 420.",
+        },
+        {
+          question: "The amount after 3 years at compound interest is:",
+          options: [
+            "A = P(1 + r/100)^3",
+            "A = P + 3r",
+            "A = P × r^3",
+            "A = P + n*r",
+          ],
+          answer: "A = P(1 + r/100)^3",
+          explanation: "Use the compound interest formula for 3 years.",
+        },
+        {
+          question:
+            "If CI for 2 years on Rs. 4000 at 10% p.a. is Rs. 840, what is the amount?",
+          options: ["Rs. 4840", "Rs. 4000", "Rs. 840", "Rs. 4200"],
+          answer: "Rs. 4840",
+          explanation: "A = P + CI = 4000 + 840 = Rs. 4840.",
+        },
+        {
+          question:
+            "Simple Interest (SI) for 3 years on Rs. 3000 at 5% p.a. is:",
+          options: ["Rs. 450", "Rs. 472.95", "Rs. 471", "Rs. 470"],
+          answer: "Rs. 450",
+          explanation: "SI = (3000 * 5 * 3) / 100 = Rs. 450.",
+        },
+        {
+          question:
+            "Difference between CI and SI for 2 years at 8% p.a. on Rs. 5000 is:",
+          options: ["Rs. 32", "Rs. 36", "Rs. 40", "Rs. 50"],
+          answer: "Rs. 32",
+          explanation: "CI = Rs. 832, SI = Rs. 800; difference = Rs. 32.",
+        },
+        {
+          question:
+            "If CI for 2 years is Rs. 210 and SI is Rs. 200, the difference is:",
+          options: ["Rs. 10", "Rs. 20", "Rs. 110", "Rs. 210"],
+          answer: "Rs. 10",
+          explanation: "210 – 200 = Rs. 10.",
+        },
+        {
+          question:
+            "If Rs. 1500 is invested at 8% p.a. compounded yearly for 2 years, the amount is:",
+          options: ["Rs. 1749.60", "Rs. 1750", "Rs. 1700", "Rs. 1720"],
+          answer: "Rs. 1749.60",
+          explanation: "A = 1500 × (1.08)^2 = Rs. 1749.60.",
+        },
+        {
+          question: "Depreciation reduces value by:",
+          options: [
+            "Adding interest",
+            "Subtracting a fixed amount",
+            "Multiplying by (1 – r/100)^n",
+            "Dividing by (1 + r/100)^n",
+          ],
+          answer: "Multiplying by (1 – r/100)^n",
+          explanation:
+            "Depreciation uses the compound formula with a negative rate.",
+        },
+        {
+          question:
+            "If Rs. 2500 is invested at 6% p.a. for 2 years compounded yearly, CI is:",
+          options: ["Rs. 309.60", "Rs. 300", "Rs. 310", "Rs. 320"],
+          answer: "Rs. 309.60",
+          explanation: "A = 2500 × (1.06)^2 = Rs. 2809.60; CI = Rs. 309.60.",
+        },
+        {
+          question:
+            "If Rs. 1200 is invested at 5% p.a. for 3 years compounded yearly, the CI is:",
+          options: ["Rs. 189.09", "Rs. 190", "Rs. 185", "Rs. 180"],
+          answer: "Rs. 189.09",
+          explanation: "A = 1200 × (1.05)^3 = Rs. 1389.09; CI = Rs. 189.09.",
+        },
+        {
+          question: "If CI for 3 years is Rs. 331 on Rs. 1000, the amount is:",
+          options: ["Rs. 1331", "Rs. 331", "Rs. 1000", "Rs. 1332"],
+          answer: "Rs. 1331",
+          explanation: "A = 1000 + 331 = Rs. 1331.",
+        },
+        {
+          question:
+            "If Rs. 6000 is invested at 7% p.a. for 2 years compounded yearly, CI is:",
+          options: ["Rs. 866.58", "Rs. 860", "Rs. 870", "Rs. 850"],
+          answer: "Rs. 866.58",
+          explanation: "A = 6000 × (1.07)^2 = Rs. 6866.58; CI = Rs. 866.58.",
+        },
+        {
+          question:
+            "If the value of a machine is Rs. 25000 and it depreciates at 8% p.a. for 3 years, its value is:",
+          options: ["Rs. 19872", "Rs. 20000", "Rs. 21000", "Rs. 21500"],
+          answer: "Rs. 19872",
+          explanation: "A = 25000 × (0.92)^3 = Rs. 19872.",
+        },
+        {
+          question: "If CI for 2 years is Rs. 1230 on Rs. 6000, the amount is:",
+          options: ["Rs. 7230", "Rs. 1230", "Rs. 6000", "Rs. 7200"],
+          answer: "Rs. 7230",
+          explanation: "A = 6000 + 1230 = Rs. 7230.",
+        },
+        {
+          question: "Simple Interest (SI) is calculated by:",
+          options: [
+            "SI = Prn/100",
+            "SI = P(1 + r/100)^n",
+            "SI = Pr^n",
+            "SI = A – P",
+          ],
+          answer: "SI = Prn/100",
+          explanation: "Simple interest formula.",
+        },
+        {
+          question:
+            "If Rs. 5000 is invested at 10% p.a. for 2 years compounded yearly, the CI is:",
+          options: ["Rs. 1050", "Rs. 1050.00", "Rs. 1000", "Rs. 1100"],
+          answer: "Rs. 1050.00",
+          explanation: "A = 5000 × (1.1)^2 = Rs. 6050; CI = Rs. 1050.",
+        },
+        {
+          question:
+            "If Rs. 12000 is invested at 9% p.a. compounded yearly for 2 years, the CI is:",
+          options: ["Rs. 2266.80", "Rs. 2260", "Rs. 2270", "Rs. 2250"],
+          answer: "Rs. 2266.80",
+          explanation: "A = 12000 × (1.09)^2 = Rs. 14266.80; CI = Rs. 2266.80.",
+        },
+        {
+          question:
+            "If CI for 2 years is Rs. 210 and SI is Rs. 200, what is the difference?",
+          options: ["Rs. 10", "Rs. 20", "Rs. 110", "Rs. 410"],
+          answer: "Rs. 10",
+          explanation: "Difference = Rs. 10.",
+        },
+        {
+          question:
+            "If Rs. 8000 is invested at 9% p.a. for 3 years compounded yearly, CI is:",
+          options: ["Rs. 2352.99", "Rs. 2350", "Rs. 2400", "Rs. 2300"],
+          answer: "Rs. 2352.99",
+          explanation: "A = 8000 × (1.09)^3 = Rs. 10352.99; CI = Rs. 2352.99.",
+        },
+        {
+          question:
+            "If Rs. 25000 is invested at 8% p.a. for 2 years compounded yearly, CI is:",
+          options: ["Rs. 4160", "Rs. 4160.00", "Rs. 4200", "Rs. 4100"],
+          answer: "Rs. 4160.00",
+          explanation: "A = 25000 × (1.08)^2 = Rs. 29160; CI = Rs. 4160.",
+        },
+        {
+          question: "If the rate is doubled, the CI for 2 years will:",
+          options: [
+            "Increase more than twice",
+            "Increase exactly twice",
+            "Remain unchanged",
+            "Decrease",
+          ],
+          answer: "Increase more than twice",
+          explanation: "CI increases exponentially.",
+        },
+        {
+          question:
+            "If Rs. 8500 is invested at 12% p.a. for 2 years compounded yearly, CI is:",
+          options: ["Rs. 2150.40", "Rs. 2100", "Rs. 2200", "Rs. 2250"],
+          answer: "Rs. 2150.40",
+          explanation: "A = 8500 × (1.12)^2 = Rs. 10650.40; CI = Rs. 2150.40.",
+        },
+        {
+          question:
+            "If Rs. 10000 is invested at 10% p.a. for 3 years compounded yearly, CI is:",
+          options: ["Rs. 3310", "Rs. 3310.00", "Rs. 3300", "Rs. 3400"],
+          answer: "Rs. 3310.00",
+          explanation: "A = 10000 × (1.1)^3 = Rs. 13310; CI = Rs. 3310.",
+        },
+        {
+          question:
+            "If the value of a car is Rs. 600000 and it depreciates at 15% p.a. for 2 years, its value is:",
+          options: ["Rs. 433500", "Rs. 435000", "Rs. 430000", "Rs. 420000"],
+          answer: "Rs. 433500",
+          explanation: "A = 600000 × (0.85)^2 = Rs. 433500.",
+        },
+        {
+          question: "If CI for 2 years is Rs. 205 on Rs. 2000, the amount is:",
+          options: ["Rs. 2205", "Rs. 205", "Rs. 2000", "Rs. 2210"],
+          answer: "Rs. 2205",
+          explanation: "A = 2000 + 205 = Rs. 2205.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

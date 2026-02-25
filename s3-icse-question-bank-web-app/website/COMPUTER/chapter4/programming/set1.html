@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Operators in Java – ICSE Computer (Class 9, 2026) – Programming Q&A
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --primary-bg: #f6f3eb;
+        --header-bg: #991c3b;
+        --header-border: #e4c88b;
+        --header-text: #fff6de;
+        --header-subtext: #ffdce8;
+        --main-bg: #fff;
+        --main-shadow: rgba(153, 28, 59, 0.09);
+        --details-bg: #f7e9ef;
+        --details-open-bg: #f3cfdc;
+        --summary-text: #991c3b;
+        --summary-open-text: #c13c67;
+        --answer-border: #e4c88b;
+        --answer-text: #234;
+        --font-main: "Segoe UI", Verdana, Arial, sans-serif;
+        --font-title: "Merriweather", serif;
+      }
+      body {
+        background: var(--primary-bg);
+        font-family: var(--font-main);
+        color: #203030;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background: var(--header-bg);
+        color: var(--header-text);
+        padding: 2rem 1rem 1.2rem 1rem;
+        text-align: center;
+        border-bottom: 4px solid var(--header-border);
+      }
+      h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+        font-family: var(--font-title);
+      }
+      h2 {
+        font-size: 1.2rem;
+        font-weight: 400;
+        margin: 0 0 1.5rem 0;
+        color: var(--header-subtext);
+      }
+      main {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        background: var(--main-bg);
+        border-radius: 1rem;
+        box-shadow: 0 4px 16px var(--main-shadow);
+      }
+      details {
+        background: var(--details-bg);
+        border-radius: 0.6rem;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 1px 4px rgba(153, 28, 59, 0.04);
+        transition: background 0.2s;
+      }
+      details[open] {
+        background: var(--details-open-bg);
+      }
+      summary {
+        padding: 1.1rem 1.2rem;
+        cursor: pointer;
+        font-size: 1.15rem;
+        font-weight: 500;
+        border: none;
+        outline: none;
+        color: var(--summary-text);
+        letter-spacing: 1px;
+        transition: color 0.2s;
+        user-select: none;
+      }
+      details[open] summary {
+        color: var(--summary-open-text);
+      }
+      .answer {
+        padding: 0.8rem 2rem 1.3rem 2rem;
+        font-size: 1.05rem;
+        color: var(--answer-text);
+        background: transparent;
+        border-left: 3px solid var(--answer-border);
+        line-height: 1.7;
+      }
+      pre {
+        background: #fff6de;
+        padding: 0.7em 1em;
+        border-radius: 0.6em;
+        font-size: 0.98em;
+        overflow-x: auto;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 0.6rem;
+        }
+        .answer {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Operators in Java</h1>
+      <h2>
+        ICSE Computer (Class 9, 2026) – Chapter 4 Programming Questions &
+        Answers
+      </h2>
+    </header>
+    <main>
+      <details>
+        <summary>
+          1. Write a Java program to input two numbers and display their sum,
+          difference, product, and quotient using arithmetic operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    System.out.println("Sum: " + (a + b));
+    System.out.println("Difference: " + (a - b));
+    System.out.println("Product: " + (a * b));
+    if (b != 0)
+      System.out.println("Quotient: " + (a / b));
+    else
+      System.out.println("Cannot divide by zero.");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          2. Write a Java program to check if a number entered by the user is
+          even or odd using the modulus (%) operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num % 2 == 0)
+      System.out.println("Even");
+    else
+      System.out.println("Odd");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          3. Write a Java program to input three numbers and display the
+          greatest using relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+    int max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+    System.out.println("Greatest: " + max);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          4. Write a Java program to input your age and check if you are
+          eligible to vote (age &gt;= 18) using relational and logical
+          operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int age = sc.nextInt();
+    if (age >= 18)
+      System.out.println("Eligible to vote");
+    else
+      System.out.println("Not eligible to vote");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          5. Write a Java program to swap two numbers using a third variable and
+          assignment operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    int temp = a;
+    a = b;
+    b = temp;
+    System.out.println("After swap: a=" + a + ", b=" + b);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          6. Write a Java program to demonstrate increment (++) and decrement
+          (--) operators with an integer variable.
+        </summary>
+        <div class="answer">
+          <pre>
+public class Main {
+  public static void main(String[] args) {
+    int x = 10;
+    System.out.println("Original: " + x);
+    x++;
+    System.out.println("After increment: " + x);
+    x--;
+    System.out.println("After decrement: " + x);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          7. Write a Java program to input marks and check if they are within
+          the range 0 to 100 using logical operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int marks = sc.nextInt();
+    if (marks >= 0 && marks <= 100)
+      System.out.println("Valid marks");
+    else
+      System.out.println("Invalid marks");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          8. Write a Java program to input two numbers and use the ternary
+          operator to find and display the smaller number.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    int small = (a < b) ? a : b;
+    System.out.println("Smaller: " + small);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          9. Write a Java program to input a number and print its bitwise
+          complement (~).
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Bitwise complement: " + (~num));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          10. Write a Java program to input an integer and check if it is
+          positive, negative, or zero using relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num > 0)
+      System.out.println("Positive");
+    else if (num < 0)
+      System.out.println("Negative");
+    else
+      System.out.println("Zero");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          11. Write a Java program to input two boolean values and display the
+          result of AND, OR, and NOT operations.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    boolean a = sc.nextBoolean(), b = sc.nextBoolean();
+    System.out.println("AND: " + (a && b));
+    System.out.println("OR: " + (a || b));
+    System.out.println("NOT a: " + (!a));
+    System.out.println("NOT b: " + (!b));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          12. Write a Java program to input your marks in 5 subjects and use
+          compound assignment operators (+=) to calculate the total.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int total = 0;
+    for (int i = 0; i < 5; i++)
+      total += sc.nextInt();
+    System.out.println("Total marks: " + total);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          13. Write a Java program to input a string and an integer, then
+          concatenate them using the + operator and display the result.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    String str = sc.next();
+    int num = sc.nextInt();
+    String result = str + num;
+    System.out.println("Result: " + result);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          14. Write a Java program to input a number and shift its bits left by
+          2 positions using the left shift (<<) operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Left shift by 2: " + (num << 2));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          15. Write a Java program to input a number and shift its bits right by
+          1 position using the right shift (>>) operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Right shift by 1: " + (num >> 1));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          16. Write a Java program to input two integers and display the result
+          of bitwise AND, OR, and XOR operations.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    System.out.println("AND: " + (a & b));
+    System.out.println("OR: " + (a | b));
+    System.out.println("XOR: " + (a ^ b));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          17. Write a Java program to demonstrate operator precedence using an
+          expression like a + b * c / d.
+        </summary>
+        <div class="answer">
+          <pre>
+public class Main {
+  public static void main(String[] args) {
+    int a = 2, b = 4, c = 6, d = 2;
+    int result = a + b * c / d; // b*c is 24, 24/2 is 12, 12+a is 14
+    System.out.println("Result: " + result);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          18. Write a Java program to input a number and toggle its sign using
+          the unary minus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Toggled sign: " + (-num));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          19. Write a Java program to input two numbers and check if both are
+          even using logical AND (&&) and modulus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    if (a % 2 == 0 && b % 2 == 0)
+      System.out.println("Both are even");
+    else
+      System.out.println("Not both even");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          20. Write a Java program to input a year and check if it is a leap
+          year using logical and relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int year = sc.nextInt();
+    if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+      System.out.println("Leap year");
+    else
+      System.out.println("Not a leap year");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          21. Write a Java program to input a character and check if it is an
+          uppercase letter using relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    char ch = sc.next().charAt(0);
+    if (ch >= 'A' && ch <= 'Z')
+      System.out.println("Uppercase letter");
+    else
+      System.out.println("Not uppercase");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          22. Write a Java program to input two numbers and use the ternary
+          operator to display the larger number.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    int large = (a > b) ? a : b;
+    System.out.println("Larger: " + large);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          23. Write a Java program to demonstrate short-circuit evaluation using
+          logical operators.
+        </summary>
+        <div class="answer">
+          <pre>
+public class Main {
+  public static void main(String[] args) {
+    int a = 0;
+    boolean result = (a != 0) && (10 / a > 1); // Second part not evaluated if a==0
+    System.out.println("Result: " + result);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          24. Write a Java program to input three numbers and check if all are
+          equal using relational and logical operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+    if (a == b && b == c)
+      System.out.println("All numbers are equal");
+    else
+      System.out.println("Not all equal");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          25. Write a Java program to input a number and check if it is
+          divisible by both 3 and 5 using logical AND (&&).
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num % 3 == 0 && num % 5 == 0)
+      System.out.println("Divisible by both 3 and 5");
+    else
+      System.out.println("Not divisible by both");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          26. Write a Java program to input two numbers and swap them without
+          using a third variable (using arithmetic operators).
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    System.out.println("After swap: a=" + a + ", b=" + b);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          27. Write a Java program to input two numbers and check if either is
+          zero using logical OR (||).
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    if (a == 0 || b == 0)
+      System.out.println("At least one is zero");
+    else
+      System.out.println("Neither is zero");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          28. Write a Java program to input a number and display its square and
+          cube using the multiplication operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Square: " + (num * num));
+    System.out.println("Cube: " + (num * num * num));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          29. Write a Java program to input a number and check if it is not
+          equal to 10 using the != operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num != 10)
+      System.out.println("Number is not 10");
+    else
+      System.out.println("Number is 10");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          30. Write a Java program to input two integers and use the assignment
+          operator to assign their sum to a third variable.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    int sum = a + b;
+    System.out.println("Sum: " + sum);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          31. Write a Java program to input a floating-point number and display
+          its integer part and fractional part using division and modulus
+          operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    double num = sc.nextDouble();
+    int intPart = (int) num;
+    double fracPart = num - intPart;
+    System.out.println("Integer part: " + intPart);
+    System.out.println("Fractional part: " + fracPart);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          32. Write a Java program to input a number and display its double
+          using the unary plus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    int dbl = +num * 2;
+    System.out.println("Double: " + dbl);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          33. Write a Java program to input two numbers and display true if both
+          numbers are positive using logical AND.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    System.out.println(a > 0 && b > 0);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          34. Write a Java program to input a number and display true if it is
+          not negative using logical NOT and relational operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println(!(num < 0));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          35. Write a Java program to input two numbers and use compound
+          assignment (/=) to divide the first by the second.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    if (b != 0) {
+      a /= b;
+      System.out.println("Result: " + a);
+    } else
+      System.out.println("Cannot divide by zero.");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          36. Write a Java program to input three numbers and calculate their
+          average using arithmetic and assignment operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();
+    double avg = (a + b + c) / 3.0;
+    System.out.println("Average: " + avg);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          37. Write a Java program to input a number and check if it is between
+          10 and 20 inclusive using logical AND and relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num >= 10 && num <= 20)
+      System.out.println("Between 10 and 20");
+    else
+      System.out.println("Not in range");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          38. Write a Java program to demonstrate the use of the unsigned right
+          shift (>>>) operator.
+        </summary>
+        <div class="answer">
+          <pre>
+public class Main {
+  public static void main(String[] args) {
+    int num = -8;
+    int result = num >>> 2;
+    System.out.println("Unsigned right shift of -8 by 2: " + result);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          39. Write a Java program to input a number and check if it is odd
+          using logical NOT and modulus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    boolean isEven = (num % 2 == 0);
+    System.out.println(!isEven ? "Odd" : "Even");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          40. Write a Java program to input two strings and concatenate them
+          using the + operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    String s1 = sc.next();
+    String s2 = sc.next();
+    System.out.println(s1 + s2);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          41. Write a Java program to input two numbers and display true if at
+          least one is positive using logical OR.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    System.out.println(a > 0 || b > 0);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          42. Write a Java program to input the length and breadth of a
+          rectangle and calculate its area and perimeter using arithmetic
+          operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int l = sc.nextInt(), b = sc.nextInt();
+    System.out.println("Area: " + (l * b));
+    System.out.println("Perimeter: " + (2 * (l + b)));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          43. Write a Java program to input an integer and display its parity
+          (even or odd) using the ternary operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    String parity = (num % 2 == 0) ? "Even" : "Odd";
+    System.out.println(parity);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          44. Write a Java program to input two numbers and display the result
+          of bitwise NOT for both.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    System.out.println("Bitwise NOT a: " + (~a));
+    System.out.println("Bitwise NOT b: " + (~b));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          45. Write a Java program to input a character and check if it is a
+          digit using relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    char ch = sc.next().charAt(0);
+    if (ch >= '0' && ch <= '9')
+      System.out.println("Digit");
+    else
+      System.out.println("Not a digit");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          46. Write a Java program to input a number and display its remainder
+          when divided by 7.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    System.out.println("Remainder: " + (num % 7));
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          47. Write a Java program to input two numbers and check if both are
+          multiples of 5 using logical AND and modulus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    if (a % 5 == 0 && b % 5 == 0)
+      System.out.println("Both are multiples of 5");
+    else
+      System.out.println("Not both multiples of 5");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          48. Write a Java program to input an integer and display its absolute
+          value using the unary minus operator if required.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    int abs = num < 0 ? -num : num;
+    System.out.println("Absolute value: " + abs);
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          49. Write a Java program to input a number and check if it is a
+          three-digit number using relational operators.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int num = sc.nextInt();
+    if (num >= 100 && num <= 999)
+      System.out.println("Three-digit number");
+    else
+      System.out.println("Not a three-digit number");
+  }
+}
+          </pre>
+        </div>
+      </details>
+      <details>
+        <summary>
+          50. Write a Java program to input two numbers and display if the first
+          is divisible by the second using the modulus operator.
+        </summary>
+        <div class="answer">
+          <pre>
+import java.util.Scanner;
+public class Main {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int a = sc.nextInt(), b = sc.nextInt();
+    if (b != 0 && a % b == 0)
+      System.out.println("First is divisible by second");
+    else
+      System.out.println("Not divisible");
+  }
+}
+          </pre>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

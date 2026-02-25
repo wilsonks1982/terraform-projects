@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JULIUS CAESAR SCENE 1 ACT 3</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>JULIUS CAESAR SCENE 2 ACT 1 - SET 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Who is troubled by thoughts at the beginning of Act 2, Scene 1?",
+          options: ["Cassius", "Brutus", "Caesar", "Casca"],
+          answer: "Brutus",
+          explanation:
+            "Brutus is seen in his orchard, unable to sleep, troubled by thoughts about Caesar.",
+        },
+        {
+          question: "What does Brutus fear Caesar will become if crowned?",
+          options: ["A hero", "A tyrant", "A philosopher", "A soldier"],
+          answer: "A tyrant",
+          explanation:
+            "Brutus fears that Caesar will abuse his power and become a tyrant.",
+        },
+        {
+          question: "Who brings Brutus a letter urging him to act?",
+          options: ["Lucius", "Portia", "Cassius", "Decius"],
+          answer: "Lucius",
+          explanation:
+            "Lucius brings Brutus the forged letter that encourages him to act against Caesar.",
+        },
+        {
+          question: "What is the contents of the letter Brutus receives?",
+          options: [
+            "A declaration of war",
+            "A plea for help",
+            "A call to save Rome from Caesar",
+            "A love confession",
+          ],
+          answer: "A call to save Rome from Caesar",
+          explanation:
+            "The letter tells Brutus to 'awake' and save Rome from Caesar's rule.",
+        },
+        {
+          question: "Who is the mastermind behind the conspiracy?",
+          options: ["Cassius", "Cinna", "Casca", "Decius"],
+          answer: "Cassius",
+          explanation:
+            "Cassius is the chief conspirator who instigates the plot against Caesar.",
+        },
+        {
+          question: "Where does Act 2, Scene 1 take place?",
+          options: [
+            "The Senate",
+            "Caesar’s house",
+            "Brutus’s orchard",
+            "A battlefield",
+          ],
+          answer: "Brutus’s orchard",
+          explanation: "The scene is set in Brutus’s orchard at night.",
+        },
+        {
+          question:
+            "How does Brutus initially feel about joining the conspiracy?",
+          options: [
+            "He is eager",
+            "He is unsure and conflicted",
+            "He is angry",
+            "He is indifferent",
+          ],
+          answer: "He is unsure and conflicted",
+          explanation:
+            "Brutus debates with himself and is conflicted about joining the conspiracy.",
+        },
+        {
+          question: "Why do the conspirators visit Brutus late at night?",
+          options: [
+            "To celebrate",
+            "To plan Caesar’s assassination",
+            "To warn him",
+            "To offer friendship",
+          ],
+          answer: "To plan Caesar’s assassination",
+          explanation: "They come to finalize their plans for killing Caesar.",
+        },
+        {
+          question: "Who suggests killing Mark Antony along with Caesar?",
+          options: ["Cassius", "Casca", "Cinna", "Decius"],
+          answer: "Cassius",
+          explanation:
+            "Cassius is concerned that Antony will seek revenge and suggests killing him too.",
+        },
+        {
+          question: "Why does Brutus refuse to kill Mark Antony?",
+          options: [
+            "He fears Antony",
+            "He respects Antony",
+            "He wants to avoid excessive bloodshed",
+            "He is friends with Antony",
+          ],
+          answer: "He wants to avoid excessive bloodshed",
+          explanation:
+            "Brutus believes Antony is harmless without Caesar and wants to avoid unnecessary killing.",
+        },
+        {
+          question: "What does Brutus compare Caesar to?",
+          options: ["A lion", "A serpent’s egg", "A wolf", "A storm"],
+          answer: "A serpent’s egg",
+          explanation:
+            "Brutus fears Caesar will become dangerous, like a serpent once hatched.",
+        },
+        {
+          question: "Who is Brutus’s wife?",
+          options: ["Calpurnia", "Portia", "Julia", "Octavia"],
+          answer: "Portia",
+          explanation:
+            "Portia is Brutus’s wife, who is concerned about his secretive behavior.",
+        },
+        {
+          question: "How does Portia show her strength and loyalty?",
+          options: [
+            "She threatens Brutus",
+            "She wounds herself",
+            "She leaves Brutus",
+            "She spies on the conspirators",
+          ],
+          answer: "She wounds herself",
+          explanation:
+            "Portia wounds herself in the thigh to prove her constancy and loyalty.",
+        },
+        {
+          question:
+            "Who arrives last to join the conspirators at Brutus’s house?",
+          options: ["Casca", "Trebonius", "Ligarius", "Metellus"],
+          answer: "Ligarius",
+          explanation:
+            "Ligarius joins the conspiracy after Brutus convinces him.",
+        },
+        {
+          question:
+            "What does Brutus ask the conspirators to do before leaving?",
+          options: [
+            "Swear an oath",
+            "Shake hands",
+            "Cover their faces",
+            "Leave together",
+          ],
+          answer: "Shake hands",
+          explanation:
+            "Brutus asks them to shake hands but refuses to have them swear an oath.",
+        },
+        {
+          question: "Why does Brutus refuse to swear an oath?",
+          options: [
+            "He is superstitious",
+            "He trusts their motives",
+            "He fears being discovered",
+            "He dislikes ceremonies",
+          ],
+          answer: "He trusts their motives",
+          explanation: "Brutus believes their cause for Rome is enough.",
+        },
+        {
+          question: "Who is Lucius?",
+          options: [
+            "Brutus’s servant",
+            "Portia’s brother",
+            "Caesar’s soldier",
+            "Cassius’s friend",
+          ],
+          answer: "Brutus’s servant",
+          explanation: "Lucius is Brutus’s loyal young servant.",
+        },
+        {
+          question: "What day do the conspirators plan to kill Caesar?",
+          options: [
+            "The Ides of March",
+            "New Year's Day",
+            "The Lupercal",
+            "Caesar’s birthday",
+          ],
+          answer: "The Ides of March",
+          explanation:
+            "Caesar’s assassination is planned for the Ides of March (March 15).",
+        },
+        {
+          question: "Who volunteers to ensure Caesar comes to the Capitol?",
+          options: ["Cassius", "Decius", "Casca", "Metellus"],
+          answer: "Decius",
+          explanation:
+            "Decius says he can persuade Caesar to go to the Capitol.",
+        },
+        {
+          question: "What does Portia plead Brutus to do?",
+          options: [
+            "Kill Caesar",
+            "Tell her his secret",
+            "Leave Rome",
+            "Give her money",
+          ],
+          answer: "Tell her his secret",
+          explanation:
+            "Portia wants Brutus to confide in her about his troubles.",
+        },
+        {
+          question: "How does Brutus respond to Portia’s pleas?",
+          options: [
+            "He tells her everything",
+            "He ignores her",
+            "He promises to tell her soon",
+            "He gets angry",
+          ],
+          answer: "He promises to tell her soon",
+          explanation:
+            "Brutus reassures Portia that he will share everything with her.",
+        },
+        {
+          question: "Who is the first conspirator to arrive at Brutus’s house?",
+          options: ["Cassius", "Casca", "Cinna", "Trebonius"],
+          answer: "Cassius",
+          explanation: "Cassius is the first to arrive and lead the group.",
+        },
+        {
+          question:
+            "What is the atmosphere in Brutus’s orchard during the scene?",
+          options: ["Joyful", "Tense and secretive", "Celebratory", "Calm"],
+          answer: "Tense and secretive",
+          explanation:
+            "The scene is filled with tension and secrecy during the conspirators’ meeting.",
+        },
+        {
+          question: "Who says, 'Let us be sacrificers, but not butchers'?",
+          options: ["Cassius", "Brutus", "Casca", "Decius"],
+          answer: "Brutus",
+          explanation:
+            "Brutus wants the assassination to be noble, not savage.",
+        },
+        {
+          question: "What does Lucius notice about the day?",
+          options: [
+            "It is the Ides of March",
+            "It is Caesar’s birthday",
+            "It is raining",
+            "It is a festival",
+          ],
+          answer: "It is the Ides of March",
+          explanation: "Lucius points out that the Ides of March has arrived.",
+        },
+        {
+          question: "Who is Caius Ligarius?",
+          options: ["A conspirator", "A doctor", "A messenger", "A soldier"],
+          answer: "A conspirator",
+          explanation: "Ligarius is one of the conspirators who joins Brutus.",
+        },
+        {
+          question: "Why does Ligarius decide to join the conspiracy?",
+          options: [
+            "He hates Caesar",
+            "He trusts Brutus",
+            "He is bribed",
+            "He is threatened",
+          ],
+          answer: "He trusts Brutus",
+          explanation:
+            "Ligarius joins because he respects Brutus’s character and judgement.",
+        },
+        {
+          question:
+            "Who says, 'O conspiracy, Sham’st thou to show thy dangerous brow by night?'",
+          options: ["Cassius", "Brutus", "Casca", "Decius"],
+          answer: "Brutus",
+          explanation:
+            "Brutus personifies conspiracy as something that hides at night.",
+        },
+        {
+          question: "Who is not present among the conspirators?",
+          options: ["Antony", "Cassius", "Decius", "Casca"],
+          answer: "Antony",
+          explanation:
+            "Antony is loyal to Caesar and not involved in the conspiracy.",
+        },
+        {
+          question: "What does Brutus read in the letter?",
+          options: [
+            "A call to overthrow Caesar",
+            "A warning from Caesar",
+            "A love confession",
+            "A plea for help",
+          ],
+          answer: "A call to overthrow Caesar",
+          explanation:
+            "The letter urges Brutus to take action against Caesar for Rome.",
+        },
+        {
+          question: "What does Portia do to prove her resolve?",
+          options: ["Wounds herself", "Fasts", "Swears an oath", "Faints"],
+          answer: "Wounds herself",
+          explanation:
+            "Portia wounds herself in the thigh to prove her strength.",
+        },
+        {
+          question: "Who says, 'I have made strong proof of my constancy'?",
+          options: ["Portia", "Brutus", "Cassius", "Lucius"],
+          answer: "Portia",
+          explanation: "Portia says this after wounding herself.",
+        },
+        {
+          question: "Why do the conspirators cover their faces?",
+          options: [
+            "To hide their identities",
+            "To protect from cold",
+            "For ritual purposes",
+            "To show unity",
+          ],
+          answer: "To hide their identities",
+          explanation: "They cover their faces to avoid recognition.",
+        },
+        {
+          question: "What does Cassius fear if Antony is left alive?",
+          options: [
+            "He will become king",
+            "He will avenge Caesar",
+            "He will join the conspiracy",
+            "He will flee Rome",
+          ],
+          answer: "He will avenge Caesar",
+          explanation:
+            "Cassius fears Antony will seek revenge for Caesar’s death.",
+        },
+        {
+          question:
+            "Which conspirator is tasked with persuading Caesar to go to the Capitol?",
+          options: ["Decius", "Casca", "Cinna", "Metellus"],
+          answer: "Decius",
+          explanation: "Decius is confident he can persuade Caesar.",
+        },
+        {
+          question: "What is Brutus’s main concern about Caesar’s rule?",
+          options: [
+            "Caesar’s popularity",
+            "Caesar’s ambition",
+            "Caesar’s health",
+            "Caesar’s wealth",
+          ],
+          answer: "Caesar’s ambition",
+          explanation:
+            "Brutus fears Caesar’s ambition will destroy Rome’s republic.",
+        },
+        {
+          question: "Who says, 'If these be motives weak, break off betimes'?",
+          options: ["Brutus", "Cassius", "Casca", "Decius"],
+          answer: "Brutus",
+          explanation: "Brutus questions their motives for conspiracy.",
+        },
+        {
+          question: "What does Brutus promise Portia?",
+          options: [
+            "To confide in her",
+            "To leave Rome with her",
+            "To abandon the conspiracy",
+            "To give her money",
+          ],
+          answer: "To confide in her",
+          explanation: "Brutus promises to share his troubles with Portia.",
+        },
+        {
+          question: "What does Portia suspect about Brutus?",
+          options: [
+            "He is planning something dangerous",
+            "He is ill",
+            "He is angry with her",
+            "He is leaving Rome",
+          ],
+          answer: "He is planning something dangerous",
+          explanation:
+            "Portia suspects Brutus is involved in a dangerous plot.",
+        },
+        {
+          question: "How does Brutus react to the conspirators’ plan?",
+          options: [
+            "He agrees but wants limits",
+            "He refuses to join",
+            "He is happy",
+            "He is angry",
+          ],
+          answer: "He agrees but wants limits",
+          explanation:
+            "Brutus agrees but only wants Caesar killed, not Antony.",
+        },
+        {
+          question: "What time do the conspirators plan to act?",
+          options: ["At noon", "At dawn", "On the Ides of March", "At night"],
+          answer: "On the Ides of March",
+          explanation: "They choose the Ides of March for the assassination.",
+        },
+        {
+          question: "Who brings a message to Brutus at the end of the scene?",
+          options: ["Ligarius", "Lucius", "Portia", "Casca"],
+          answer: "Ligarius",
+          explanation: "Ligarius arrives to join Brutus and the conspiracy.",
+        },
+        {
+          question: "What does Brutus believe about taking action?",
+          options: [
+            "It must be done for Rome’s good",
+            "It should be postponed",
+            "It is unnecessary",
+            "It should include Antony",
+          ],
+          answer: "It must be done for Rome’s good",
+          explanation: "Brutus is motivated by his sense of duty to Rome.",
+        },
+        {
+          question: "Who says, 'Give me your hands all over, one by one'?",
+          options: ["Brutus", "Cassius", "Casca", "Metellus"],
+          answer: "Brutus",
+          explanation: "Brutus says this to cement the unity of the group.",
+        },
+        {
+          question: "Who is worried about the number of conspirators?",
+          options: ["Cassius", "Brutus", "Casca", "Metellus"],
+          answer: "Cassius",
+          explanation:
+            "Cassius does not want too many people involved in the plot.",
+        },
+        {
+          question: "What does Decius say he can do to Caesar?",
+          options: [
+            "Persuade him to come to the Capitol",
+            "Convince him to stay home",
+            "Warn him of danger",
+            "Make him suspicious",
+          ],
+          answer: "Persuade him to come to the Capitol",
+          explanation: "Decius is confident he can persuade Caesar.",
+        },
+        {
+          question:
+            "What does Brutus ask the conspirators to do before leaving?",
+          options: [
+            "Depart one by one",
+            "Wear disguises",
+            "Meet at the Capitol",
+            "Swear secrecy",
+          ],
+          answer: "Depart one by one",
+          explanation:
+            "Brutus wants them to leave separately to avoid suspicion.",
+        },
+        {
+          question: "What is the mood of Act 2, Scene 1?",
+          options: ["Tense and secretive", "Joyful", "Tragic", "Celebratory"],
+          answer: "Tense and secretive",
+          explanation: "The mood is tense, filled with plotting and secrecy.",
+        },
+        {
+          question: "What is the weather like in Act 2, Scene 1?",
+          options: ["Stormy", "Clear", "Snowy", "Hot"],
+          answer: "Stormy",
+          explanation: "The scene is set during a stormy night.",
+        },
+        {
+          question: "What does Brutus ultimately decide about Caesar?",
+          options: [
+            "To kill him for Rome's good",
+            "To warn him",
+            "To support him",
+            "To exile him",
+          ],
+          answer: "To kill him for Rome's good",
+          explanation:
+            "Brutus decides Caesar must be killed to prevent tyranny.",
+        },
+        {
+          question: "What is Lucius’s role in the scene?",
+          options: [
+            "He brings a letter",
+            "He joins the conspiracy",
+            "He persuades Caesar",
+            "He wounds himself",
+          ],
+          answer: "He brings a letter",
+          explanation:
+            "Lucius brings Brutus the forged letter urging him to act.",
+        },
+        {
+          question: "Why does Brutus reject the idea of swearing an oath?",
+          options: [
+            "He believes their motives are pure",
+            "He dislikes ceremonies",
+            "He fears being discovered",
+            "He is superstitious",
+          ],
+          answer: "He believes their motives are pure",
+          explanation: "Brutus feels their honest intentions are enough.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

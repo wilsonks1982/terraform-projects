@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Biology Chapter 5. Human Anatomy and Physiology Skin</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Biology Chapter 5. Human Anatomy and Physiology Skin - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which organ acts as the first line of defense against environmental hazards?",
+          options: ["Liver", "Skin", "Heart", "Kidney"],
+          answer: "Skin",
+          explanation:
+            "Skin forms a physical barrier that protects internal organs from external harm.",
+        },
+        {
+          question: "What is the innermost layer of the skin called?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum corneum"],
+          answer: "Hypodermis",
+          explanation:
+            "The hypodermis, also known as the subcutaneous layer, lies beneath the dermis.",
+        },
+        {
+          question: "Which of the following is NOT a derivative of the skin?",
+          options: ["Hair", "Nails", "Teeth", "Sweat glands"],
+          answer: "Teeth",
+          explanation:
+            "Teeth are not a derivative of the skin; they are derived from other tissues.",
+        },
+        {
+          question:
+            "Which layer of the skin is mainly responsible for sensation?",
+          options: [
+            "Stratum corneum",
+            "Dermis",
+            "Hypodermis",
+            "Stratum lucidum",
+          ],
+          answer: "Dermis",
+          explanation:
+            "The dermis contains nerve endings that detect stimuli like touch, pain, and temperature.",
+        },
+        {
+          question: "What type of tissue is found in the hypodermis?",
+          options: [
+            "Adipose tissue",
+            "Epithelial tissue",
+            "Muscle tissue",
+            "Nervous tissue",
+          ],
+          answer: "Adipose tissue",
+          explanation:
+            "The hypodermis is rich in adipose (fat) tissue for insulation and energy storage.",
+        },
+        {
+          question: "What is the main function of sebaceous glands?",
+          options: [
+            "Produce sweat",
+            "Lubricate hair and skin",
+            "Synthesize vitamin D",
+            "Store fat",
+          ],
+          answer: "Lubricate hair and skin",
+          explanation:
+            "Sebaceous glands secrete sebum, which keeps skin and hair moist and flexible.",
+        },
+        {
+          question: "Which structure is responsible for cooling the body?",
+          options: ["Sebaceous gland", "Mammary gland", "Sweat gland", "Nail"],
+          answer: "Sweat gland",
+          explanation:
+            "Sweat glands release sweat, which evaporates and cools the skin.",
+        },
+        {
+          question: "What is the function of mammary glands?",
+          options: [
+            "Produce sebum",
+            "Produce sweat",
+            "Produce milk",
+            "Produce melanin",
+          ],
+          answer: "Produce milk",
+          explanation:
+            "Mammary glands are specialized for milk production in females.",
+        },
+        {
+          question: "Which cells in the epidermis produce keratin?",
+          options: [
+            "Melanocytes",
+            "Keratinocytes",
+            "Fibroblasts",
+            "Langerhans cells",
+          ],
+          answer: "Keratinocytes",
+          explanation:
+            "Keratinocytes synthesize keratin, which toughens and waterproofs the skin.",
+        },
+        {
+          question: "Which part of the skin is rich in collagen and elastin?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum corneum"],
+          answer: "Dermis",
+          explanation:
+            "Dermis provides strength and elasticity due to its collagen and elastin content.",
+        },
+        {
+          question: "What pigment protects the skin from UV radiation?",
+          options: ["Keratin", "Melanin", "Collagen", "Hemoglobin"],
+          answer: "Melanin",
+          explanation:
+            "Melanin absorbs harmful UV rays, reducing the risk of skin damage.",
+        },
+        {
+          question: "Which gland is prone to blockage, leading to pimples?",
+          options: [
+            "Sweat gland",
+            "Sebaceous gland",
+            "Mammary gland",
+            "Thyroid gland",
+          ],
+          answer: "Sebaceous gland",
+          explanation:
+            "Blockage of sebaceous glands can cause pimples due to trapped sebum.",
+        },
+        {
+          question:
+            "The process of narrowing blood vessels in the skin is known as:",
+          options: ["Vasodilation", "Vasoconstriction", "Osmosis", "Diffusion"],
+          answer: "Vasoconstriction",
+          explanation:
+            "Vasoconstriction helps conserve heat by reducing blood flow to the skin.",
+        },
+        {
+          question: "Which layer of skin is avascular?",
+          options: ["Epidermis", "Dermis", "Subcutaneous", "Hypodermis"],
+          answer: "Epidermis",
+          explanation:
+            "The epidermis lacks blood vessels and relies on the dermis for nourishment.",
+        },
+        {
+          question: "What is the visible part of the hair called?",
+          options: ["Hair root", "Hair follicle", "Hair shaft", "Hair bulb"],
+          answer: "Hair shaft",
+          explanation:
+            "The hair shaft is the part of hair that projects above the skin surface.",
+        },
+        {
+          question: "Which layer contains the sweat glands?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum basale"],
+          answer: "Dermis",
+          explanation: "Sweat glands are primarily found in the dermis.",
+        },
+        {
+          question:
+            "Which type of sweat gland is mainly responsible for temperature regulation?",
+          options: [
+            "Apocrine gland",
+            "Eccrine gland",
+            "Sebaceous gland",
+            "Mammary gland",
+          ],
+          answer: "Eccrine gland",
+          explanation:
+            "Eccrine glands are numerous and help regulate body temperature.",
+        },
+        {
+          question: "What is the main function of melanin?",
+          options: [
+            "Waterproofing",
+            "Protection from UV rays",
+            "Lubrication",
+            "Providing strength",
+          ],
+          answer: "Protection from UV rays",
+          explanation:
+            "Melanin protects skin cells from the harmful effects of ultraviolet radiation.",
+        },
+        {
+          question: "Which part of the nail is responsible for its growth?",
+          options: ["Nail bed", "Nail plate", "Nail matrix", "Cuticle"],
+          answer: "Nail matrix",
+          explanation:
+            "The nail matrix produces new nail cells and is responsible for nail growth.",
+        },
+        {
+          question: "Which skin structure helps in grasping objects?",
+          options: ["Hair", "Sweat gland", "Nail", "Sebaceous gland"],
+          answer: "Nail",
+          explanation:
+            "Nails support fingertip tissues and help in grasping and manipulating objects.",
+        },
+        {
+          question: "What happens to blood vessels during vasodilation?",
+          options: [
+            "They narrow",
+            "They widen",
+            "They burst",
+            "They disappear",
+          ],
+          answer: "They widen",
+          explanation:
+            "Vasodilation increases blood flow, aiding heat loss through the skin.",
+        },
+        {
+          question: "Which layer of the skin helps in preventing dehydration?",
+          options: ["Dermis", "Hypodermis", "Epidermis", "Sweat gland"],
+          answer: "Epidermis",
+          explanation:
+            "The epidermis forms a waterproof barrier to prevent water loss.",
+        },
+        {
+          question: "Which structure is responsible for producing sweat?",
+          options: [
+            "Sebaceous gland",
+            "Sweat gland",
+            "Nail bed",
+            "Hair follicle",
+          ],
+          answer: "Sweat gland",
+          explanation:
+            "Sweat glands produce sweat, which cools the body and aids in excretion.",
+        },
+        {
+          question: "Which part of the skin contains sensory receptors?",
+          options: ["Epidermis", "Dermis", "Stratum corneum", "Hypodermis"],
+          answer: "Dermis",
+          explanation:
+            "Sensory receptors for touch, pain, and temperature are found in the dermis.",
+        },
+        {
+          question: "What is the main function of the subcutaneous layer?",
+          options: [
+            "Produce sweat",
+            "Insulate the body",
+            "Protect against UV rays",
+            "Produce sebum",
+          ],
+          answer: "Insulate the body",
+          explanation:
+            "The subcutaneous layer contains fat that insulates and stores energy.",
+        },
+        {
+          question: "Which structure protects the tip of the finger?",
+          options: ["Nail", "Hair", "Sweat gland", "Sebaceous gland"],
+          answer: "Nail",
+          explanation:
+            "Nails protect the sensitive tips of fingers and toes from injury.",
+        },
+        {
+          question: "The skin helps in the synthesis of which vitamin?",
+          options: ["Vitamin A", "Vitamin B", "Vitamin D", "Vitamin C"],
+          answer: "Vitamin D",
+          explanation: "Skin synthesizes vitamin D when exposed to sunlight.",
+        },
+        {
+          question: "What is the main role of sebum?",
+          options: [
+            "Cool the body",
+            "Lubricate the skin",
+            "Produce melanin",
+            "Increase blood flow",
+          ],
+          answer: "Lubricate the skin",
+          explanation:
+            "Sebum keeps the skin and hair moisturized, preventing dryness.",
+        },
+        {
+          question: "Which structure anchors the hair into the skin?",
+          options: [
+            "Hair shaft",
+            "Hair follicle",
+            "Nail bed",
+            "Sebaceous gland",
+          ],
+          answer: "Hair follicle",
+          explanation:
+            "The hair follicle is a cavity in the skin that anchors each hair.",
+        },
+        {
+          question: "What is the outermost layer of the epidermis called?",
+          options: [
+            "Stratum corneum",
+            "Stratum basale",
+            "Stratum lucidum",
+            "Stratum spinosum",
+          ],
+          answer: "Stratum corneum",
+          explanation:
+            "The stratum corneum is the outermost, dead cell layer providing protection.",
+        },
+        {
+          question: "Which part of the skin produces new cells?",
+          options: [
+            "Stratum corneum",
+            "Stratum basale",
+            "Stratum lucidum",
+            "Stratum granulosum",
+          ],
+          answer: "Stratum basale",
+          explanation:
+            "Stratum basale produces new cells which replace those lost from the surface.",
+        },
+        {
+          question: "Which protein makes the skin tough and waterproof?",
+          options: ["Collagen", "Keratin", "Melanin", "Elastin"],
+          answer: "Keratin",
+          explanation: "Keratin toughens the skin and makes it waterproof.",
+        },
+        {
+          question: "Which structure produces milk in females?",
+          options: [
+            "Sweat gland",
+            "Sebaceous gland",
+            "Mammary gland",
+            "Nail matrix",
+          ],
+          answer: "Mammary gland",
+          explanation:
+            "Mammary glands are modified sweat glands that produce milk.",
+        },
+        {
+          question: "What is the function of the arrector pili muscle?",
+          options: [
+            "Produce sweat",
+            "Raise hair",
+            "Produce sebum",
+            "Make nails grow",
+          ],
+          answer: "Raise hair",
+          explanation:
+            "Arrector pili muscle contracts to raise hair, trapping heat.",
+        },
+        {
+          question: "Which part of the skin is involved in heat regulation?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum corneum"],
+          answer: "Dermis",
+          explanation:
+            "Blood vessels and sweat glands in the dermis help regulate body temperature.",
+        },
+        {
+          question: "Which layer of skin contains the most blood vessels?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum spinosum"],
+          answer: "Dermis",
+          explanation:
+            "Dermis is rich in blood vessels, important for nourishment and temperature regulation.",
+        },
+        {
+          question: "Which structure is NOT a special derivative of the skin?",
+          options: ["Hair", "Nail", "Sweat gland", "Pancreas"],
+          answer: "Pancreas",
+          explanation: "Pancreas is not derived from the skin.",
+        },
+        {
+          question: "What is the main role of nails?",
+          options: [
+            "Lubricate skin",
+            "Protect finger tips",
+            "Produce sweat",
+            "Store fat",
+          ],
+          answer: "Protect finger tips",
+          explanation:
+            "Nails cover and protect the sensitive tips of fingers and toes.",
+        },
+        {
+          question:
+            "Which part of the skin is responsible for touch sensation?",
+          options: [
+            "Epidermis",
+            "Dermis",
+            "Subcutaneous layer",
+            "Stratum corneum",
+          ],
+          answer: "Dermis",
+          explanation: "The dermis contains sensory receptors for touch.",
+        },
+        {
+          question: "Which derivative of skin is involved in excretion?",
+          options: ["Sebaceous gland", "Sweat gland", "Nail", "Hair"],
+          answer: "Sweat gland",
+          explanation: "Sweat glands remove waste products through sweat.",
+        },
+        {
+          question:
+            "Which part of the skin is responsible for fingerprint patterns?",
+          options: [
+            "Epidermis",
+            "Dermal papillae",
+            "Hypodermis",
+            "Sebaceous gland",
+          ],
+          answer: "Dermal papillae",
+          explanation:
+            "Dermal papillae create ridges responsible for fingerprints.",
+        },
+        {
+          question: "Which cell type produces pigment in the skin?",
+          options: [
+            "Keratinocytes",
+            "Melanocytes",
+            "Fibroblasts",
+            "Langerhans cells",
+          ],
+          answer: "Melanocytes",
+          explanation:
+            "Melanocytes produce the pigment melanin in the epidermis.",
+        },
+        {
+          question: "What is the function of sweat?",
+          options: [
+            "Make skin oily",
+            "Regulate temperature",
+            "Protect from UV rays",
+            "Produce melanin",
+          ],
+          answer: "Regulate temperature",
+          explanation: "Sweat evaporates from the skin to cool the body.",
+        },
+        {
+          question: "Which layer of the skin is thickest?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum corneum"],
+          answer: "Dermis",
+          explanation:
+            "Dermis is the thickest layer containing blood vessels and glands.",
+        },
+        {
+          question: "What is the role of the cuticle in the nail?",
+          options: [
+            "Produce keratin",
+            "Protect nail matrix",
+            "Color the nail",
+            "Grow the nail",
+          ],
+          answer: "Protect nail matrix",
+          explanation: "The cuticle protects the nail matrix from infection.",
+        },
+        {
+          question: "Which layer of the skin acts as a barrier to pathogens?",
+          options: ["Epidermis", "Dermis", "Hypodermis", "Stratum granulosum"],
+          answer: "Epidermis",
+          explanation:
+            "The epidermis forms a protective barrier against infection.",
+        },
+        {
+          question: "Which structure helps in heat retention by trapping air?",
+          options: ["Sweat gland", "Sebaceous gland", "Raised hair", "Nail"],
+          answer: "Raised hair",
+          explanation:
+            "Raised hair traps air, reducing heat loss from the skin.",
+        },
+        {
+          question: "Which gland is responsible for body odor?",
+          options: [
+            "Sebaceous gland",
+            "Eccrine sweat gland",
+            "Apocrine sweat gland",
+            "Mammary gland",
+          ],
+          answer: "Apocrine sweat gland",
+          explanation:
+            "Apocrine sweat glands produce sweat that bacteria break down, causing odor.",
+        },
+        {
+          question:
+            "Which part of the skin forms the main barrier to water loss?",
+          options: [
+            "Stratum corneum",
+            "Stratum basale",
+            "Dermis",
+            "Hypodermis",
+          ],
+          answer: "Stratum corneum",
+          explanation:
+            "The stratum corneum is made of dead keratinized cells, preventing dehydration.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

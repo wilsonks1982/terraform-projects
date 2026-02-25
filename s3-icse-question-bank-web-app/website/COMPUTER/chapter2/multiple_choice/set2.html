@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 2. Concepts of Objects and Classes</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 2. Concepts of Objects and Classes - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Modelling entities and their behaviour by objects
+        {
+          question: "In object-oriented programming, an object is:",
+          options: [
+            "An entity with attributes and behaviour",
+            "A variable",
+            "A function",
+            "A constant",
+          ],
+          answer: "An entity with attributes and behaviour",
+          explanation:
+            "Objects represent real-world entities with state and behaviour.",
+        },
+        {
+          question: "The state of an object is stored in its:",
+          options: ["Attributes", "Methods", "Messages", "Classes"],
+          answer: "Attributes",
+          explanation:
+            "Attributes are data members that store the object's state.",
+        },
+        {
+          question: "The behaviour of an object is defined by its:",
+          options: ["Methods", "Attributes", "Classes", "Variables"],
+          answer: "Methods",
+          explanation:
+            "Methods are functions that define what the object can do.",
+        },
+        {
+          question:
+            "Which of the following is a real-life example of an object?",
+          options: ["Bicycle", "Speed", "Ride()", "Wheel"],
+          answer: "Bicycle",
+          explanation: "A bicycle is an entity with state and behaviour.",
+        },
+        {
+          question: "In the context of OOP, 'speed' in a car object is:",
+          options: ["An attribute", "A method", "A class", "A message"],
+          answer: "An attribute",
+          explanation: "Speed is an attribute of the car object.",
+        },
+
+        // Class as specification for objects and object factory
+        {
+          question: "A class in OOP is:",
+          options: [
+            "A blueprint for creating objects",
+            "An object",
+            "A method",
+            "A variable",
+          ],
+          answer: "A blueprint for creating objects",
+          explanation: "Class defines the structure and behaviour of objects.",
+        },
+        {
+          question:
+            "When an object is created from a class, the process is called:",
+          options: [
+            "Instantiation",
+            "Inheritance",
+            "Encapsulation",
+            "Abstraction",
+          ],
+          answer: "Instantiation",
+          explanation:
+            "Instantiation means creating an instance (object) from a class.",
+        },
+        {
+          question: "A class can be viewed as:",
+          options: [
+            "An object factory",
+            "A method",
+            "A message",
+            "An attribute",
+          ],
+          answer: "An object factory",
+          explanation: "Class produces similar objects.",
+        },
+        {
+          question: "Which statement is true?",
+          options: [
+            "Objects are instances of classes",
+            "Classes are instances of objects",
+            "Objects and classes are the same",
+            "Methods are objects",
+          ],
+          answer: "Objects are instances of classes",
+          explanation: "Class is template, object is instance.",
+        },
+        {
+          question: "A class defines:",
+          options: [
+            "Attributes and methods",
+            "Only attributes",
+            "Only methods",
+            "Only variables",
+          ],
+          answer: "Attributes and methods",
+          explanation: "Class contains both state and behaviour.",
+        },
+
+        // Computation as message passing/method calls between objects
+        {
+          question: "Objects interact in OOP by:",
+          options: [
+            "Sending messages/method calls",
+            "Sharing variables",
+            "Direct assignment",
+            "Inheritance",
+          ],
+          answer: "Sending messages/method calls",
+          explanation: "Objects communicate by calling each other's methods.",
+        },
+        {
+          question: "Which of the following is a method call?",
+          options: [
+            "car.start()",
+            "int speed = 50;",
+            "class Car {}",
+            "float speed;",
+          ],
+          answer: "car.start()",
+          explanation: "It's a method call on object car.",
+        },
+        {
+          question: "When object1 calls object2's method, it's called:",
+          options: [
+            "Message passing",
+            "Encapsulation",
+            "Instantiation",
+            "Inheritance",
+          ],
+          answer: "Message passing",
+          explanation: "OOP computation is message passing.",
+        },
+        {
+          question: "Which is NOT a method call?",
+          options: [
+            "speed = car.getSpeed()",
+            "lamp.turnOn()",
+            "int speed = 60;",
+            "dog.bark()",
+          ],
+          answer: "int speed = 60;",
+          explanation: "This is variable assignment, not a method call.",
+        },
+        {
+          question: "Message passing between objects helps:",
+          options: [
+            "Objects interact and perform computation",
+            "Store data",
+            "Create classes",
+            "Define attributes",
+          ],
+          answer: "Objects interact and perform computation",
+          explanation: "Computation is done via method calls.",
+        },
+
+        // Objects encapsulate state (attributes) and behaviour (methods)
+        {
+          question: "What does encapsulation mean?",
+          options: [
+            "Objects contain state and behaviour together",
+            "Objects inherit from classes",
+            "Objects change forms",
+            "Objects only store data",
+          ],
+          answer: "Objects contain state and behaviour together",
+          explanation: "Encapsulation = binding data and methods.",
+        },
+        {
+          question: "Which is an example of object state?",
+          options: [
+            "The colour of a ball",
+            "ball.bounce()",
+            "Creating a ball object",
+            "Class Ball",
+          ],
+          answer: "The colour of a ball",
+          explanation: "Colour is an attribute.",
+        },
+        {
+          question: "Which is an example of object behaviour?",
+          options: [
+            "car.drive()",
+            "The speed of a car",
+            "Class Car",
+            "int speed = 60;",
+          ],
+          answer: "car.drive()",
+          explanation: "Method drive() is behaviour.",
+        },
+        {
+          question: "State of an object is stored in:",
+          options: ["Attributes", "Methods", "Classes", "Messages"],
+          answer: "Attributes",
+          explanation: "Attributes hold state.",
+        },
+        {
+          question: "Behaviour of an object is defined by:",
+          options: ["Methods", "Attributes", "Classes", "Variables"],
+          answer: "Methods",
+          explanation: "Behaviour is method.",
+        },
+
+        // Class as a user defined data type
+        {
+          question: "A class can also be considered as:",
+          options: [
+            "A user-defined data type",
+            "A built-in type",
+            "A constant",
+            "A variable",
+          ],
+          answer: "A user-defined data type",
+          explanation: "Class is defined by the user.",
+        },
+        {
+          question: "Which of the following is a user-defined data type?",
+          options: ["Class", "int", "float", "char"],
+          answer: "Class",
+          explanation: "class is a new type made by the user.",
+        },
+        {
+          question: "Which statement is false?",
+          options: [
+            "A class can create multiple objects",
+            "Objects can have different states",
+            "Class is an instance",
+            "Objects are created from classes",
+          ],
+          answer: "Class is an instance",
+          explanation: "Object is instance; class is blueprint.",
+        },
+        {
+          question: "Which statement about class is true?",
+          options: [
+            "It defines structure and behaviour for objects",
+            "It is always an object",
+            "It has only methods",
+            "It cannot have attributes",
+          ],
+          answer: "It defines structure and behaviour for objects",
+          explanation: "Class defines both.",
+        },
+        {
+          question: "Which is NOT a feature of a class?",
+          options: [
+            "Being an object",
+            "Being a blueprint",
+            "Being a factory",
+            "Being a user-defined type",
+          ],
+          answer: "Being an object",
+          explanation: "Class is blueprint, not object.",
+        },
+
+        // Blueprint, factory, and examples
+        {
+          question: "Why is a class called a blueprint?",
+          options: [
+            "It gives the plan for creating objects",
+            "It is an object",
+            "It is a variable",
+            "It is a method",
+          ],
+          answer: "It gives the plan for creating objects",
+          explanation: "Blueprint means template.",
+        },
+        {
+          question: "Class as a factory means:",
+          options: [
+            "It produces similar objects",
+            "It destroys objects",
+            "It modifies objects",
+            "It creates methods only",
+          ],
+          answer: "It produces similar objects",
+          explanation: "Factory produces instances.",
+        },
+        {
+          question: "Example of object creation in Java:",
+          options: [
+            "Car myCar = new Car();",
+            "int x = 10;",
+            "float speed;",
+            "class Car {}",
+          ],
+          answer: "Car myCar = new Car();",
+          explanation: "Creates object of class Car.",
+        },
+        {
+          question: "How do you define a class in Java?",
+          options: [
+            "class Student {}",
+            "Student s = new Student();",
+            "student.getMarks();",
+            "int marks = 90;",
+          ],
+          answer: "class Student {}",
+          explanation: "Defines a class named Student.",
+        },
+        {
+          question: "The relationship between class and object is:",
+          options: [
+            "Class is blueprint, object is instance",
+            "Class is instance, object is blueprint",
+            "Both are same",
+            "Class contains only variables",
+          ],
+          answer: "Class is blueprint, object is instance",
+          explanation: "Object is created from class.",
+        },
+
+        // Advanced understanding and examples
+        {
+          question: "Which best models a 'Book' in a library?",
+          options: ["Object", "Class", "Variable", "Function"],
+          answer: "Object",
+          explanation: "Book is a specific entity (object).",
+        },
+        {
+          question: "Which is the correct method definition in a class?",
+          options: [
+            "void showTitle() {}",
+            "showTitle void() {}",
+            "book.showTitle()",
+            "int book = 0;",
+          ],
+          answer: "void showTitle() {}",
+          explanation: "Correct syntax for a method.",
+        },
+        {
+          question: "Which of the following shows encapsulation?",
+          options: [
+            "Private variables and public methods",
+            "Global variables",
+            "Public variables only",
+            "No variables",
+          ],
+          answer: "Private variables and public methods",
+          explanation: "Encapsulation restricts direct access.",
+        },
+        {
+          question: "Computation as method calls between objects means:",
+          options: [
+            "Objects interact by calling methods",
+            "Variables hold values",
+            "Classes create objects",
+            "Functions run independently",
+          ],
+          answer: "Objects interact by calling methods",
+          explanation: "Objects communicate via methods.",
+        },
+        {
+          question: "Which is an example of a class as a factory?",
+          options: [
+            "A class creating many similar objects",
+            "A function modifying data",
+            "An object calling a method",
+            "A variable storing a value",
+          ],
+          answer: "A class creating many similar objects",
+          explanation: "Class can produce many objects with same structure.",
+        },
+
+        // More examples of object and class concepts
+        {
+          question: "Which is NOT an object attribute?",
+          options: ["Method", "Colour", "Size", "Speed"],
+          answer: "Method",
+          explanation: "Method is behaviour.",
+        },
+        {
+          question: "Which is an example of object behaviour?",
+          options: ["dog.bark()", "dog's name", "Dog class", "int age = 3;"],
+          answer: "dog.bark()",
+          explanation: "bark() is a method (behaviour).",
+        },
+        {
+          question: "What is the purpose of a class constructor?",
+          options: [
+            "To initialize object attributes",
+            "To destroy objects",
+            "To define methods",
+            "To create classes",
+          ],
+          answer: "To initialize object attributes",
+          explanation: "Constructor sets up initial state.",
+        },
+        {
+          question:
+            "Which line creates an object named 'pen' from the Pen class?",
+          options: [
+            "Pen pen = new Pen();",
+            "class Pen {}",
+            "int pen = 0;",
+            "pen.write()",
+          ],
+          answer: "Pen pen = new Pen();",
+          explanation: "Creates object pen.",
+        },
+        {
+          question: "Which is an example of sending a message between objects?",
+          options: [
+            "student.submitAssignment()",
+            "int x = 5;",
+            "class Student {}",
+            "student = new Student();",
+          ],
+          answer: "student.submitAssignment()",
+          explanation: "Method call = message passing.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

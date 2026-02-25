@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Numerical Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which force is responsible for a ball rolling to a stop on the ground?",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Frictional force",
+          explanation:
+            "Friction between the ball and the ground slows and stops the ball.",
+        },
+        {
+          question:
+            "A force of 2500 dynes acts on a mass of 500 g. What is the acceleration?",
+          options: ["5 cm/s²", "50 cm/s²", "0.2 cm/s²", "25 cm/s²"],
+          answer: "5 cm/s²",
+          explanation: "a = F/m = 2500/500 = 5 cm/s².",
+        },
+        {
+          question: "Which of the following is an example of a contact force?",
+          options: [
+            "Magnetic force",
+            "Frictional force",
+            "Gravitational force",
+            "Electrostatic force",
+          ],
+          answer: "Frictional force",
+          explanation:
+            "Contact forces require physical contact; friction is one such force.",
+        },
+        {
+          question: "The S.I. unit of force is:",
+          options: ["Newton", "Dyne", "Joule", "Kilogram"],
+          answer: "Newton",
+          explanation: "Force is measured in newtons (N) in the S.I. system.",
+        },
+        {
+          question: "What is the S.I. unit of mass?",
+          options: ["Kilogram", "Gram", "Newton", "Dyne"],
+          answer: "Kilogram",
+          explanation: "Kilogram is the S.I. unit for mass.",
+        },
+        {
+          question:
+            "Which law explains why passengers fall forward when a moving bus stops suddenly?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravity",
+          ],
+          answer: "Newton's First Law",
+          explanation: "Newton's First Law (inertia) explains this effect.",
+        },
+        {
+          question:
+            "A body of mass 3 kg is accelerated at 4 m/s². Find the force applied.",
+          options: ["12 N", "1.33 N", "7 N", "10 N"],
+          answer: "12 N",
+          explanation: "F = ma = 3 × 4 = 12 N.",
+        },
+        {
+          question: "Which force keeps the planets in orbit around the sun?",
+          options: [
+            "Electrostatic force",
+            "Frictional force",
+            "Gravitational force",
+            "Magnetic force",
+          ],
+          answer: "Gravitational force",
+          explanation:
+            "Gravity is the force that attracts planets toward the sun.",
+        },
+        {
+          question: "Which of the following is NOT a non-contact force?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Frictional force",
+            "Magnetic force",
+          ],
+          answer: "Frictional force",
+          explanation: "Friction acts only when objects are in contact.",
+        },
+        {
+          question:
+            "A force of 5 N acts on a mass of 500 g. The acceleration produced is:",
+          options: ["10 m/s²", "5 m/s²", "2.5 m/s²", "1 m/s²"],
+          answer: "10 m/s²",
+          explanation: "m = 0.5 kg; a = F/m = 5/0.5 = 10 m/s².",
+        },
+        {
+          question: "Which of the following forces is always attractive?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity only attracts; never repels.",
+        },
+        {
+          question: "The CGS unit of force is:",
+          options: ["Dyne", "Joule", "Newton", "Watt"],
+          answer: "Dyne",
+          explanation: "Force is measured in dynes in the CGS system.",
+        },
+        {
+          question:
+            "A force of 3000 dynes acts on a mass of 1.5 kg. What is the acceleration in CGS units?",
+          options: ["2 cm/s²", "20 cm/s²", "0.2 cm/s²", "1000 cm/s²"],
+          answer: "2 cm/s²",
+          explanation: "m = 1.5 kg = 1500 g; a = F/m = 3000/1500 = 2 cm/s².",
+        },
+        {
+          question:
+            "If a net force acts on a body, what happens to its velocity?",
+          options: [
+            "Remains constant",
+            "Increases or decreases",
+            "Becomes zero",
+            "Oscillates",
+          ],
+          answer: "Increases or decreases",
+          explanation: "A net force changes the velocity (acceleration).",
+        },
+        {
+          question: "Which force acts between two charged bodies?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Frictional force",
+            "Magnetic force",
+          ],
+          answer: "Electrostatic force",
+          explanation: "Electrostatic force acts between charged bodies.",
+        },
+        {
+          question: "The force per unit mass is called:",
+          options: ["Pressure", "Acceleration", "Impulse", "Velocity"],
+          answer: "Acceleration",
+          explanation:
+            "Force per unit mass gives acceleration (F = ma ⇒ a = F/m).",
+        },
+        {
+          question:
+            "A body of mass 2 kg is at rest. What is the net force acting on it?",
+          options: ["2 N", "0 N", "9.8 N", "19.6 N"],
+          answer: "0 N",
+          explanation: "If at rest and no net force, net force is zero.",
+        },
+        {
+          question: "Which force opposes the relative motion of two surfaces?",
+          options: [
+            "Gravitational force",
+            "Frictional force",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Frictional force",
+          explanation: "Friction opposes motion between surfaces.",
+        },
+        {
+          question:
+            "Which law of motion relates force, mass, and acceleration?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton's Second Law",
+          explanation: "Newton's Second Law: F = ma.",
+        },
+        {
+          question: "Which of the following is a vector quantity?",
+          options: ["Mass", "Force", "Time", "Temperature"],
+          answer: "Force",
+          explanation: "Force has both magnitude and direction.",
+        },
+        {
+          question:
+            "A force of 6 N acts on a mass of 3 kg. What is the acceleration?",
+          options: ["2 m/s²", "3 m/s²", "18 m/s²", "0.5 m/s²"],
+          answer: "2 m/s²",
+          explanation: "a = F/m = 6/3 = 2 m/s².",
+        },
+        {
+          question:
+            "A book placed on a table experiences which force from the table?",
+          options: [
+            "Frictional force",
+            "Normal reaction",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Normal reaction",
+          explanation: "The table exerts an upward normal reaction.",
+        },
+        {
+          question: "Which of these is NOT a unit of force?",
+          options: ["Dyne", "Newton", "Joule", "Kilogram-force"],
+          answer: "Joule",
+          explanation: "Joule is a unit of energy, not force.",
+        },
+        {
+          question: "If the net force on a moving body is zero, it will:",
+          options: [
+            "Accelerate",
+            "Decelerate",
+            "Move with constant velocity",
+            "Change direction",
+          ],
+          answer: "Move with constant velocity",
+          explanation: "Zero net force ⇒ no change in velocity.",
+        },
+        {
+          question:
+            "A force of 2000 dynes acts on a mass of 400 g. Find the acceleration.",
+          options: ["5 cm/s²", "0.5 cm/s²", "2 cm/s²", "10 cm/s²"],
+          answer: "5 cm/s²",
+          explanation: "a = F/m = 2000/400 = 5 cm/s².",
+        },
+        {
+          question:
+            "Which force is responsible for the attraction or repulsion between magnets?",
+          options: [
+            "Gravitational force",
+            "Magnetic force",
+            "Electrostatic force",
+            "Frictional force",
+          ],
+          answer: "Magnetic force",
+          explanation: "Magnetic force acts between magnets.",
+        },
+        {
+          question: "The S.I. unit of acceleration is:",
+          options: ["m/s²", "cm/s²", "kg/s²", "N/s²"],
+          answer: "m/s²",
+          explanation: "Acceleration is measured in m/s² in S.I. units.",
+        },
+        {
+          question: "Which of the following is a scalar quantity?",
+          options: ["Force", "Acceleration", "Mass", "Displacement"],
+          answer: "Mass",
+          explanation: "Mass has only magnitude, not direction.",
+        },
+        {
+          question:
+            "A force of 1 N acts on a mass of 200 g. What is the acceleration?",
+          options: ["5 m/s²", "10 m/s²", "2 m/s²", "0.2 m/s²"],
+          answer: "5 m/s²",
+          explanation: "m = 0.2 kg; a = 1/0.2 = 5 m/s².",
+        },
+        {
+          question:
+            "A net force of 20 N acts on a body of mass 4 kg. What is the acceleration?",
+          options: ["5 m/s²", "2 m/s²", "8 m/s²", "4 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 20/4 = 5 m/s².",
+        },
+        {
+          question:
+            "A force of 6000 dynes acts on a mass of 2 kg. What is the acceleration in CGS units?",
+          options: ["3 cm/s²", "30 cm/s²", "0.3 cm/s²", "12 cm/s²"],
+          answer: "3 cm/s²",
+          explanation: "m = 2 kg = 2000 g; a = 6000/2000 = 3 cm/s².",
+        },
+        {
+          question: "Which of the following forces is always repulsive?",
+          options: [
+            "Frictional force",
+            "Gravitational force",
+            "Magnetic force",
+            "Electrostatic force",
+          ],
+          answer: "Frictional force",
+          explanation: "Friction always opposes motion (repulsive).",
+        },
+        {
+          question: "What is the CGS unit of mass?",
+          options: ["Kilogram", "Gram", "Dyne", "Newton"],
+          answer: "Gram",
+          explanation: "Gram is the CGS unit for mass.",
+        },
+        {
+          question:
+            "A force of 18 N produces an acceleration of 6 m/s². What is the mass?",
+          options: ["3 kg", "6 kg", "12 kg", "108 kg"],
+          answer: "3 kg",
+          explanation: "m = F/a = 18/6 = 3 kg.",
+        },
+        {
+          question: "Which force acts perpendicular to the surface of contact?",
+          options: [
+            "Frictional force",
+            "Normal reaction",
+            "Electrostatic force",
+            "Magnetic force",
+          ],
+          answer: "Normal reaction",
+          explanation: "Normal reaction acts perpendicular to the surface.",
+        },
+        {
+          question:
+            "A force of 5 N acts on a mass for 2 seconds. The impulse is:",
+          options: ["2.5 Ns", "10 Ns", "5 Ns", "7 Ns"],
+          answer: "10 Ns",
+          explanation: "Impulse = Force × time = 5 × 2 = 10 Ns.",
+        },
+        {
+          question:
+            "Which law states that 'every action has an equal and opposite reaction'?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravity",
+          ],
+          answer: "Newton's Third Law",
+          explanation: "Newton's Third Law describes action and reaction.",
+        },
+        {
+          question: "A net force of 0 N acts on a body. Its acceleration is:",
+          options: ["1 m/s²", "0 m/s²", "10 m/s²", "100 m/s²"],
+          answer: "0 m/s²",
+          explanation: "No net force means no acceleration.",
+        },
+        {
+          question:
+            "Which force is responsible for the repulsion between two like charges?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Electrostatic force",
+          explanation: "Electrostatic force can be repulsive or attractive.",
+        },
+        {
+          question:
+            "A force of 10 N acts on a mass of 2 kg. What is the acceleration?",
+          options: ["5 m/s²", "20 m/s²", "0.2 m/s²", "2 m/s²"],
+          answer: "5 m/s²",
+          explanation: "a = F/m = 10/2 = 5 m/s².",
+        },
+        {
+          question:
+            "Which of the following is an example of a non-contact force?",
+          options: [
+            "Frictional force",
+            "Normal reaction",
+            "Gravitational force",
+            "Tension",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity acts without contact.",
+        },
+        {
+          question:
+            "If a force of 3000 dynes is applied to a mass of 1 kg, what is the acceleration?",
+          options: ["3 cm/s²", "30 cm/s²", "0.3 cm/s²", "300 cm/s²"],
+          answer: "3 cm/s²",
+          explanation: "m = 1 kg = 1000 g; a = 3000/1000 = 3 cm/s².",
+        },
+        {
+          question: "Which law of motion defines force?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravity",
+          ],
+          answer: "Newton's Second Law",
+          explanation: "Newton's Second Law: F = ma, defines force.",
+        },
+        {
+          question: "A net force acts on a stationary body. The body will:",
+          options: [
+            "Remain at rest",
+            "Start moving",
+            "Move in a circle",
+            "Oscillate",
+          ],
+          answer: "Start moving",
+          explanation: "A net force causes acceleration.",
+        },
+        {
+          question:
+            "The force that acts parallel to the surface of contact is called:",
+          options: [
+            "Normal reaction",
+            "Frictional force",
+            "Electrostatic force",
+            "Tension",
+          ],
+          answer: "Frictional force",
+          explanation: "Friction acts parallel to the surface.",
+        },
+        {
+          question:
+            "If a force of 8 N produces an acceleration of 2 m/s², what is the mass?",
+          options: ["4 kg", "8 kg", "16 kg", "2 kg"],
+          answer: "4 kg",
+          explanation: "m = F/a = 8/2 = 4 kg.",
+        },
+        {
+          question: "Which of the following is NOT a fundamental force?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Frictional force",
+            "Magnetic force",
+          ],
+          answer: "Frictional force",
+          explanation:
+            "Friction is derived from electromagnetic interactions, not fundamental.",
+        },
+        {
+          question:
+            "A net force of 12 N acts on a mass of 6 kg. What is the acceleration?",
+          options: ["2 m/s²", "6 m/s²", "12 m/s²", "0.5 m/s²"],
+          answer: "2 m/s²",
+          explanation: "a = F/m = 12/6 = 2 m/s².",
+        },
+        {
+          question:
+            "A force of 20 N acts on a body for 3 seconds. The impulse is:",
+          options: ["60 Ns", "20 Ns", "23 Ns", "6.66 Ns"],
+          answer: "60 Ns",
+          explanation: "Impulse = Force × time = 20 × 3 = 60 Ns.",
+        },
+        {
+          question: "Which force acts between the earth and moon?",
+          options: [
+            "Gravitational force",
+            "Electrostatic force",
+            "Magnetic force",
+            "Frictional force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Gravity binds the earth and moon.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 1: Introduction to Object Oriented
+      Programming – Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Class 9 Computer Chapter 1: Introduction to Object Oriented
+        Programming
+      </h1>
+      <h2>
+        Flashcards – Principles, Java Introduction, Features, Compilation
+        Process
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Principles of OOP -->
+          <tr>
+            <td class="concept">
+              Principles of Object Oriented Programming (OOP)
+            </td>
+            <td class="definition">
+              Four main principles:<br />
+              <b>Encapsulation</b>, <b>Abstraction</b>, <b>Inheritance</b>,
+              <b>Polymorphism</b>
+            </td>
+            <td class="formula">
+              <ul>
+                <li>
+                  Encapsulation: Wrapping data and methods together (e.g.
+                  capsule)
+                </li>
+                <li>
+                  Abstraction: Hiding details, showing only essentials (e.g.
+                  driving a car)
+                </li>
+                <li>
+                  Inheritance: Acquiring properties from parent class (e.g.
+                  child inherits traits)
+                </li>
+                <li>
+                  Polymorphism: Many forms, methods behaving differently (e.g.
+                  animal sounds)
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              <span class="example"
+                >Example: In Java,
+                <code>class Dog extends Animal</code> (Inheritance)</span
+              ><br />
+              OOP makes code reusable, modular, and maintainable.
+            </td>
+          </tr>
+          <!-- Difference: Procedure Oriented vs. Object Oriented -->
+          <tr>
+            <td class="concept">
+              Procedure Oriented vs Object Oriented Programming
+            </td>
+            <td class="definition">
+              <b>Procedure Oriented:</b> Focus on functions/procedures.<br />
+              <b>Object Oriented:</b> Focus on objects and data.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >C is procedure oriented; Java is object oriented.</span
+              >
+            </td>
+            <td class="explanation">
+              OOP is better for large, complex applications.
+            </td>
+          </tr>
+          <!-- Types of Java Programs -->
+          <tr>
+            <td class="concept">Types of Java Programs</td>
+            <td class="definition">
+              <b>Applets:</b> Small programs that run in browsers.<br />
+              <b>Applications:</b> Standalone programs that run on desktops.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Applet: <code>import java.applet.Applet;</code
+                ><br />Application:
+                <code>public static void main(String[] args)</code></span
+              >
+            </td>
+            <td class="explanation">
+              Applets need browsers; applications run independently.
+            </td>
+          </tr>
+          <!-- Java Compilation Process -->
+          <tr>
+            <td class="concept">Java Compilation Process</td>
+            <td class="definition">
+              Steps:<br />
+              1. Write Source Code (.java)<br />
+              2. Compile to Byte Code (.class)<br />
+              3. JVM executes Byte Code to Object Code (machine code)
+            </td>
+            <td class="formula">
+              <code>Source code → Byte code → Object code</code>
+            </td>
+            <td class="explanation">
+              <span class="example"
+                >Example: <code>javac Hello.java</code> produces
+                <code>Hello.class</code></span
+              >
+            </td>
+          </tr>
+          <!-- Source Code, Byte Code, Object Code, JVM -->
+          <tr>
+            <td class="concept">
+              Java Source Code, Byte Code, Object Code, JVM
+            </td>
+            <td class="definition">
+              <b>Source Code:</b> Human-readable Java program (.java)<br />
+              <b>Byte Code:</b> Compiled intermediate code (.class)<br />
+              <b>Object Code:</b> Machine code executed by computer<br />
+              <b>JVM:</b> Java Virtual Machine; runs Java byte code on any
+              platform
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Source: <code>Hello.java</code><br />Byte:
+                <code>Hello.class</code></span
+              >
+            </td>
+            <td class="explanation">JVM makes Java platform-independent.</td>
+          </tr>
+          <!-- Features of Java -->
+          <tr>
+            <td class="concept">Features of Java</td>
+            <td class="definition">
+              Java is: Simple, Robust, Secured, Object Oriented, Platform
+              Independent, Portable, Distributed, Multithreaded, Dynamic
+            </td>
+            <td class="formula">
+              <ul>
+                <li>Simple: Easy to learn</li>
+                <li>Robust: Reliable, handles errors</li>
+                <li>Secured: No explicit pointers, runs in JVM</li>
+                <li>Platform Independent: Runs anywhere</li>
+              </ul>
+            </td>
+            <td class="explanation">
+              <span class="example"
+                >Example: Write once, run anywhere (Windows, Mac, Linux)</span
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for OOP principles, Java compilation, JVM, features -->
+        <img
+          src="../images/oop_principles_examples.png"
+          height="400px"
+          alt="OOP Principles Real Life Examples"
+        />
+        <img
+          src="../images/java_compilation_process.png"
+          height="400px"
+          alt="Java Compilation Process"
+        />
+        <img
+          src="../images/jvm_platform_independence.png"
+          height="400px"
+          alt="Java Virtual Machine Platform Independence"
+        />
+        <img
+          src="../images/java_applications_applets.png"
+          height="400px"
+          alt="Java Applications and Applets"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>OOP:</b> Object Oriented Programming</li>
+          <li><b>JVM:</b> Java Virtual Machine</li>
+          <li><b>.java, .class:</b> Java source/byte code files</li>
+        </ul>
+        <h3>Java Features Quick List</h3>
+        <ul>
+          <li>Simple</li>
+          <li>Robust</li>
+          <li>Secured</li>
+          <li>Object Oriented</li>
+          <li>Platform Independent</li>
+          <li>Multithreaded</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AWS VPC Dashboard Lobby</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f7fa;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 540px;
+        margin: 60px auto 0 auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 6px 32px 0 rgba(21, 101, 192, 0.18),
+          0 1.5px 6px 0 rgba(44, 62, 80, 0.12);
+        padding: 40px 24px 32px 24px;
+        text-align: center;
+      }
+      h1 {
+        color: #1565c0;
+        margin-bottom: 28px;
+        letter-spacing: 1px;
+      }
+      .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 0 auto;
+        max-width: 480px;
+      }
+      .menu-button {
+        background: linear-gradient(90deg, #2196f3 0%, #1769aa 100%);
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 2px 7px 0 rgba(21, 101, 192, 0.12);
+        cursor: pointer;
+        outline: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 22px 0 18px 0;
+        transition: background 0.18s, transform 0.16s;
+        min-height: 188px;
+        width: 100%;
+      }
+      .menu-button:hover,
+      .menu-button:focus {
+        background: linear-gradient(90deg, #1769aa 0%, #2196f3 100%);
+        transform: translateY(-2px) scale(1.028);
+        box-shadow: 0 4px 16px 0 rgba(21, 101, 192, 0.18);
+      }
+      .icon {
+        width: 120px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .label {
+        font-size: 1.13rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #fff;
+        line-height: 1.15;
+      }
+      .footer {
+        margin-top: 32px;
+        font-size: 0.98rem;
+        color: #90a4ae;
+      }
+      @media (max-width: 700px) {
+        .menu-grid {
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .container {
+          padding: 18px 4px 10px 4px;
+        }
+        .menu-button {
+          min-height: 110px;
+          padding: 14px 0 10px 0;
+        }
+        .icon {
+          width: 60px;
+          height: 60px;
+          margin-bottom: 8px;
+        }
+        .label {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>AWS VPC Dashboard</h1>
+      <div class="menu-grid">
+        <button class="menu-button" onclick="location.href='vpc.html'">
+          <span class="icon">
+            <!-- VPC Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <rect
+                x="4"
+                y="8"
+                width="24"
+                height="16"
+                rx="4"
+                fill="#E7F4FF"
+                stroke="#1565c0"
+                stroke-width="2"
+              />
+              <rect x="9" y="13" width="14" height="6" rx="2" fill="#90caf9" />
+              <rect x="12" y="16" width="8" height="2" rx="1" fill="#1565c0" />
+            </svg>
+          </span>
+          <span class="label">VPCs</span>
+        </button>
+        <button class="menu-button" onclick="location.href='igw.html'">
+          <span class="icon">
+            <!-- IGW Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <circle
+                cx="16"
+                cy="16"
+                r="10"
+                fill="#E9F6E9"
+                stroke="#2e7d32"
+                stroke-width="2"
+              />
+              <path d="M16 8v16M8 16h16" stroke="#2e7d32" stroke-width="2" />
+              <circle cx="16" cy="16" r="3" fill="#66bb6a" />
+            </svg>
+          </span>
+          <span class="label">Internet Gateways</span>
+        </button>
+        <button class="menu-button" onclick="location.href='subnet.html'">
+          <span class="icon">
+            <!-- Subnet Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <rect
+                x="6"
+                y="10"
+                width="20"
+                height="12"
+                rx="3"
+                fill="#fffde7"
+                stroke="#fbc02d"
+                stroke-width="2"
+              />
+              <rect x="11" y="15" width="10" height="2" rx="1" fill="#ffe082" />
+              <circle cx="16" cy="16" r="1.5" fill="#fbc02d" />
+            </svg>
+          </span>
+          <span class="label">Subnets</span>
+        </button>
+        <button class="menu-button" onclick="location.href='rt.html'">
+          <span class="icon">
+            <!-- Route Table Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <rect
+                x="7"
+                y="11"
+                width="18"
+                height="10"
+                rx="2"
+                fill="#f3e5f5"
+                stroke="#8e24aa"
+                stroke-width="2"
+              />
+              <rect x="11" y="15" width="10" height="2" rx="1" fill="#ce93d8" />
+              <path d="M16 11v10" stroke="#8e24aa" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="label">Route Tables</span>
+        </button>
+        <button class="menu-button" onclick="location.href='sg.html'">
+          <span class="icon">
+            <!-- Security Group Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="10"
+                ry="8"
+                fill="#fff3e0"
+                stroke="#ef6c00"
+                stroke-width="2"
+              />
+              <rect x="10" y="13" width="12" height="6" rx="3" fill="#ffb74d" />
+              <circle cx="16" cy="16" r="2" fill="#ef6c00" />
+            </svg>
+          </span>
+          <span class="label">Security Groups</span>
+        </button>
+        <button class="menu-button" onclick="location.href='eni.html'">
+          <span class="icon">
+            <!-- Network Interface Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <rect
+                x="8"
+                y="12"
+                width="16"
+                height="8"
+                rx="2"
+                fill="#f1f8e9"
+                stroke="#558b2f"
+                stroke-width="2"
+              />
+              <rect x="12" y="15" width="8" height="2" rx="1" fill="#aed581" />
+              <circle cx="16" cy="16" r="1.5" fill="#558b2f" />
+            </svg>
+          </span>
+          <span class="label">Network Interfaces</span>
+        </button>
+        <button class="menu-button" onclick="location.href='nat.html'">
+          <span class="icon">
+            <!-- NAT Gateway Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <ellipse
+                cx="16"
+                cy="16"
+                rx="10"
+                ry="6"
+                fill="#e3f2fd"
+                stroke="#1565c0"
+                stroke-width="2"
+              />
+              <rect x="13" y="14" width="6" height="4" rx="2" fill="#90caf9" />
+              <path d="M19 16l4 0" stroke="#1565c0" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="label">NAT Gateways</span>
+        </button>
+        <button class="menu-button" onclick="location.href='peering.html'">
+          <span class="icon">
+            <!-- VPC Peering Icon -->
+            <svg width="120" height="120" viewBox="0 0 32 32">
+              <ellipse
+                cx="10"
+                cy="16"
+                rx="6"
+                ry="8"
+                fill="#e8f5e9"
+                stroke="#43a047"
+                stroke-width="2"
+              />
+              <ellipse
+                cx="22"
+                cy="16"
+                rx="6"
+                ry="8"
+                fill="#e3f2fd"
+                stroke="#1565c0"
+                stroke-width="2"
+              />
+              <path d="M16 16h4" stroke="#43a047" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="label">VPC Peering</span>
+        </button>
+      </div>
+      <div class="footer">AWS VPC Lab &mdash; Quick Access Dashboard</div>
+    </div>
+  </body>
+</html>

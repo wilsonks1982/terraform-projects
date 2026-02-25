@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 6. Mathematical Library Methods</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 6. Mathematical Library Methods - Set 5</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // java.lang and Math class basics
+        {
+          question: "Which package contains the Math class in Java?",
+          options: ["java.lang", "java.util", "java.io", "java.math"],
+          answer: "java.lang",
+          explanation:
+            "Math class is part of java.lang, which is imported by default.",
+        },
+        {
+          question:
+            "Is it necessary to import java.lang to use the Math class?",
+          options: [
+            "No",
+            "Yes",
+            "Only for Math.pow()",
+            "Only for Math.random()",
+          ],
+          answer: "No",
+          explanation: "java.lang is imported automatically.",
+        },
+        {
+          question: "Which method calculates x raised to the power y?",
+          options: [
+            "Math.pow(x, y)",
+            "Math.sqrt(x)",
+            "Math.abs(x)",
+            "Math.max(x, y)",
+          ],
+          answer: "Math.pow(x, y)",
+          explanation: "Math.pow(x, y) returns x to the power y.",
+        },
+        {
+          question: "Which method gives the square root of x?",
+          options: [
+            "Math.sqrt(x)",
+            "Math.pow(x, 2)",
+            "Math.floor(x)",
+            "Math.abs(x)",
+          ],
+          answer: "Math.sqrt(x)",
+          explanation: "Math.sqrt(x) returns the square root.",
+        },
+        {
+          question: "Which method calculates the cube root of x?",
+          options: [
+            "Math.cbrt(x)",
+            "Math.pow(x, 3)",
+            "Math.abs(x)",
+            "Math.round(x)",
+          ],
+          answer: "Math.cbrt(x)",
+          explanation: "Math.cbrt(x) returns the cube root.",
+        },
+
+        // Math class rounding methods
+        {
+          question: "Which method rounds a decimal up to the nearest integer?",
+          options: [
+            "Math.ceil(x)",
+            "Math.floor(x)",
+            "Math.round(x)",
+            "Math.abs(x)",
+          ],
+          answer: "Math.ceil(x)",
+          explanation: "Math.ceil(x) always rounds up.",
+        },
+        {
+          question:
+            "Which method rounds a decimal down to the nearest integer?",
+          options: [
+            "Math.floor(x)",
+            "Math.ceil(x)",
+            "Math.round(x)",
+            "Math.abs(x)",
+          ],
+          answer: "Math.floor(x)",
+          explanation: "Math.floor(x) always rounds down.",
+        },
+        {
+          question: "Which method rounds a decimal to the nearest integer?",
+          options: [
+            "Math.round(x)",
+            "Math.ceil(x)",
+            "Math.floor(x)",
+            "Math.abs(x)",
+          ],
+          answer: "Math.round(x)",
+          explanation: "Math.round(x) rounds to the closest integer.",
+        },
+        {
+          question: "Math.round(2.6) returns:",
+          options: ["3", "2", "2.6", "3.0"],
+          answer: "3",
+          explanation: "Rounds 2.6 to nearest integer.",
+        },
+        {
+          question: "Math.ceil(4.3) returns:",
+          options: ["5.0", "4.0", "4.3", "4"],
+          answer: "5.0",
+          explanation: "Rounds up to 5.0.",
+        },
+
+        // Math.abs, max, min, random
+        {
+          question: "Which method always returns a non-negative value?",
+          options: [
+            "Math.abs(a)",
+            "Math.max(a, b)",
+            "Math.min(a, b)",
+            "Math.pow(a, b)",
+          ],
+          answer: "Math.abs(a)",
+          explanation: "Math.abs(a) returns the absolute value.",
+        },
+        {
+          question: "Math.abs(-12) returns:",
+          options: ["12", "-12", "0", "1"],
+          answer: "12",
+          explanation: "Returns positive value.",
+        },
+        {
+          question: "Math.max(3, 7) returns:",
+          options: ["7", "3", "10", "1"],
+          answer: "7",
+          explanation: "Returns the greater value.",
+        },
+        {
+          question: "Math.min(5.2, 5.9) returns:",
+          options: ["5.2", "5.9", "11.1", "0.7"],
+          answer: "5.2",
+          explanation: "Returns the smaller value.",
+        },
+        {
+          question:
+            "Which method generates a random value between 0.0 and 1.0?",
+          options: [
+            "Math.random()",
+            "Math.max(a, b)",
+            "Math.min(a, b)",
+            "Math.abs(a)",
+          ],
+          answer: "Math.random()",
+          explanation: "Math.random() returns a double between 0.0 and 1.0.",
+        },
+
+        // More about Math.random and ranges
+        {
+          question: "How do you generate a random integer from 0 to 99?",
+          options: [
+            "(int)(Math.random()*100)",
+            "Math.random(100)",
+            "(int)Math.random()*100",
+            "(int)Math.random()+100",
+          ],
+          answer: "(int)(Math.random()*100)",
+          explanation: "Multiply and cast to int to get range from 0 to 99.",
+        },
+        {
+          question: "Math.random() * 10 returns values between:",
+          options: [
+            "0.0 and 10.0 (exclusive)",
+            "1.0 and 10.0",
+            "0.0 and 9.0",
+            "1.0 and 9.0",
+          ],
+          answer: "0.0 and 10.0 (exclusive)",
+          explanation: "Math.random() is >= 0.0 and < 1.0.",
+        },
+        {
+          question:
+            "To generate a random integer between 1 and 6 (like a dice):",
+          options: [
+            "(int)(Math.random()*6)+1",
+            "Math.random(6)",
+            "(int)Math.random()+6",
+            "Math.floor(6)",
+          ],
+          answer: "(int)(Math.random()*6)+1",
+          explanation: "Multiply by 6, cast to int, add 1.",
+        },
+        {
+          question: "To get a random integer from 10 to 20 (inclusive):",
+          options: [
+            "(int)(Math.random()*11)+10",
+            "(int)(Math.random()*10)+10",
+            "(int)(Math.random()*20)",
+            "(int)Math.random()+20",
+          ],
+          answer: "(int)(Math.random()*11)+10",
+          explanation: "There are 11 numbers from 10 to 20.",
+        },
+        {
+          question: "Math.random() returns a value in:",
+          options: ["[0.0, 1.0)", "(0.0, 1.0]", "[1.0, 2.0)", "(0.0, 10.0)"],
+          answer: "[0.0, 1.0)",
+          explanation: "Random is >= 0.0 and < 1.0.",
+        },
+
+        // Math expressions using operators and methods
+        {
+          question:
+            "Which expression gives the absolute difference of a and b?",
+          options: [
+            "Math.abs(a - b)",
+            "Math.max(a, b)",
+            "Math.min(a, b)",
+            "Math.pow(a, b)",
+          ],
+          answer: "Math.abs(a - b)",
+          explanation: "Returns positive difference.",
+        },
+        {
+          question:
+            "Which expression calculates the square root of the product of a and b?",
+          options: [
+            "Math.sqrt(a * b)",
+            "Math.pow(a, b)",
+            "Math.abs(a - b)",
+            "Math.cbrt(a + b)",
+          ],
+          answer: "Math.sqrt(a * b)",
+          explanation: "Finds square root of a times b.",
+        },
+        {
+          question: "Which expression calculates cube root of sum of a and b?",
+          options: [
+            "Math.cbrt(a + b)",
+            "Math.sqrt(a + b)",
+            "Math.pow(a, b)",
+            "Math.abs(a + b)",
+          ],
+          answer: "Math.cbrt(a + b)",
+          explanation: "Cube root of (a + b).",
+        },
+        {
+          question: "Math.pow(5, 0.5) returns:",
+          options: ["2.236...", "2.5", "5.0", "0.5"],
+          answer: "2.236...",
+          explanation: "Equivalent to square root of 5.",
+        },
+        {
+          question: "Math.pow(3, 3) returns:",
+          options: ["27.0", "9.0", "6.0", "3.0"],
+          answer: "27.0",
+          explanation: "3 to the power 3 is 27.",
+        },
+
+        // More advanced combinations and edge cases
+        {
+          question: "Math.floor(-4.6) returns:",
+          options: ["-5.0", "-4.0", "4.0", "-4.6"],
+          answer: "-5.0",
+          explanation: "Rounds down to -5.",
+        },
+        {
+          question: "Math.ceil(-4.1) returns:",
+          options: ["-4.0", "-5.0", "4.0", "-4.1"],
+          answer: "-4.0",
+          explanation: "Rounds up to -4.",
+        },
+        {
+          question: "Math.round(-3.7) returns:",
+          options: ["-4", "-3", "3", "-3.7"],
+          answer: "-4",
+          explanation: "Rounds to nearest integer.",
+        },
+        {
+          question: "Math.round(0.4) returns:",
+          options: ["0", "1", "0.4", "4"],
+          answer: "0",
+          explanation: "Rounds to 0.",
+        },
+        {
+          question: "Math.abs(Math.min(-7, -2)) returns:",
+          options: ["7", "2", "9", "5"],
+          answer: "7",
+          explanation: "Minimum is -7, absolute is 7.",
+        },
+
+        // Miscellaneous
+        {
+          question: "Math.max(Math.floor(6.9), Math.ceil(6.1)) returns:",
+          options: ["7.0", "6.0", "6.1", "6.9"],
+          answer: "7.0",
+          explanation: "Max of 6.0 and 7.0 is 7.0.",
+        },
+        {
+          question: "Math.pow(Math.round(2.6), 2) returns:",
+          options: ["9.0", "6.76", "4.0", "2.6"],
+          answer: "9.0",
+          explanation: "Round(2.6)=3, 3^2=9.",
+        },
+        {
+          question: "Math.floor(Math.random()*10) returns:",
+          options: [
+            "An integer from 0 to 9",
+            "A double from 0.0 to 1.0",
+            "Always 0",
+            "Always 10",
+          ],
+          answer: "An integer from 0 to 9",
+          explanation: "Math.random()*10 is >=0 and <10; floor makes integer.",
+        },
+        {
+          question: "Math.abs(-3.14) returns:",
+          options: ["3.14", "-3.14", "0", "1"],
+          answer: "3.14",
+          explanation: "Returns positive value.",
+        },
+        {
+          question: "Math.ceil(7.3) returns:",
+          options: ["8.0", "7.0", "7.3", "8.3"],
+          answer: "8.0",
+          explanation: "Rounds up to 8.",
+        },
+
+        // Combining operators and Math methods
+        {
+          question:
+            "Which expression gives the absolute value of the product of a and b?",
+          options: [
+            "Math.abs(a*b)",
+            "Math.max(a,b)",
+            "Math.cbrt(a*b)",
+            "Math.pow(a,b)",
+          ],
+          answer: "Math.abs(a*b)",
+          explanation: "Returns non-negative product.",
+        },
+        {
+          question: "Math.random() * 50 returns values between:",
+          options: [
+            "0.0 and 50.0 (exclusive)",
+            "1.0 and 50.0",
+            "0.0 and 49.0",
+            "1.0 and 49.0",
+          ],
+          answer: "0.0 and 50.0 (exclusive)",
+          explanation: "Random is >= 0.0 and < 50.0.",
+        },
+        {
+          question: "Math.min(Math.ceil(3.8), Math.floor(4.6)) returns:",
+          options: ["4.0", "3.0", "3.8", "4.6"],
+          answer: "4.0",
+          explanation: "Ceil(3.8)=4.0, floor(4.6)=4.0, min=4.0.",
+        },
+        {
+          question: "Math.pow(2, Math.min(3, 4)) returns:",
+          options: ["8.0", "6.0", "16.0", "4.0"],
+          answer: "8.0",
+          explanation: "Min is 3, so 2^3=8.",
+        },
+        {
+          question: "What does Math.sqrt(Math.abs(-16)) return?",
+          options: ["4.0", "16.0", "-4.0", "0.0"],
+          answer: "4.0",
+          explanation: "Absolute is 16, sqrt is 4.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                            <div class="question-title">${
+                              idx + 1
+                            }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                            <div class="options">
+                              ${q.options
+                                .map(
+                                  (opt) =>
+                                    `<label>
+                                  <input type="radio" name="q${idx}" value="${opt}" required>
+                                  ${opt}
+                                </label>`
+                                )
+                                .join("")}
+                            </div>
+                          `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                            <summary>
+                              <span class="${
+                                userAnswer === q.answer
+                                  ? "correct"
+                                  : "incorrect"
+                              }">
+                                ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                              </span>
+                            </summary>
+                            <div>
+                              Your answer: <b>${
+                                userAnswer !== null
+                                  ? userAnswer
+                                  : "No answer selected"
+                              }</b><br>
+                              Correct answer: <b>${q.answer}</b><br>
+                              <span>${
+                                userAnswer === q.answer
+                                  ? '<span style="color:green;">✔ Correct</span>'
+                                  : '<span style="color: #a40;">✘ Incorrect</span>'
+                              }</span>
+                              <br>
+                              <div><b>Explanation:</b> ${q.explanation}</div>
+                            </div>
+                          `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

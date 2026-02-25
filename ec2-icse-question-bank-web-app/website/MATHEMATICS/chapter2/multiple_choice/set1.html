@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 2. Commercial Mathematics</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 2. Commercial Mathematics - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What is compound interest?",
+          options: [
+            "Interest calculated only on the principal",
+            "Interest calculated only at the end of the period",
+            "Interest calculated on principal and accumulated interest",
+            "Interest calculated yearly but not added to principal",
+          ],
+          answer: "Interest calculated on principal and accumulated interest",
+          explanation:
+            "Compound interest is interest calculated on the initial principal and also on the accumulated interest from previous periods.",
+        },
+        {
+          question:
+            "The formula for Amount (A) in compound interest for n years is:",
+          options: ["A = P(1 + r/100)^n", "A = P + r", "A = Prn", "A = P/r"],
+          answer: "A = P(1 + r/100)^n",
+          explanation:
+            "The compound interest formula for amount is A = P(1 + r/100)^n.",
+        },
+        {
+          question:
+            "The relation between Compound Interest (CI), Amount (A), and Principal (P) is:",
+          options: ["CI = A + P", "CI = A – P", "CI = P – A", "CI = A × P"],
+          answer: "CI = A – P",
+          explanation:
+            "Compound Interest is the difference between the final amount and the principal.",
+        },
+        {
+          question:
+            "If Rs. 1000 is invested at 10% per annum compounded yearly for 2 years, the amount is:",
+          options: ["Rs. 1200", "Rs. 1210", "Rs. 1100", "Rs. 1300"],
+          answer: "Rs. 1210",
+          explanation: "A = 1000 × (1 + 10/100)^2 = 1000 × 1.21 = Rs. 1210.",
+        },
+        {
+          question: "For compound interest, the principal grows:",
+          options: [
+            "Only at the start",
+            "Only at the end",
+            "After each interest calculation",
+            "Never grows",
+          ],
+          answer: "After each interest calculation",
+          explanation:
+            "Principal increases every compounding period as interest is added.",
+        },
+        {
+          question: "Interest compounded half-yearly means:",
+          options: [
+            "Interest is compounded every month",
+            "Interest is compounded every six months",
+            "Interest is compounded once a year",
+            "Interest is not compounded",
+          ],
+          answer: "Interest is compounded every six months",
+          explanation: "Half-yearly compounding is every 6 months.",
+        },
+        {
+          question:
+            "For half-yearly compounding, the rate and time are adjusted as:",
+          options: [
+            "Rate is doubled, time is halved",
+            "Rate is halved, time is doubled",
+            "Rate is halved, time is doubled",
+            "No change",
+          ],
+          answer: "Rate is halved, time is doubled",
+          explanation:
+            "For half-yearly, r is divided by 2, n is multiplied by 2.",
+        },
+        {
+          question:
+            "The difference between compound interest and simple interest for 2 years is:",
+          options: [
+            "Always zero",
+            "Always positive",
+            "Depends on rate and principal",
+            "Always negative",
+          ],
+          answer: "Depends on rate and principal",
+          explanation: "Difference increases with higher rate and principal.",
+        },
+        {
+          question:
+            "If P = Rs. 2000, r = 5%, n = 2 years, CI (compounded yearly) is:",
+          options: ["Rs. 205", "Rs. 210", "Rs. 200", "Rs. 215"],
+          answer: "Rs. 205",
+          explanation:
+            "A = 2000 × (1 + 5/100)^2 = 2000 × 1.1025 = Rs. 2205. CI = 2205 – 2000 = Rs. 205.",
+        },
+        {
+          question: "To find the rate (r) given A, P, and n, the formula is:",
+          options: [
+            "A = P(1 + r/100)^n",
+            "CI = A – P",
+            "A = Prn",
+            "SI = Prn/100",
+          ],
+          answer: "A = P(1 + r/100)^n",
+          explanation:
+            "Rearrange the compound interest formula to solve for r.",
+        },
+        {
+          question: "For 3 years, CI formula is:",
+          options: [
+            "A = P(1 + r/100)^3",
+            "A = P(1 + 3r/100)",
+            "A = P + 3r",
+            "A = Pr^3",
+          ],
+          answer: "A = P(1 + r/100)^3",
+          explanation: "Compound interest growth is exponential, not linear.",
+        },
+        {
+          question:
+            "If the rate of interest is 8% p.a. compounded yearly, then for 2 years, the amount is:",
+          options: [
+            "A = P(1 + 8/100)^2",
+            "A = P(1 + 16/100)",
+            "A = P(1 + 8/100)",
+            "A = P × 2 × 8/100",
+          ],
+          answer: "A = P(1 + 8/100)^2",
+          explanation: "Use the compound interest formula.",
+        },
+        {
+          question:
+            "What is the compound interest on Rs. 5000 at 6% p.a. for 2 years?",
+          options: ["Rs. 600", "Rs. 618", "Rs. 615", "Rs. 630"],
+          answer: "Rs. 618",
+          explanation:
+            "A = 5000 × (1 + 6/100)^2 = 5000 × 1.1236 = Rs. 5618. CI = 5618 – 5000 = Rs. 618.",
+        },
+        {
+          question: "Compound interest is always:",
+          options: [
+            "Greater than or equal to simple interest",
+            "Less than simple interest",
+            "Equal to simple interest",
+            "Not comparable",
+          ],
+          answer: "Greater than or equal to simple interest",
+          explanation: "CI ≥ SI for the same period.",
+        },
+        {
+          question:
+            "What is the difference between CI and SI for 2 years at 10% p.a. on Rs. 1000?",
+          options: ["Rs. 10", "Rs. 11", "Rs. 12", "Rs. 15"],
+          answer: "Rs. 10",
+          explanation: "SI = 200, CI = 210, difference = Rs. 10.",
+        },
+        {
+          question: "In depreciation, the rate is:",
+          options: [
+            "Added to principal",
+            "Subtracted from principal",
+            "Used in compound interest formula with negative sign",
+            "Not used",
+          ],
+          answer: "Used in compound interest formula with negative sign",
+          explanation: "Depreciation uses A = P(1 – r/100)^n.",
+        },
+        {
+          question:
+            "If a car worth Rs. 500000 depreciates by 10% per year, its value after 2 years is:",
+          options: ["Rs. 405000", "Rs. 450000", "Rs. 400000", "Rs. 410000"],
+          answer: "Rs. 405000",
+          explanation:
+            "A = 500000 × (1 – 10/100)^2 = 500000 × 0.81 = Rs. 405000.",
+        },
+        {
+          question:
+            "If Rs. 3000 is invested at 5% p.a. for 3 years, compounded yearly, the compound interest is:",
+          options: ["Rs. 450", "Rs. 472.95", "Rs. 471", "Rs. 470"],
+          answer: "Rs. 472.95",
+          explanation: "A = 3000 × (1 + 5/100)^3 = Rs. 3472.95; CI = 472.95.",
+        },
+        {
+          question:
+            "If the rate is 10% p.a., and interest is compounded half-yearly for 1 year, the effective rate is:",
+          options: ["10%", "5%", "10.25%", "10.5%"],
+          answer: "10.25%",
+          explanation: "Effective rate = (1 + 5/100)^2 – 1 ≈ 10.25%",
+        },
+        {
+          question: "For half-yearly compounding, n is:",
+          options: ["Halved", "Doubled", "Same", "Tripled"],
+          answer: "Doubled",
+          explanation: "Number of periods is doubled for half-yearly.",
+        },
+        {
+          question: "The formula for depreciation using compound interest is:",
+          options: [
+            "A = P(1 – r/100)^n",
+            "A = P(1 + r/100)^n",
+            "A = P – r",
+            "A = P + r",
+          ],
+          answer: "A = P(1 – r/100)^n",
+          explanation: "Depreciation reduces principal each period.",
+        },
+        {
+          question: "Rate of growth in compound interest is:",
+          options: [
+            "Same as rate of interest",
+            "Depends on principal only",
+            "Depends on time only",
+            "Depends on both rate and time",
+          ],
+          answer: "Depends on both rate and time",
+          explanation: "Growth is exponential in both rate and time.",
+        },
+        {
+          question: "If A = Rs. 2200, P = Rs. 2000, what is CI?",
+          options: ["Rs. 200", "Rs. 2200", "Rs. 2000", "Rs. 220"],
+          answer: "Rs. 200",
+          explanation: "CI = A – P = 2200 – 2000 = Rs. 200.",
+        },
+        {
+          question: "The difference between CI and SI increases as:",
+          options: [
+            "Rate increases",
+            "Time increases",
+            "Principal increases",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation:
+            "Higher rate, time, and principal all increase the difference.",
+        },
+        {
+          question:
+            "The compound interest on Rs. 4000 at 8% p.a. for 2 years is:",
+          options: ["Rs. 646.40", "Rs. 660", "Rs. 650", "Rs. 664"],
+          answer: "Rs. 646.40",
+          explanation: "A = 4000 × (1 + 8/100)^2 = Rs. 4646.40; CI = 646.40.",
+        },
+        {
+          question:
+            "If the amount after 2 years is Rs. 1210 and principal is Rs. 1000, the CI is:",
+          options: ["Rs. 210", "Rs. 200", "Rs. 1210", "Rs. 1000"],
+          answer: "Rs. 210",
+          explanation: "CI = 1210 – 1000 = Rs. 210.",
+        },
+        {
+          question:
+            "In compound interest, the interest for the second year is calculated on:",
+          options: [
+            "Original principal",
+            "Principal + interest of first year",
+            "Interest only",
+            "Principal – interest of first year",
+          ],
+          answer: "Principal + interest of first year",
+          explanation:
+            "Interest is added to principal before next calculation.",
+        },
+        {
+          question:
+            "If Rs. 6000 is invested at 10% p.a. for 2 years, compounded yearly, the amount is:",
+          options: ["Rs. 7260", "Rs. 7200", "Rs. 6600", "Rs. 7200"],
+          answer: "Rs. 7260",
+          explanation: "A = 6000 × (1.1)^2 = 6000 × 1.21 = Rs. 7260.",
+        },
+        {
+          question:
+            "The difference between CI and SI for 3 years is greater than for 2 years because:",
+          options: [
+            "Interest is compounded more times",
+            "Interest is calculated on growing principal",
+            "Rate increases",
+            "Principal decreases",
+          ],
+          answer: "Interest is calculated on growing principal",
+          explanation: "More time means more compounding.",
+        },
+        {
+          question: "If A = Rs. 1331, P = Rs. 1000, n = 3, find r.",
+          options: ["10%", "11%", "9%", "15%"],
+          answer: "10%",
+          explanation: "A = 1000 × (1 + r/100)^3 = 1331; r = 10%.",
+        },
+        {
+          question:
+            "If CI for 2 years on Rs. 5000 is Rs. 512, what is the amount?",
+          options: ["Rs. 5512", "Rs. 512", "Rs. 5000", "Rs. 5200"],
+          answer: "Rs. 5512",
+          explanation: "A = P + CI = 5000 + 512 = Rs. 5512.",
+        },
+        {
+          question: "How is simple interest calculated?",
+          options: [
+            "SI = Prn/100",
+            "SI = P(1 + r/100)^n",
+            "SI = Pr^n",
+            "SI = A – P",
+          ],
+          answer: "SI = Prn/100",
+          explanation: "Simple interest is given by SI = Prn/100.",
+        },
+        {
+          question: "Depreciation reduces value by:",
+          options: [
+            "Adding interest",
+            "Subtracting interest",
+            "Multiplying by (1 – r/100)^n",
+            "Dividing by (1 + r/100)^n",
+          ],
+          answer: "Multiplying by (1 – r/100)^n",
+          explanation: "Depreciation formula decreases value.",
+        },
+        {
+          question:
+            "If the amount after 3 years is Rs. 1331 and principal is Rs. 1000, rate is:",
+          options: ["10%", "11%", "13%", "9%"],
+          answer: "10%",
+          explanation: "1331/1000 = (1 + r/100)^3; r = 10%.",
+        },
+        {
+          question:
+            "To calculate CI when interest is compounded half-yearly, you:",
+          options: [
+            "Divide rate by 2, multiply n by 2",
+            "Multiply rate by 2, divide n by 2",
+            "Multiply both by 2",
+            "Divide both by 2",
+          ],
+          answer: "Divide rate by 2, multiply n by 2",
+          explanation: "Adjustments for half-yearly compounding.",
+        },
+        {
+          question:
+            "If CI for 2 years is Rs. 210 and SI is Rs. 200, what is the difference?",
+          options: ["Rs. 10", "Rs. 20", "Rs. 110", "Rs. 410"],
+          answer: "Rs. 10",
+          explanation: "Difference = Rs. 210 – Rs. 200 = Rs. 10.",
+        },
+        {
+          question:
+            "Which of the following values is NOT necessary to calculate CI?",
+          options: ["Principal", "Rate", "Time", "Installment amount"],
+          answer: "Installment amount",
+          explanation:
+            "Installment calculations are not included in ICSE syllabus for CI.",
+        },
+        {
+          question:
+            "If Rs. 1500 is invested at 8% p.a. compounded yearly for 2 years, the CI is:",
+          options: ["Rs. 249.60", "Rs. 250", "Rs. 248", "Rs. 240"],
+          answer: "Rs. 249.60",
+          explanation:
+            "A = 1500 × (1.08)^2 = 1500 × 1.1664 = Rs. 1749.60; CI = 1749.60 – 1500 = Rs. 249.60.",
+        },
+        {
+          question:
+            "If the value of a machine is Rs. 20000, depreciates at 5% p.a. for 2 years, find its value.",
+          options: ["Rs. 18050", "Rs. 19000", "Rs. 18000", "Rs. 18100"],
+          answer: "Rs. 18100",
+          explanation: "A = 20000 × (1 – 0.05)^2 = 20000 × 0.9025 = Rs. 18050.",
+        },
+        {
+          question:
+            "If CI for 3 years is Rs. 331 on Rs. 1000, what is the amount?",
+          options: ["Rs. 1331", "Rs. 331", "Rs. 1000", "Rs. 1332"],
+          answer: "Rs. 1331",
+          explanation: "A = P + CI = 1000 + 331 = Rs. 1331.",
+        },
+        {
+          question: "If the rate of interest doubles, the CI for 2 years will:",
+          options: [
+            "Increase more than twice",
+            "Increase exactly twice",
+            "Remain the same",
+            "Decrease",
+          ],
+          answer: "Increase more than twice",
+          explanation: "CI grows exponentially with rate.",
+        },
+        {
+          question: "If A = Rs. 1210, P = Rs. 1000, r = 10%, n = 2, find CI.",
+          options: ["Rs. 210", "Rs. 1210", "Rs. 1000", "Rs. 200"],
+          answer: "Rs. 210",
+          explanation: "CI = A – P = 1210 – 1000 = Rs. 210.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

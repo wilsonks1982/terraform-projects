@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9: Jainism and Budhism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Sects of Buddhism and Jainism</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which are the two main sects of Buddhism?`,
+          options: [
+            "Theravada and Mahayana",
+            "Digambara and Svetambara",
+            "Hinayana and Vajrayana",
+            "Zen and Pure Land",
+          ],
+          answer: "Theravada and Mahayana",
+          explanation: `Theravada and Mahayana are the two principal sects of Buddhism.`,
+        },
+        {
+          question: `Which are the two main sects of Jainism?`,
+          options: [
+            "Digambara and Svetambara",
+            "Theravada and Mahayana",
+            "Hinayana and Vajrayana",
+            "Zen and Pure Land",
+          ],
+          answer: "Digambara and Svetambara",
+          explanation: `Digambara and Svetambara are the two main sects of Jainism.`,
+        },
+        {
+          question: `Which Buddhist sect is predominant in Sri Lanka, Thailand, and Myanmar?`,
+          options: ["Theravada", "Mahayana", "Zen", "Vajrayana"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism is mainly practiced in Sri Lanka, Thailand, and Myanmar.`,
+        },
+        {
+          question: `Which Jain sect believes in complete nudity for monks?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara monks practice complete nudity as a sign of renunciation.`,
+        },
+        {
+          question: `Which Jain sect allows its monks to wear white clothes?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara monks wear white clothes.`,
+        },
+        {
+          question: `Which Buddhist sect regards Buddha as a deity?`,
+          options: ["Mahayana", "Theravada", "Hinayana", "Vajrayana"],
+          answer: "Mahayana",
+          explanation: `Mahayana Buddhism regards Buddha as a divine figure.`,
+        },
+        {
+          question: `Which Buddhist sect emphasizes the original teachings of Buddha?`,
+          options: ["Theravada", "Mahayana", "Zen", "Vajrayana"],
+          answer: "Theravada",
+          explanation: `Theravada emphasizes the earliest teachings and Pali scriptures.`,
+        },
+        {
+          question: `Which sect of Jainism believes that women cannot attain liberation?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara sect teaches that women must be reborn as men to achieve liberation.`,
+        },
+        {
+          question: `Which Buddhist sect is associated with Tibet?`,
+          options: ["Vajrayana", "Theravada", "Mahayana", "Svetambara"],
+          answer: "Vajrayana",
+          explanation: `Vajrayana Buddhism, also known as Tibetan Buddhism, is prominent in Tibet.`,
+        },
+        {
+          question: `Which Jain sect maintains that Mahavira was married?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara tradition holds that Mahavira was married.`,
+        },
+        {
+          question: `Which Buddhist sect is also called the "Lesser Vehicle"?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Theravada is sometimes referred to as Hinayana or "Lesser Vehicle".`,
+        },
+        {
+          question: `Which Buddhist sect is also called the "Greater Vehicle"?`,
+          options: ["Mahayana", "Theravada", "Vajrayana", "Svetambara"],
+          answer: "Mahayana",
+          explanation: `Mahayana means "Greater Vehicle" and encompasses a broad range of teachings.`,
+        },
+        {
+          question: `Which Jain sect believes that images of Tirthankaras should not be adorned with clothes or ornaments?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara images of Tirthankaras are without clothes or ornaments.`,
+        },
+        {
+          question: `Which sect of Buddhism focuses on meditation and direct experience over scriptures?`,
+          options: ["Zen", "Theravada", "Mahayana", "Vajrayana"],
+          answer: "Zen",
+          explanation: `Zen Buddhism emphasizes meditation and direct experience.`,
+        },
+        {
+          question: `Which Buddhist sect is associated with the spread of Buddhism to China, Korea, and Japan?`,
+          options: ["Mahayana", "Theravada", "Vajrayana", "Digambara"],
+          answer: "Mahayana",
+          explanation: `Mahayana Buddhism spread to China, Korea, and Japan.`,
+        },
+        {
+          question: `Which Jain sect accepts the existence of female monks?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara Jainism allows for female monks (sadhvis).`,
+        },
+        {
+          question: `Which Buddhist sect uses elaborate rituals and mantras in its practice?`,
+          options: ["Vajrayana", "Theravada", "Mahayana", "Svetambara"],
+          answer: "Vajrayana",
+          explanation: `Vajrayana Buddhism incorporates rituals, mantras, and meditation techniques.`,
+        },
+        {
+          question: `Which sect of Jainism has a larger presence in Western India?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara Jainism is more common in Western India (Gujarat, Rajasthan).`,
+        },
+        {
+          question: `Which Buddhist sect is the basis of the Sri Lankan Buddhist tradition?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Sri Lanka is a stronghold of Theravada Buddhism.`,
+        },
+        {
+          question: `Which Jain sect believes in strict asceticism and renunciation?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara Jainism emphasizes strict ascetic practices.`,
+        },
+        {
+          question: `Which Buddhist sect believes in the concept of Bodhisattvas?`,
+          options: ["Mahayana", "Theravada", "Vajrayana", "Digambara"],
+          answer: "Mahayana",
+          explanation: `Mahayana Buddhism teaches the concept of Bodhisattvas.`,
+        },
+        {
+          question: `Which Jain sect has their main scriptures written in Prakrit?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara Jain canon is written in Prakrit.`,
+        },
+        {
+          question: `Which Buddhist sect considers only the Pali Canon as authentic?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhists regard only the Pali Canon as authoritative.`,
+        },
+        {
+          question: `Which Jain sect has their main scriptures written in Sanskrit?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara Jain texts are mainly written in Sanskrit.`,
+        },
+        {
+          question: `Which Buddhist sect developed in Japan and focuses on chanting the name of Amida Buddha?`,
+          options: ["Pure Land", "Zen", "Theravada", "Vajrayana"],
+          answer: "Pure Land",
+          explanation: `Pure Land Buddhism centers on faith and chanting the name of Amida Buddha.`,
+        },
+        {
+          question: `Which sect of Jainism believes that liberation can be attained by both men and women?`,
+          options: ["Svetambara", "Digambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara Jainism allows for female liberation.`,
+        },
+        {
+          question: `Which Buddhist sect is known for its Tantric practices?`,
+          options: ["Vajrayana", "Theravada", "Mahayana", "Zen"],
+          answer: "Vajrayana",
+          explanation: `Vajrayana Buddhism is known for Tantric rituals and practices.`,
+        },
+        {
+          question: `Which Jain sect believes that Mahavira lived as a celibate monk from the beginning?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara tradition holds that Mahavira was always a celibate monk.`,
+        },
+        {
+          question: `Which Buddhist sect is known for its simplicity and focus on Vipassana meditation?`,
+          options: ["Theravada", "Mahayana", "Vajrayana", "Zen"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism is noted for its emphasis on Vipassana meditation and simplicity.`,
+        },
+        {
+          question: `Which Jain sect is more prominent in Southern India?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambara Jainism is more prominent in Southern India (Karnataka, Tamil Nadu).`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

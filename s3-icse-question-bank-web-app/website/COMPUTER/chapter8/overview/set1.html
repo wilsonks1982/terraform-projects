@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE 9 Computer Chapter 8: Iterative Constructs in Java – High-Quality
+      Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE 9 Computer Chapter 8: Iterative Constructs in Java</h1>
+      <h2>
+        Comprehensive Flashcards – for, while, do-while Loops, Jump Statements &
+        Examples
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Definition -->
+          <tr>
+            <td class="concept">Iterative Constructs</td>
+            <td class="definition">
+              Statements that repeat a block of code multiple times, also known
+              as looping statements.
+            </td>
+            <td class="formula">
+              Types: <b>Entry controlled</b> (for, while),
+              <b>Exit controlled</b> (do-while)
+            </td>
+            <td class="explanation">
+              Essential for repetition and automation in programs.<br />
+              <span class="example"
+                >Example: Printing numbers 1 to 10 using a loop.</span
+              >
+            </td>
+          </tr>
+          <!-- Entry Controlled Loops -->
+          <tr>
+            <td class="concept">Entry Controlled Loops</td>
+            <td class="definition">
+              Loop condition is checked before entering the loop body.<br />
+              <b>for</b> and <b>while</b> loops.
+            </td>
+            <td class="formula">
+              <code>for(int i=1; i<=5; i++) { ... }</code><br />
+              <code>while(i<=5) { ... }</code>
+            </td>
+            <td class="explanation">
+              Loop may not execute if condition is false initially.<br />
+              <span class="example">Example: for loop to print 1 to 5.</span>
+            </td>
+          </tr>
+          <!-- Exit Controlled Loop -->
+          <tr>
+            <td class="concept">Exit Controlled Loop</td>
+            <td class="definition">
+              Loop body executes at least once; condition checked after
+              execution.<br />
+              <b>do-while</b> loop.
+            </td>
+            <td class="formula">
+              <code>do { ... } while(condition);</code>
+            </td>
+            <td class="explanation">
+              Used when code must run at least once.<br />
+              <span class="example">Example: Input validation menu.</span>
+            </td>
+          </tr>
+          <!-- Syntax -->
+          <tr>
+            <td class="concept">Syntax of Loops</td>
+            <td class="definition">
+              <b>for:</b> <code>for(init; cond; update) { statements }</code
+              ><br />
+              <b>while:</b> <code>while(cond) { statements }</code><br />
+              <b>do-while:</b> <code>do { statements } while(cond);</code>
+            </td>
+            <td class="formula">
+              All three loop types use a condition and may use counter
+              variables.
+            </td>
+            <td class="explanation">
+              Allows for finite (ends) or infinite (never ends) loops.<br />
+              <span class="example"
+                >Example: <code>for(int i=0; i<10; i++)</code></span
+              >
+            </td>
+          </tr>
+          <!-- Interconversion -->
+          <tr>
+            <td class="concept">Interconversion of Loops</td>
+            <td class="definition">
+              Any for, while, or do-while loop can be written using another
+              type.
+            </td>
+            <td class="formula">
+              <code>for(int i=0; i<5; i++)</code><br />
+              <code>int i=0; while(i<5) { i++; }</code><br />
+              <code>int i=0; do { i++; } while(i<5);</code>
+            </td>
+            <td class="explanation">
+              Choose loop based on program need.<br />
+              <span class="example"
+                >Example: Converting for loop to while loop.</span
+              >
+            </td>
+          </tr>
+          <!-- Variations and Multiple Counters -->
+          <tr>
+            <td class="concept">Loop Variations & Multiple Counters</td>
+            <td class="definition">
+              Loops can have multiple variables for initialization and update.
+            </td>
+            <td class="formula">
+              <code>for(int i=0, j=10; i<j; i++, j--)</code>
+            </td>
+            <td class="explanation">
+              Useful in algorithms needing dual traversal.<br />
+              <span class="example">Example: Printing pairs (i, j).</span>
+            </td>
+          </tr>
+          <!-- Finite and Infinite Loops -->
+          <tr>
+            <td class="concept">Finite & Infinite Loops</td>
+            <td class="definition">
+              <b>Finite:</b> Loop runs known number of times.<br />
+              <b>Infinite:</b> Condition always true; never stops.
+            </td>
+            <td class="formula">
+              <code>for(;;)</code> or <code>while(true)</code> (infinite)
+            </td>
+            <td class="explanation">
+              Infinite loops must be controlled using break.<br />
+              <span class="example">Example: Game main loop.</span>
+            </td>
+          </tr>
+          <!-- Delay in Loops -->
+          <tr>
+            <td class="concept">Delay in Loops</td>
+            <td class="definition">
+              Adding intentional pause using statements like
+              <code>Thread.sleep(ms)</code>.
+            </td>
+            <td class="formula">
+              <code>Thread.sleep(1000); // 1 second delay</code>
+            </td>
+            <td class="explanation">
+              Used for animation, timed programs.<br />
+              <span class="example">Example: Countdown timer.</span>
+            </td>
+          </tr>
+          <!-- Jump Statements: break & continue -->
+          <tr>
+            <td class="concept">Jump Statements: break & continue</td>
+            <td class="definition">
+              <b>break:</b> Exits loop immediately.<br />
+              <b>continue:</b> Skips rest of current iteration, continues with
+              next.
+            </td>
+            <td class="formula">
+              <code>for(int i=1;i<=10;i++){ if(i==5) break; }</code><br />
+              <code>for(int i=1;i<=10;i++){ if(i%2==0) continue; }</code>
+            </td>
+            <td class="explanation">
+              Essential for controlling loop flow.<br />
+              <span class="example"
+                >Example: Skip printing even numbers using continue.</span
+              >
+            </td>
+          </tr>
+          <!-- Loop Applications -->
+          <tr>
+            <td class="concept">Need & Applications of Loops</td>
+            <td class="definition">
+              Loops automate repetitive tasks; fundamental to computation.
+            </td>
+            <td class="formula">
+              Used in summing numbers, searching, printing patterns, etc.
+            </td>
+            <td class="explanation">
+              Reduces code, increases efficiency.<br />
+              <span class="example">Example: Print multiplication table.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for loops and jump statements -->
+        <img
+          src="../images/java_loop_types.png"
+          height="600px"
+          alt="Java Loop Types Diagram"
+        />
+        <img
+          src="../images/java_break_continue.png"
+          height="600px"
+          alt="Break and Continue in Loops"
+        />
+        <img
+          src="../images/java_loop_examples.png"
+          height="600px"
+          alt="Simple Loop Examples"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>for, while, do-while:</b> Loop constructs</li>
+          <li><b>break, continue:</b> Jump statements</li>
+          <li><b>init, cond, update:</b> Initialization, condition, update</li>
+        </ul>
+        <h3>Common Data Types</h3>
+        <ul>
+          <li><b>int:</b> Integer</li>
+          <li><b>double:</b> Decimal number</li>
+        </ul>
+        <h3>Units</h3>
+        <ul>
+          <li><b>Counter:</b> Loop variable (e.g., i, j)</li>
+          <li><b>Time:</b> milliseconds (ms) for delays</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

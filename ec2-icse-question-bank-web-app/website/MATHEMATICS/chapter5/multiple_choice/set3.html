@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 5. Statistics</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 5. Statistics - Set 3</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Raw, Arrayed, and Grouped Data
+        {
+          question: "Which is an example of raw data?",
+          options: [
+            "Original scores written as collected",
+            "Data arranged in order",
+            "Data grouped into intervals",
+            "Data shown in a graph",
+          ],
+          answer: "Original scores written as collected",
+          explanation: "Raw data is unprocessed and unorganized.",
+        },
+        {
+          question: "Arrayed data refers to data that is:",
+          options: [
+            "Arranged in ascending or descending order",
+            "Unsorted",
+            "Grouped into classes",
+            "Displayed graphically",
+          ],
+          answer: "Arranged in ascending or descending order",
+          explanation: "Arrayed data is sorted.",
+        },
+        {
+          question: "Grouped data is represented by:",
+          options: [
+            "Intervals or classes",
+            "Raw scores",
+            "Pie chart",
+            "Median only",
+          ],
+          answer: "Intervals or classes",
+          explanation: "Grouped data uses class intervals.",
+        },
+        {
+          question: "Which of these is NOT grouped data?",
+          options: [
+            "10, 12, 15, 17",
+            "10-14, 15-19",
+            "Scores from 0-10, 11-20",
+            "Data shown in intervals",
+          ],
+          answer: "10, 12, 15, 17",
+          explanation: "These are individual values, not intervals.",
+        },
+        {
+          question: "When data is organized by frequency, it is called:",
+          options: [
+            "Frequency distribution",
+            "Raw data",
+            "Arrayed data",
+            "Continuous data",
+          ],
+          answer: "Frequency distribution",
+          explanation: "Frequency distribution organizes data by count.",
+        },
+
+        // Tabulation & Tally-marks
+        {
+          question: "Tally-marks are grouped in sets of:",
+          options: ["Five", "Three", "Ten", "Seven"],
+          answer: "Five",
+          explanation: "Tally-marks are grouped in fives for easy counting.",
+        },
+        {
+          question: "How are tally-marks written for frequency of 13?",
+          options: [
+            "||||| ||||| |||",
+            "|||||||||||||",
+            "||||| ||| |||",
+            "||||| ||||| ||",
+          ],
+          answer: "||||| ||||| |||",
+          explanation: "Three groups of 5, 5, and 3.",
+        },
+        {
+          question: "The purpose of tally-marks is to:",
+          options: [
+            "Count frequencies",
+            "Show averages",
+            "Calculate mean",
+            "Find median",
+          ],
+          answer: "Count frequencies",
+          explanation: "Tally-marks help in counting occurrences.",
+        },
+        {
+          question: "Sum of all tally-marks equals:",
+          options: [
+            "Total frequency",
+            "Number of groups",
+            "Class size",
+            "Mean",
+          ],
+          answer: "Total frequency",
+          explanation: "Tally-marks represent frequency.",
+        },
+        {
+          question: "A frequency table is used to:",
+          options: [
+            "Organize data and show counts",
+            "Draw bar graphs",
+            "Find mean",
+            "Calculate median",
+          ],
+          answer: "Organize data and show counts",
+          explanation: "Frequency tables organize and display counts.",
+        },
+
+        // Discrete and Continuous Variables
+        {
+          question: "Which is a discrete variable?",
+          options: [
+            "Number of cars",
+            "Height of students",
+            "Distance",
+            "Temperature",
+          ],
+          answer: "Number of cars",
+          explanation: "Discrete variables take whole number values.",
+        },
+        {
+          question: "Which is a continuous variable?",
+          options: [
+            "Weight in kilograms",
+            "Number of pens",
+            "Number of children",
+            "Attendance",
+          ],
+          answer: "Weight in kilograms",
+          explanation: "Continuous variables can take any value in a range.",
+        },
+        {
+          question: "Discrete data can be:",
+          options: [
+            "Counted in whole numbers",
+            "Measured in decimals",
+            "Arranged in intervals",
+            "Grouped data",
+          ],
+          answer: "Counted in whole numbers",
+          explanation: "Discrete data uses whole numbers.",
+        },
+        {
+          question: "Continuous data can be:",
+          options: [
+            "Measured exactly",
+            "Counted only",
+            "Only integers",
+            "Not used in statistics",
+          ],
+          answer: "Measured exactly",
+          explanation: "Continuous data includes decimals.",
+        },
+        {
+          question: "Which of these is continuous?",
+          options: [
+            "Height",
+            "Number of chairs",
+            "Number of books",
+            "Number of goals",
+          ],
+          answer: "Height",
+          explanation: "Height is measured, not counted.",
+        },
+
+        // Mean & Median (Ungrouped Data)
+        {
+          question: "Mean of 4, 8, 12 is:",
+          options: ["8", "12", "4", "6"],
+          answer: "8",
+          explanation: "(4+8+12)/3 = 24/3 = 8.",
+        },
+        {
+          question: "Median of 2, 6, 10 is:",
+          options: ["6", "2", "10", "4"],
+          answer: "6",
+          explanation: "Median is the middle value.",
+        },
+        {
+          question: "Median of 3, 7, 11, 15 is:",
+          options: ["9", "7", "11", "8"],
+          answer: "9",
+          explanation: "(7+11)/2 = 9.",
+        },
+        {
+          question: "Mean is also called:",
+          options: ["Average", "Middle value", "Highest value", "Lowest value"],
+          answer: "Average",
+          explanation: "Mean is average.",
+        },
+        {
+          question: "Median divides data into:",
+          options: [
+            "Two equal parts",
+            "Three parts",
+            "Four parts",
+            "Five parts",
+          ],
+          answer: "Two equal parts",
+          explanation: "Median splits data into halves.",
+        },
+
+        // Class Intervals, Frequency Table, Class Size
+        {
+          question: "Class interval is:",
+          options: [
+            "Range between two limits",
+            "Single value",
+            "Sum of values",
+            "Average",
+          ],
+          answer: "Range between two limits",
+          explanation: "Class interval groups values.",
+        },
+        {
+          question: "Class limits are:",
+          options: [
+            "Lowest and highest values of interval",
+            "Sum of interval values",
+            "Mean value",
+            "Frequency",
+          ],
+          answer: "Lowest and highest values of interval",
+          explanation: "Class limits set the interval.",
+        },
+        {
+          question: "Class boundaries are used to:",
+          options: [
+            "Convert discontinuous intervals to continuous",
+            "Calculate average",
+            "Find mode",
+            "Draw graphs",
+          ],
+          answer: "Convert discontinuous intervals to continuous",
+          explanation: "Boundaries fill gaps.",
+        },
+        {
+          question: "Class size is:",
+          options: [
+            "Difference between upper and lower limits",
+            "Sum of limits",
+            "Frequency divided by intervals",
+            "Median minus mean",
+          ],
+          answer: "Difference between upper and lower limits",
+          explanation: "Class size = interval width.",
+        },
+        {
+          question: "Frequency is:",
+          options: [
+            "Number of times a value occurs",
+            "Sum of all values",
+            "Middle value",
+            "Class size",
+          ],
+          answer: "Number of times a value occurs",
+          explanation: "Frequency counts occurrences.",
+        },
+
+        // Grouped Frequency Distribution
+        {
+          question: "Grouped frequency distribution is used when:",
+          options: [
+            "Data set is large",
+            "Data set is small",
+            "Data is discrete",
+            "Data is raw",
+          ],
+          answer: "Data set is large",
+          explanation: "Grouping helps organize large data.",
+        },
+        {
+          question: "Discontinuous intervals have:",
+          options: [
+            "Gaps between class limits",
+            "Overlapping values",
+            "Equal frequencies",
+            "No values",
+          ],
+          answer: "Gaps between class limits",
+          explanation: "Discontinuous intervals are not adjacent.",
+        },
+        {
+          question: "To convert discontinuous to continuous intervals:",
+          options: [
+            "Adjust class boundaries",
+            "Increase frequency",
+            "Change mean",
+            "Remove intervals",
+          ],
+          answer: "Adjust class boundaries",
+          explanation: "Boundaries fill gaps.",
+        },
+        {
+          question: "A frequency polygon is drawn by joining:",
+          options: [
+            "Midpoints of tops of bars",
+            "Lower class limits",
+            "Frequency values only",
+            "Upper class limits",
+          ],
+          answer: "Midpoints of tops of bars",
+          explanation: "Frequency polygon connects midpoints.",
+        },
+        {
+          question: "The x-axis of a frequency polygon represents:",
+          options: ["Class intervals", "Frequency", "Mean", "Median"],
+          answer: "Class intervals",
+          explanation: "Class intervals (mid-values) on x-axis.",
+        },
+
+        // Graphical Representation
+        {
+          question: "Bar graph is used for:",
+          options: [
+            "Categorical data",
+            "Continuous data",
+            "Grouped frequency",
+            "Mean values",
+          ],
+          answer: "Categorical data",
+          explanation: "Bar graphs compare categories.",
+        },
+        {
+          question: "Pie chart is best for:",
+          options: [
+            "Showing proportions",
+            "Presenting means",
+            "Calculating medians",
+            "Grouping intervals",
+          ],
+          answer: "Showing proportions",
+          explanation: "Pie chart displays proportions.",
+        },
+        {
+          question: "Histogram is used for:",
+          options: [
+            "Continuous data",
+            "Discrete data",
+            "Categorical data",
+            "Means",
+          ],
+          answer: "Continuous data",
+          explanation: "Histogram is for continuous intervals.",
+        },
+        {
+          question: "Frequency polygon is plotted at:",
+          options: [
+            "Mid-values of class intervals",
+            "Upper limits",
+            "Lower limits",
+            "Frequency values",
+          ],
+          answer: "Mid-values of class intervals",
+          explanation: "Polygons use mid-values.",
+        },
+        {
+          question: "Y-axis on a frequency polygon shows:",
+          options: ["Frequency", "Class intervals", "Median", "Mean"],
+          answer: "Frequency",
+          explanation: "Frequency is on y-axis.",
+        },
+
+        // More on Frequency Table & Variables
+        {
+          question: "Sum of all frequencies in a table gives:",
+          options: [
+            "Total observations",
+            "Mean value",
+            "Class interval",
+            "Median",
+          ],
+          answer: "Total observations",
+          explanation: "Sum of frequencies = total data.",
+        },
+        {
+          question: "Class size is:",
+          options: [
+            "Difference between limits",
+            "Sum of limits",
+            "Frequency",
+            "Median",
+          ],
+          answer: "Difference between limits",
+          explanation: "Class size = upper - lower limit.",
+        },
+        {
+          question: "A continuous variable can take:",
+          options: [
+            "Any value within a range",
+            "Only whole numbers",
+            "Only two values",
+            "Only zero",
+          ],
+          answer: "Any value within a range",
+          explanation: "Continuous variables can have decimal values.",
+        },
+        {
+          question: "A discrete variable can take:",
+          options: [
+            "Only distinct whole number values",
+            "Any value within a range",
+            "Decimal values",
+            "Negative values",
+          ],
+          answer: "Only distinct whole number values",
+          explanation: "Discrete variables are countable.",
+        },
+        {
+          question: "If frequency of a class interval is zero, it means:",
+          options: [
+            "No data falls in that interval",
+            "All data falls in that interval",
+            "Mean is zero",
+            "Median is zero",
+          ],
+          answer: "No data falls in that interval",
+          explanation: "Zero frequency means no data in interval.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

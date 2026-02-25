@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which physical quantity describes the 'quantity of motion' possessed by a moving object?",
+          options: ["Acceleration", "Force", "Momentum", "Energy"],
+          answer: "Momentum",
+          explanation:
+            "Momentum quantifies how much motion an object possesses and is the product of mass and velocity.",
+        },
+        {
+          question:
+            "A 2 kg ball moves at 6 m/s. If its velocity increases to 10 m/s, what is the change in momentum?",
+          options: ["12 kg m/s", "4 kg m/s", "8 kg m/s", "20 kg m/s"],
+          answer: "8 kg m/s",
+          explanation:
+            "Change in momentum = mass × (final velocity - initial velocity) = 2 × (10-6) = 8 kg m/s.",
+        },
+        {
+          question: "If an object's velocity is halved, its momentum will:",
+          options: ["Double", "Halve", "Remain unchanged", "Become zero"],
+          answer: "Halve",
+          explanation:
+            "Momentum is directly proportional to velocity, so halving velocity halves momentum.",
+        },
+        {
+          question:
+            "The force required to produce an acceleration of 3 m/s² in a mass of 6 kg is:",
+          options: ["18 N", "2 N", "12 N", "3 N"],
+          answer: "18 N",
+          explanation: "Force = mass × acceleration = 6 × 3 = 18 N.",
+        },
+        {
+          question: "The CGS unit of momentum is:",
+          options: ["g cm/s", "dyne", "kg m/s", "Newton"],
+          answer: "g cm/s",
+          explanation:
+            "Momentum in CGS is measured in gram-centimeter per second (g cm/s).",
+        },
+        {
+          question: "Which statement is correct regarding Newton’s Second Law?",
+          options: [
+            "It relates force and velocity",
+            "It relates force and momentum",
+            "It relates force and acceleration",
+            "It relates mass and displacement",
+          ],
+          answer: "It relates force and acceleration",
+          explanation:
+            "Newton's Second Law states that force is the product of mass and acceleration.",
+        },
+        {
+          question:
+            "A force acts for 4 seconds and changes the momentum of an object by 24 kg m/s. What is the magnitude of force?",
+          options: ["6 N", "24 N", "4 N", "96 N"],
+          answer: "6 N",
+          explanation: "Force = Change in momentum / time = 24 / 4 = 6 N.",
+        },
+        {
+          question: "Which of the following statements is NOT true?",
+          options: [
+            "Momentum is a vector quantity",
+            "Momentum depends on both mass and velocity",
+            "Momentum is always positive",
+            "Momentum can be zero",
+          ],
+          answer: "Momentum is always positive",
+          explanation:
+            "Momentum can be positive, negative, or zero depending on direction and velocity.",
+        },
+        {
+          question:
+            "A truck of mass 2000 kg moving at 5 m/s applies brakes and comes to rest in 10 seconds. What is the braking force?",
+          options: ["-1000 N", "-2000 N", "-500 N", "-100 N"],
+          answer: "-1000 N",
+          explanation:
+            "Change in momentum = 2000 × (0-5) = -10000 kg m/s; Force = -10000 / 10 = -1000 N.",
+        },
+        {
+          question: "What is the SI unit of impulse?",
+          options: ["Newton-second", "Joule", "Dyne", "Meter"],
+          answer: "Newton-second",
+          explanation:
+            "Impulse is force × time, measured in Newton-second (N s).",
+        },
+        {
+          question:
+            "A mass of 150 g moving at 10 cm/s has momentum (in CGS units):",
+          options: ["1500 g cm/s", "15 g cm/s", "150 g cm/s", "1.5 g cm/s"],
+          answer: "1500 g cm/s",
+          explanation: "Momentum = 150 × 10 = 1500 g cm/s.",
+        },
+        {
+          question:
+            "If the velocity of a body becomes zero, what happens to its momentum?",
+          options: [
+            "Becomes zero",
+            "Becomes infinite",
+            "Remains unchanged",
+            "Doubles",
+          ],
+          answer: "Becomes zero",
+          explanation:
+            "Momentum = mass × velocity; if velocity is zero, momentum is zero.",
+        },
+        {
+          question: "Which of the following is a scalar quantity?",
+          options: ["Momentum", "Force", "Impulse", "Energy"],
+          answer: "Energy",
+          explanation: "Energy is a scalar; the others are vector quantities.",
+        },
+        {
+          question:
+            "A ball of mass 0.25 kg moving at 12 m/s rebounds with a velocity of -15 m/s. What is the change in momentum?",
+          options: ["6.75 kg m/s", "3.25 kg m/s", "1.5 kg m/s", "0.75 kg m/s"],
+          answer: "6.75 kg m/s",
+          explanation:
+            "Change in velocity = -15 - 12 = -27 m/s; Change in momentum = 0.25 × -27 = -6.75 kg m/s (magnitude 6.75 kg m/s).",
+        },
+        {
+          question:
+            "The rate of change of momentum of a body is 12 kg m/s². What is the force?",
+          options: ["12 N", "6 N", "24 N", "3 N"],
+          answer: "12 N",
+          explanation: "Rate of change of momentum is equal to force.",
+        },
+        {
+          question:
+            "A force of 8 N acts on a body for 0.5 s. What is the impulse delivered?",
+          options: ["4 N s", "8 N s", "0.5 N s", "16 N s"],
+          answer: "4 N s",
+          explanation: "Impulse = force × time = 8 × 0.5 = 4 N s.",
+        },
+        {
+          question:
+            "A 3 kg object moves at 2 m/s. If a force of 9 N acts on it for 2 seconds, what is the final velocity?",
+          options: ["8 m/s", "6 m/s", "2 m/s", "4 m/s"],
+          answer: "8 m/s",
+          explanation:
+            "Acceleration = 9/3 = 3 m/s²; Change in velocity = 3 × 2 = 6 m/s; Final velocity = 2 + 6 = 8 m/s.",
+        },
+        {
+          question:
+            "Which of the following best explains the action of a goalkeeper stopping a fast-moving football?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton's Second Law",
+          explanation:
+            "The goalkeeper applies a force to change the momentum of the ball, as per Newton's Second Law.",
+        },
+        {
+          question:
+            "A body of mass 2 kg moving at 10 m/s is brought to rest in 4 seconds. What is the retardation?",
+          options: ["2.5 m/s²", "5 m/s²", "4 m/s²", "0.5 m/s²"],
+          answer: "2.5 m/s²",
+          explanation:
+            "Retardation = Change in velocity / time = 10 / 4 = 2.5 m/s².",
+        },
+        {
+          question:
+            "A force acts on a body and changes its momentum from 8 kg m/s to 20 kg m/s in 3 seconds. What is the magnitude of force?",
+          options: ["4 N", "8 N", "12 N", "20 N"],
+          answer: "4 N",
+          explanation:
+            "Change in momentum = 20 - 8 = 12 kg m/s; Force = 12 / 3 = 4 N.",
+        },
+        {
+          question:
+            "Which of the following is the correct formula for impulse?",
+          options: [
+            "Impulse = Force × time",
+            "Impulse = Mass × velocity",
+            "Impulse = Force / time",
+            "Impulse = Acceleration × mass",
+          ],
+          answer: "Impulse = Force × time",
+          explanation:
+            "Impulse is defined as the product of force and the time interval it acts.",
+        },
+        {
+          question:
+            "A force of 10,000 dyne acts on a 1 kg mass. What is the acceleration produced?",
+          options: ["1 m/s²", "0.1 m/s²", "100 m/s²", "10 m/s²"],
+          answer: "0.1 m/s²",
+          explanation:
+            "10,000 dyne = 0.1 N; Acceleration = Force / Mass = 0.1 / 1 = 0.1 m/s².",
+        },
+        {
+          question:
+            "Which law is used to calculate the force required to stop a moving train in a given time?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Conservation of Energy",
+          ],
+          answer: "Newton's Second Law",
+          explanation:
+            "Stopping a train involves changing its momentum in a given time, as per Newton's Second Law.",
+        },
+        {
+          question:
+            "A bullet of mass 20 g is fired with velocity 400 m/s. What is its momentum in SI units?",
+          options: ["8 kg m/s", "0.8 kg m/s", "80 kg m/s", "4 kg m/s"],
+          answer: "8 kg m/s",
+          explanation: "Momentum = 0.02 × 400 = 8 kg m/s.",
+        },
+        {
+          question:
+            "If the force acting on a body is doubled, the rate of change of momentum will:",
+          options: ["Double", "Halve", "Remain unchanged", "Become zero"],
+          answer: "Double",
+          explanation:
+            "Rate of change of momentum equals force; doubling force doubles the rate.",
+        },
+        {
+          question:
+            "Which of the following is true for an object under a constant force?",
+          options: [
+            "Momentum remains constant",
+            "Velocity changes uniformly",
+            "Acceleration is zero",
+            "Mass increases",
+          ],
+          answer: "Velocity changes uniformly",
+          explanation:
+            "A constant force produces constant acceleration, so velocity changes uniformly.",
+        },
+        {
+          question: "A 5 kg ball is moving at 6 m/s. What is its momentum?",
+          options: ["30 kg m/s", "11 kg m/s", "1.2 kg m/s", "6 kg m/s"],
+          answer: "30 kg m/s",
+          explanation: "Momentum = 5 × 6 = 30 kg m/s.",
+        },
+        {
+          question: "The dimensional formula for force is:",
+          options: ["MLT⁻²", "MLT⁻¹", "ML²T⁻²", "MT⁻²"],
+          answer: "MLT⁻²",
+          explanation:
+            "Force = mass × acceleration; acceleration = LT⁻², so dimensional formula is MLT⁻².",
+        },
+        {
+          question:
+            "A force of 15 N acts on a mass for 0.2 s. The change in momentum is:",
+          options: ["3 kg m/s", "15 kg m/s", "0.2 kg m/s", "7.5 kg m/s"],
+          answer: "3 kg m/s",
+          explanation: "Impulse = 15 × 0.2 = 3 kg m/s.",
+        },
+        {
+          question:
+            "If the mass of an object is constant but the velocity increases, its momentum will:",
+          options: ["Decrease", "Increase", "Become zero", "Remain unchanged"],
+          answer: "Increase",
+          explanation:
+            "Momentum is directly proportional to velocity for constant mass.",
+        },
+        {
+          question:
+            "A force of 2 N acts on a 500 g mass for 3 seconds. What is the final velocity (initially at rest)?",
+          options: ["12 m/s", "6 m/s", "3 m/s", "2 m/s"],
+          answer: "12 m/s",
+          explanation: "a = 2/0.5 = 4 m/s²; v = 0 + 4 × 3 = 12 m/s.",
+        },
+        {
+          question:
+            "A football of mass 0.4 kg moving at 15 m/s is stopped in 0.2 s. The force applied is:",
+          options: ["30 N", "20 N", "15 N", "3 N"],
+          answer: "30 N",
+          explanation:
+            "Change in momentum = 0.4 × 15 = 6 kg m/s; Force = 6 / 0.2 = 30 N.",
+        },
+        {
+          question: "Which of the following describes the SI unit of momentum?",
+          options: ["kg m/s", "N s", "g cm/s", "m/s"],
+          answer: "kg m/s",
+          explanation:
+            "Momentum in SI is measured in kilogram meter per second (kg m/s).",
+        },
+        {
+          question:
+            "A 100 g cart moves at 2 cm/s. What is its momentum in CGS units?",
+          options: ["200 g cm/s", "20 g cm/s", "2 g cm/s", "0.2 g cm/s"],
+          answer: "200 g cm/s",
+          explanation: "Momentum = 100 × 2 = 200 g cm/s.",
+        },
+        {
+          question:
+            "A force of 25 N acts for 0.4 seconds. What is the impulse delivered?",
+          options: ["10 N s", "25 N s", "100 N s", "0.4 N s"],
+          answer: "10 N s",
+          explanation: "Impulse = 25 × 0.4 = 10 N s.",
+        },
+        {
+          question:
+            "The rate of change of momentum is mathematically expressed as:",
+          options: ["dp/dt", "dm/dt", "dv/dt", "da/dt"],
+          answer: "dp/dt",
+          explanation: "Rate of change of momentum is dp/dt.",
+        },
+        {
+          question:
+            "A 2 kg object moving at 8 m/s is stopped in 2 seconds. What is the average force applied?",
+          options: ["8 N", "16 N", "4 N", "32 N"],
+          answer: "8 N",
+          explanation:
+            "Change in momentum = 2 × 8 = 16 kg m/s; Force = 16 / 2 = 8 N.",
+        },
+        {
+          question:
+            "A person pushes a box with a force of 50 N for 2 seconds. The impulse imparted is:",
+          options: ["100 N s", "50 N s", "2 N s", "25 N s"],
+          answer: "100 N s",
+          explanation: "Impulse = 50 × 2 = 100 N s.",
+        },
+        {
+          question:
+            "Which of the following is NOT an application of Newton's Second Law?",
+          options: [
+            "Calculating rocket thrust",
+            "Estimating braking force",
+            "Predicting projectile range",
+            "Measuring mass",
+          ],
+          answer: "Measuring mass",
+          explanation:
+            "Newton's Second Law is used for force, acceleration, and momentum calculations, not directly for measuring mass.",
+        },
+        {
+          question:
+            "A force of 4 N acts on a 2 kg mass for 5 s. What is the change in velocity?",
+          options: ["10 m/s", "20 m/s", "1 m/s", "5 m/s"],
+          answer: "10 m/s",
+          explanation: "a = 4/2 = 2 m/s²; change in velocity = 2 × 5 = 10 m/s.",
+        },
+        {
+          question: "If the force acting on a body is zero, its momentum will:",
+          options: ["Change", "Remain constant", "Become zero", "Increase"],
+          answer: "Remain constant",
+          explanation: "Without external force, momentum is conserved.",
+        },
+        {
+          question:
+            "A 0.5 kg ball moving at 6 m/s rebounds with a speed of 4 m/s in the opposite direction. What is the change in momentum?",
+          options: ["5 kg m/s", "2 kg m/s", "3 kg m/s", "0 kg m/s"],
+          answer: "5 kg m/s",
+          explanation:
+            "Change in velocity = 6 - (-4) = 10 m/s; Change in momentum = 0.5 × 10 = 5 kg m/s.",
+        },
+        {
+          question:
+            "Newton's Second Law can be used to derive which other law?",
+          options: [
+            "Law of Conservation of Energy",
+            "Law of Conservation of Momentum",
+            "Newton's First Law",
+            "Newton's Third Law",
+          ],
+          answer: "Law of Conservation of Momentum",
+          explanation:
+            "In absence of external force, Newton's Second Law leads to conservation of momentum.",
+        },
+        {
+          question:
+            "A body of mass 3 kg at rest receives a force of 9 N for 1 second. What is its velocity after 1 second?",
+          options: ["3 m/s", "9 m/s", "1 m/s", "27 m/s"],
+          answer: "3 m/s",
+          explanation: "a = 9/3 = 3 m/s²; v = 0 + 3 × 1 = 3 m/s.",
+        },
+        {
+          question:
+            "A force of 12 N acts on a body for 0.25 s. What is the change in momentum?",
+          options: ["3 kg m/s", "12 kg m/s", "0.25 kg m/s", "4 kg m/s"],
+          answer: "3 kg m/s",
+          explanation: "Impulse = 12 × 0.25 = 3 kg m/s.",
+        },
+        {
+          question:
+            "A 2 kg ball moving at 10 m/s is brought to rest by a force in 5 seconds. What is the magnitude of force?",
+          options: ["4 N", "2 N", "10 N", "20 N"],
+          answer: "4 N",
+          explanation:
+            "Change in momentum = 2 × 10 = 20 kg m/s; Force = 20 / 5 = 4 N.",
+        },
+        {
+          question: "The dimensional formula for momentum is:",
+          options: ["MLT⁻¹", "MLT⁻²", "ML²T⁻²", "MT⁻²"],
+          answer: "MLT⁻¹",
+          explanation:
+            "Momentum = mass × velocity; dimensional formula is MLT⁻¹.",
+        },
+        {
+          question:
+            "A cart of mass 5 kg is pushed with a force of 15 N. What is its acceleration?",
+          options: ["3 m/s²", "5 m/s²", "10 m/s²", "15 m/s²"],
+          answer: "3 m/s²",
+          explanation: "Acceleration = Force / Mass = 15 / 5 = 3 m/s².",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

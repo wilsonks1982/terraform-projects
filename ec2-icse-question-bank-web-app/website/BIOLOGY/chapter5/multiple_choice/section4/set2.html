@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE 9 Biology Chapter 5. Human Anatomy and Physiology - Set 1
+    </title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>ICSE 9 Biology Chapter 5. Human Anatomy and Physiology - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which part of the respiratory system is responsible for filtering and humidifying the air we breathe?",
+          options: ["Larynx", "Nasal cavity", "Bronchi", "Alveoli"],
+          answer: "Nasal cavity",
+          explanation:
+            "The nasal cavity filters dust and humidifies air before it enters the lungs.",
+        },
+        {
+          question:
+            "What is the function of the bronchioles in the respiratory system?",
+          options: [
+            "Transport blood",
+            "Transport air to alveoli",
+            "Produce mucus",
+            "Store oxygen",
+          ],
+          answer: "Transport air to alveoli",
+          explanation:
+            "Bronchioles are small airways that lead directly to the alveoli for gas exchange.",
+        },
+        {
+          question: "Which layer surrounds the lungs and provides protection?",
+          options: ["Pericardium", "Pleura", "Peritoneum", "Mucosa"],
+          answer: "Pleura",
+          explanation:
+            "The pleura is a double-layered membrane that protects and lubricates the lungs.",
+        },
+        {
+          question:
+            "What is the main difference between gaseous exchange in alveoli and tissue cells?",
+          options: [
+            "Alveoli exchange carbon dioxide only",
+            "Tissue cells exchange oxygen only",
+            "Alveoli exchange gases with blood, tissue cells exchange with interstitial fluid",
+            "Both exchange the same gases in the same way",
+          ],
+          answer:
+            "Alveoli exchange gases with blood, tissue cells exchange with interstitial fluid",
+          explanation:
+            "Alveoli exchange gases with blood; tissue cells exchange with interstitial fluid.",
+        },
+        {
+          question:
+            "Which part of the respiratory system is also involved in speech production?",
+          options: ["Nasal cavity", "Larynx", "Lungs", "Pharynx"],
+          answer: "Larynx",
+          explanation:
+            "The larynx houses the vocal cords, which vibrate to produce sounds.",
+        },
+        {
+          question: "During inspiration, the pressure inside the lungs:",
+          options: [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Equals atmospheric pressure",
+          ],
+          answer: "Decreases",
+          explanation:
+            "During inspiration, lung volume increases and pressure decreases, drawing air in.",
+        },
+        {
+          question: "Which process produces ATP and heat in cells?",
+          options: [
+            "Photosynthesis",
+            "Cellular respiration",
+            "Diffusion",
+            "Osmosis",
+          ],
+          answer: "Cellular respiration",
+          explanation:
+            "Cellular respiration produces ATP and heat as byproducts.",
+        },
+        {
+          question: "Which gas is a waste product of aerobic respiration?",
+          options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Methane"],
+          answer: "Carbon dioxide",
+          explanation:
+            "Carbon dioxide is produced and expelled during aerobic respiration.",
+        },
+        {
+          question: "In tissue respiration, glucose is broken down to produce:",
+          options: [
+            "Water and oxygen",
+            "Carbon dioxide, water, and energy",
+            "Lactic acid and energy",
+            "Ethanol and energy",
+          ],
+          answer: "Carbon dioxide, water, and energy",
+          explanation:
+            "Aerobic breakdown of glucose in tissues yields CO2, water, and energy.",
+        },
+        {
+          question: "Anaerobic respiration in plants produces:",
+          options: [
+            "Lactic acid",
+            "Alcohol and carbon dioxide",
+            "Water and energy",
+            "Oxygen",
+          ],
+          answer: "Alcohol and carbon dioxide",
+          explanation:
+            "Plants produce ethanol and CO2 in anaerobic conditions.",
+        },
+        {
+          question:
+            "Which structure is NOT found in the human respiratory system?",
+          options: ["Bronchi", "Alveoli", "Pharynx", "Nephrons"],
+          answer: "Nephrons",
+          explanation:
+            "Nephrons are part of the kidneys, not the respiratory system.",
+        },
+        {
+          question: "The main role of the intercostal muscles is to:",
+          options: [
+            "Move the diaphragm",
+            "Expand and contract the rib cage",
+            "Produce mucus",
+            "Filter air",
+          ],
+          answer: "Expand and contract the rib cage",
+          explanation:
+            "Intercostal muscles help the rib cage move during breathing.",
+        },
+        {
+          question:
+            "Which volume refers to the amount of air that can be forcibly exhaled after a normal breath?",
+          options: [
+            "Inspiratory reserve volume",
+            "Expiratory reserve volume",
+            "Residual volume",
+            "Tidal volume",
+          ],
+          answer: "Expiratory reserve volume",
+          explanation:
+            "Expiratory reserve volume is extra air expelled after a normal exhalation.",
+        },
+        {
+          question: "What causes hypoxia?",
+          options: [
+            "Excess oxygen",
+            "Deficiency of oxygen",
+            "Excess carbon dioxide",
+            "Deficiency of carbon dioxide",
+          ],
+          answer: "Deficiency of oxygen",
+          explanation: "Hypoxia is caused by a lack of oxygen in the tissues.",
+        },
+        {
+          question: "How does asphyxiation occur?",
+          options: [
+            "By inhaling too much oxygen",
+            "By lack of oxygen supply",
+            "By rapid breathing",
+            "By eating too fast",
+          ],
+          answer: "By lack of oxygen supply",
+          explanation:
+            "Asphyxiation is due to insufficient oxygen, often leading to unconsciousness or death.",
+        },
+        {
+          question: "What is the main function of the trachea?",
+          options: [
+            "Exchange gases",
+            "Transport air to bronchi",
+            "Produce mucus",
+            "Store blood",
+          ],
+          answer: "Transport air to bronchi",
+          explanation:
+            "The trachea is the windpipe, carrying air from the larynx to the bronchi.",
+        },
+        {
+          question: "During exhalation, the rib cage moves:",
+          options: [
+            "Upward and outward",
+            "Downward and inward",
+            "Remains stationary",
+            "Expands",
+          ],
+          answer: "Downward and inward",
+          explanation:
+            "Exhalation involves the rib cage moving down and in as air is expelled.",
+        },
+        {
+          question:
+            "Which of the following is true regarding breathing at high altitudes?",
+          options: [
+            "Breathing rate decreases",
+            "Oxygen levels increase",
+            "Breathing rate increases",
+            "Lung capacity reduces",
+          ],
+          answer: "Breathing rate increases",
+          explanation:
+            "Low oxygen at high altitudes causes increased breathing rate.",
+        },
+        {
+          question: "Which organ is responsible for tissue respiration?",
+          options: ["Lungs", "Heart", "Cells of all tissues", "Kidneys"],
+          answer: "Cells of all tissues",
+          explanation:
+            "Tissue respiration occurs in the cells throughout the body.",
+        },
+        {
+          question: "Oxygen is transported in the blood mainly by:",
+          options: ["Plasma", "Hemoglobin", "Platelets", "White blood cells"],
+          answer: "Hemoglobin",
+          explanation: "Hemoglobin binds and carries oxygen in the blood.",
+        },
+        {
+          question:
+            "Which is a direct result of anaerobic respiration in human muscles?",
+          options: [
+            "Ethanol production",
+            "Lactic acid formation",
+            "Carbon dioxide formation",
+            "Oxygen production",
+          ],
+          answer: "Lactic acid formation",
+          explanation: "Anaerobic respiration in muscles produces lactic acid.",
+        },
+        {
+          question:
+            "What happens to the partial pressure of oxygen at high altitude?",
+          options: [
+            "It increases",
+            "It decreases",
+            "Remains constant",
+            "Is not affected",
+          ],
+          answer: "It decreases",
+          explanation:
+            "Partial pressure of oxygen falls at high altitude, affecting oxygen uptake.",
+        },
+        {
+          question:
+            "Which gas is mainly responsible for controlling rate of breathing?",
+          options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+          answer: "Carbon dioxide",
+          explanation:
+            "Carbon dioxide concentration in the blood regulates breathing rate.",
+        },
+        {
+          question: "What is the function of mucus in the respiratory tract?",
+          options: [
+            "Absorb oxygen",
+            "Trap dust and microbes",
+            "Exchange gases",
+            "Produce hormones",
+          ],
+          answer: "Trap dust and microbes",
+          explanation:
+            "Mucus traps foreign particles and microbes to protect the lungs.",
+        },
+        {
+          question:
+            "Which organ is NOT involved in the mechanism of breathing?",
+          options: ["Diaphragm", "Intercostal muscles", "Liver", "Rib cage"],
+          answer: "Liver",
+          explanation:
+            "The liver is an organ of digestion, not involved in breathing.",
+        },
+        {
+          question: "Vital capacity is defined as:",
+          options: [
+            "Total volume of air lungs can hold",
+            "Maximum air exhaled after maximum inhalation",
+            "Air left after normal exhalation",
+            "Air exchanged in a normal breath",
+          ],
+          answer: "Maximum air exhaled after maximum inhalation",
+          explanation:
+            "Vital capacity is the largest volume of air expelled after deepest inhalation.",
+        },
+        {
+          question:
+            "What is the effect of high altitude on oxygen saturation in blood?",
+          options: [
+            "It increases",
+            "It decreases",
+            "Remains unchanged",
+            "Depends on temperature",
+          ],
+          answer: "It decreases",
+          explanation:
+            "Lower oxygen pressure at altitude decreases blood oxygen saturation.",
+        },
+        {
+          question: "What does the pharynx connect in the respiratory tract?",
+          options: [
+            "Nasal cavity to larynx",
+            "Larynx to trachea",
+            "Trachea to bronchi",
+            "Alveoli to bronchioles",
+          ],
+          answer: "Nasal cavity to larynx",
+          explanation: "Pharynx connects nasal cavity and mouth to larynx.",
+        },
+        {
+          question: "Which is a symptom of hypoxia?",
+          options: [
+            "Blue skin",
+            "Increased appetite",
+            "High energy levels",
+            "Rapid growth",
+          ],
+          answer: "Blue skin",
+          explanation:
+            "Hypoxia may cause cyanosis, where skin turns blue due to low oxygen.",
+        },
+        {
+          question:
+            "Which process is responsible for heat production in the body?",
+          options: ["Respiration", "Photosynthesis", "Digestion", "Filtration"],
+          answer: "Respiration",
+          explanation: "Cellular respiration produces heat as a byproduct.",
+        },
+        {
+          question:
+            "Which volume refers to air left in lungs after maximum exhalation?",
+          options: [
+            "Tidal volume",
+            "Vital capacity",
+            "Residual volume",
+            "Inspiratory reserve volume",
+          ],
+          answer: "Residual volume",
+          explanation:
+            "Residual volume is the air that remains in the lungs after forced exhalation.",
+        },
+        {
+          question:
+            "Which part of the respiratory system is lined with ciliated cells?",
+          options: ["Alveoli", "Trachea", "Diaphragm", "Larynx"],
+          answer: "Trachea",
+          explanation:
+            "The trachea has ciliated cells to move mucus and trapped particles away from lungs.",
+        },
+        {
+          question:
+            "Which organ system works closely with the respiratory system for gas transport?",
+          options: [
+            "Digestive system",
+            "Circulatory system",
+            "Nervous system",
+            "Excretory system",
+          ],
+          answer: "Circulatory system",
+          explanation:
+            "The circulatory system carries oxygen and carbon dioxide between lungs and tissues.",
+        },
+        {
+          question: "Which is true about anaerobic respiration in humans?",
+          options: [
+            "Produces ethanol",
+            "Requires oxygen",
+            "Produces lactic acid",
+            "Does not occur",
+          ],
+          answer: "Produces lactic acid",
+          explanation:
+            "Anaerobic respiration in humans produces lactic acid when oxygen is insufficient.",
+        },
+        {
+          question: "What is the main function of the larynx?",
+          options: [
+            "Produce sound",
+            "Filter air",
+            "Exchange gases",
+            "Store oxygen",
+          ],
+          answer: "Produce sound",
+          explanation:
+            "The larynx contains vocal cords and is responsible for sound production.",
+        },
+        {
+          question: "Which structure divides into the left and right bronchus?",
+          options: ["Trachea", "Pharynx", "Larynx", "Alveoli"],
+          answer: "Trachea",
+          explanation:
+            "The trachea splits into left and right bronchus for each lung.",
+        },
+        {
+          question: "What happens to the diaphragm during inhalation?",
+          options: [
+            "Contracts and moves down",
+            "Relaxes and moves up",
+            "Becomes rigid",
+            "Expands outward",
+          ],
+          answer: "Contracts and moves down",
+          explanation:
+            "The diaphragm contracts and flattens, increasing thoracic volume for inhalation.",
+        },
+        {
+          question:
+            "Which is the primary site of gaseous exchange in the lungs?",
+          options: ["Bronchi", "Alveoli", "Trachea", "Diaphragm"],
+          answer: "Alveoli",
+          explanation:
+            "Alveoli are tiny sacs where oxygen and carbon dioxide are exchanged.",
+        },
+        {
+          question:
+            "Which respiratory volume is measured during normal quiet breathing?",
+          options: [
+            "Vital capacity",
+            "Tidal volume",
+            "Inspiratory reserve volume",
+            "Residual volume",
+          ],
+          answer: "Tidal volume",
+          explanation: "Tidal volume is the air exchanged in a normal breath.",
+        },
+        {
+          question:
+            "Which muscle helps the rib cage to expand during breathing?",
+          options: ["Diaphragm", "Intercostal muscles", "Biceps", "Quadriceps"],
+          answer: "Intercostal muscles",
+          explanation:
+            "Intercostal muscles contract to lift the rib cage during inhalation.",
+        },
+        {
+          question:
+            "During anaerobic respiration in yeast, the end products are:",
+          options: [
+            "Lactic acid and energy",
+            "Alcohol, carbon dioxide, and energy",
+            "Water and energy",
+            "Oxygen",
+          ],
+          answer: "Alcohol, carbon dioxide, and energy",
+          explanation:
+            "Yeast produces ethanol, CO2, and energy in anaerobic conditions.",
+        },
+        {
+          question: "Which part of the brain regulates involuntary breathing?",
+          options: ["Cerebrum", "Medulla oblongata", "Cerebellum", "Thalamus"],
+          answer: "Medulla oblongata",
+          explanation: "The medulla oblongata controls involuntary breathing.",
+        },
+        {
+          question: "Which is NOT a cause of asphyxiation?",
+          options: [
+            "Blocked airways",
+            "Drowning",
+            "Excess oxygen supply",
+            "Strangulation",
+          ],
+          answer: "Excess oxygen supply",
+          explanation: "Asphyxiation is due to lack of oxygen, not excess.",
+        },
+        {
+          question:
+            "Which volume is the sum of tidal volume, inspiratory and expiratory reserve volumes?",
+          options: [
+            "Residual volume",
+            "Vital capacity",
+            "Tidal volume",
+            "Inspiratory capacity",
+          ],
+          answer: "Vital capacity",
+          explanation:
+            "Vital capacity = tidal + inspiratory reserve + expiratory reserve volumes.",
+        },
+        {
+          question: "Which of the following is not a function of alveoli?",
+          options: [
+            "Gas exchange",
+            "Produce mucus",
+            "Increase surface area",
+            "Facilitate diffusion",
+          ],
+          answer: "Produce mucus",
+          explanation: "Alveoli exchange gases but do not produce mucus.",
+        },
+        {
+          question:
+            "Which gas moves from alveoli into blood during respiration?",
+          options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Methane"],
+          answer: "Oxygen",
+          explanation: "Oxygen diffuses from alveoli into blood.",
+        },
+        {
+          question:
+            "What is the main advantage of aerobic respiration over anaerobic respiration?",
+          options: [
+            "Produces more energy",
+            "Produces more lactic acid",
+            "Requires less oxygen",
+            "Is faster",
+          ],
+          answer: "Produces more energy",
+          explanation:
+            "Aerobic respiration yields much more energy per glucose molecule.",
+        },
+        {
+          question:
+            "Which part of the respiratory system is called the windpipe?",
+          options: ["Trachea", "Alveoli", "Pharynx", "Bronchi"],
+          answer: "Trachea",
+          explanation: "The trachea is commonly called the windpipe.",
+        },
+        {
+          question: "Which of the following increases during exercise?",
+          options: [
+            "Breathing rate",
+            "Oxygen demand",
+            "Carbon dioxide production",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation:
+            "Exercise increases breathing rate, oxygen demand, and CO2 production.",
+        },
+        {
+          question: "Which structure prevents collapse of the trachea?",
+          options: ["Smooth muscle", "Cartilage rings", "Cilia", "Mucus"],
+          answer: "Cartilage rings",
+          explanation: "C-shaped cartilage rings keep the trachea open.",
+        },
+        {
+          question: "Which process occurs in mitochondria?",
+          options: [
+            "Aerobic respiration",
+            "Anaerobic respiration",
+            "Photosynthesis",
+            "Protein synthesis",
+          ],
+          answer: "Aerobic respiration",
+          explanation:
+            "Aerobic respiration occurs in mitochondria, producing ATP and heat.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

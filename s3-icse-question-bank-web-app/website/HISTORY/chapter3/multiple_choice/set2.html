@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3. Jainism and Buddhism</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3. Jainism and Buddhism - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which language were Jain scriptures originally written in?`,
+          options: ["Sanskrit", "Prakrit", "Pali", "Hindi"],
+          answer: "Prakrit",
+          explanation: `Prakrit was the earliest language of Jain scriptures.`,
+        },
+        {
+          question: `Which Buddhist king convened the Fourth Buddhist Council in Kashmir?`,
+          options: ["Ashoka", "Kanishka", "Harsha", "Ajatashatru"],
+          answer: "Kanishka",
+          explanation: `King Kanishka convened the Fourth Buddhist Council.`,
+        },
+        {
+          question: `What is the meaning of “Bodh Gaya” in the context of Buddhism?`,
+          options: [
+            "Place of birth",
+            "Place of enlightenment",
+            "Place of death",
+            "Place of first sermon",
+          ],
+          answer: "Place of enlightenment",
+          explanation: `Bodh Gaya is where Buddha attained enlightenment.`,
+        },
+        {
+          question: `Who was the 23rd Tirthankara in Jainism?`,
+          options: ["Mahavira", "Parshvanatha", "Rishabhanatha", "Ajitnath"],
+          answer: "Parshvanatha",
+          explanation: `Parshvanatha preceded Mahavira as the 23rd Tirthankara.`,
+        },
+        {
+          question: `What is the Buddhist term for the community of monks and nuns?`,
+          options: ["Dhamma", "Sangha", "Bodhi", "Sutta"],
+          answer: "Sangha",
+          explanation: `Sangha is the Buddhist monastic community.`,
+        },
+        {
+          question: `Which river did Mahavira cross to attain enlightenment?`,
+          options: ["Ganga", "Yamuna", "Rijupalika", "Saraswati"],
+          answer: "Rijupalika",
+          explanation: `Mahavira crossed the Rijupalika river before attaining enlightenment.`,
+        },
+        {
+          question: `What is the meaning of “Mahavira”?`,
+          options: [
+            "Great Conqueror",
+            "Great Teacher",
+            "Great Soul",
+            "Great King",
+          ],
+          answer: "Great Conqueror",
+          explanation: `Mahavira means “Great Conqueror”.`,
+        },
+        {
+          question: `Which council compiled the Buddhist scriptures known as Tripitaka?`,
+          options: [
+            "First Council",
+            "Second Council",
+            "Third Council",
+            "Fourth Council",
+          ],
+          answer: "First Council",
+          explanation: `The First Council compiled the Tripitaka.`,
+        },
+        {
+          question: `Which festival marks Buddha’s birth, enlightenment, and death?`,
+          options: ["Vesak", "Asalha Puja", "Magha Puja", "Mahavir Jayanti"],
+          answer: "Vesak",
+          explanation: `Vesak celebrates Buddha's birth, enlightenment, and death.`,
+        },
+        {
+          question: `Which principle is NOT one of the “Five Great Vows” of Jain monks?`,
+          options: [
+            "Non-violence",
+            "Truthfulness",
+            "Stealing",
+            "Non-possessiveness",
+          ],
+          answer: "Stealing",
+          explanation: `Stealing is prohibited; non-stealing is a vow.`,
+        },
+        {
+          question: `Who was Buddha’s son?`,
+          options: ["Rahula", "Ananda", "Nanda", "Devadatta"],
+          answer: "Rahula",
+          explanation: `Rahula was Buddha's son.`,
+        },
+        {
+          question: `Which Jain sect wears white clothes?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Svetambara",
+          explanation: `Svetambara means “white-clad”.`,
+        },
+        {
+          question: `What is “Triratna” in Buddhism?`,
+          options: [
+            "Three Noble Truths",
+            "Three Refuges",
+            "Three Sects",
+            "Three Precepts",
+          ],
+          answer: "Three Refuges",
+          explanation: `Triratna refers to Buddha, Dhamma, and Sangha.`,
+        },
+        {
+          question: `Which Buddhist text is a collection of Buddha’s discourses?`,
+          options: [
+            "Vinaya Pitaka",
+            "Sutta Pitaka",
+            "Abhidhamma Pitaka",
+            "Dhammapada",
+          ],
+          answer: "Sutta Pitaka",
+          explanation: `Sutta Pitaka contains Buddha’s discourses.`,
+        },
+        {
+          question: `Who is regarded as the founder of the Digambara sect?`,
+          options: ["Bhadrabahu", "Mahavira", "Rishabhanatha", "Parshvanatha"],
+          answer: "Bhadrabahu",
+          explanation: `Bhadrabahu is considered the founder of Digambara sect.`,
+        },
+        {
+          question: `Which king gave up violence and became a Jain monk?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Kanishka", "Harsha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya became a Jain monk.`,
+        },
+        {
+          question: `What is the meaning of “Dhamma” in Buddhism?`,
+          options: ["Community", "Teachings", "Enlightenment", "Meditation"],
+          answer: "Teachings",
+          explanation: `Dhamma refers to the teachings of Buddha.`,
+        },
+        {
+          question: `Which branch of Buddhism is prominent in Sri Lanka and Southeast Asia?`,
+          options: ["Mahayana", "Theravada", "Vajrayana", "Hinayana"],
+          answer: "Theravada",
+          explanation: `Theravada Buddhism is prominent in those regions.`,
+        },
+        {
+          question: `Which Jain festival celebrates the birth of Mahavira?`,
+          options: ["Paryushana", "Mahavir Jayanti", "Diwali", "Holi"],
+          answer: "Mahavir Jayanti",
+          explanation: `Mahavir Jayanti celebrates Mahavira’s birth.`,
+        },
+        {
+          question: `What is the meaning of “Nirvana” in Buddhism?`,
+          options: ["Rebirth", "Enlightenment", "Desire", "Suffering"],
+          answer: "Enlightenment",
+          explanation: `Nirvana is the state of enlightenment and liberation.`,
+        },
+        {
+          question: `Who was the nuns’ leader among Buddha’s followers?`,
+          options: ["Mahaprajapati Gautami", "Yashodhara", "Khema", "Sujata"],
+          answer: "Mahaprajapati Gautami",
+          explanation: `She was Buddha’s foster mother and leader of nuns.`,
+        },
+        {
+          question: `Which of the following is NOT a pillar of Jainism?`,
+          options: ["Ahimsa", "Satya", "Asteya", "Samsara"],
+          answer: "Samsara",
+          explanation: `Samsara is not a Jain pillar; it's the cycle of rebirth.`,
+        },
+        {
+          question: `What is the symbol of Jainism’s first Tirthankara, Rishabhanatha?`,
+          options: ["Bull", "Lion", "Snake", "Lotus"],
+          answer: "Bull",
+          explanation: `Bull is the symbol for Rishabhanatha.`,
+        },
+        {
+          question: `Which Buddhist emperor inscribed edicts about Dhamma?`,
+          options: ["Ashoka", "Harsha", "Kanishka", "Ajatashatru"],
+          answer: "Ashoka",
+          explanation: `Ashoka inscribed many edicts about Dhamma.`,
+        },
+        {
+          question: `Which Jain principle involves celibacy?`,
+          options: ["Satya", "Brahmacharya", "Asteya", "Aparigraha"],
+          answer: "Brahmacharya",
+          explanation: `Brahmacharya is the vow of celibacy.`,
+        },
+        {
+          question: `Which Buddhist council separated Hinayana and Mahayana schools?`,
+          options: ["First", "Second", "Third", "Fourth"],
+          answer: "Fourth",
+          explanation: `The Fourth Buddhist Council marked the split.`,
+        },
+        {
+          question: `What is the meaning of “Anicca” in Buddhism?`,
+          options: ["No self", "Impermanence", "Desire", "Suffering"],
+          answer: "Impermanence",
+          explanation: `Anicca means impermanence.`,
+        },
+        {
+          question: `Which Jain Tirthankara’s symbol is a lion?`,
+          options: ["Mahavira", "Parshvanatha", "Rishabhanatha", "Ajitnath"],
+          answer: "Mahavira",
+          explanation: `Lion is Mahavira’s symbol.`,
+        },
+        {
+          question: `Who was Buddha’s chief attendant and cousin?`,
+          options: ["Ananda", "Rahula", "Devadatta", "Sariputta"],
+          answer: "Ananda",
+          explanation: `Ananda was Buddha’s cousin and chief attendant.`,
+        },
+        {
+          question: `What is “Tirtha” in Jainism?`,
+          options: ["Temple", "Holy place", "Teacher", "Precept"],
+          answer: "Holy place",
+          explanation: `Tirtha means a holy place for pilgrimage.`,
+        },
+        {
+          question: `Where did Mahavira spend his last days?`,
+          options: ["Pawapuri", "Rajgir", "Vaishali", "Sarnath"],
+          answer: "Pawapuri",
+          explanation: `Mahavira spent his last days at Pawapuri.`,
+        },
+        {
+          question: `Which Buddhist text contains rules for monks and nuns?`,
+          options: [
+            "Vinaya Pitaka",
+            "Sutta Pitaka",
+            "Abhidhamma Pitaka",
+            "Dhammapada",
+          ],
+          answer: "Vinaya Pitaka",
+          explanation: `Vinaya Pitaka contains monastic rules.`,
+        },
+        {
+          question: `Who was the 22nd Jain Tirthankara?`,
+          options: ["Neminatha", "Parshvanatha", "Mahavira", "Rishabhanatha"],
+          answer: "Neminatha",
+          explanation: `Neminatha was the 22nd Tirthankara.`,
+        },
+        {
+          question: `Which Buddhist concept means suffering exists?`,
+          options: ["Anicca", "Dukkha", "Anatta", "Nirvana"],
+          answer: "Dukkha",
+          explanation: `Dukkha means suffering.`,
+        },
+        {
+          question: `Which Mauryan ruler was a patron of Jainism?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Samudragupta",
+          ],
+          answer: "Chandragupta Maurya",
+          explanation: `He became a Jain monk.`,
+        },
+        {
+          question: `What is the final goal of Jainism?`,
+          options: ["Heaven", "Moksha", "Rebirth", "Nirvana"],
+          answer: "Moksha",
+          explanation: `Moksha is liberation from the cycle of birth and death.`,
+        },
+        {
+          question: `Which Buddhist council produced the Abhidhamma Pitaka?`,
+          options: ["First", "Second", "Third", "Fourth"],
+          answer: "Third",
+          explanation: `Abhidhamma Pitaka was finalized in the Third Council.`,
+        },
+        {
+          question: `Who was Buddha’s main opponent among his relatives?`,
+          options: ["Devadatta", "Ananda", "Rahula", "Nanda"],
+          answer: "Devadatta",
+          explanation: `Devadatta opposed Buddha’s teachings.`,
+        },
+        {
+          question: `What is the meaning of “Asteya” in Jainism?`,
+          options: ["Non-violence", "Non-stealing", "Celibacy", "Truthfulness"],
+          answer: "Non-stealing",
+          explanation: `Asteya means not stealing.`,
+        },
+        {
+          question: `Which Buddhist concept means “no permanent self”?`,
+          options: ["Anatta", "Dukkha", "Karma", "Samsara"],
+          answer: "Anatta",
+          explanation: `Anatta means no permanent self.`,
+        },
+        {
+          question: `Which Jain Tirthankara is associated with the elephant symbol?`,
+          options: ["Ajitnath", "Rishabhanatha", "Mahavira", "Neminatha"],
+          answer: "Ajitnath",
+          explanation: `Ajitnath’s symbol is the elephant.`,
+        },
+        {
+          question: `What is the main teaching of Jainism regarding all living beings?`,
+          options: ["Superiority", "Equality", "Ahimsa", "Meditation"],
+          answer: "Ahimsa",
+          explanation: `Jainism teaches non-violence (Ahimsa) to all living beings.`,
+        },
+        {
+          question: `Which festival is celebrated for eight or ten days in Jainism?`,
+          options: ["Mahavir Jayanti", "Paryushana", "Diwali", "Holi"],
+          answer: "Paryushana",
+          explanation: `Paryushana is the festival of forgiveness and introspection.`,
+        },
+        {
+          question: `Which Buddhist concept teaches that desire causes suffering?`,
+          options: [
+            "Four Noble Truths",
+            "Eightfold Path",
+            "Triratna",
+            "Vinaya",
+          ],
+          answer: "Four Noble Truths",
+          explanation: `The Second Noble Truth teaches desire is the root of suffering.`,
+        },
+        {
+          question: `Who was the first woman to join the Buddhist Sangha?`,
+          options: ["Mahaprajapati Gautami", "Yashodhara", "Khema", "Sujata"],
+          answer: "Mahaprajapati Gautami",
+          explanation: `She was the first woman to join the Sangha.`,
+        },
+        {
+          question: `What is the meaning of “Aparigraha” in Jainism?`,
+          options: [
+            "Non-violence",
+            "Non-attachment",
+            "Non-stealing",
+            "Celibacy",
+          ],
+          answer: "Non-attachment",
+          explanation: `Aparigraha means non-attachment or non-possessiveness.`,
+        },
+        {
+          question: `Which Buddhist scripture contains philosophical discourses?`,
+          options: [
+            "Vinaya Pitaka",
+            "Sutta Pitaka",
+            "Abhidhamma Pitaka",
+            "Dhammapada",
+          ],
+          answer: "Abhidhamma Pitaka",
+          explanation: `Abhidhamma Pitaka contains philosophical discourses.`,
+        },
+        {
+          question: `Which Jain sect believes women cannot achieve liberation directly?`,
+          options: ["Digambara", "Svetambara", "Theravada", "Mahayana"],
+          answer: "Digambara",
+          explanation: `Digambaras believe women must be reborn as men for liberation.`,
+        },
+        {
+          question: `Which of the following is NOT one of Buddha’s Four Noble Truths?`,
+          options: [
+            "Suffering exists",
+            "Origin of suffering",
+            "Meditation is compulsory",
+            "Way to end suffering",
+          ],
+          answer: "Meditation is compulsory",
+          explanation: `Meditation is important but not a Noble Truth.`,
+        },
+        {
+          question: `Which Jain Tirthankara’s symbol is the horse?`,
+          options: ["Sambhavanatha", "Ajitnath", "Rishabhanatha", "Mahavira"],
+          answer: "Sambhavanatha",
+          explanation: `Sambhavanatha has the horse as his symbol.`,
+        },
+        {
+          question: `What is the Buddhist term for craving or desire?`,
+          options: ["Tanha", "Dukkha", "Anicca", "Sangha"],
+          answer: "Tanha",
+          explanation: `Tanha means craving or desire.`,
+        },
+        {
+          question: `Which Jain Tirthankara’s symbol is the boar?`,
+          options: ["Abhinandannatha", "Ajitnath", "Rishabhanatha", "Mahavira"],
+          answer: "Abhinandannatha",
+          explanation: `Abhinandannatha’s symbol is the boar.`,
+        },
+        {
+          question: `Which Buddhist emperor’s son became a Jain monk?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Samudragupta",
+          ],
+          answer: "Bindusara",
+          explanation: `Bindusara, son of Chandragupta Maurya, became a Jain monk.`,
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

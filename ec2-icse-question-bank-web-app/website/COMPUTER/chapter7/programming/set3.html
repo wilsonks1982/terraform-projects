@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 7: Conditional Constructs - 25 Full Programs
+      Accordion (Set 3)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #184e34;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .accordion {
+        margin: 0;
+        padding: 0;
+      }
+      .accordion-item {
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        margin-bottom: 1.5rem;
+        border: 1px solid #dde8f3;
+        overflow: hidden;
+      }
+      .accordion-title {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        background: #d7f7e8;
+        color: #184e34;
+        padding: 1.1em 1em;
+        border-left: 4px solid #184e34;
+        cursor: pointer;
+        font-size: 1.09em;
+        letter-spacing: 0.02em;
+        font-weight: 600;
+        outline: none;
+        user-select: none;
+        transition: background 0.2s;
+      }
+      .accordion-title:hover {
+        background: #b3e5cc;
+      }
+      .accordion-content {
+        display: none;
+        padding: 1em 1.4em 1em 1.4em;
+      }
+      .accordion-item.active .accordion-content {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .question {
+        font-weight: 500;
+        color: #184e34;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.1em;
+      }
+      .answer {
+        color: #31755a;
+        font-family: "Roboto", Arial, sans-serif;
+        margin-bottom: 0.15em;
+        background: #f4f7fa;
+        padding: 0.7em;
+        border-radius: 6px;
+        font-size: 0.97em;
+        overflow-x: auto;
+      }
+      .answer code,
+      .answer pre {
+        font-family: "Roboto Mono", "Consolas", monospace;
+        background: #e7f0ff;
+        color: #274e6e;
+        border-radius: 3px;
+        padding: 0.2em 0.4em;
+        font-size: 0.97em;
+      }
+      .answer pre {
+        background: #e7f0ff;
+        padding: 1em;
+        border-radius: 6px;
+        margin: 0;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding: 0 0.2rem;
+        }
+        .accordion-title {
+          font-size: 1em;
+          padding: 0.7em 0.5em;
+        }
+        .accordion-content {
+          padding: 0.7em 0.7em;
+        }
+        .answer pre {
+          font-size: 0.9em;
+          padding: 0.5em;
+        }
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".accordion-title").forEach((title) => {
+          title.addEventListener("click", function () {
+            const item = title.parentElement;
+            item.classList.toggle("active");
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch. 7 (Conditional Constructs): 25 Full Programs Accordion
+        (Set 3)
+      </h1>
+      <h2>Click each question to view a complete Java program.</h2>
+    </header>
+    <main>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-title">
+            1. Program to check if a number is odd or even using switch-case.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if a number is odd or even using switch-case.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class OddEvenSwitch {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter an integer: ");
+    int n = sc.nextInt();
+    switch(n % 2) {
+      case 0: System.out.println("Even"); break;
+      case 1: System.out.println("Odd"); break;
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            2. Program to print the name of the shape for number of sides
+            (switch-case).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the name of the shape for number of sides
+              (switch-case).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class ShapeName {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter number of sides (3-6): ");
+    int sides = sc.nextInt();
+    switch(sides) {
+      case 3: System.out.println("Triangle"); break;
+      case 4: System.out.println("Quadrilateral"); break;
+      case 5: System.out.println("Pentagon"); break;
+      case 6: System.out.println("Hexagon"); break;
+      default: System.out.println("Unknown shape");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            3. Program to check if a number is positive, negative, or zero using
+            nested if.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if a number is positive, negative, or zero using
+              nested if.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class PosNegZeroNestedIf {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a number: ");
+    int n = sc.nextInt();
+    if(n >= 0) {
+      if(n == 0)
+        System.out.println("Zero");
+      else
+        System.out.println("Positive");
+    } else
+      System.out.println("Negative");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            4. Program to check if a number is divisible by both 4 and 6 using
+            nested if.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if a number is divisible by both 4 and 6 using
+              nested if.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class DivisibleBy4And6 {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a number: ");
+    int n = sc.nextInt();
+    if(n % 4 == 0) {
+      if(n % 6 == 0)
+        System.out.println("Divisible by both 4 and 6");
+      else
+        System.out.println("Divisible by 4 only");
+    } else
+      System.out.println("Not divisible by 4");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            5. Program to print the corresponding day for a given number using
+            switch-case and default.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the corresponding day for a given number using
+              switch-case and default.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class DaySwitchDefault {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter day number (1-7): ");
+    int day = sc.nextInt();
+    switch(day) {
+      case 1: System.out.println("Sunday"); break;
+      case 2: System.out.println("Monday"); break;
+      case 3: System.out.println("Tuesday"); break;
+      case 4: System.out.println("Wednesday"); break;
+      case 5: System.out.println("Thursday"); break;
+      case 6: System.out.println("Friday"); break;
+      case 7: System.out.println("Saturday"); break;
+      default: System.out.println("Invalid day");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            6. Menu-driven program for volume calculation (cube, sphere,
+            cylinder).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Menu-driven program for volume calculation (cube, sphere,
+              cylinder).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class VolumeMenu {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("1. Cube\n2. Sphere\n3. Cylinder\n4. Exit");
+    System.out.print("Enter choice: ");
+    int ch = sc.nextInt();
+    switch(ch) {
+      case 1:
+        System.out.print("Enter side: ");
+        double s = sc.nextDouble();
+        System.out.println("Volume of cube: " + (s*s*s));
+        break;
+      case 2:
+        System.out.print("Enter radius: ");
+        double r = sc.nextDouble();
+        System.out.println("Volume of sphere: " + (4.0/3.0*Math.PI*r*r*r));
+        break;
+      case 3:
+        System.out.print("Enter radius and height: ");
+        r = sc.nextDouble();
+        double h = sc.nextDouble();
+        System.out.println("Volume of cylinder: " + (Math.PI*r*r*h));
+        break;
+      case 4:
+        System.exit(0);
+      default:
+        System.out.println("Invalid choice");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            7. Program to check if input character is a digit using if-else.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if input character is a digit using if-else.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class CharIsDigit {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a character: ");
+    char ch = sc.next().charAt(0);
+    if(Character.isDigit(ch))
+      System.out.println("Digit");
+    else
+      System.out.println("Not a digit");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            8. Program to check if number is three-digit using if-else.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if number is three-digit using if-else.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class ThreeDigitCheck {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a number: ");
+    int n = sc.nextInt();
+    if(n >= 100 && n <= 999)
+      System.out.println("Three-digit number");
+    else
+      System.out.println("Not a three-digit number");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            9. Program to terminate if input is negative (System.exit(0)).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to terminate if input is negative (System.exit(0)).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class ExitOnNegative {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a number: ");
+    int n = sc.nextInt();
+    if(n < 0) {
+      System.out.println("Terminating program.");
+      System.exit(0);
+    }
+    System.out.println("You entered: " + n);
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            10. Program to print the grade for marks using switch-case.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the grade for marks using switch-case.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class GradeSwitchCase {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter marks: ");
+    int m = sc.nextInt();
+    int g = (m >= 90) ? 1 : (m >= 75 ? 2 : (m >= 60 ? 3 : (m >= 40 ? 4 : 5)));
+    switch(g) {
+      case 1: System.out.println("A"); break;
+      case 2: System.out.println("B"); break;
+      case 3: System.out.println("C"); break;
+      case 4: System.out.println("D"); break;
+      default: System.out.println("E");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            11. Program to print the type of angle for input in degrees using
+            if-else ladder.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the type of angle for input in degrees using
+              if-else ladder.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class AngleType {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter angle in degrees: ");
+    int deg = sc.nextInt();
+    if(deg == 90)
+      System.out.println("Right angle");
+    else if(deg < 90)
+      System.out.println("Acute angle");
+    else if(deg < 180)
+      System.out.println("Obtuse angle");
+    else
+      System.out.println("Reflex angle");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            12. Program to print grade for percentage input using nested if.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print grade for percentage input using nested if.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class GradeNestedIf {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter percentage: ");
+    int p = sc.nextInt();
+    if(p >= 40) {
+      if(p >= 60) {
+        if(p >= 75) {
+          if(p >= 90)
+            System.out.println("A");
+          else
+            System.out.println("B");
+        } else
+          System.out.println("C");
+      } else
+        System.out.println("D");
+    } else
+      System.out.println("E");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            13. Program to print the month name for input number using if-else
+            if ladder.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the month name for input number using if-else if
+              ladder.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class MonthNameIfElse {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter month number (1-12): ");
+    int m = sc.nextInt();
+    if(m == 1) System.out.println("January");
+    else if(m == 2) System.out.println("February");
+    else if(m == 3) System.out.println("March");
+    else if(m == 4) System.out.println("April");
+    else if(m == 5) System.out.println("May");
+    else if(m == 6) System.out.println("June");
+    else if(m == 7) System.out.println("July");
+    else if(m == 8) System.out.println("August");
+    else if(m == 9) System.out.println("September");
+    else if(m == 10) System.out.println("October");
+    else if(m == 11) System.out.println("November");
+    else if(m == 12) System.out.println("December");
+    else System.out.println("Invalid month");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            14. Program to check whether input is alphabet, digit or special
+            character (if-else ladder).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check whether input is alphabet, digit or special
+              character (if-else ladder).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class InputTypeCheck {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a character: ");
+    char ch = sc.next().charAt(0);
+    if(Character.isLetter(ch))
+      System.out.println("Alphabet");
+    else if(Character.isDigit(ch))
+      System.out.println("Digit");
+    else
+      System.out.println("Special character");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            15. Program to show fall through in switch-case for traffic lights.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to show fall through in switch-case for traffic lights.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class TrafficLightFallThrough {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("1. Red\n2. Yellow\n3. Green");
+    System.out.print("Enter choice: ");
+    int ch = sc.nextInt();
+    switch(ch) {
+      case 1:
+        System.out.println("Stop");
+      case 2:
+        System.out.println("Wait");
+      case 3:
+        System.out.println("Go");
+        break;
+      default:
+        System.out.println("Invalid");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            16. Program to check and print whether a number is odd, even or zero
+            (if-else if ladder).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check and print whether a number is odd, even or zero
+              (if-else if ladder).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class OddEvenZero {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter an integer: ");
+    int n = sc.nextInt();
+    if(n == 0)
+      System.out.println("Zero");
+    else if(n % 2 == 0)
+      System.out.println("Even");
+    else
+      System.out.println("Odd");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            17. Program to check if input is uppercase vowel using if-else and
+            nested if.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if input is uppercase vowel using if-else and
+              nested if.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class UppercaseVowel {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a character: ");
+    char ch = sc.next().charAt(0);
+    if(Character.isUpperCase(ch)) {
+      if(ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+        System.out.println("Uppercase vowel");
+      else
+        System.out.println("Uppercase consonant");
+    } else
+      System.out.println("Not uppercase");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            18. Menu-driven program for converting cm to m or mm.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Menu-driven program for converting cm to m or mm.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class ConvertCmMenu {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("1. Convert to meters\n2. Convert to millimeters\n3. Exit");
+    System.out.print("Enter choice: ");
+    int ch = sc.nextInt();
+    switch(ch) {
+      case 1:
+        System.out.print("Enter centimeters: ");
+        double cm = sc.nextDouble();
+        System.out.println("Meters: " + (cm/100));
+        break;
+      case 2:
+        System.out.print("Enter centimeters: ");
+        cm = sc.nextDouble();
+        System.out.println("Millimeters: " + (cm*10));
+        break;
+      case 3:
+        System.exit(0);
+      default:
+        System.out.println("Invalid choice");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            19. Program to check if character is vowel or consonant using
+            switch-case.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if character is vowel or consonant using
+              switch-case.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class VowelConsonantSwitch {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a lowercase character: ");
+    char ch = sc.next().charAt(0);
+    switch(ch) {
+      case 'a': case 'e': case 'i': case 'o': case 'u':
+        System.out.println("Vowel");
+        break;
+      default:
+        System.out.println("Consonant");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            20. Program to check if a year is leap using nested if and
+            System.exit(0).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to check if a year is leap using nested if and
+              System.exit(0).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class LeapYearExit {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a year: ");
+    int year = sc.nextInt();
+    if(year <= 0) {
+      System.out.println("Invalid year. Exiting.");
+      System.exit(0);
+    }
+    if(year % 4 == 0) {
+      if(year % 100 == 0) {
+        if(year % 400 == 0)
+          System.out.println("Leap year");
+        else
+          System.out.println("Not a leap year");
+      } else
+        System.out.println("Leap year");
+    } else
+      System.out.println("Not a leap year");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            21. Menu-driven program for area calculation (triangle, rectangle,
+            circle).
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Menu-driven program for area calculation (triangle, rectangle,
+              circle).
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class AreaCalcMenu {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("1. Triangle\n2. Rectangle\n3. Circle\n4. Exit");
+    System.out.print("Enter choice: ");
+    int ch = sc.nextInt();
+    switch(ch) {
+      case 1:
+        System.out.print("Enter base and height: ");
+        double b = sc.nextDouble(), h = sc.nextDouble();
+        System.out.println("Area: " + (0.5*b*h));
+        break;
+      case 2:
+        System.out.print("Enter length and breadth: ");
+        double l = sc.nextDouble(), br = sc.nextDouble();
+        System.out.println("Area: " + (l*br));
+        break;
+      case 3:
+        System.out.print("Enter radius: ");
+        double r = sc.nextDouble();
+        System.out.println("Area: " + (Math.PI*r*r));
+        break;
+      case 4:
+        System.exit(0);
+      default:
+        System.out.println("Invalid choice");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            22. Program to print the last digit of a number using switch-case.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the last digit of a number using switch-case.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class LastDigitSwitch {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter a number: ");
+    int n = sc.nextInt();
+    switch(n % 10) {
+      case 0: System.out.println("Last digit is 0"); break;
+      case 1: System.out.println("Last digit is 1"); break;
+      case 2: System.out.println("Last digit is 2"); break;
+      case 3: System.out.println("Last digit is 3"); break;
+      case 4: System.out.println("Last digit is 4"); break;
+      case 5: System.out.println("Last digit is 5"); break;
+      case 6: System.out.println("Last digit is 6"); break;
+      case 7: System.out.println("Last digit is 7"); break;
+      case 8: System.out.println("Last digit is 8"); break;
+      case 9: System.out.println("Last digit is 9"); break;
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            23. Program to print the maximum number out of two using if-else.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the maximum number out of two using if-else.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class MaxOfTwo {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter two numbers: ");
+    int a = sc.nextInt(), b = sc.nextInt();
+    if(a > b)
+      System.out.println("Maximum: " + a);
+    else
+      System.out.println("Maximum: " + b);
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            24. Program to print the result of a simple menu-driven temperature
+            conversion.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the result of a simple menu-driven temperature
+              conversion.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class TempConversionMenu {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.println("1.Celsius to Fahrenheit\n2.Fahrenheit to Celsius\n3.Exit");
+    System.out.print("Enter choice: ");
+    int ch = sc.nextInt();
+    switch(ch) {
+      case 1:
+        System.out.print("Enter Celsius: ");
+        double c = sc.nextDouble();
+        System.out.println("Fahrenheit: " + (c*9/5+32));
+        break;
+      case 2:
+        System.out.print("Enter Fahrenheit: ");
+        double f = sc.nextDouble();
+        System.out.println("Celsius: " + ((f-32)*5/9));
+        break;
+      case 3:
+        System.exit(0);
+      default:
+        System.out.println("Invalid choice");
+    }
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-title">
+            25. Program to print the category of age (child, teen, adult,
+            senior) using if-else if ladder.
+          </div>
+          <div class="accordion-content">
+            <div class="question">
+              Program to print the category of age (child, teen, adult, senior)
+              using if-else if ladder.
+            </div>
+            <div class="answer">
+              <pre>
+import java.util.Scanner;
+class AgeCategory {
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    System.out.print("Enter age: ");
+    int age = sc.nextInt();
+    if(age < 13)
+      System.out.println("Child");
+    else if(age < 20)
+      System.out.println("Teen");
+    else if(age < 60)
+      System.out.println("Adult");
+    else
+      System.out.println("Senior");
+  }
+}
+</pre
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

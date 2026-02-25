@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Indian Constitution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Indian Constitution</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which part of the Indian Constitution deals with the amendment procedure?`,
+          options: ["Part XX", "Part XIX", "Part XVIII", "Part XXI"],
+          answer: "Part XX",
+          explanation: `Part XX of the Constitution deals with the amendment procedure.`,
+        },
+        {
+          question: `Which Fundamental Right is available only to citizens of India and not to foreigners?`,
+          options: [
+            "Right to Equality",
+            "Right to Freedom of Speech",
+            "Right against Exploitation",
+            "Right to Education",
+          ],
+          answer: "Right to Freedom of Speech",
+          explanation: `The Right to Freedom of Speech is available only to Indian citizens.`,
+        },
+        {
+          question: `Which article of the Constitution defines who shall be a citizen of India at the commencement of the Constitution?`,
+          options: ["Article 5", "Article 6", "Article 7", "Article 8"],
+          answer: "Article 5",
+          explanation: `Article 5 defines citizenship at the commencement of the Constitution.`,
+        },
+        {
+          question: `What does the term 'Republic' mean in the Preamble?`,
+          options: [
+            "Head of State is an elected person",
+            "Rule by monarchy",
+            "Rule by military",
+            "None of these",
+          ],
+          answer: "Head of State is an elected person",
+          explanation: `Republic means the head of state is elected, not hereditary.`,
+        },
+        {
+          question: `Which schedule of the Constitution contains anti-defection provisions?`,
+          options: ["Tenth", "Eighth", "Twelfth", "Seventh"],
+          answer: "Tenth",
+          explanation: `The Tenth Schedule contains anti-defection provisions.`,
+        },
+        {
+          question: `Which article empowers the President to promulgate ordinances?`,
+          options: ["Article 123", "Article 124", "Article 125", "Article 126"],
+          answer: "Article 123",
+          explanation: `Article 123 empowers the President to promulgate ordinances.`,
+        },
+        {
+          question: `Which language was NOT included in the Eighth Schedule originally?`,
+          options: ["Hindi", "English", "Konkani", "Tamil"],
+          answer: "Konkani",
+          explanation: `Konkani was added later to the Eighth Schedule.`,
+        },
+        {
+          question: `Who appoints the Chief Minister of a state?`,
+          options: ["Prime Minister", "Governor", "President", "Speaker"],
+          answer: "Governor",
+          explanation: `The Governor appoints the Chief Minister of a state.`,
+        },
+        {
+          question: `Which Fundamental Duty was added by the 86th Amendment?`,
+          options: [
+            "Value and preserve heritage",
+            "Provide education to children",
+            "Protect environment",
+            "Develop scientific temper",
+          ],
+          answer: "Provide education to children",
+          explanation: `86th Amendment added the duty of providing education to children.`,
+        },
+        {
+          question: `Which article deals with the right to protection against arrest and detention?`,
+          options: ["Article 22", "Article 21", "Article 20", "Article 19"],
+          answer: "Article 22",
+          explanation: `Article 22 provides protection against arbitrary arrest and detention.`,
+        },
+        {
+          question: `Who administers the oath to the Governor of a state?`,
+          options: [
+            "President",
+            "Chief Justice of High Court",
+            "Prime Minister",
+            "Speaker",
+          ],
+          answer: "Chief Justice of High Court",
+          explanation: `The Chief Justice of the state High Court administers the oath to the Governor.`,
+        },
+        {
+          question: `Which article deals with the establishment of Scheduled Areas and Tribal Areas?`,
+          options: ["Article 244", "Article 246", "Article 248", "Article 250"],
+          answer: "Article 244",
+          explanation: `Article 244 deals with Scheduled Areas and Tribal Areas.`,
+        },
+        {
+          question: `The right to constitutional remedies is described as the ‘heart and soul’ of the Constitution by whom?`,
+          options: [
+            "Jawaharlal Nehru",
+            "Dr. B.R. Ambedkar",
+            "Dr. Rajendra Prasad",
+            "Sardar Patel",
+          ],
+          answer: "Dr. B.R. Ambedkar",
+          explanation: `Dr. B.R. Ambedkar described Article 32 as the ‘heart and soul’ of the Constitution.`,
+        },
+        {
+          question: `Which Directive Principle asks the state to secure a living wage for workers?`,
+          options: ["Article 43", "Article 44", "Article 45", "Article 46"],
+          answer: "Article 43",
+          explanation: `Article 43 directs the state to secure a living wage for workers.`,
+        },
+        {
+          question: `Which Fundamental Right is guaranteed under Article 19(1)(g)?`,
+          options: [
+            "Freedom of speech",
+            "Freedom to practice any profession",
+            "Freedom of religion",
+            "Freedom to form associations",
+          ],
+          answer: "Freedom to practice any profession",
+          explanation: `Article 19(1)(g) guarantees the right to practice any profession.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of minorities regarding educational institutions?`,
+          options: ["Article 30", "Article 29", "Article 32", "Article 28"],
+          answer: "Article 30",
+          explanation: `Article 30 protects the interests of minorities regarding educational institutions.`,
+        },
+        {
+          question: `How many original members were there in the Constituent Assembly of India?`,
+          options: ["389", "299", "284", "250"],
+          answer: "389",
+          explanation: `The Constituent Assembly had 389 original members.`,
+        },
+        {
+          question: `Which article deals with the 'Doctrine of Eclipse'?`,
+          options: ["Article 13", "Article 14", "Article 15", "Article 16"],
+          answer: "Article 13",
+          explanation: `Article 13 provides for the Doctrine of Eclipse regarding pre-constitutional laws.`,
+        },
+        {
+          question: `What does the term 'Sovereign' in the Preamble mean?`,
+          options: [
+            "Supreme power",
+            "Rule by monarchy",
+            "Rule by parliament",
+            "None of these",
+          ],
+          answer: "Supreme power",
+          explanation: `Sovereign means supreme power, free from external control.`,
+        },
+        {
+          question: `Which article deals with the right to elementary education?`,
+          options: ["Article 21A", "Article 45", "Article 39", "Article 46"],
+          answer: "Article 21A",
+          explanation: `Article 21A provides for the right to elementary education.`,
+        },
+        {
+          question: `Which Fundamental Duty relates to respecting the national flag and anthem?`,
+          options: [
+            "Duty to uphold sovereignty",
+            "Duty to protect environment",
+            "Duty to value heritage",
+            "Duty to respect the Constitution and its ideals",
+          ],
+          answer: "Duty to respect the Constitution and its ideals",
+          explanation: `Respecting the national flag and anthem is included in the duty to respect the Constitution and its ideals.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the Union Judiciary?`,
+          options: [
+            "Part V Chapter IV",
+            "Part VI Chapter VI",
+            "Part VII",
+            "Part VIII",
+          ],
+          answer: "Part V Chapter IV",
+          explanation: `Part V Chapter IV deals with the Union Judiciary.`,
+        },
+        {
+          question: `Who appoints the judges of the High Court?`,
+          options: [
+            "Prime Minister",
+            "President",
+            "Chief Justice of India",
+            "Governor",
+          ],
+          answer: "President",
+          explanation: `High Court judges are appointed by the President.`,
+        },
+        {
+          question: `Which article deals with the protection of monuments and places of artistic or historic interest?`,
+          options: ["Article 49", "Article 50", "Article 51", "Article 52"],
+          answer: "Article 49",
+          explanation: `Article 49 protects monuments and places of artistic or historic interest.`,
+        },
+        {
+          question: `Which Fundamental Right is guaranteed under Article 21?`,
+          options: [
+            "Right to Equality",
+            "Right to Freedom",
+            "Right to Life and Personal Liberty",
+            "Right to Religion",
+          ],
+          answer: "Right to Life and Personal Liberty",
+          explanation: `Article 21 guarantees the Right to Life and Personal Liberty.`,
+        },
+        {
+          question: `Which Directive Principle relates to health and strength of workers and children?`,
+          options: ["Article 39", "Article 40", "Article 41", "Article 42"],
+          answer: "Article 39",
+          explanation: `Article 39 directs the state to secure health and strength of workers and children.`,
+        },
+        {
+          question: `Which article deals with official language of the Union?`,
+          options: ["Article 343", "Article 344", "Article 345", "Article 346"],
+          answer: "Article 343",
+          explanation: `Article 343 lays down Hindi as the official language of the Union.`,
+        },
+        {
+          question: `Which article of the Constitution deals with the right to freedom of speech and expression?`,
+          options: ["Article 19", "Article 21", "Article 22", "Article 23"],
+          answer: "Article 19",
+          explanation: `Article 19 guarantees the right to freedom of speech and expression.`,
+        },
+        {
+          question: `Which Fundamental Right prohibits employment of children below 14 years in hazardous jobs?`,
+          options: [
+            "Right to Equality",
+            "Right against Exploitation",
+            "Right to Freedom",
+            "Right to Religion",
+          ],
+          answer: "Right against Exploitation",
+          explanation: `Right against Exploitation prohibits child labor (Article 24).`,
+        },
+        {
+          question: `Which part of the Constitution deals with Directive Principles of State Policy?`,
+          options: ["Part IV", "Part III", "Part II", "Part V"],
+          answer: "Part IV",
+          explanation: `Part IV contains Directive Principles of State Policy.`,
+        },
+        {
+          question: `Which article deals with the right to equality before law?`,
+          options: ["Article 14", "Article 15", "Article 16", "Article 17"],
+          answer: "Article 14",
+          explanation: `Article 14 guarantees equality before law.`,
+        },
+        {
+          question: `Which article provides for the protection of interests of religious and linguistic minorities?`,
+          options: ["Article 30", "Article 29", "Article 28", "Article 27"],
+          answer: "Article 30",
+          explanation: `Article 30 protects educational rights of minorities.`,
+        },
+        {
+          question: `Which Directive Principle aims at securing uniform civil code for citizens?`,
+          options: ["Article 44", "Article 45", "Article 46", "Article 47"],
+          answer: "Article 44",
+          explanation: `Article 44 directs the state to secure a uniform civil code.`,
+        },
+        {
+          question: `Which article gives the Supreme Court the power to issue writs for enforcement of Fundamental Rights?`,
+          options: ["Article 32", "Article 21", "Article 19", "Article 14"],
+          answer: "Article 32",
+          explanation: `Article 32 empowers the Supreme Court to issue writs.`,
+        },
+        {
+          question: `Which Fundamental Right can be suspended during a National Emergency?`,
+          options: [
+            "Right to Equality",
+            "Right to Freedom",
+            "Right to Religion",
+            "Right against Exploitation",
+          ],
+          answer: "Right to Freedom",
+          explanation: `Right to Freedom (except Article 20 and 21) can be suspended during an emergency.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of Scheduled Castes and Scheduled Tribes?`,
+          options: ["Article 46", "Article 29", "Article 30", "Article 32"],
+          answer: "Article 46",
+          explanation: `Article 46 directs the state to promote interests of Scheduled Castes and Tribes.`,
+        },
+        {
+          question: `Which Fundamental Duty relates to developing scientific temper?`,
+          options: [
+            "Duty to defend the country",
+            "Duty to protect environment",
+            "Duty to develop scientific temper",
+            "Duty to respect national flag",
+          ],
+          answer: "Duty to develop scientific temper",
+          explanation: `One of the Fundamental Duties is to develop scientific temper, humanism and spirit of inquiry.`,
+        },
+        {
+          question: `Which article deals with the prohibition of discrimination on grounds of religion, race, caste, sex or place of birth?`,
+          options: ["Article 15", "Article 14", "Article 16", "Article 17"],
+          answer: "Article 15",
+          explanation: `Article 15 prohibits discrimination on these grounds.`,
+        },
+        {
+          question: `Which Directive Principle relates to securing a living wage and decent standard of life for workers?`,
+          options: ["Article 43", "Article 44", "Article 45", "Article 46"],
+          answer: "Article 43",
+          explanation: `Article 43 directs the state to secure a living wage and decent standard of life for workers.`,
+        },
+        {
+          question: `Which article deals with the protection of monuments and places of national importance?`,
+          options: ["Article 49", "Article 50", "Article 51", "Article 52"],
+          answer: "Article 49",
+          explanation: `Article 49 protects monuments and places of national importance.`,
+        },
+        {
+          question: `Which Fundamental Right provides for the right to form associations or unions?`,
+          options: ["Article 19", "Article 20", "Article 21", "Article 22"],
+          answer: "Article 19",
+          explanation: `Article 19 guarantees the right to form associations or unions.`,
+        },
+        {
+          question: `Which article deals with the protection against untouchability?`,
+          options: ["Article 17", "Article 15", "Article 21", "Article 23"],
+          answer: "Article 17",
+          explanation: `Article 17 abolishes untouchability.`,
+        },
+        {
+          question: `Which schedule of the Constitution deals with the allocation of seats in the Rajya Sabha?`,
+          options: ["Fourth", "Fifth", "Sixth", "Seventh"],
+          answer: "Fourth",
+          explanation: `The Fourth Schedule deals with allocation of seats in the Rajya Sabha.`,
+        },
+        {
+          question: `Which article deals with the right to education as a Fundamental Right?`,
+          options: ["Article 21A", "Article 45", "Article 46", "Article 47"],
+          answer: "Article 21A",
+          explanation: `Article 21A makes education a Fundamental Right.`,
+        },
+        {
+          question: `Which Fundamental Duty relates to safeguarding public property?`,
+          options: [
+            "Safeguard public property",
+            "Protect environment",
+            "Respect national flag",
+            "Value heritage",
+          ],
+          answer: "Safeguard public property",
+          explanation: `One Fundamental Duty is to safeguard public property.`,
+        },
+        {
+          question: `Who is the custodian of the Constitution of India?`,
+          options: [
+            "President",
+            "Parliament",
+            "Supreme Court",
+            "Prime Minister",
+          ],
+          answer: "Supreme Court",
+          explanation: `The Supreme Court is the custodian of the Constitution.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the States and Union Territories?`,
+          options: ["Part I", "Part II", "Part III", "Part IV"],
+          answer: "Part I",
+          explanation: `Part I deals with the States and Union Territories.`,
+        },
+        {
+          question: `Which Fundamental Right provides protection against conviction for offences?`,
+          options: ["Article 20", "Article 21", "Article 19", "Article 22"],
+          answer: "Article 20",
+          explanation: `Article 20 protects against conviction for offences.`,
+        },
+        {
+          question: `Which article deals with the right to property (before it was removed as a Fundamental Right)?`,
+          options: ["Article 31", "Article 32", "Article 33", "Article 34"],
+          answer: "Article 31",
+          explanation: `Article 31 dealt with the right to property before it was removed as a Fundamental Right.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

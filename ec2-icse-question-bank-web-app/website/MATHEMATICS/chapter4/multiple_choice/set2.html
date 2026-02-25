@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 4. Geometry</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 4. Geometry - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Triangles - Congruency
+        {
+          question:
+            "Which congruence criterion requires two angles and one side to be equal?",
+          options: ["AAS", "SAS", "SSS", "RHS"],
+          answer: "AAS",
+          explanation: "AAS stands for Angle-Angle-Side.",
+        },
+        {
+          question:
+            "Which congruence criterion is specific to right-angled triangles?",
+          options: ["SSS", "SAS", "RHS", "AAS"],
+          answer: "RHS",
+          explanation: "RHS: Right angle, Hypotenuse, Side.",
+        },
+        {
+          question:
+            "If all three sides of two triangles are equal, which criterion applies?",
+          options: ["SSS", "SAS", "ASA", "AAS"],
+          answer: "SSS",
+          explanation: "SSS: Side-Side-Side.",
+        },
+        {
+          question:
+            "Which congruence criterion requires two sides and the included angle to be equal?",
+          options: ["SAS", "SSS", "AAS", "RHS"],
+          answer: "SAS",
+          explanation: "SAS: Side-Angle-Side.",
+        },
+        {
+          question:
+            "If two triangles have two angles and the included side equal, which criterion applies?",
+          options: ["ASA", "AAS", "SSS", "RHS"],
+          answer: "ASA",
+          explanation: "ASA: Angle-Side-Angle.",
+        },
+        // Triangles - Properties
+        {
+          question: "Angles opposite equal sides in a triangle are:",
+          options: ["Equal", "Unequal", "Right angles", "Acute angles"],
+          answer: "Equal",
+          explanation: "Angles opposite equal sides are equal.",
+        },
+        {
+          question: "In triangle ABC, if AB = AC, then angle B equals:",
+          options: ["Angle C", "Angle A", "Angle B + Angle C", "180°"],
+          answer: "Angle C",
+          explanation:
+            "ABC is isosceles; angles opposite equal sides are equal.",
+        },
+        {
+          question:
+            "If two sides of a triangle are unequal, the greater angle is:",
+          options: [
+            "Opposite the greater side",
+            "Adjacent the greater side",
+            "Opposite the smaller side",
+            "Equal to the smaller angle",
+          ],
+          answer: "Opposite the greater side",
+          explanation: "Greater angle faces the greater side.",
+        },
+        {
+          question: "The sum of any two sides of a triangle is:",
+          options: [
+            "Greater than the third side",
+            "Less than the third side",
+            "Equal to the third side",
+            "Not related to the third side",
+          ],
+          answer: "Greater than the third side",
+          explanation: "Triangle inequality.",
+        },
+        {
+          question: "The shortest distance from a point to a line is:",
+          options: [
+            "Perpendicular",
+            "Parallel",
+            "Any line",
+            "Longest line possible",
+          ],
+          answer: "Perpendicular",
+          explanation: "Perpendicular is always shortest.",
+        },
+        {
+          question:
+            "If two angles of a triangle are equal, their opposite sides are:",
+          options: ["Equal", "Unequal", "Parallel", "Perpendicular"],
+          answer: "Equal",
+          explanation: "Converse property.",
+        },
+        {
+          question: "If AB > AC in triangle ABC, then angle C is:",
+          options: [
+            "Less than angle B",
+            "Greater than angle B",
+            "Equal to angle B",
+            "180°",
+          ],
+          answer: "Less than angle B",
+          explanation: "Side opposite greater angle is greater.",
+        },
+        {
+          question: "If angle A > angle B, then side BC is:",
+          options: [
+            "Greater than side AC",
+            "Less than side AC",
+            "Equal to side AC",
+            "180°",
+          ],
+          answer: "Greater than side AC",
+          explanation: "Greater angle faces greater side.",
+        },
+        // Mid-Point Theorem
+        {
+          question:
+            "The line joining the midpoints of two sides of a triangle is:",
+          options: [
+            "Parallel to the third side",
+            "Perpendicular to the third side",
+            "Equal to the third side",
+            "Bisects the third side",
+          ],
+          answer: "Parallel to the third side",
+          explanation: "Mid-point theorem.",
+        },
+        {
+          question: "The length of the line joining midpoints of two sides is:",
+          options: [
+            "Half of the third side",
+            "Equal to the third side",
+            "Twice the third side",
+            "Same as base",
+          ],
+          answer: "Half of the third side",
+          explanation: "Mid-point theorem.",
+        },
+        {
+          question: "Converse of mid-point theorem states:",
+          options: [
+            "If a line is parallel to one side and passes through the midpoint of another, it bisects the third side",
+            "If a line bisects two sides, it is parallel to the third",
+            "If a line bisects the base, it is parallel to the other sides",
+            "None of the above",
+          ],
+          answer:
+            "If a line is parallel to one side and passes through the midpoint of another, it bisects the third side",
+          explanation: "Converse mid-point theorem.",
+        },
+        {
+          question: "Equal intercept theorem states:",
+          options: [
+            "Intercepts made by parallel lines are equal",
+            "Intercepts made by perpendicular lines are equal",
+            "Intercepts made by any lines are equal",
+            "None",
+          ],
+          answer: "Intercepts made by parallel lines are equal",
+          explanation: "Equal intercept theorem.",
+        },
+        // Pythagoras Theorem
+        {
+          question: "Pythagoras theorem is applied to:",
+          options: [
+            "Right-angled triangles",
+            "Equilateral triangles",
+            "Isosceles triangles",
+            "Any triangle",
+          ],
+          answer: "Right-angled triangles",
+          explanation: "Only for right-angled triangles.",
+        },
+        {
+          question:
+            "In triangle ABC, if AB^2 + AC^2 = BC^2, then triangle ABC is:",
+          options: ["Right-angled at A", "Equilateral", "Isosceles", "Scalene"],
+          answer: "Right-angled at A",
+          explanation: "Converse Pythagoras theorem.",
+        },
+        {
+          question:
+            "If triangle ABC is right-angled at B and AB = 3 cm, BC = 4 cm, then AC =",
+          options: ["5 cm", "7 cm", "4 cm", "3 cm"],
+          answer: "5 cm",
+          explanation: "By Pythagoras: 3^2 + 4^2 = 9 + 16 = 25; sqrt(25) = 5.",
+        },
+        // Parallelogram Theorems
+        {
+          question: "In a parallelogram, opposite sides are:",
+          options: ["Equal", "Unequal", "Perpendicular", "Bisected"],
+          answer: "Equal",
+          explanation: "Opposite sides of a parallelogram are equal.",
+        },
+        {
+          question: "In a parallelogram, opposite angles are:",
+          options: ["Equal", "Unequal", "Right angles", "Acute angles"],
+          answer: "Equal",
+          explanation: "Opposite angles are equal.",
+        },
+        {
+          question:
+            "If one pair of opposite sides of a quadrilateral are equal and parallel, the figure is a:",
+          options: ["Parallelogram", "Rectangle", "Rhombus", "Trapezium"],
+          answer: "Parallelogram",
+          explanation: "This is one definition of a parallelogram.",
+        },
+        {
+          question: "Diagonals of a parallelogram:",
+          options: [
+            "Bisect each other",
+            "Are equal",
+            "Are perpendicular",
+            "Do not bisect",
+          ],
+          answer: "Bisect each other",
+          explanation: "Parallelogram property.",
+        },
+        {
+          question: "Diagonals of a rhombus:",
+          options: [
+            "Bisect at right angles",
+            "Are equal",
+            "Do not bisect",
+            "Are parallel",
+          ],
+          answer: "Bisect at right angles",
+          explanation: "Rhombus property.",
+        },
+        {
+          question: "In a rectangle, diagonals are:",
+          options: ["Equal", "Perpendicular", "Unequal", "Bisected"],
+          answer: "Equal",
+          explanation: "Rectangles have equal diagonals.",
+        },
+        {
+          question: "In a square, diagonals are:",
+          options: [
+            "Equal and perpendicular",
+            "Unequal and perpendicular",
+            "Equal and not perpendicular",
+            "Unequal and not perpendicular",
+          ],
+          answer: "Equal and perpendicular",
+          explanation: "Square property.",
+        },
+        // Constructions
+        {
+          question:
+            "Which tool is NOT used for construction of polygons in ICSE syllabus?",
+          options: ["Protractor", "Compass", "Ruler", "All are used"],
+          answer: "Protractor",
+          explanation: "Construction is with ruler and compass only.",
+        },
+        {
+          question: "How many sides does a regular hexagon have?",
+          options: ["6", "5", "4", "8"],
+          answer: "6",
+          explanation: "Hexagon has six sides.",
+        },
+        {
+          question:
+            "Which quadrilateral has all sides equal and diagonals perpendicular?",
+          options: ["Rhombus", "Square", "Rectangle", "Parallelogram"],
+          answer: "Rhombus",
+          explanation: "Rhombus has equal sides and diagonals perpendicular.",
+        },
+        {
+          question: "Diagonals of a rectangle are:",
+          options: ["Equal", "Unequal", "Perpendicular", "None"],
+          answer: "Equal",
+          explanation: "Rectangles have equal diagonals.",
+        },
+        {
+          question: "A parallelogram with all angles right angles is:",
+          options: ["Rectangle", "Rhombus", "Square", "Trapezium"],
+          answer: "Rectangle",
+          explanation: "All angles 90° in rectangle.",
+        },
+        {
+          question:
+            "A parallelogram with all sides equal and all angles right angles is:",
+          options: ["Square", "Rectangle", "Rhombus", "Kite"],
+          answer: "Square",
+          explanation: "Square is both rectangle and rhombus.",
+        },
+        // Area Theorems
+        {
+          question:
+            "Parallelograms on the same base and between the same parallels:",
+          options: [
+            "Have equal area",
+            "Have unequal area",
+            "Are congruent",
+            "Are similar",
+          ],
+          answer: "Have equal area",
+          explanation: "Standard area theorem.",
+        },
+        {
+          question:
+            "Area of triangle is ______ that of parallelogram on same base, same parallels.",
+          options: ["Half", "Equal", "Double", "Three times"],
+          answer: "Half",
+          explanation: "Area of triangle is half the parallelogram's area.",
+        },
+        {
+          question: "Triangles on same base and between same parallels:",
+          options: [
+            "Have equal area",
+            "Have unequal area",
+            "Are congruent",
+            "Are similar",
+          ],
+          answer: "Have equal area",
+          explanation: "Standard theorem for triangles.",
+        },
+        {
+          question: "Triangles with equal areas on same bases have:",
+          options: [
+            "Equal corresponding altitudes",
+            "Equal bases",
+            "Equal angles",
+            "Are congruent",
+          ],
+          answer: "Equal corresponding altitudes",
+          explanation: "Standard result.",
+        },
+        {
+          question: "The area of a parallelogram is:",
+          options: [
+            "Base × Height",
+            "1/2 × Base × Height",
+            "Side × Side",
+            "Diagonal × Height",
+          ],
+          answer: "Base × Height",
+          explanation: "Area = base × height.",
+        },
+        {
+          question: "The area of a triangle is:",
+          options: [
+            "1/2 × Base × Height",
+            "Base × Height",
+            "Diagonal × Height",
+            "Side × Side",
+          ],
+          answer: "1/2 × Base × Height",
+          explanation: "Area = 1/2 × base × height.",
+        },
+        // Circle - Chord Properties
+        {
+          question:
+            "A line from the centre of a circle that bisects a chord is:",
+          options: [
+            "Perpendicular to the chord",
+            "Parallel to the chord",
+            "Equal to the chord",
+            "Diameter",
+          ],
+          answer: "Perpendicular to the chord",
+          explanation: "Key property of circle chords.",
+        },
+        {
+          question: "Equal chords of a circle are:",
+          options: [
+            "Equidistant from the centre",
+            "Unequal",
+            "Parallel",
+            "Diameters",
+          ],
+          answer: "Equidistant from the centre",
+          explanation: "Equal chords are equidistant from the centre.",
+        },
+        {
+          question: "Chords equidistant from the centre are:",
+          options: ["Equal", "Unequal", "Are diameters", "Are parallel"],
+          answer: "Equal",
+          explanation: "Converse property.",
+        },
+        {
+          question:
+            "How many circles can pass through three non-collinear points?",
+          options: ["One", "Two", "Three", "Infinite"],
+          answer: "One",
+          explanation:
+            "Exactly one circle passes through three points not in a straight line.",
+        },
+        // Arc and Chord Properties
+        {
+          question:
+            "If two arcs subtend equal angles at the centre, the arcs are:",
+          options: ["Equal", "Unequal", "Parallel", "Perpendicular"],
+          answer: "Equal",
+          explanation: "Equal angles at centre, equal arcs.",
+        },
+        {
+          question: "If two chords are equal, they cut off:",
+          options: [
+            "Equal arcs",
+            "Unequal arcs",
+            "Equal diameters",
+            "Parallel chords",
+          ],
+          answer: "Equal arcs",
+          explanation: "Equal chords, equal arcs.",
+        },
+        {
+          question:
+            "If two arcs of a circle are equal, the angles they subtend at the centre are:",
+          options: ["Equal", "Unequal", "Right angles", "Acute angles"],
+          answer: "Equal",
+          explanation: "Equal arcs give equal angles.",
+        },
+        {
+          question: "If two chords cut off equal arcs, the chords are:",
+          options: ["Equal", "Unequal", "Parallel", "Diameters"],
+          answer: "Equal",
+          explanation: "Equal arcs, equal chords.",
+        },
+        {
+          question:
+            "Which of the following statements is true for chords of equal length?",
+          options: [
+            "They are equidistant from the centre",
+            "They always pass through the centre",
+            "They are always diameters",
+            "None of the above",
+          ],
+          answer: "They are equidistant from the centre",
+          explanation: "Property of circle chords.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

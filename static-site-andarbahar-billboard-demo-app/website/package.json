@@ -1,0 +1,22 @@
+{
+  "name": "ab-headsup-display-express",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "esbuild index.js --bundle --outfile=bin/index.js --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@emotion/css": "^11.13.5",
+    "animejs": "^4.0.2",
+    "esbuild": "^0.25.3",
+    "immutability-helper": "^3.1.1",
+    "import-lazy": "^4.0.0",
+    "mithril": "^2.2.15",
+    "ramda": "^0.30.1"
+  }
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 4: Operators in Java – Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Class 9 Computer Chapter 4: Operators in Java</h1>
+      <h2>
+        Flashcards – Forms, Types, Counters, Accumulators, Precedence, Output
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Forms of Operators -->
+          <tr>
+            <td class="concept">Forms of Operators</td>
+            <td class="definition">
+              <b>Unary:</b> Operates on one operand (<code>++a</code>,
+              <code>--a</code>, <code>-a</code>)<br />
+              <b>Binary:</b> Operates on two operands (<code>a + b</code>,
+              <code>a * b</code>)<br />
+              <b>Ternary:</b> Operates on three operands (<code
+                >condition ? value1 : value2</code
+              >)
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Unary: <code>++x</code><br />Binary: <code>x + y</code
+                ><br />Ternary: <code>a > b ? a : b</code></span
+              >
+            </td>
+            <td class="explanation">
+              Used for different types of operations and decision making.
+            </td>
+          </tr>
+          <!-- Types of Operators -->
+          <tr>
+            <td class="concept">Types of Operators</td>
+            <td class="definition">
+              <b>Arithmetic:</b> <code>+, -, *, /, %</code><br />
+              <b>Relational:</b> <code>==, !=, >, <, >=, <=</code><br />
+              <b>Logical:</b> <code>&&, ||, !</code><br />
+              <b>Assignment:</b> <code>=, +=, -=, *=, /=, %=</code><br />
+              <b>Increment/Decrement:</b> <code>++, --</code><br />
+              <b>Short hand:</b> <code>+=, -=, *=, /=</code>
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Arithmetic: <code>a + b</code><br />Relational:
+                <code>a > b</code><br />Logical:
+                <code>(a > b) && (c < d)</code></span
+              >
+            </td>
+            <td class="explanation">
+              Used for calculations, comparisons, logic, and assignments.
+            </td>
+          </tr>
+          <!-- Counters and Accumulators -->
+          <tr>
+            <td class="concept">Counters & Accumulators</td>
+            <td class="definition">
+              <b>Counter:</b> Variable used to count occurrences
+              (<code>count++</code>)<br />
+              <b>Accumulator:</b> Variable used to collect a sum (<code
+                >sum += value</code
+              >)
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Counter: <code>for(int i=0; i&lt;10; i++) count++;</code><br />
+                Accumulator: <code>sum = sum + n;</code>
+              </span>
+            </td>
+            <td class="explanation">
+              Used in loops to keep track of counts or total values.
+            </td>
+          </tr>
+          <!-- Operator Hierarchy, Precedence, Associativity -->
+          <tr>
+            <td class="concept">
+              Operator Hierarchy, Precedence & Associativity
+            </td>
+            <td class="definition">
+              Determines the order in which operators are evaluated.<br />
+              <ul>
+                <li>
+                  <b>Precedence:</b> Which operator is evaluated first (e.g.,
+                  <code>*</code> before <code>+</code>)
+                </li>
+                <li>
+                  <b>Associativity:</b> Direction of evaluation (left-to-right,
+                  right-to-left)
+                </li>
+              </ul>
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Expression: <code>a + b * c</code> → <code>b * c</code> is
+                evaluated first</span
+              >
+            </td>
+            <td class="explanation">
+              Helps avoid errors in expressions and calculations.
+            </td>
+          </tr>
+          <!-- Prefix and Postfix -->
+          <tr>
+            <td class="concept">Prefix & Postfix</td>
+            <td class="definition">
+              <b>Prefix:</b> <code>++a</code>, <code>--a</code> (increment
+              before use)<br />
+              <b>Postfix:</b> <code>a++</code>, <code>a--</code> (increment
+              after use)
+            </td>
+            <td class="formula">
+              <span class="example"
+                >int a = 5; <br />System.out.println(++a); // 6<br />System.out.println(a++);
+                // 6, then a=7</span
+              >
+            </td>
+            <td class="explanation">
+              Used for increment/decrement operations in loops and logic.
+            </td>
+          </tr>
+          <!-- 'new' Operator -->
+          <tr>
+            <td class="concept">'new' Operator</td>
+            <td class="definition">
+              Used to create (allocate memory for) new objects in Java.
+            </td>
+            <td class="formula">
+              <span class="example"><code>Car myCar = new Car();</code></span>
+            </td>
+            <td class="explanation">Enables dynamic memory allocation.</td>
+          </tr>
+          <!-- Dot Operator -->
+          <tr>
+            <td class="concept">Dot ( . ) Operator</td>
+            <td class="definition">
+              Used to access members (fields and methods) of a class or object.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>myCar.start();</code> calls the start() method of
+                myCar</span
+              >
+            </td>
+            <td class="explanation">
+              Enables interaction with objects and their functionality.
+            </td>
+          </tr>
+          <!-- System.out.println() and System.out.print() -->
+          <tr>
+            <td class="concept">System.out.println() & System.out.print()</td>
+            <td class="definition">
+              <code>System.out.println()</code>: Prints output with a new
+              line.<br />
+              <code>System.out.print()</code>: Prints output without a new line.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>System.out.println("Hello!");</code><br /><code
+                  >System.out.print("Hi"); System.out.print("There");</code
+                ></span
+              >
+            </td>
+            <td class="explanation">
+              Used for displaying output/results in Java programs.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for operators, counters, precedence, new and dot, output -->
+        <img
+          src="../images/java_operators_types.png"
+          height="400px"
+          alt="Types of Java Operators"
+        />
+        <img
+          src="../images/operator_precedence_associativity.png"
+          height="400px"
+          alt="Operator Precedence and Associativity"
+        />
+        <img
+          src="../images/counter_accumulator_example.png"
+          height="400px"
+          alt="Counter and Accumulator Example"
+        />
+        <img
+          src="../images/new_dot_operator_java.png"
+          height="400px"
+          alt="new and dot Operator in Java"
+        />
+        <img
+          src="../images/java_output_methods.png"
+          height="400px"
+          alt="System.out.println and System.out.print Example"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>++/--:</b> Increment/Decrement</li>
+          <li><b>?:</b> Ternary operator</li>
+          <li><b>=, +=, -=:</b> Assignment operators</li>
+          <li><b>new:</b> Object creation</li>
+          <li><b>.</b>: Dot operator</li>
+        </ul>
+        <h3>Units</h3>
+        <ul>
+          <li><b>Value:</b> int, float, double, etc.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

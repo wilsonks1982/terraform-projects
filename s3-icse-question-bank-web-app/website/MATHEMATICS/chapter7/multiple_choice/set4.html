@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 7. Trigonometry</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 7. Trigonometry - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Trigonometric Ratios & Reciprocals
+        {
+          question:
+            "Which trigonometric ratio is defined as adjacent/hypotenuse?",
+          options: ["cos θ", "sin θ", "tan θ", "cosec θ"],
+          answer: "cos θ",
+          explanation: "cos θ = adjacent/hypotenuse.",
+        },
+        {
+          question: "What is the reciprocal of sin θ?",
+          options: ["cosec θ", "tan θ", "cos θ", "sec θ"],
+          answer: "cosec θ",
+          explanation: "cosec θ = 1/sin θ.",
+        },
+        {
+          question: "tan θ is equal to:",
+          options: ["sin θ / cos θ", "cos θ / sin θ", "1 / sin θ", "1 / cos θ"],
+          answer: "sin θ / cos θ",
+          explanation: "tan θ = sin θ / cos θ.",
+        },
+        {
+          question: "The reciprocal of cos θ is:",
+          options: ["sec θ", "sin θ", "tan θ", "cot θ"],
+          answer: "sec θ",
+          explanation: "sec θ = 1/cos θ.",
+        },
+        {
+          question: "cot θ is the reciprocal of:",
+          options: ["tan θ", "sin θ", "cos θ", "sec θ"],
+          answer: "tan θ",
+          explanation: "cot θ = 1/tan θ.",
+        },
+
+        // Standard Angles: Values
+        {
+          question: "What is the value of sin 90°?",
+          options: ["1", "0", "Undefined", "√3/2"],
+          answer: "1",
+          explanation: "sin 90° = 1.",
+        },
+        {
+          question: "cos 0° is equal to:",
+          options: ["1", "0", "1/2", "√3/2"],
+          answer: "1",
+          explanation: "cos 0° = 1.",
+        },
+        {
+          question: "tan 0° is:",
+          options: ["0", "1", "Undefined", "√3"],
+          answer: "0",
+          explanation: "tan 0° = 0.",
+        },
+        {
+          question: "sin 45° equals:",
+          options: ["1/√2", "1/2", "√3/2", "1"],
+          answer: "1/√2",
+          explanation: "sin 45° = 1/√2.",
+        },
+        {
+          question: "cos 60° equals:",
+          options: ["1/2", "√3/2", "0", "1"],
+          answer: "1/2",
+          explanation: "cos 60° = 1/2.",
+        },
+
+        // Expressions Involving Ratios
+        {
+          question: "sin 30° + cos 60° = ?",
+          options: ["1", "0", "√3", "1/2"],
+          answer: "1",
+          explanation: "Both values are 1/2, so the sum is 1.",
+        },
+        {
+          question: "Evaluate tan 45° × sec 0°.",
+          options: ["1", "0", "√3", "2"],
+          answer: "1",
+          explanation: "tan 45° = 1, sec 0° = 1.",
+        },
+        {
+          question: "What is cosec 90°?",
+          options: ["1", "0", "Undefined", "2"],
+          answer: "1",
+          explanation: "cosec 90° = 1.",
+        },
+        {
+          question: "Find sec 60°.",
+          options: ["2", "1", "2/√3", "1/2"],
+          answer: "2",
+          explanation: "sec 60° = 1/cos 60° = 1/(1/2) = 2.",
+        },
+        {
+          question: "Evaluate cot 30°.",
+          options: ["√3", "1/√3", "1", "0"],
+          answer: "√3",
+          explanation: "cot 30° = √3.",
+        },
+
+        // Simple Right-Triangle Problems
+        {
+          question:
+            "In a right triangle, if opposite = 8 cm, hypotenuse = 17 cm, find sin θ.",
+          options: ["8/17", "17/8", "0.47", "0.8"],
+          answer: "8/17",
+          explanation: "sin θ = opposite/hypotenuse.",
+        },
+        {
+          question: "If adjacent = 15 cm, hypotenuse = 17 cm, cos θ = ?",
+          options: ["15/17", "17/15", "0.88", "0.75"],
+          answer: "15/17",
+          explanation: "cos θ = adjacent/hypotenuse.",
+        },
+        {
+          question:
+            "In a right triangle, opposite = 21 cm, adjacent = 28 cm. Find tan θ.",
+          options: ["0.75", "1.33", "1.5", "0.9"],
+          answer: "0.75",
+          explanation: "tan θ = 21/28 = 0.75.",
+        },
+        {
+          question:
+            "If sin θ = 4/5, what is the hypotenuse if opposite side is 12 cm?",
+          options: ["15 cm", "20 cm", "12 cm", "5 cm"],
+          answer: "15 cm",
+          explanation: "sin θ = 12/hypotenuse ⇒ hypotenuse = 12/(4/5) = 15 cm.",
+        },
+        {
+          question: "If tan θ = 3/4, what is cot θ?",
+          options: ["4/3", "3/4", "1", "2"],
+          answer: "4/3",
+          explanation: "cot θ = 1/tan θ = 4/3.",
+        },
+
+        // Complementary Angles: Direct Application
+        {
+          question: "sin A = ?",
+          options: [
+            "cos(90° – A)",
+            "tan(90° – A)",
+            "sec(90° – A)",
+            "cot(90° – A)",
+          ],
+          answer: "cos(90° – A)",
+          explanation: "sin A = cos(90° – A).",
+        },
+        {
+          question: "cos A = ?",
+          options: [
+            "sin(90° – A)",
+            "tan(90° – A)",
+            "cot(90° – A)",
+            "sec(90° – A)",
+          ],
+          answer: "sin(90° – A)",
+          explanation: "cos A = sin(90° – A).",
+        },
+        {
+          question: "tan A = ?",
+          options: [
+            "cot(90° – A)",
+            "sin(90° – A)",
+            "cos(90° – A)",
+            "sec(90° – A)",
+          ],
+          answer: "cot(90° – A)",
+          explanation: "tan A = cot(90° – A).",
+        },
+        {
+          question: "sec A = ?",
+          options: [
+            "cosec(90° – A)",
+            "sin(90° – A)",
+            "cos(90° – A)",
+            "cot(90° – A)",
+          ],
+          answer: "cosec(90° – A)",
+          explanation: "sec A = cosec(90° – A).",
+        },
+        {
+          question: "cosec A = ?",
+          options: [
+            "sec(90° – A)",
+            "sin(90° – A)",
+            "cos(90° – A)",
+            "tan(90° – A)",
+          ],
+          answer: "sec(90° – A)",
+          explanation: "cosec A = sec(90° – A).",
+        },
+
+        // Standard Angle Mix
+        {
+          question: "What is sin 60°?",
+          options: ["√3/2", "1/2", "1", "0"],
+          answer: "√3/2",
+          explanation: "sin 60° = √3/2.",
+        },
+        {
+          question: "cos 45° equals:",
+          options: ["1/√2", "1/2", "√3/2", "0"],
+          answer: "1/√2",
+          explanation: "cos 45° = 1/√2.",
+        },
+        {
+          question: "tan 90° is:",
+          options: ["Undefined", "1", "0", "∞"],
+          answer: "Undefined",
+          explanation: "tan 90° is undefined.",
+        },
+        {
+          question: "cot 0° is:",
+          options: ["Undefined", "1", "0", "∞"],
+          answer: "Undefined",
+          explanation: "cot 0° is undefined.",
+        },
+        {
+          question: "cosec 0° is:",
+          options: ["Undefined", "0", "1", "∞"],
+          answer: "Undefined",
+          explanation: "cosec 0° = 1/0 = undefined.",
+        },
+
+        // More Right Triangle Applications
+        {
+          question:
+            "In a right triangle, hypotenuse = 25 cm, opposite = 7 cm. Find sin θ.",
+          options: ["7/25", "25/7", "0.28", "0.75"],
+          answer: "7/25",
+          explanation: "sin θ = 7/25.",
+        },
+        {
+          question:
+            "In a right triangle, adjacent = 24 cm, hypotenuse = 25 cm. Find cos θ.",
+          options: ["24/25", "25/24", "0.96", "0.48"],
+          answer: "24/25",
+          explanation: "cos θ = adjacent/hypotenuse.",
+        },
+        {
+          question: "If tan θ = 5/12, find sin θ.",
+          options: ["5/13", "12/13", "13/5", "1"],
+          answer: "5/13",
+          explanation:
+            "Opposite = 5, Adjacent = 12, Hypotenuse = 13; sin θ = 5/13.",
+        },
+        {
+          question: "If sin θ = 0.8, find cos θ (θ is acute).",
+          options: ["0.6", "0.8", "0.5", "0.4"],
+          answer: "0.6",
+          explanation: "cos θ = √(1 – sin²θ) = √(1 – 0.64) = 0.6.",
+        },
+        {
+          question: "If cot θ = 2, tan θ = ?",
+          options: ["0.5", "2", "1", "3"],
+          answer: "0.5",
+          explanation: "tan θ = 1/cot θ = 0.5.",
+        },
+
+        // Applications of Complementary Angles
+        {
+          question: "cos 30° = sin ____?",
+          options: ["60°", "30°", "0°", "45°"],
+          answer: "60°",
+          explanation: "cos 30° = sin(90° – 30°) = sin 60°.",
+        },
+        {
+          question: "tan 60° = cot ____?",
+          options: ["30°", "60°", "45°", "0°"],
+          answer: "30°",
+          explanation: "tan 60° = cot(90° – 60°) = cot 30°.",
+        },
+        {
+          question: "sec 30° = cosec ____?",
+          options: ["60°", "30°", "45°", "0°"],
+          answer: "60°",
+          explanation: "sec 30° = cosec(90° – 30°) = cosec 60°.",
+        },
+        {
+          question: "cosec 45° = sec ____?",
+          options: ["45°", "0°", "30°", "60°"],
+          answer: "45°",
+          explanation: "cosec 45° = sec(90° – 45°) = sec 45°.",
+        },
+        {
+          question: "sin 60° = cos ____?",
+          options: ["30°", "60°", "45°", "0°"],
+          answer: "30°",
+          explanation: "sin 60° = cos(90° – 60°) = cos 30°.",
+        },
+
+        // Advanced Applications
+        {
+          question: "If cos θ = 0.5, find sec θ.",
+          options: ["2", "0.5", "0.2", "1.5"],
+          answer: "2",
+          explanation: "sec θ = 1/cos θ = 2.",
+        },
+        {
+          question: "If sin θ = 0.6, find cosec θ.",
+          options: ["1.666", "0.6", "0.4", "1.25"],
+          answer: "1.666",
+          explanation: "cosec θ = 1/0.6 ≈ 1.666.",
+        },
+        {
+          question: "If tan θ = 3, cot θ = ?",
+          options: ["1/3", "3", "1", "0.5"],
+          answer: "1/3",
+          explanation: "cot θ = 1/tan θ = 1/3.",
+        },
+        {
+          question: "If sin θ = 1/2, θ is:",
+          options: ["30°", "45°", "60°", "90°"],
+          answer: "30°",
+          explanation: "sin 30° = 1/2.",
+        },
+        {
+          question: "If cos θ = 1/2, θ is:",
+          options: ["60°", "30°", "45°", "90°"],
+          answer: "60°",
+          explanation: "cos 60° = 1/2.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Geography Chapter 2: Structure of the Earth</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Geography Chapter 2: Structure of the Earth - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // (i) Earth's Structure
+        {
+          question: "What are the three main layers of the Earth?",
+          options: [
+            "Core, Mantle, Crust",
+            "Crust, Lithosphere, Atmosphere",
+            "Mantle, Lithosphere, Hydrosphere",
+            "Crust, Ocean, Mantle",
+          ],
+          answer: "Core, Mantle, Crust",
+          explanation: "Earth is divided into core, mantle, and crust.",
+        },
+        {
+          question: "Which layer of the Earth is the outermost?",
+          options: ["Crust", "Mantle", "Core", "Asthenosphere"],
+          answer: "Crust",
+          explanation: "The crust is the Earth's thin, outermost layer.",
+        },
+        {
+          question: "What is the Earth's core mainly composed of?",
+          options: [
+            "Nickel and Iron",
+            "Silica and Aluminium",
+            "Silicon and Oxygen",
+            "Magnesium and Iron",
+          ],
+          answer: "Nickel and Iron",
+          explanation: "The core is mostly iron and nickel.",
+        },
+        {
+          question: "Which layer lies between the crust and the core?",
+          options: ["Mantle", "Asthenosphere", "Lithosphere", "Atmosphere"],
+          answer: "Mantle",
+          explanation: "The mantle is the intermediate layer.",
+        },
+        {
+          question: "Which layer is the thickest?",
+          options: ["Mantle", "Crust", "Core", "Atmosphere"],
+          answer: "Mantle",
+          explanation: "Mantle is about 2900 km thick.",
+        },
+
+        // (ii) Landforms of the Earth
+        {
+          question: "What is a mountain?",
+          options: [
+            "A landform with high elevation and steep slopes",
+            "Flat low area",
+            "Raised flat area",
+            "Underground rock",
+          ],
+          answer: "A landform with high elevation and steep slopes",
+          explanation: "Mountains are elevated landforms.",
+        },
+        {
+          question: "What is a plateau?",
+          options: [
+            "A raised flat area",
+            "A lowland",
+            "A valley",
+            "A sand dune",
+          ],
+          answer: "A raised flat area",
+          explanation: "Plateaus are elevated, flat regions.",
+        },
+        {
+          question: "What is a plain?",
+          options: [
+            "A large, flat land with gentle slopes",
+            "A raised area",
+            "A high mountain",
+            "A sand dune",
+          ],
+          answer: "A large, flat land with gentle slopes",
+          explanation: "Plains are flat lowland regions.",
+        },
+        {
+          question: "What are fold mountains?",
+          options: [
+            "Mountains formed by folding of rock layers",
+            "Mountains formed by volcanic action",
+            "Mountains created by erosion",
+            "Mountains formed by wind",
+          ],
+          answer: "Mountains formed by folding of rock layers",
+          explanation: "Fold mountains are due to crustal folding.",
+        },
+        {
+          question: "Which is an example of a block mountain?",
+          options: [
+            "Sierra Nevada",
+            "Himalayas",
+            "Deccan Plateau",
+            "Ganges Plain",
+          ],
+          answer: "Sierra Nevada",
+          explanation: "Sierra Nevada is a block mountain.",
+        },
+
+        {
+          question: "Which is an example of a residual mountain?",
+          options: ["Nilgiris", "Vindhyas", "Aravallis", "Western Ghats"],
+          answer: "Aravallis",
+          explanation: "Aravallis are residual mountains.",
+        },
+        {
+          question: "Which plateau is formed due to volcanic activity?",
+          options: [
+            "Deccan Plateau",
+            "Colorado Plateau",
+            "Chotanagpur Plateau",
+            "Malwa Plateau",
+          ],
+          answer: "Deccan Plateau",
+          explanation: "Deccan Plateau is volcanic.",
+        },
+        {
+          question: "Which is an example of a structural plain?",
+          options: [
+            "Gangetic Plain",
+            "Deccan Plateau",
+            "Himalayas",
+            "Aravallis",
+          ],
+          answer: "Gangetic Plain",
+          explanation: "Gangetic Plain is a structural plain.",
+        },
+        {
+          question: "Which is an example of a depositional plain?",
+          options: ["Indus Plain", "Western Ghats", "Aravallis", "Himalayas"],
+          answer: "Indus Plain",
+          explanation: "Indus Plain formed by deposition.",
+        },
+        {
+          question: "Which plateau is between two mountain ranges?",
+          options: [
+            "Intermont Plateau",
+            "Volcanic Plateau",
+            "Residual Plateau",
+            "Block Plateau",
+          ],
+          answer: "Intermont Plateau",
+          explanation: "Intermont lies between mountains.",
+        },
+
+        // (iii) Rocks and Minerals
+        {
+          question: "What is the difference between a mineral and a rock?",
+          options: [
+            "Minerals are pure substances; rocks are aggregates",
+            "Rocks are pure substances; minerals are mixtures",
+            "Both are the same",
+            "Rocks are living things",
+          ],
+          answer: "Minerals are pure substances; rocks are aggregates",
+          explanation: "Rocks are composed of minerals.",
+        },
+        {
+          question:
+            "Which rock is formed by cooling and solidification of magma?",
+          options: [
+            "Igneous rock",
+            "Sedimentary rock",
+            "Metamorphic rock",
+            "Residual rock",
+          ],
+          answer: "Igneous rock",
+          explanation: "Igneous rocks are formed from magma.",
+        },
+        {
+          question: "Sedimentary rocks are formed by:",
+          options: [
+            "Deposition and compression of sediments",
+            "Cooling of magma",
+            "Heat and pressure",
+            "Crystallization",
+          ],
+          answer: "Deposition and compression of sediments",
+          explanation: "Sedimentary rocks are deposited and compressed.",
+        },
+        {
+          question: "Metamorphic rocks are formed by:",
+          options: [
+            "Heat and pressure on existing rocks",
+            "Deposition of sediments",
+            "Cooling of magma",
+            "Chemical weathering",
+          ],
+          answer: "Heat and pressure on existing rocks",
+          explanation: "Metamorphic rocks are altered by heat and pressure.",
+        },
+        {
+          question: "What is the rock cycle?",
+          options: [
+            "Transformation of rocks from one type to another",
+            "Movement of rocks",
+            "Movement of magma",
+            "Formation of minerals",
+          ],
+          answer: "Transformation of rocks from one type to another",
+          explanation: "Rock cycle describes changes among rocks.",
+        },
+
+        // (iv) Volcanoes
+        {
+          question: "What is a volcano?",
+          options: [
+            "Opening in the Earth's crust through which magma erupts",
+            "Mountain formed by wind",
+            "Deep valley",
+            "River valley",
+          ],
+          answer: "Opening in the Earth's crust through which magma erupts",
+          explanation: "Volcanoes erupt magma.",
+        },
+        {
+          question: "Which volcano erupts regularly?",
+          options: [
+            "Active volcano",
+            "Dormant volcano",
+            "Extinct volcano",
+            "Block volcano",
+          ],
+          answer: "Active volcano",
+          explanation: "Active volcanoes erupt often.",
+        },
+        {
+          question:
+            "A volcano that has not erupted for a long time but may erupt in future is:",
+          options: [
+            "Dormant volcano",
+            "Active volcano",
+            "Extinct volcano",
+            "Block volcano",
+          ],
+          answer: "Dormant volcano",
+          explanation: "Dormant volcanoes may erupt again.",
+        },
+        {
+          question: "A volcano that will never erupt again is called:",
+          options: [
+            "Extinct volcano",
+            "Active volcano",
+            "Dormant volcano",
+            "Residual volcano",
+          ],
+          answer: "Extinct volcano",
+          explanation: "Extinct volcanoes are dead.",
+        },
+        {
+          question: "Volcanoes can be constructive because:",
+          options: [
+            "They create new landforms",
+            "They cause earthquakes",
+            "They destroy habitats",
+            "They form sand dunes",
+          ],
+          answer: "They create new landforms",
+          explanation: "Volcanoes form islands and fertile soil.",
+        },
+
+        {
+          question: "Which volcanic zone is known as the ‘Ring of Fire’?",
+          options: [
+            "Pacific Ocean",
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Mediterranean Sea",
+          ],
+          answer: "Pacific Ocean",
+          explanation: "Pacific Ring of Fire has many volcanoes.",
+        },
+        {
+          question: "Volcanoes can be destructive because:",
+          options: [
+            "They destroy property and lives",
+            "They form mountains",
+            "They create islands",
+            "They deposit minerals",
+          ],
+          answer: "They destroy property and lives",
+          explanation: "Volcanoes can cause devastation.",
+        },
+        {
+          question: "Which country has many active volcanoes?",
+          options: ["Japan", "Australia", "Egypt", "Sweden"],
+          answer: "Japan",
+          explanation: "Japan is in the Ring of Fire.",
+        },
+        {
+          question: "Which type of volcano is Mount Vesuvius?",
+          options: ["Active", "Dormant", "Extinct", "Block"],
+          answer: "Active",
+          explanation: "Mount Vesuvius is active.",
+        },
+        {
+          question: "Which is an extinct volcano in India?",
+          options: ["Deccan Traps", "Barren Island", "Mount Fuji", "Krakatoa"],
+          answer: "Deccan Traps",
+          explanation: "Deccan Traps are extinct volcanoes.",
+        },
+
+        // (v) Earthquakes
+        {
+          question: "What is an earthquake?",
+          options: [
+            "Sudden shaking of Earth’s crust",
+            "Formation of mountains",
+            "Eruption of volcano",
+            "Movement of rivers",
+          ],
+          answer: "Sudden shaking of Earth’s crust",
+          explanation: "Earthquakes are sudden ground movements.",
+        },
+        {
+          question: "Which instrument measures the strength of an earthquake?",
+          options: ["Seismograph", "Barometer", "Thermometer", "Rain gauge"],
+          answer: "Seismograph",
+          explanation: "Seismograph records earthquake waves.",
+        },
+        {
+          question: "Which scale is used to measure earthquake intensity?",
+          options: [
+            "Richter scale",
+            "Beaufort scale",
+            "Celsius scale",
+            "Decibel scale",
+          ],
+          answer: "Richter scale",
+          explanation: "Richter scale measures magnitude.",
+        },
+        {
+          question: "Earthquakes can be constructive because:",
+          options: [
+            "They create mountains",
+            "They destroy cities",
+            "They form rivers",
+            "They change climate",
+          ],
+          answer: "They create mountains",
+          explanation: "Earthquakes can form landforms.",
+        },
+        {
+          question: "Which region is prone to earthquakes?",
+          options: [
+            "Himalayan region",
+            "Thar Desert",
+            "Ganges Plain",
+            "Western Ghats",
+          ],
+          answer: "Himalayan region",
+          explanation: "Himalayas are seismically active.",
+        },
+
+        {
+          question: "Earthquakes can be destructive because:",
+          options: [
+            "They damage property and kill people",
+            "They form mountains",
+            "They create islands",
+            "They change seasons",
+          ],
+          answer: "They damage property and kill people",
+          explanation: "Earthquakes cause widespread destruction.",
+        },
+        {
+          question:
+            "The point inside the Earth where an earthquake originates is called:",
+          options: ["Focus", "Epicenter", "Crust", "Core"],
+          answer: "Focus",
+          explanation: "Focus is the origin point.",
+        },
+        {
+          question:
+            "The point on the Earth's surface directly above the focus is:",
+          options: ["Epicenter", "Focus", "Core", "Crust"],
+          answer: "Epicenter",
+          explanation: "Epicenter is on the surface.",
+        },
+        {
+          question: "Which country experiences frequent earthquakes?",
+          options: ["Japan", "Australia", "Russia", "Nigeria"],
+          answer: "Japan",
+          explanation: "Japan is in an earthquake zone.",
+        },
+        {
+          question: "Which scale measures the effects of earthquakes?",
+          options: [
+            "Mercalli scale",
+            "Richter scale",
+            "Beaufort scale",
+            "Celsius scale",
+          ],
+          answer: "Mercalli scale",
+          explanation: "Mercalli scale measures intensity based on effects.",
+        },
+
+        // (vi) Weathering and Denudation
+        {
+          question: "What is weathering?",
+          options: [
+            "Breakdown of rocks into smaller pieces",
+            "Movement of rocks",
+            "Formation of mountains",
+            "Eruption of volcanoes",
+          ],
+          answer: "Breakdown of rocks into smaller pieces",
+          explanation: "Weathering is rock disintegration.",
+        },
+        {
+          question: "Physical weathering includes:",
+          options: [
+            "Block and granular disintegration, exfoliation",
+            "Oxidation",
+            "Carbonation",
+            "Hydration",
+          ],
+          answer: "Block and granular disintegration, exfoliation",
+          explanation: "Physical weathering breaks rocks physically.",
+        },
+        {
+          question: "Chemical weathering includes:",
+          options: [
+            "Oxidation, carbonation, hydration, solution",
+            "Exfoliation",
+            "Block disintegration",
+            "Granular disintegration",
+          ],
+          answer: "Oxidation, carbonation, hydration, solution",
+          explanation: "Chemical processes break down rocks.",
+        },
+        {
+          question: "Biological weathering is caused by:",
+          options: [
+            "Humans, plants, and animals",
+            "Wind only",
+            "Rainfall only",
+            "Volcanoes",
+          ],
+          answer: "Humans, plants, and animals",
+          explanation: "Living things break down rocks.",
+        },
+        {
+          question: "What is denudation?",
+          options: [
+            "Wearing away of the Earth's surface",
+            "Formation of rocks",
+            "Creation of mountains",
+            "Eruption of volcanoes",
+          ],
+          answer: "Wearing away of the Earth's surface",
+          explanation: "Denudation is the removal of surface material.",
+        },
+
+        {
+          question: "Which agent shapes V-shaped valleys?",
+          options: ["River", "Wind", "Earthquake", "Volcano"],
+          answer: "River",
+          explanation: "Rivers erode valleys in their youthful stage.",
+        },
+        {
+          question: "Which landform is formed at the mouth of a river?",
+          options: ["Delta", "V-shaped valley", "Meander", "Waterfall"],
+          answer: "Delta",
+          explanation: "Delta is a depositional landform.",
+        },
+        {
+          question: "Which landform is formed by wind erosion?",
+          options: ["Deflation hollow", "Delta", "Meander", "Waterfall"],
+          answer: "Deflation hollow",
+          explanation: "Wind blows away loose material.",
+        },
+        {
+          question: "Which landform is formed by wind deposition?",
+          options: ["Sand dune", "Delta", "V-shaped valley", "Waterfall"],
+          answer: "Sand dune",
+          explanation: "Wind deposits sand to form dunes.",
+        },
+        {
+          question: "A river forms a waterfall in which stage?",
+          options: ["Youthful", "Mature", "Old", "Delta"],
+          answer: "Youthful",
+          explanation: "Waterfalls form in the upper course.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

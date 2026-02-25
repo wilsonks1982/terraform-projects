@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9: Jainism and Budhism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Mauryan Relationship with the Greeks</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which occupation was most common among the people during the Sangam Age?`,
+          options: ["Agriculture", "Mining", "Pottery", "Weaving"],
+          answer: "Agriculture",
+          explanation: `Agriculture was the main occupation and source of livelihood during the Sangam Age.`,
+        },
+        {
+          question: `Which community was primarily responsible for cattle rearing in the Sangam Age?`,
+          options: ["Ayars", "Panars", "Velalars", "Vaniyars"],
+          answer: "Ayars",
+          explanation: `Ayars were the traditional cattle herders.`,
+        },
+        {
+          question: `What was the occupation of Panars in Sangam society?`,
+          options: ["Singing and music", "Agriculture", "Fishing", "Pottery"],
+          answer: "Singing and music",
+          explanation: `Panars were bards who performed music and singing.`,
+        },
+        {
+          question: `Which Sangam occupation was associated with pearl fishing?`,
+          options: ["Paratavar", "Kaikkolar", "Vaniyar", "Ayars"],
+          answer: "Paratavar",
+          explanation: `Paratavar were involved in pearl fishing and marine activities.`,
+        },
+        {
+          question: `Which group was known for weaving and textile production in the Sangam Age?`,
+          options: ["Kaikkolar", "Panar", "Kadaisiyar", "Ayars"],
+          answer: "Kaikkolar",
+          explanation: `Kaikkolar were the traditional weavers and textile producers.`,
+        },
+        {
+          question: `Who were the smiths and metal workers during the Sangam Age?`,
+          options: ["Kammalar", "Kaikkolar", "Paratavar", "Vaniyar"],
+          answer: "Kammalar",
+          explanation: `Kammalar were skilled in metal work, carpentry, and other crafts.`,
+        },
+        {
+          question: `Which occupation was carried out by the Kusavar community?`,
+          options: ["Pottery", "Weaving", "Music", "Salt making"],
+          answer: "Pottery",
+          explanation: `Kusavars were traditional potters.`,
+        },
+        {
+          question: `Which occupation provided salt in Sangam society?`,
+          options: ["Umanar", "Ayars", "Panar", "Kaikkolar"],
+          answer: "Umanar",
+          explanation: `Umanars specialized in salt making.`,
+        },
+        {
+          question: `Which occupation was associated with trading and commerce in Sangam Age?`,
+          options: ["Vaniyar", "Kaikkolar", "Kammalar", "Kadaisiyar"],
+          answer: "Vaniyar",
+          explanation: `Vaniyar were merchants and traders.`,
+        },
+        {
+          question: `Which group was responsible for toddy tapping?`,
+          options: ["Idaiyar", "Ayars", "Kammalar", "Panar"],
+          answer: "Idaiyar",
+          explanation: `Idaiyar were engaged in toddy tapping.`,
+        },
+        {
+          question: `Which occupation was followed by Maravar in Sangam society?`,
+          options: ["Warriors and hunters", "Potters", "Weavers", "Singers"],
+          answer: "Warriors and hunters",
+          explanation: `Maravar were known for their martial skills and hunting.`,
+        },
+        {
+          question: `Which group worked as agricultural laborers during the Sangam Age?`,
+          options: ["Kadaisiyar", "Kaikkolar", "Vaniyar", "Panar"],
+          answer: "Kadaisiyar",
+          explanation: `Kadaisiyar were agricultural laborers.`,
+        },
+        {
+          question: `What occupation was prominent in coastal regions during the Sangam Age?`,
+          options: ["Fishing", "Pottery", "Weaving", "Music"],
+          answer: "Fishing",
+          explanation: `Fishing was a major occupation in coastal areas.`,
+        },
+        {
+          question: `Who were the religious priests in Sangam society?`,
+          options: ["Antanar", "Kammalar", "Kaikkolar", "Ayars"],
+          answer: "Antanar",
+          explanation: `Antanar were priests and scholars.`,
+        },
+        {
+          question: `Which occupation supported trade with foreign countries during the Sangam Age?`,
+          options: ["Merchant", "Farmer", "Potter", "Weaver"],
+          answer: "Merchant",
+          explanation: `Merchants engaged in overseas trade and commerce.`,
+        },
+        {
+          question: `Which group was engaged in dance and entertainment?`,
+          options: ["Panar", "Ayars", "Kaikkolar", "Kammalar"],
+          answer: "Panar",
+          explanation: `Panar were also dancers and entertainers.`,
+        },
+        {
+          question: `Which occupation involved making ornaments during the Sangam Age?`,
+          options: ["Kammalar", "Kaikkolar", "Vaniyar", "Ayars"],
+          answer: "Kammalar",
+          explanation: `Kammalar made ornaments, tools, and weapons.`,
+        },
+        {
+          question: `Which occupation was common among women during the Sangam Age?`,
+          options: ["Weaving", "Pottery", "Salt making", "Music"],
+          answer: "Weaving",
+          explanation: `Women often participated in weaving and textile production.`,
+        },
+        {
+          question: `Which group in Sangam Age society performed as professional musicians?`,
+          options: ["Panar", "Maravar", "Ayars", "Kadaisiyar"],
+          answer: "Panar",
+          explanation: `Panar were professional musicians and singers.`,
+        },
+        {
+          question: `Who were responsible for making and selling pottery?`,
+          options: ["Kusavar", "Kammalar", "Kaikkolar", "Antanar"],
+          answer: "Kusavar",
+          explanation: `Kusavar were traditional potters.`,
+        },
+        {
+          question: `Which occupation flourished due to Sangam Age trade with Rome?`,
+          options: ["Merchant", "Farmer", "Hunter", "Priest"],
+          answer: "Merchant",
+          explanation: `Merchants benefited from international trade links.`,
+        },
+        {
+          question: `Who were the cattle herders in Sangam Age society?`,
+          options: ["Ayars", "Panar", "Kaikkolar", "Kadaisiyar"],
+          answer: "Ayars",
+          explanation: `Ayars specialized in cattle herding.`,
+        },
+        {
+          question: `Which occupation was linked to the making of musical instruments?`,
+          options: ["Kammalar", "Panar", "Kaikkolar", "Kusavar"],
+          answer: "Kammalar",
+          explanation: `Kammalar crafted musical instruments.`,
+        },
+        {
+          question: `Which group was involved in making boats and ships for trade?`,
+          options: ["Kammalar", "Vaniyar", "Kaikkolar", "Antanar"],
+          answer: "Kammalar",
+          explanation: `Kammalar included carpenters skilled in boat making.`,
+        },
+        {
+          question: `Which occupation was important in fertile river valley regions?`,
+          options: ["Agriculture", "Pottery", "Weaving", "Salt making"],
+          answer: "Agriculture",
+          explanation: `Agriculture thrived in river valley regions.`,
+        },
+        {
+          question: `Who were the salt makers in Sangam society?`,
+          options: ["Umanar", "Kusavar", "Kaikkolar", "Ayars"],
+          answer: "Umanar",
+          explanation: `Umanar made salt from coastal seawater.`,
+        },
+        {
+          question: `Which occupation was associated with pearl diving?`,
+          options: ["Paratavar", "Panar", "Kaikkolar", "Ayars"],
+          answer: "Paratavar",
+          explanation: `Paratavar were expert pearl divers.`,
+        },
+        {
+          question: `Which group was engaged in hunting for food and trade?`,
+          options: ["Maravar", "Panar", "Ayars", "Kadaisiyar"],
+          answer: "Maravar",
+          explanation: `Maravar were hunters and warriors.`,
+        },
+        {
+          question: `Which occupation was carried out by the Kusavar community?`,
+          options: ["Pottery", "Salt making", "Weaving", "Music"],
+          answer: "Pottery",
+          explanation: `Kusavar were potters.`,
+        },
+        {
+          question: `Which occupation involved trading in spices and textiles with foreign nations?`,
+          options: ["Merchant", "Farmer", "Potter", "Hunter"],
+          answer: "Merchant",
+          explanation: `Merchants exported spices and textiles abroad.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

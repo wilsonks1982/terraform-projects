@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 6: Mathematical Library Methods – 25
+      Interview Questions (Stepwise Answers)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #204b74;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #cbeaff;
+        color: #204b74;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #204b74;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch.6 (Mathematical Library Methods): 25 Interview
+        Questions (Stepwise Answers)
+      </h1>
+      <h2>
+        java.lang, Math Class, pow, sqrt, cbrt, ceil, floor, round, abs, max,
+        min, random, Expressions
+      </h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What is the java.lang package?</td>
+              <td class="answer">
+                <span class="step"
+                  >java.lang is a default package in Java.</span
+                >
+                <span class="step"
+                  >It contains fundamental classes like String, System, Math,
+                  etc.</span
+                >
+                <span class="step"
+                  >You don’t need to import it—it's always available.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>What is the Math class in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math is a class in java.lang for mathematical
+                  functions.</span
+                >
+                <span class="step"
+                  >It provides static methods for calculations like powers,
+                  roots, rounding, etc.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>How do you use Math.pow(x, y)?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.pow(x, y) returns x raised to the power y.</span
+                >
+                <span class="step">Example: Math.pow(2, 3) returns 8.0.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>What does Math.sqrt(x) do?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.sqrt(x) returns the square root of x.</span
+                >
+                <span class="step">Example: Math.sqrt(25) returns 5.0.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Explain Math.cbrt(x) with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.cbrt(x) returns the cube root of x.</span
+                >
+                <span class="step">Example: Math.cbrt(27) returns 3.0.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>How does Math.ceil(x) work?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.ceil(x) returns the smallest integer greater than or
+                  equal to x.</span
+                >
+                <span class="step">Example: Math.ceil(4.3) returns 5.0.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Explain Math.floor(x) with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.floor(x) returns the largest integer less than or equal
+                  to x.</span
+                >
+                <span class="step">Example: Math.floor(4.7) returns 4.0.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>What does Math.round(x) do?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.round(x) rounds x to the nearest integer.</span
+                >
+                <span class="step"
+                  >Example: Math.round(4.6) returns 5; Math.round(4.3) returns
+                  4.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>How is Math.abs(a) useful?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.abs(a) gives the absolute (positive) value of a
+                  number.</span
+                >
+                <span class="step">Example: Math.abs(-7) returns 7.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Explain Math.max(a, b) with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.max(a, b) returns the larger of a and b.</span
+                >
+                <span class="step">Example: Math.max(10, 20) returns 20.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>How does Math.min(a, b) work?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.min(a, b) returns the smaller of a and b.</span
+                >
+                <span class="step">Example: Math.min(10, 20) returns 10.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>What is the use of Math.random()?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.random() returns a random decimal number between 0.0
+                  (inclusive) and 1.0 (exclusive).</span
+                >
+                <span class="step"
+                  >Example: Math.random() might return 0.6534.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>How do you generate a random integer between 1 and 100?</td>
+              <td class="answer">
+                <span class="step">Use: (int)(Math.random() * 100) + 1;</span>
+                <span class="step"
+                  >Math.random() * 100 gives 0.0 to 99.999..., add 1 for 1 to
+                  100.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>
+                How do you round off a decimal to nearest integer using Math?
+              </td>
+              <td class="answer">
+                <span class="step">Use Math.round(x).</span>
+                <span class="step">Example: Math.round(2.9) returns 3.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>How can Math.max and Math.min be used in expressions?</td>
+              <td class="answer">
+                <span class="step"
+                  >They help compare two values and select the largest or
+                  smallest for calculations.</span
+                >
+                <span class="step"
+                  >Example: int result = Math.max(a, b) + 10;</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How is Math.abs used in Java expressions?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.abs is used to ensure values are positive in
+                  calculations.</span
+                >
+                <span class="step"
+                  >Example: int distance = Math.abs(x1 - x2);</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Explain a Java expression using pow and sqrt.</td>
+              <td class="answer">
+                <span class="step"
+                  >Example: double res = Math.sqrt(Math.pow(a, 2) + Math.pow(b,
+                  2));</span
+                >
+                <span class="step"
+                  >This calculates the hypotenuse using Pythagoras
+                  theorem.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>How does Math.ceil differ from Math.round?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.ceil always rounds up to the next integer.</span
+                >
+                <span class="step"
+                  >Math.round rounds to the nearest integer.</span
+                >
+                <span class="step"
+                  >Example: Math.ceil(4.1) = 5.0, Math.round(4.1) = 4.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>
+                Write a Java expression that finds the cube root of the sum of
+                two numbers.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Example: double result = Math.cbrt(a + b);</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>
+                Which Math method is used to get the largest integer not greater
+                than x?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Math.floor(x) returns the largest integer not greater than
+                  x.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>
+                How do you use Math methods with operators in an expression?
+              </td>
+              <td class="answer">
+                <span class="step">Combine operators and Math methods.</span>
+                <span class="step"
+                  >Example: int value = Math.max(a, b) * 2 + Math.abs(c);</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Is Math class import needed in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >No. Math class is in java.lang, which is imported by
+                  default.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How is Math.round different for float and double?</td>
+              <td class="answer">
+                <span class="step">Math.round(float) returns int.</span>
+                <span class="step">Math.round(double) returns long.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>
+                Write an expression to find the minimum of three values a, b, c
+                using Math.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Use: int min = Math.min(a, Math.min(b, c));</span
+                >
+                <span class="step"
+                  >Math.min(b, c) finds the smaller of b and c, then compares
+                  with a.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>How do you use Math.abs in distance calculation?</td>
+              <td class="answer">
+                <span class="step"
+                  >Math.abs ensures the difference is positive.</span
+                >
+                <span class="step">Example: int dist = Math.abs(x2 - x1);</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

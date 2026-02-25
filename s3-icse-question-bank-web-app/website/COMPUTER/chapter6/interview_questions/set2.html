@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Applications Chapter 6: Mathematical Library Methods
+      - 25 Interview Questions (Stepwise Answers - Set 2)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #184e34;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #d7f7e8;
+        color: #184e34;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #31755a;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #184e34;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Applications Ch. 6 (Mathematical Library Methods): 25
+        Interview Questions (Stepwise Answers - Set 2)
+      </h1>
+      <h2>All questions and step-by-step answers in a scrollable table.</h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 2em">#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                What is the java.lang package and why is it called the default
+                package?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: java.lang is a package containing core classes (like
+                  String, Math, System).</span
+                >
+                <span class="step"
+                  >Step 2: It is automatically imported in every Java
+                  program.</span
+                >
+                <span class="step"
+                  >Step 3: You do not need to use import statement for java.lang
+                  classes.</span
+                >
+                <strong>Summary:</strong> java.lang is always available to all
+                Java programs.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>What is the Math class in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Math is a final class in java.lang package.</span
+                >
+                <span class="step"
+                  >Step 2: It provides methods for mathematical
+                  calculations.</span
+                >
+                <span class="step"
+                  >Step 3: All methods are static and called as
+                  Math.method().</span
+                >
+                <strong>Summary:</strong> Math provides ready-to-use math
+                functions.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>How do you use pow(x, y) from Math class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Math.pow(x, y) computes x raised to the power
+                  y.</span
+                >
+                <span class="step">Step 2: Returns a double value.</span>
+                <span class="step">Step 3: Example: Math.pow(5, 2) = 25.0</span>
+                <strong>Summary:</strong> pow(x, y) = x^y
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>What does Math.sqrt(x) do?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: sqrt(x) finds the square root of x.</span
+                >
+                <span class="step">Step 2: Returns a double value.</span>
+                <span class="step">Step 3: Example: Math.sqrt(16) = 4.0</span>
+                <strong>Summary:</strong> sqrt(x) = square root
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>How is Math.cbrt(x) used?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: cbrt(x) gives the cube root of x.</span
+                >
+                <span class="step">Step 2: Returns a double value.</span>
+                <span class="step">Step 3: Example: Math.cbrt(8) = 2.0</span>
+                <strong>Summary:</strong> cbrt(x) = cube root
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>What is Math.ceil(x)?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: ceil(x) returns the smallest integer greater than or
+                  equal to x.</span
+                >
+                <span class="step">Step 2: Returns a double value.</span>
+                <span class="step">Step 3: Example: Math.ceil(4.2) = 5.0</span>
+                <strong>Summary:</strong> ceil(x) = round up
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Explain the working of Math.floor(x).</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: floor(x) returns the largest integer less than or
+                  equal to x.</span
+                >
+                <span class="step">Step 2: Returns a double value.</span>
+                <span class="step">Step 3: Example: Math.floor(4.9) = 4.0</span>
+                <strong>Summary:</strong> floor(x) = round down
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>What is the use of Math.round(x)?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: round(x) returns the nearest whole number to x.</span
+                >
+                <span class="step"
+                  >Step 2: Returns int if input is float, long if input is
+                  double.</span
+                >
+                <span class="step">Step 3: Example: Math.round(4.6) = 5</span>
+                <strong>Summary:</strong> round(x) = nearest integer
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>How does Math.abs(a) work?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: abs(a) gives the absolute (positive) value of
+                  a.</span
+                >
+                <span class="step"
+                  >Step 2: Works for int, long, float and double.</span
+                >
+                <span class="step">Step 3: Example: Math.abs(-7) = 7</span>
+                <strong>Summary:</strong> abs(a) = always positive
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>How can you use Math.max(a, b)?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: max(a, b) returns the greater of two values.</span
+                >
+                <span class="step"
+                  >Step 2: Works for int, long, float, double.</span
+                >
+                <span class="step">Step 3: Example: Math.max(10, 15) = 15</span>
+                <strong>Summary:</strong> max(a,b) = bigger value
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Describe Math.min(a, b).</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: min(a, b) returns the smaller value of a and b.</span
+                >
+                <span class="step"
+                  >Step 2: Works for int, long, float, double.</span
+                >
+                <span class="step">Step 3: Example: Math.min(10, 15) = 10</span>
+                <strong>Summary:</strong> min(a,b) = smaller value
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>How does Math.random() generate numbers?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: random() returns a double between 0.0 and 1.0
+                  (exclusive).</span
+                >
+                <span class="step"
+                  >Step 2: Example: Math.random() may return 0.8342</span
+                >
+                <span class="step"
+                  >Step 3: Useful for games and simulations.</span
+                >
+                <strong>Summary:</strong> random() = value from 0 to less than 1
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>How do you find the square of a number using Math class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use Math.pow(x, 2) to get x squared.</span
+                >
+                <span class="step">Step 2: Example: Math.pow(7, 2) = 49.0</span>
+                <span class="step">Step 3: Result is double.</span>
+                <strong>Summary:</strong> pow(x,2) = x squared
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Show an expression using Math.sqrt and Math.abs together.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Combine: double r = Math.sqrt(Math.abs(-25));</span
+                >
+                <span class="step"
+                  >Step 2: Math.abs(-25) = 25, Math.sqrt(25) = 5.0</span
+                >
+                <span class="step">Step 3: Result is 5.0</span>
+                <strong>Summary:</strong> Nest Math methods for calculations.
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>How do you get a random integer between 1 and 6?</td>
+              <td class="answer">
+                <span class="step">Step 1: Use (int)(Math.random()*6)+1</span>
+                <span class="step"
+                  >Step 2: Math.random()*6 gives 0.0 to 5.999..., casting to int
+                  gives 0-5.</span
+                >
+                <span class="step">Step 3: Add 1 to get range 1-6.</span>
+                <strong>Summary:</strong> (int)(Math.random()*6)+1 = dice roll
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How do you use Math.max to find maximum of three numbers?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use nested max: Math.max(a, Math.max(b, c)).</span
+                >
+                <span class="step"
+                  >Step 2: Compares b and c first, then compares the result with
+                  a.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Math.max(3, Math.max(7, 5)) = 7</span
+                >
+                <strong>Summary:</strong> Nested max for three numbers.
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>How do you round 3.9 to nearest integer?</td>
+              <td class="answer">
+                <span class="step">Step 1: Use Math.round(3.9)</span>
+                <span class="step"
+                  >Step 2: Returns 4 (since 3.9 is closer to 4 than 3).</span
+                >
+                <span class="step">Step 3: Result is int.</span>
+                <strong>Summary:</strong> round(3.9) = 4
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Show an expression using Java operators and Math methods.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Example: double z = Math.sqrt(a*a + b*b);</span
+                >
+                <span class="step"
+                  >Step 2: Uses *, + operators and sqrt method.</span
+                >
+                <span class="step"
+                  >Step 3: Calculates hypotenuse when a and b are sides.</span
+                >
+                <strong>Summary:</strong> Combine operators and Math methods.
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>What is the result of Math.floor(-3.4)?</td>
+              <td class="answer">
+                <span class="step">Step 1: Math.floor(-3.4) returns -4.0</span>
+                <span class="step"
+                  >Step 2: It rounds down to the nearest lower integer.</span
+                >
+                <span class="step">Step 3: Works for negative values too.</span>
+                <strong>Summary:</strong> floor(-3.4) = -4.0
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>What is the output of Math.ceil(2.1) and Math.ceil(-2.1)?</td>
+              <td class="answer">
+                <span class="step">Step 1: Math.ceil(2.1) = 3.0</span>
+                <span class="step">Step 2: Math.ceil(-2.1) = -2.0</span>
+                <span class="step"
+                  >Step 3: Rounds up for both positive and negative
+                  numbers.</span
+                >
+                <strong>Summary:</strong> ceil(2.1)=3.0, ceil(-2.1)=-2.0
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>How do you use Math methods in a print statement?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Directly inside System.out.println()</span
+                >
+                <span class="step"
+                  >Step 2: Example: System.out.println(Math.sqrt(64));</span
+                >
+                <span class="step">Step 3: Prints 8.0</span>
+                <strong>Summary:</strong> Use Math.method() inside println
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Can you use Math methods with variables? Give an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Yes, pass variables as arguments.</span
+                >
+                <span class="step"
+                  >Step 2: Example: int a=4;
+                  System.out.println(Math.pow(a,2));</span
+                >
+                <span class="step">Step 3: Calculates 16.0</span>
+                <strong>Summary:</strong> Variables can be used with Math
+                methods.
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How do you find the minimum of four numbers?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use nested min: Math.min(Math.min(a, b), Math.min(c,
+                  d))</span
+                >
+                <span class="step"
+                  >Step 2: Finds min of a, b; min of c, d; then min of both
+                  results.</span
+                >
+                <span class="step"
+                  >Step 3: Result is smallest of all four.</span
+                >
+                <strong>Summary:</strong> Nested min for multiple values.
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>How can you use Math.random() to simulate a coin toss?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Use (int)(Math.random()*2) to get 0 or 1</span
+                >
+                <span class="step">Step 2: Assign 0=heads, 1=tails</span>
+                <span class="step"
+                  >Step 3: Example: int coin = (int)(Math.random()*2);</span
+                >
+                <strong>Summary:</strong> Math.random()*2 for coin toss
+                simulation
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                Write a Java expression to find the area of a circle using
+                Math.PI and Math.pow()
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Area = π × r²; use Math.PI and Math.pow(r,2)</span
+                >
+                <span class="step"
+                  >Step 2: double area = Math.PI * Math.pow(r, 2);</span
+                >
+                <span class="step">Step 3: Calculates circle area</span>
+                <strong>Summary:</strong> Math.PI * Math.pow(r,2) = area of
+                circle
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

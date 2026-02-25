@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 2: Elementary Concept of Objects and Classes
+      – Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Class 9 Computer Chapter 2: Elementary Concept of Objects and
+        Classes
+      </h1>
+      <h2>
+        Flashcards – Objects, Classes, Modelling, Message Passing, Encapsulation
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Objects: Entities and Behaviour -->
+          <tr>
+            <td class="concept">Objects: Entities and Behaviour</td>
+            <td class="definition">
+              Objects are models of real-world entities in a program.<br />
+              Each object has:
+              <ul>
+                <li>
+                  <b>State (attributes):</b> Properties/data (e.g. colour, size)
+                </li>
+                <li>
+                  <b>Behaviour (methods):</b> Actions (e.g. move(), draw())
+                </li>
+              </ul>
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example: A <b>Car</b> object has colour, speed (state) and
+                start(), stop() (behaviour).</span
+              >
+            </td>
+            <td class="explanation">
+              Objects interact with each other through methods.
+            </td>
+          </tr>
+          <!-- Class: Specification and Factory -->
+          <tr>
+            <td class="concept">Class: Specification & Object Factory</td>
+            <td class="definition">
+              Class is a blueprint/model for creating objects.<br />
+              It defines the attributes and methods objects will have.<br />
+              Acts as a factory to produce objects of the same kind.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example:
+                <code>class Car { String colour; void start(); }</code></span
+              >
+            </td>
+            <td class="explanation">
+              Multiple objects (car1, car2) can be created from the Car class.
+            </td>
+          </tr>
+          <!-- Computation: Message Passing/Method Calls -->
+          <tr>
+            <td class="concept">Computation: Message Passing / Method Calls</td>
+            <td class="definition">
+              Objects communicate by calling each other's methods (sending
+              messages).
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example: <code>car1.start();</code> calls start() method of
+                car1 object.</span
+              >
+            </td>
+            <td class="explanation">
+              Enables modular and interactive programs.<br />
+              <span class="example"
+                >Example: <code>student.getName();</code> retrieves name from
+                student object.</span
+              >
+            </td>
+          </tr>
+          <!-- Encapsulation: State and Behaviour -->
+          <tr>
+            <td class="concept">Encapsulation: State and Behaviour</td>
+            <td class="definition">
+              Objects encapsulate (wrap) their state (attributes) and behaviour
+              (methods) together.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example:
+                <code
+                  >class BankAccount { double balance; void deposit(); }</code
+                ></span
+              >
+            </td>
+            <td class="explanation">Protects data, enables abstraction.</td>
+          </tr>
+          <!-- Class as User Defined Data Type -->
+          <tr>
+            <td class="concept">Class as User Defined Data Type</td>
+            <td class="definition">
+              A class acts as a new type defined by user, combining data and
+              related functions.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example:
+                <code>class Student { String name; int age; }</code> creates
+                Student data type.</span
+              >
+            </td>
+            <td class="explanation">
+              Classes can be used to declare variables, pass as parameters, etc.
+            </td>
+          </tr>
+          <!-- Class as Blueprint and Factory -->
+          <tr>
+            <td class="concept">Class: Blueprint and Factory</td>
+            <td class="definition">
+              Class is a template to make objects.<br />
+              Like a mould for making similar items.
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Example:
+                <code>Car car1 = new Car(); Car car2 = new Car();</code></span
+              >
+            </td>
+            <td class="explanation">
+              All objects made from a class share its structure and behaviour.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for objects, classes, message passing, encapsulation -->
+        <img
+          src="../images/object_class_modelling.png"
+          height="400px"
+          alt="Object and Class Modelling"
+        />
+        <img
+          src="../images/class_as_factory.png"
+          height="400px"
+          alt="Class as Blueprint and Factory"
+        />
+        <img
+          src="../images/message_passing_methods.png"
+          height="400px"
+          alt="Message Passing and Method Calls"
+        />
+        <img
+          src="../images/encapsulation_example.png"
+          height="400px"
+          alt="Encapsulation Example"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>State:</b> Attributes/properties</li>
+          <li><b>Behaviour:</b> Methods/functions</li>
+          <li><b>Blueprint:</b> Template for objects</li>
+        </ul>
+        <h3>Java Examples</h3>
+        <ul>
+          <li><code>class Car</code>: Blueprint for Car objects</li>
+          <li><code>car1.start()</code>: Method call</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

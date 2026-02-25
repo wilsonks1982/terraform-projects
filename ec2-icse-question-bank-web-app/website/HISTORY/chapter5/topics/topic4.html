@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Administration under the Mauryan Empire</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which types of deities were primarily worshipped during the Sangam Age?`,
+          options: [
+            "Nature deities",
+            "Greek gods",
+            "Buddhist deities",
+            "Christian saints",
+          ],
+          answer: "Nature deities",
+          explanation: `Nature worship was prevalent, including gods of rain, sun, and earth.`,
+        },
+        {
+          question: `Which god was associated with war and valor during the Sangam Age?`,
+          options: ["Murugan", "Indra", "Shiva", "Krishna"],
+          answer: "Murugan",
+          explanation: `Murugan was revered as the god of war and valor.`,
+        },
+        {
+          question: `Which goddess was commonly worshipped for fertility and prosperity?`,
+          options: ["Kotravai", "Lakshmi", "Parvati", "Saraswati"],
+          answer: "Kotravai",
+          explanation: `Kotravai was the goddess of fertility, prosperity, and victory.`,
+        },
+        {
+          question: `Which Sangam Age god was linked with the hills and mountains?`,
+          options: ["Murugan", "Indra", "Varuna", "Agni"],
+          answer: "Murugan",
+          explanation: `Murugan was associated with Kurinji (hill) region.`,
+        },
+        {
+          question: `Which form of worship was prominent during the Sangam Age?`,
+          options: [
+            "Ancestor worship",
+            "Sun worship",
+            "River worship",
+            "Tree worship",
+          ],
+          answer: "Ancestor worship",
+          explanation: `Worship of ancestors was an important practice.`,
+        },
+        {
+          question: `What was the role of festivals in Sangam Age religious life?`,
+          options: [
+            "Community bonding and celebration",
+            "Only for kings",
+            "Political gatherings",
+            "Trade fairs",
+          ],
+          answer: "Community bonding and celebration",
+          explanation: `Festivals helped unite communities and celebrate deities.`,
+        },
+        {
+          question: `Which god was worshipped as the rain god in Sangam literature?`,
+          options: ["Indra", "Murugan", "Varuna", "Agni"],
+          answer: "Indra",
+          explanation: `Indra was worshipped as the god of rain and thunder.`,
+        },
+        {
+          question: `Which Sangam Age text mentions religious rituals and offerings?`,
+          options: [
+            "Tolkappiyam",
+            "Silappadikaram",
+            "Manimekalai",
+            "Tirukkural",
+          ],
+          answer: "Tolkappiyam",
+          explanation: `Tolkappiyam describes various rituals and offerings.`,
+        },
+        {
+          question: `What was the attitude towards religious tolerance in the Sangam Age?`,
+          options: [
+            "Religious tolerance was common",
+            "Religious wars were frequent",
+            "No tolerance",
+            "Only one religion prevailed",
+          ],
+          answer: "Religious tolerance was common",
+          explanation: `People respected different forms of worship and beliefs.`,
+        },
+        {
+          question: `Which region’s deity was Varuna associated with?`,
+          options: [
+            "Neithal (coastal)",
+            "Mullai (forest)",
+            "Kurinji (hill)",
+            "Marutham (field)",
+          ],
+          answer: "Neithal (coastal)",
+          explanation: `Varuna was worshipped in coastal regions.`,
+        },
+        {
+          question: `Which Sangam Age work contains references to Jain and Buddhist influences?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Tolkappiyam",
+            "Akananuru",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai shows Buddhist and Jain influences.`,
+        },
+        {
+          question: `Which Sangam Age goddess was the consort of Murugan?`,
+          options: ["Valli", "Kotravai", "Lakshmi", "Parvati"],
+          answer: "Valli",
+          explanation: `Valli is considered the consort of Murugan in Sangam literature.`,
+        },
+        {
+          question: `Which deity did the farming community mostly worship?`,
+          options: ["Mayon (Krishna)", "Varuna", "Murugan", "Kotravai"],
+          answer: "Mayon (Krishna)",
+          explanation: `Mayon, identified with Krishna, was worshipped by farmers.`,
+        },
+        {
+          question: `Which Sangam Age text refers to the worship of hero stones?`,
+          options: ["Purananuru", "Akananuru", "Manimekalai", "Tirukkural"],
+          answer: "Purananuru",
+          explanation: `Purananuru mentions hero stones for fallen warriors.`,
+        },
+        {
+          question: `What was the significance of hero stones in Sangam religion?`,
+          options: [
+            "Commemoration of dead heroes",
+            "Trade markers",
+            "Boundary stones",
+            "Calendar stones",
+          ],
+          answer: "Commemoration of dead heroes",
+          explanation: `Hero stones honored warriors who died in battle.`,
+        },
+        {
+          question: `Which Sangam Age text is secular and focuses on ethics over religion?`,
+          options: [
+            "Tirukkural",
+            "Manimekalai",
+            "Silappadikaram",
+            "Tolkappiyam",
+          ],
+          answer: "Tirukkural",
+          explanation: `Tirukkural is secular and emphasizes ethics.`,
+        },
+        {
+          question: `Which goddess was believed to grant victory in war during the Sangam Age?`,
+          options: ["Kotravai", "Lakshmi", "Parvati", "Saraswati"],
+          answer: "Kotravai",
+          explanation: `Kotravai was invoked for victory in battles.`,
+        },
+        {
+          question: `Which religion gained influence in Tamilakam during the late Sangam Age?`,
+          options: [
+            "Buddhism and Jainism",
+            "Christianity",
+            "Islam",
+            "Zoroastrianism",
+          ],
+          answer: "Buddhism and Jainism",
+          explanation: `Buddhism and Jainism grew in influence during the later Sangam period.`,
+        },
+        {
+          question: `Which poem describes Buddhist monks in the Sangam Age?`,
+          options: [
+            "Manimekalai",
+            "Silappadikaram",
+            "Tirukkural",
+            "Purananuru",
+          ],
+          answer: "Manimekalai",
+          explanation: `Manimekalai describes Buddhist monks and teachings.`,
+        },
+        {
+          question: `Religious practices during the Sangam Age were mainly centered around?`,
+          options: [
+            "Nature worship",
+            "Temple rituals",
+            "Scripture reading",
+            "Pilgrimage",
+          ],
+          answer: "Nature worship",
+          explanation: `Worship of nature and elements was central to Sangam religion.`,
+        },
+        {
+          question: `Which deity was associated with the forest region (Mullai)?`,
+          options: ["Mayon (Krishna)", "Murugan", "Varuna", "Kotravai"],
+          answer: "Mayon (Krishna)",
+          explanation: `Mayon was worshipped in forest regions.`,
+        },
+        {
+          question: `What was the role of priests in Sangam religious ceremonies?`,
+          options: [
+            "Conducted rituals and sacrifices",
+            "Judged disputes",
+            "Led armies",
+            "Collected taxes",
+          ],
+          answer: "Conducted rituals and sacrifices",
+          explanation: `Priests led religious rituals and sacrifices.`,
+        },
+        {
+          question: `Which Sangam Age festival was celebrated to honor Indra?`,
+          options: ["Indra Vizha", "Pongal", "Navratri", "Deepavali"],
+          answer: "Indra Vizha",
+          explanation: `Indra Vizha was a festival for the rain god Indra.`,
+        },
+        {
+          question: `What did Sangam Age people believe about life after death?`,
+          options: [
+            "Existence of afterlife",
+            "No afterlife",
+            "Rebirth only for kings",
+            "No beliefs",
+          ],
+          answer: "Existence of afterlife",
+          explanation: `Belief in an afterlife was part of Sangam religious thought.`,
+        },
+        {
+          question: `Which Sangam Age god was worshipped for protection and safety?`,
+          options: ["Murugan", "Varuna", "Mayon", "Kotravai"],
+          answer: "Varuna",
+          explanation: `Varuna was the god of protection, especially for seafarers.`,
+        },
+        {
+          question: `Which Sangam Age literature mentions Jain monks and their way of life?`,
+          options: [
+            "Silappadikaram",
+            "Manimekalai",
+            "Tolkappiyam",
+            "Akananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram refers to Jain monks and their practices.`,
+        },
+        {
+          question: `Which Sangam Age king was known for patronizing multiple religions?`,
+          options: [
+            "Cheran Senguttuvan",
+            "Karikala Chola",
+            "Nedunchezhiyan",
+            "Uthiyan Cheralathan",
+          ],
+          answer: "Cheran Senguttuvan",
+          explanation: `Cheran Senguttuvan patronized Brahmanism, Jainism, and Buddhism.`,
+        },
+        {
+          question: `Which Sangam text records animal sacrifices as part of religious customs?`,
+          options: [
+            "Tolkappiyam",
+            "Silappadikaram",
+            "Manimekalai",
+            "Akananuru",
+          ],
+          answer: "Tolkappiyam",
+          explanation: `Animal sacrifices are mentioned in Tolkappiyam.`,
+        },
+        {
+          question: `Which Sangam Age god had shrines atop hills and mountains?`,
+          options: ["Murugan", "Varuna", "Mayon", "Kotravai"],
+          answer: "Murugan",
+          explanation: `Murugan's shrines were often on hills and mountains.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

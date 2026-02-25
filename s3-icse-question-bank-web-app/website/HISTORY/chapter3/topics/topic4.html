@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Five Wows of Jainism</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `How many main vows are prescribed in Jainism for ascetics and lay followers?`,
+          options: ["Five", "Four", "Six", "Seven"],
+          answer: "Five",
+          explanation: `Jainism prescribes five major vows: Ahimsa, Satya, Asteya, Brahmacharya, and Aparigraha.`,
+        },
+        {
+          question: `What is the meaning of the Jain vow "Ahimsa"?`,
+          options: ["Non-violence", "Truthfulness", "Non-stealing", "Chastity"],
+          answer: "Non-violence",
+          explanation: `Ahimsa is the vow of non-violence, central to Jain ethics.`,
+        },
+        {
+          question: `Which vow in Jainism requires speaking only the truth?`,
+          options: ["Satya", "Ahimsa", "Asteya", "Aparigraha"],
+          answer: "Satya",
+          explanation: `Satya is the vow of truthfulness.`,
+        },
+        {
+          question: `What does the vow "Asteya" mean in Jainism?`,
+          options: [
+            "Non-stealing",
+            "Non-violence",
+            "Truthfulness",
+            "Non-possession",
+          ],
+          answer: "Non-stealing",
+          explanation: `Asteya means not to steal or take anything that is not given.`,
+        },
+        {
+          question: `Which vow emphasizes control over sensual pleasures?`,
+          options: ["Brahmacharya", "Ahimsa", "Satya", "Asteya"],
+          answer: "Brahmacharya",
+          explanation: `Brahmacharya is the vow of celibacy or chastity.`,
+        },
+        {
+          question: `What is the meaning of the Jain vow "Aparigraha"?`,
+          options: [
+            "Non-possession",
+            "Non-violence",
+            "Truthfulness",
+            "Non-stealing",
+          ],
+          answer: "Non-possession",
+          explanation: `Aparigraha means non-attachment to material possessions.`,
+        },
+        {
+          question: `Who among the following must follow the five vows strictly in Jainism?`,
+          options: ["Monks (ascetics)", "Lay followers", "Priests", "Kings"],
+          answer: "Monks (ascetics)",
+          explanation: `Monks are required to follow the five vows strictly, while lay followers observe them partially.`,
+        },
+        {
+          question: `Which vow is considered the foundation of all other vows in Jainism?`,
+          options: ["Ahimsa", "Satya", "Asteya", "Brahmacharya"],
+          answer: "Ahimsa",
+          explanation: `Ahimsa (non-violence) is the basis of all other vows.`,
+        },
+        {
+          question: `Which vow is violated by telling lies according to Jainism?`,
+          options: ["Satya", "Ahimsa", "Asteya", "Brahmacharya"],
+          answer: "Satya",
+          explanation: `Satya (truthfulness) is violated by lying.`,
+        },
+        {
+          question: `Which vow prohibits desire for others' property?`,
+          options: ["Asteya", "Aparigraha", "Brahmacharya", "Ahimsa"],
+          answer: "Asteya",
+          explanation: `Asteya means not to covet or steal others' property.`,
+        },
+        {
+          question: `Which vow is observed as complete abstinence from sexual activity by Jain monks?`,
+          options: ["Brahmacharya", "Satya", "Aparigraha", "Ahimsa"],
+          answer: "Brahmacharya",
+          explanation: `Jain monks observe Brahmacharya as complete celibacy.`,
+        },
+        {
+          question: `Which vow in Jainism is directly opposed to greed and attachment?`,
+          options: ["Aparigraha", "Asteya", "Satya", "Brahmacharya"],
+          answer: "Aparigraha",
+          explanation: `Aparigraha means renouncing greed and attachment to possessions.`,
+        },
+        {
+          question: `Which vow is directly related to non-harming of all living beings?`,
+          options: ["Ahimsa", "Satya", "Asteya", "Brahmacharya"],
+          answer: "Ahimsa",
+          explanation: `Ahimsa requires not harming any living being in thought, word, or deed.`,
+        },
+        {
+          question: `For lay followers, how is Brahmacharya generally interpreted?`,
+          options: [
+            "Faithfulness",
+            "Absolute celibacy",
+            "Non-stealing",
+            "Non-violence",
+          ],
+          answer: "Faithfulness",
+          explanation: `Lay followers practice Brahmacharya as faithfulness to their spouse.`,
+        },
+        {
+          question: `Which vow restricts Jain followers from accumulating excessive wealth?`,
+          options: ["Aparigraha", "Asteya", "Ahimsa", "Satya"],
+          answer: "Aparigraha",
+          explanation: `Aparigraha encourages minimalism and non-attachment to wealth.`,
+        },
+        {
+          question: `Which vow is violated if one borrows something without permission?`,
+          options: ["Asteya", "Satya", "Ahimsa", "Aparigraha"],
+          answer: "Asteya",
+          explanation: `Asteya is violated by taking anything not given, including borrowing without permission.`,
+        },
+        {
+          question: `Which vow in Jainism promotes honesty in speech and action?`,
+          options: ["Satya", "Ahimsa", "Asteya", "Aparigraha"],
+          answer: "Satya",
+          explanation: `Satya requires honesty and truthfulness in speech and action.`,
+        },
+        {
+          question: `What is the Sanskrit term for the vow of non-stealing?`,
+          options: ["Asteya", "Ahimsa", "Satya", "Aparigraha"],
+          answer: "Asteya",
+          explanation: `Asteya is the Sanskrit term for the vow of non-stealing.`,
+        },
+        {
+          question: `Which vow is associated with self-restraint and renunciation of desires?`,
+          options: ["Brahmacharya", "Aparigraha", "Satya", "Ahimsa"],
+          answer: "Brahmacharya",
+          explanation: `Brahmacharya teaches self-restraint and renunciation of sensual desires.`,
+        },
+        {
+          question: `Which vow in Jainism is violated by violence towards insects or animals?`,
+          options: ["Ahimsa", "Asteya", "Satya", "Brahmacharya"],
+          answer: "Ahimsa",
+          explanation: `Causing harm to any living being violates the vow of Ahimsa.`,
+        },
+        {
+          question: `Who introduced the five major vows in Jainism?`,
+          options: ["Mahavira", "Buddha", "Ashoka", "Rishabhanatha"],
+          answer: "Mahavira",
+          explanation: `Mahavira, the 24th Tirthankara, systematized the five vows.`,
+        },
+        {
+          question: `Which vow is considered essential for spiritual progress in Jainism?`,
+          options: ["Ahimsa", "Satya", "Asteya", "Brahmacharya"],
+          answer: "Ahimsa",
+          explanation: `Ahimsa is considered most essential for spiritual progress.`,
+        },
+        {
+          question: `Which vow forbids attachment to both living and non-living things?`,
+          options: ["Aparigraha", "Ahimsa", "Asteya", "Satya"],
+          answer: "Aparigraha",
+          explanation: `Aparigraha asks followers to renounce attachment to all things.`,
+        },
+        {
+          question: `Which vow is closely connected with the principle of forgiveness in Jainism?`,
+          options: ["Ahimsa", "Aparigraha", "Satya", "Asteya"],
+          answer: "Ahimsa",
+          explanation: `Ahimsa leads to forgiveness and compassion for all beings.`,
+        },
+        {
+          question: `What is the ultimate aim of following the five vows in Jainism?`,
+          options: ["Liberation (Moksha)", "Wealth", "Fame", "Power"],
+          answer: "Liberation (Moksha)",
+          explanation: `Following the five vows leads to spiritual liberation or Moksha.`,
+        },
+        {
+          question: `Which vow is violated by cheating or fraud?`,
+          options: ["Satya", "Asteya", "Ahimsa", "Aparigraha"],
+          answer: "Satya",
+          explanation: `Cheating or fraud violates truthfulness (Satya).`,
+        },
+        {
+          question: `Which vow is related to renouncing possessiveness and greed?`,
+          options: ["Aparigraha", "Asteya", "Ahimsa", "Satya"],
+          answer: "Aparigraha",
+          explanation: `Aparigraha means renouncing possessiveness and greed.`,
+        },
+        {
+          question: `How are the five vows collectively referred to in Jain philosophy?`,
+          options: [
+            "Mahavratas",
+            "Pancha Sheelas",
+            "Pancha Vedas",
+            "Pancha Kalyanakas",
+          ],
+          answer: "Mahavratas",
+          explanation: `For ascetics, these five vows are called Mahavratas (great vows).`,
+        },
+        {
+          question: `Which vow asks followers to abstain from sexual misconduct?`,
+          options: ["Brahmacharya", "Ahimsa", "Asteya", "Aparigraha"],
+          answer: "Brahmacharya",
+          explanation: `Brahmacharya asks followers to abstain from sexual misconduct.`,
+        },
+        {
+          question: `Which vow is violated by accumulating unnecessary possessions?`,
+          options: ["Aparigraha", "Asteya", "Ahimsa", "Satya"],
+          answer: "Aparigraha",
+          explanation: `Accumulating unnecessary possessions violates Aparigraha.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

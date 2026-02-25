@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 6: Mathematical Library Methods – Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Class 9 Computer Chapter 6: Mathematical Library Methods</h1>
+      <h2>
+        Flashcards – java.lang Package, Math Class Methods, Java Expressions
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- java.lang Package -->
+          <tr>
+            <td class="concept">java.lang Package</td>
+            <td class="definition">
+              Default package in Java, automatically imported.<br />
+              Contains core classes: <code>System</code>, <code>Math</code>,
+              <code>String</code>, etc.
+            </td>
+            <td class="formula">
+              No need to import explicitly.<br />
+              <span class="example">Example: <code>Math.sqrt(16);</code></span>
+            </td>
+            <td class="explanation">
+              Provides essential classes and methods for Java programs.
+            </td>
+          </tr>
+          <!-- Math Class -->
+          <tr>
+            <td class="concept">Math Class</td>
+            <td class="definition">
+              Utility class in <code>java.lang</code> for mathematical
+              operations.<br />
+              All methods are static.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>Math.abs(-5); // returns 5</code></span
+              >
+            </td>
+            <td class="explanation">
+              Use as <code>Math.methodName(parameters)</code> in Java
+              expressions.
+            </td>
+          </tr>
+          <!-- pow(x, y) -->
+          <tr>
+            <td class="concept">pow(x, y)</td>
+            <td class="definition">
+              Returns x raised to the power y.<br />
+              <code>Math.pow(x, y)</code>
+            </td>
+            <td class="formula">
+              <span class="example"><code>Math.pow(2, 3) = 8</code></span>
+            </td>
+            <td class="explanation">
+              Used for exponents and scientific calculations.
+            </td>
+          </tr>
+          <!-- sqrt(x) -->
+          <tr>
+            <td class="concept">sqrt(x)</td>
+            <td class="definition">
+              Returns square root of x.<br />
+              <code>Math.sqrt(x)</code>
+            </td>
+            <td class="formula">
+              <span class="example"><code>Math.sqrt(25) = 5</code></span>
+            </td>
+            <td class="explanation">
+              Used for geometry, physics, and statistics.
+            </td>
+          </tr>
+          <!-- cbrt(x) -->
+          <tr>
+            <td class="concept">cbrt(x)</td>
+            <td class="definition">
+              Returns cube root of x.<br />
+              <code>Math.cbrt(x)</code>
+            </td>
+            <td class="formula">
+              <span class="example"><code>Math.cbrt(27) = 3</code></span>
+            </td>
+            <td class="explanation">
+              Useful for calculations involving volume.
+            </td>
+          </tr>
+          <!-- ceil(x), floor(x), round(x) -->
+          <tr>
+            <td class="concept">ceil(x), floor(x), round(x)</td>
+            <td class="definition">
+              <code>ceil(x):</code> Smallest integer ≥ x<br />
+              <code>floor(x):</code> Largest integer ≤ x<br />
+              <code>round(x):</code> Nearest integer to x
+            </td>
+            <td class="formula">
+              <span class="example">
+                <code>Math.ceil(4.2) = 5</code><br />
+                <code>Math.floor(4.8) = 4</code><br />
+                <code>Math.round(4.6) = 5</code>
+              </span>
+            </td>
+            <td class="explanation">
+              Used for rounding and adjusting values in calculations.
+            </td>
+          </tr>
+          <!-- abs(a) -->
+          <tr>
+            <td class="concept">abs(a)</td>
+            <td class="definition">
+              Returns absolute (positive) value of a.<br />
+              <code>Math.abs(a)</code>
+            </td>
+            <td class="formula">
+              <span class="example"><code>Math.abs(-10) = 10</code></span>
+            </td>
+            <td class="explanation">Used to ignore sign in calculations.</td>
+          </tr>
+          <!-- max(a, b), min(a, b) -->
+          <tr>
+            <td class="concept">max(a, b), min(a, b)</td>
+            <td class="definition">
+              Returns maximum/minimum of two values.<br />
+              <code>Math.max(a, b)</code>, <code>Math.min(a, b)</code>
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>Math.max(12, 8) = 12</code><br /><code
+                  >Math.min(5, 9) = 5</code
+                ></span
+              >
+            </td>
+            <td class="explanation">Used for comparisons, decision making.</td>
+          </tr>
+          <!-- random() -->
+          <tr>
+            <td class="concept">random()</td>
+            <td class="definition">
+              Returns a random double value between 0.0 (inclusive) and 1.0
+              (exclusive).<br />
+              <code>Math.random()</code>
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>double r = Math.random(); // 0 ≤ r &lt; 1</code></span
+              >
+            </td>
+            <td class="explanation">
+              Used for games, simulations, and random number generation.
+            </td>
+          </tr>
+          <!-- Java Expressions using Math Methods -->
+          <tr>
+            <td class="concept">Java Expressions with Math Methods</td>
+            <td class="definition">
+              Combining Math class methods and operators in expressions.
+            </td>
+            <td class="formula">
+              <span class="example">
+                <code
+                  >int result = (int)Math.ceil(Math.max(a, b) /
+                  Math.sqrt(c));</code
+                >
+              </span>
+            </td>
+            <td class="explanation">
+              Enables complex calculations in one line.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for Math methods, java.lang, random, expressions -->
+        <img
+          src="../images/java_math_methods_chart.png"
+          height="400px"
+          alt="Java Math Methods Chart"
+        />
+        <img
+          src="../images/java_lang_package.png"
+          height="400px"
+          alt="java.lang Package Overview"
+        />
+        <img
+          src="../images/math_random_usage.png"
+          height="400px"
+          alt="Math.random() Usage Example"
+        />
+        <img
+          src="../images/java_expressions_with_math.png"
+          height="400px"
+          alt="Java Expressions Using Math Class"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>x, y, a, b, c:</b> Variables</li>
+          <li><b>double, int:</b> Data types</li>
+          <li><b>Math:</b> Java Math class for static methods</li>
+        </ul>
+        <h3>Useful Math Methods</h3>
+        <ul>
+          <li><code>pow(x, y)</code>: Power</li>
+          <li><code>sqrt(x)</code>: Square root</li>
+          <li><code>cbrt(x)</code>: Cube root</li>
+          <li><code>ceil(x)</code>: Ceiling</li>
+          <li><code>floor(x)</code>: Floor</li>
+          <li><code>round(x)</code>: Round</li>
+          <li><code>abs(a)</code>: Absolute value</li>
+          <li><code>max(a, b)</code>: Maximum</li>
+          <li><code>min(a, b)</code>: Minimum</li>
+          <li><code>random()</code>: Random number</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

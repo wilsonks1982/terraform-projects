@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "A soccer ball lying on the ground does not move until kicked. This is an example of:",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Momentum",
+          ],
+          answer: "Inertia of rest",
+          explanation:
+            "The ball remains at rest due to inertia until a force (kick) is applied.",
+        },
+        {
+          question: "Which scenario best demonstrates inertia of motion?",
+          options: [
+            "A person continues to walk after slipping on ice",
+            "A parked car not moving",
+            "A stationary book",
+            "A falling apple",
+          ],
+          answer: "A person continues to walk after slipping on ice",
+          explanation:
+            "The body resists stopping and continues moving due to inertia of motion.",
+        },
+        {
+          question:
+            "A train moving at constant speed suddenly stops. Passengers lurch forward. Which law is this?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton's First Law",
+          explanation:
+            "Objects in motion continue in motion unless acted upon by an external force.",
+        },
+        {
+          question: "Which property is directly related to inertia?",
+          options: ["Mass", "Color", "Volume", "Temperature"],
+          answer: "Mass",
+          explanation: "Inertia increases as mass increases.",
+        },
+        {
+          question:
+            "A car suddenly turns left. What do the passengers experience?",
+          options: [
+            "They feel pushed to the right",
+            "They feel pushed to the left",
+            "They feel pushed upwards",
+            "No effect",
+          ],
+          answer: "They feel pushed to the right",
+          explanation:
+            "Passengers resist the change in direction due to inertia of direction.",
+        },
+        {
+          question: "Which of the following is NOT a kind of inertia?",
+          options: [
+            "Inertia of gravity",
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+          ],
+          answer: "Inertia of gravity",
+          explanation: "Inertia is classified as rest, motion, and direction.",
+        },
+        {
+          question:
+            "Why does a person fall backward when a bus accelerates suddenly?",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Friction",
+          ],
+          answer: "Inertia of rest",
+          explanation:
+            "The person’s body tends to stay at rest while the bus moves forward.",
+        },
+        {
+          question: "A heavy box is harder to push than a light one because:",
+          options: [
+            "It has more inertia",
+            "It has less friction",
+            "It is bigger",
+            "It is softer",
+          ],
+          answer: "It has more inertia",
+          explanation:
+            "Greater mass means greater inertia; harder to change its state.",
+        },
+        {
+          question: "Which of these would have the least inertia?",
+          options: ["A small stone", "A football", "A truck", "A train"],
+          answer: "A small stone",
+          explanation: "Smaller mass means less inertia.",
+        },
+        {
+          question: "Why do dust particles leave a carpet when it is beaten?",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of rest",
+          explanation: "Dust remains at rest while the carpet moves.",
+        },
+        {
+          question:
+            "Which of the following best explains why a person falls forward when a moving bus stops?",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Friction",
+          ],
+          answer: "Inertia of motion",
+          explanation:
+            "Person’s body continues moving forward due to inertia of motion.",
+        },
+        {
+          question:
+            "What will happen to the inertia of an object if its mass is halved?",
+          options: [
+            "It will halve",
+            "It will double",
+            "It will remain the same",
+            "It will become zero",
+          ],
+          answer: "It will halve",
+          explanation: "Inertia is directly proportional to mass.",
+        },
+        {
+          question: "Which example shows inertia of direction?",
+          options: [
+            "A car turning and passengers leaning outward",
+            "A ball at rest",
+            "A runner starting a race",
+            "A book sliding on a table",
+          ],
+          answer: "A car turning and passengers leaning outward",
+          explanation: "Passengers resist change in direction due to inertia.",
+        },
+        {
+          question: "An athlete runs before jumping to:",
+          options: [
+            "Gain inertia of motion",
+            "Increase mass",
+            "Gain inertia of rest",
+            "Decrease inertia",
+          ],
+          answer: "Gain inertia of motion",
+          explanation:
+            "Running first gives the athlete inertia of motion for a longer jump.",
+        },
+        {
+          question:
+            "Why does a stone continue moving forward when thrown from a moving train?",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of motion",
+          explanation: "The stone keeps moving due to inertia of motion.",
+        },
+        {
+          question: "Which law is also called the law of inertia?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Gravitation",
+          ],
+          answer: "Newton's First Law",
+          explanation: "Newton’s First Law is called the law of inertia.",
+        },
+        {
+          question: "Which of the following does NOT depend on inertia?",
+          options: [
+            "Color of an object",
+            "Mass of an object",
+            "State of motion",
+            "Direction of motion",
+          ],
+          answer: "Color of an object",
+          explanation:
+            "Inertia depends on mass, motion, and direction, not color.",
+        },
+        {
+          question:
+            "A coin placed on a card over a glass falls in the glass when the card is flicked. Why?",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of rest",
+          explanation: "Coin remains at rest when the card is removed quickly.",
+        },
+        {
+          question: "Which of these is an example of inertia of rest?",
+          options: [
+            "A parked bicycle",
+            "A moving car",
+            "A running athlete",
+            "A turning bus",
+          ],
+          answer: "A parked bicycle",
+          explanation: "The bicycle stays at rest until acted upon by a force.",
+        },
+        {
+          question:
+            "A ball thrown straight up comes back down. What keeps it moving up initially?",
+          options: [
+            "Inertia of motion",
+            "Gravity",
+            "Inertia of rest",
+            "Friction",
+          ],
+          answer: "Inertia of motion",
+          explanation: "The ball continues moving up due to inertia of motion.",
+        },
+        {
+          question:
+            "When a car takes a sharp turn, why do you feel pressed against the door?",
+          options: [
+            "Inertia of direction",
+            "Inertia of rest",
+            "Inertia of motion",
+            "Gravity",
+          ],
+          answer: "Inertia of direction",
+          explanation: "Your body wants to continue in the same direction.",
+        },
+        {
+          question: "Which of the following has the greatest inertia?",
+          options: ["A train", "A football", "A cricket ball", "A stone"],
+          answer: "A train",
+          explanation: "Largest mass means greatest inertia.",
+        },
+        {
+          question:
+            "Which law explains why a spacecraft keeps moving in space after engines stop?",
+          options: [
+            "Newton's First Law",
+            "Newton's Second Law",
+            "Newton's Third Law",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton's First Law",
+          explanation: "No external force, so motion continues due to inertia.",
+        },
+        {
+          question: "A ball rolling on a floor stops after some time due to:",
+          options: ["Friction", "Inertia", "Gravity", "Air resistance"],
+          answer: "Friction",
+          explanation: "Friction acts as an external force to stop the ball.",
+        },
+        {
+          question: "Which scenario does NOT demonstrate inertia?",
+          options: [
+            "A ball stops due to friction",
+            "A person moves forward when bus stops",
+            "A stone continues after being dropped from moving train",
+            "A coin falls into glass when card is flicked",
+          ],
+          answer: "A ball stops due to friction",
+          explanation: "Friction stops the ball, not inertia.",
+        },
+        {
+          question:
+            "Which type of inertia resists change in the speed of an object?",
+          options: [
+            "Inertia of motion",
+            "Inertia of direction",
+            "Inertia of rest",
+            "None",
+          ],
+          answer: "Inertia of motion",
+          explanation: "Inertia of motion resists change in velocity.",
+        },
+        {
+          question:
+            "Passengers lean left when a bus turns right. This is due to:",
+          options: [
+            "Inertia of direction",
+            "Inertia of rest",
+            "Inertia of motion",
+            "Gravity",
+          ],
+          answer: "Inertia of direction",
+          explanation: "Passengers resist change in direction.",
+        },
+        {
+          question:
+            "A heavy stone and a light stone are thrown from a moving bus. Which travels farther?",
+          options: [
+            "Both travel same distance",
+            "Heavy stone",
+            "Light stone",
+            "Depends on wind",
+          ],
+          answer: "Both travel same distance",
+          explanation: "Both have same velocity of bus and inertia of motion.",
+        },
+        {
+          question: "Which object would be easiest to move from rest?",
+          options: ["A tennis ball", "A football", "A car", "A train"],
+          answer: "A tennis ball",
+          explanation: "Least mass means least inertia.",
+        },
+        {
+          question:
+            "Which law states 'An object at rest stays at rest unless a force acts on it'?",
+          options: [
+            "Newton’s First Law",
+            "Newton’s Second Law",
+            "Newton’s Third Law",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton’s First Law",
+          explanation: "This is the principle of inertia.",
+        },
+        {
+          question:
+            "A runner continues moving after crossing the finish line due to:",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Friction",
+          ],
+          answer: "Inertia of motion",
+          explanation: "The runner’s body resists stopping.",
+        },
+        {
+          question:
+            "Why does a moving car keep moving even after you stop accelerating?",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of motion",
+          explanation: "Car continues moving due to inertia of motion.",
+        },
+        {
+          question: "What happens to inertia if mass increases?",
+          options: ["Increases", "Decreases", "Remains same", "Becomes zero"],
+          answer: "Increases",
+          explanation: "Inertia is directly proportional to mass.",
+        },
+        {
+          question: "Which best describes inertia?",
+          options: [
+            "Tendency to resist change in motion",
+            "Tendency to accelerate",
+            "Tendency to lose mass",
+            "Tendency to change direction",
+          ],
+          answer: "Tendency to resist change in motion",
+          explanation: "Inertia is resistance to change in state of motion.",
+        },
+        {
+          question: "Which of these is an example of inertia of motion?",
+          options: [
+            "A moving bicycle",
+            "A parked car",
+            "A book at rest",
+            "A person sleeping",
+          ],
+          answer: "A moving bicycle",
+          explanation: "It resists change in its motion.",
+        },
+        {
+          question:
+            "Why is it harder to stop a moving train than a moving car?",
+          options: [
+            "Train has more mass, more inertia",
+            "Train is longer",
+            "Train is faster",
+            "Car is lighter",
+          ],
+          answer: "Train has more mass, more inertia",
+          explanation: "Greater mass means greater inertia.",
+        },
+        {
+          question:
+            "When a bus suddenly stops, passengers move forward. This is due to:",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of motion",
+          explanation: "Bodies continue in their state of motion.",
+        },
+        {
+          question: "Which of these is NOT affected by inertia?",
+          options: ["Color", "Mass", "Speed", "Direction"],
+          answer: "Color",
+          explanation: "Inertia is independent of color.",
+        },
+        {
+          question:
+            "A stone dropped from a moving vehicle continues moving in the direction of the vehicle. Why?",
+          options: [
+            "Inertia of motion",
+            "Inertia of rest",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of motion",
+          explanation: "It keeps moving due to inertia of motion.",
+        },
+        {
+          question: "Which type of inertia resists change in direction?",
+          options: [
+            "Inertia of direction",
+            "Inertia of rest",
+            "Inertia of motion",
+            "None",
+          ],
+          answer: "Inertia of direction",
+          explanation: "Tendency to continue in same direction.",
+        },
+        {
+          question:
+            "Why does a coin fall into a glass when the card under it is flicked quickly?",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "Gravity",
+          ],
+          answer: "Inertia of rest",
+          explanation: "Coin remains at rest while card moves.",
+        },
+        {
+          question:
+            "Which property determines how difficult it is to change the state of an object?",
+          options: ["Inertia", "Density", "Color", "Volume"],
+          answer: "Inertia",
+          explanation: "Inertia is resistance to change in motion.",
+        },
+        {
+          question: "Which object has the least inertia?",
+          options: ["A feather", "A stone", "A football", "A train"],
+          answer: "A feather",
+          explanation: "Least mass means least inertia.",
+        },
+        {
+          question:
+            "Which law states that an object in uniform motion remains in that state unless acted upon?",
+          options: [
+            "Newton’s First Law",
+            "Newton’s Second Law",
+            "Newton’s Third Law",
+            "Law of Conservation of Energy",
+          ],
+          answer: "Newton’s First Law",
+          explanation: "Objects remain in their state due to inertia.",
+        },
+        {
+          question: "Why is it difficult to stop a heavy body in motion?",
+          options: [
+            "Because of its large inertia",
+            "Because of its color",
+            "Because of its shape",
+            "Because of its temperature",
+          ],
+          answer: "Because of its large inertia",
+          explanation: "Large mass means more inertia; harder to stop.",
+        },
+        {
+          question: "A car at rest will not move unless pushed. This shows:",
+          options: [
+            "Inertia of rest",
+            "Inertia of motion",
+            "Inertia of direction",
+            "None",
+          ],
+          answer: "Inertia of rest",
+          explanation: "Object resists change from rest.",
+        },
+        {
+          question: "Why do athletes lean forward at the start of a race?",
+          options: [
+            "To overcome inertia of rest",
+            "To increase inertia of motion",
+            "To decrease mass",
+            "To gain speed",
+          ],
+          answer: "To overcome inertia of rest",
+          explanation: "Leaning forward helps overcome inertia of rest.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

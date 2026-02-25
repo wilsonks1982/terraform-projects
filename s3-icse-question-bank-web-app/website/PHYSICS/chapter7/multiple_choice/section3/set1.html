@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 7: Reflection Of Light - Spherical Mirrors</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 7: Reflection Of Light - Spherical Mirrors</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following is NOT a term related to spherical mirrors?",
+          options: ["Principal axis", "Focus", "Pole", "Prism angle"],
+          answer: "Prism angle",
+          explanation:
+            "Prism angle is related to prisms, not spherical mirrors. Pole, principal axis, and focus are key spherical mirror terms.",
+        },
+        {
+          question: "A concave mirror is also called a:",
+          options: [
+            "Converging mirror",
+            "Diverging mirror",
+            "Plane mirror",
+            "Parallel mirror",
+          ],
+          answer: "Converging mirror",
+          explanation:
+            "Concave mirrors converge light rays to a point, so they are called converging mirrors.",
+        },
+        {
+          question: "The center of curvature of a spherical mirror is:",
+          options: [
+            "The geometric center of the mirror's surface",
+            "The center of the sphere of which the mirror is a part",
+            "The midpoint of the principal axis",
+            "The focus of the mirror",
+          ],
+          answer: "The center of the sphere of which the mirror is a part",
+          explanation:
+            "The center of curvature (C) is the center of the sphere from which the mirror is made.",
+        },
+        {
+          question:
+            "The distance between the pole and the focus of a spherical mirror is called:",
+          options: [
+            "Focal length",
+            "Radius of curvature",
+            "Aperture",
+            "Principal axis",
+          ],
+          answer: "Focal length",
+          explanation:
+            "The focal length (f) is the distance from the mirror's pole (P) to its focus (F).",
+        },
+        {
+          question:
+            "The formula relating focal length (f) and radius of curvature (R) for a spherical mirror is:",
+          options: ["f = R", "f = R/2", "f = 2R", "f = R + 2"],
+          answer: "f = R/2",
+          explanation:
+            "For spherical mirrors, f = R/2, where R is the radius of curvature.",
+        },
+        {
+          question:
+            "Which ray is most convenient for drawing ray diagrams for spherical mirrors?",
+          options: [
+            "A ray parallel to the principal axis",
+            "A ray passing through the pole",
+            "A ray passing through the center of curvature",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation:
+            "All these rays are convenient: parallel rays reflect through the focus, rays through the center reflect back on themselves, and rays through the pole reflect symmetrically.",
+        },
+        {
+          question:
+            "For a concave mirror, when an object is placed at the center of curvature (C), the image is:",
+          options: [
+            "Real, inverted, same size as object at C",
+            "Virtual, erect, diminished at F",
+            "Real, erect, magnified at F",
+            "Virtual, inverted, at infinity",
+          ],
+          answer: "Real, inverted, same size as object at C",
+          explanation:
+            "At C, the image is real, inverted, and of the same size at C.",
+        },
+        {
+          question: "A convex mirror always forms an image that is:",
+          options: [
+            "Real and magnified",
+            "Virtual, erect, and diminished",
+            "Real and diminished",
+            "Virtual and magnified",
+          ],
+          answer: "Virtual, erect, and diminished",
+          explanation:
+            "Convex mirrors always produce virtual, erect, and diminished images regardless of object position.",
+        },
+        {
+          question:
+            "Which is the correct sign convention for measuring distances in spherical mirrors?",
+          options: [
+            "Distances measured towards the mirror are positive",
+            "Distances measured away from the mirror are positive",
+            "All distances are positive",
+            "No sign convention is used",
+          ],
+          answer: "Distances measured away from the mirror are positive",
+          explanation:
+            "In the New Cartesian Sign Convention, distances measured away from the mirror (along principal axis from pole) are positive.",
+        },
+        {
+          question: "The mirror formula for spherical mirrors is:",
+          options: [
+            "1/f = 1/v + 1/u",
+            "f = v + u",
+            "f = vu/(v+u)",
+            "1/f = 1/u + 1/v",
+          ],
+          answer: "1/f = 1/v + 1/u",
+          explanation:
+            "The mirror formula is 1/f = 1/v + 1/u, where v is image distance, u is object distance, and f is focal length.",
+        },
+        {
+          question: "Which of the following is a use of a concave mirror?",
+          options: [
+            "As a shaving mirror",
+            "In rear-view mirrors of vehicles",
+            "In street lighting",
+            "Microscope eyepiece",
+          ],
+          answer: "As a shaving mirror",
+          explanation:
+            "Concave mirrors magnify images and are used in shaving/makeup mirrors.",
+        },
+        {
+          question:
+            "Which statement BEST distinguishes between a plane mirror and spherical mirrors?",
+          options: [
+            "Plane mirrors form only virtual images; spherical mirrors can form real or virtual images",
+            "Both form only real images",
+            "Spherical mirrors form only virtual images",
+            "Plane mirrors are always curved",
+          ],
+          answer:
+            "Plane mirrors form only virtual images; spherical mirrors can form real or virtual images",
+          explanation:
+            "Plane mirrors always form virtual images; spherical mirrors can form real and virtual images depending on object position.",
+        },
+        {
+          question:
+            "What is the main difference between a concave mirror and a convex mirror?",
+          options: [
+            "Concave mirrors diverge light, convex converge",
+            "Concave mirrors converge light, convex diverge",
+            "Both converge light",
+            "Both diverge light",
+          ],
+          answer: "Concave mirrors converge light, convex diverge",
+          explanation:
+            "Concave mirrors converge incident rays; convex mirrors diverge them.",
+        },
+        {
+          question:
+            "If the radius of curvature of a concave mirror is 24 cm, its focal length is:",
+          options: ["12 cm", "24 cm", "48 cm", "6 cm"],
+          answer: "12 cm",
+          explanation: "Focal length f = R/2 = 24/2 = 12 cm.",
+        },
+        {
+          question:
+            "A convex mirror is preferred as a rear-view mirror in vehicles because:",
+          options: [
+            "It forms magnified images",
+            "It forms diminished, wide-angle images",
+            "It forms real images",
+            "It absorbs light",
+          ],
+          answer: "It forms diminished, wide-angle images",
+          explanation:
+            "Convex mirrors provide a wide field of view and diminished images, making them ideal for rear-view mirrors.",
+        },
+        {
+          question: "The image formed by a convex mirror is always:",
+          options: [
+            "Behind the mirror",
+            "Between focus and pole",
+            "Beyond center of curvature",
+            "At infinity",
+          ],
+          answer: "Between focus and pole",
+          explanation:
+            "The image by a convex mirror is always virtual, diminished, and located between the focus and pole.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

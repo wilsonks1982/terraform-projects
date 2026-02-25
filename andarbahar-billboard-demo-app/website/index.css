@@ -1,0 +1,431 @@
+/* Background container style */
+.background-container {
+  background-image: url("./assets/Images/Background1920x1080.png"); /* Replace with your image URL */
+  background-size: cover; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  height: 100vh; /* Full height of the viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* Set position to relative for stacking */
+}
+
+.golden-border-container {
+  background-image: url("./assets/Images/BigScreenBorder1920x1080.png"); /* Replace with your image URL */
+  background-size: cover; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  height: 100%; /* Full height of the parent container */
+  width: 100%; /* Full width of the parent container */
+  position: absolute; /* Position absolute to overlay on the background */
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Prevent interaction with the border */
+
+  display: grid;
+  grid-template-columns: repeat(48, 40px);
+  grid-template-rows: repeat(24, 45px);
+}
+
+.game-title {
+  top: 20px; /* Adjust as needed */
+  left: 690px; /* Adjust as needed */
+  width: 538px; /* Adjust as needed */
+  height: 118px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+
+  background-image: url("./assets/Images/Title538x118\(690\,20\).png"); /* Replace with your image URL */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+}
+
+.logo-right {
+  top: 30px; /* Adjust as needed */
+  left: 1750px; /* Adjust as needed */
+  width: 125px; /* Adjust as needed */
+  height: 125px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+
+  background-image: url("./assets/Images/GoldenLogoA125x125.png"); /* Replace with your image URL */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the logo is on top of the background */
+}
+
+.logo-left {
+  top: 30px; /* Adjust as needed */
+  left: 40px; /* Adjust as needed */
+  width: 125px; /* Adjust as needed */
+  height: 125px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+
+  background-image: url("./assets/Images/GoldenLogoB125x125.png"); /* Replace with your image URL */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the logo is on top of the background */
+}
+
+.betting-box {
+  background-image: url("./assets/Images/BettingBoxImg390x320\(15\,754\).png"); /* Replace with your image URL */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+
+  top: 754px; /* Adjust as needed */
+  left: 15px; /* Adjust as needed */
+  width: 390px; /* Adjust as needed */
+  height: 320px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+}
+
+.table-id {
+  position: relative;
+  top: 112px;
+  left: 141px;
+  width: 200px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.firstbet-min {
+  position: relative;
+  top: 141px;
+  left: 141px;
+  width: 70px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.firstbet-max {
+  position: relative;
+  top: 97px;
+  left: 234px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.secondbet-min {
+  position: relative;
+  top: 108px;
+  left: 141px;
+  width: 70px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+.secondbet-max {
+  position: relative;
+  top: 64px;
+  left: 234px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.andar-trend {
+  position: relative;
+  top: 132px;
+  left: 138px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+.bahar-trend {
+  position: relative;
+  top: 175px;
+  left: 138px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.andar-count {
+  position: relative;
+  top: 132px;
+  left: 138px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+.bahar-count {
+  position: relative;
+  top: 175px;
+  left: 138px;
+  width: 100px;
+  font-size: 30px;
+  font-family: Oswald;
+  font-weight: 700;
+  color: #b13635;
+}
+
+.trend-box {
+  background-image: url("./assets/Images/TrendBoxImg390x320\(390\,\ 754\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 754px; /* Adjust as needed */
+  left: 390px; /* Adjust as needed */
+  width: 390px; /* Adjust as needed */
+  height: 320px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+}
+
+.lastgame-box {
+  background-image: url("./assets/Images/LastGameBoxImg390x320\(765\,754\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 754px; /* Adjust as needed */
+  left: 765px; /* Adjust as needed */
+  width: 390px; /* Adjust as needed */
+  height: 320px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Start with opacity 0 */
+  }
+  to {
+    opacity: 1; /* End with opacity 1 */
+  }
+}
+
+.andar-wins {
+  background-image: url("./assets/Images/AndarWins180x180\(865\,865\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 300px; /* Adjust as needed */
+  left: 815px; /* Adjust as needed */
+  width: 280px; /* Adjust as needed */
+  height: 280px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 2; /* Ensures the betting box is on top of the background */
+  display: none; /* Hidden by default */
+}
+.andar-wins.visible {
+  display: block; /* Show the element */
+  animation: fadeIn 0.5s ease-in-out; /* Fade-in animation */
+}
+
+.bahar-wins {
+  background-image: url("./assets/Images/BaharWins180x180\(865\,865\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 300px; /* Adjust as needed */
+  left: 815px; /* Adjust as needed */
+  width: 280px; /* Adjust as needed */
+  height: 280px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 3; /* Ensures the betting box is on top of the background */
+  display: none; /* Hidden by default */
+}
+
+.bahar-wins.visible {
+  display: block; /* Show the element */
+  animation: fadeIn 0.5s ease-in-out; /* Fade-in animation */
+}
+
+.last-win-andar {
+  background-image: url("./assets/Images/AndarWins180x180\(865\,865\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 865px; /* Adjust as needed */
+  left: 865px; /* Adjust as needed */
+  width: 180px; /* Adjust as needed */
+  height: 180px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 2; /* Ensures the betting box is on top of the background */
+  display: none; /* Hidden by default */
+}
+
+.last-win-andar.visible {
+  display: block; /* Show the element */
+  animation: fadeIn 0.5s ease-in-out; /* Fade-in animation */
+}
+
+.last-win-bahar {
+  background-image: url("./assets/Images/BaharWins180x180\(865\,865\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 865px; /* Adjust as needed */
+  left: 865px; /* Adjust as needed */
+  width: 180px; /* Adjust as needed */
+  height: 180px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 3; /* Ensures the betting box is on top of the background */
+  display: none; /* Hidden by default */
+}
+
+.last-win-bahar.visible {
+  display: block; /* Show the element */
+  animation: fadeIn 0.5s ease-in-out; /* Fade-in animation */
+}
+
+.game-count-box {
+  background-image: url("./assets/Images/GameCountBoxImg390x320\(1140\,\ 754\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+
+  top: 754px; /* Adjust as needed */
+  left: 1140px; /* Adjust as needed */
+  width: 390px; /* Adjust as needed */
+  height: 320px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+}
+
+.legend-box {
+  background-image: url("./assets/Images/LegendBoxImg390x320\(1515\,\ 754\).png");
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 754px; /* Adjust as needed */
+  left: 1515px; /* Adjust as needed */
+  width: 390px; /* Adjust as needed */
+  height: 320px; /* Adjust as needed */
+  position: absolute; /* Position absolute to overlay on the background */
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+}
+
+.big-road {
+  /* background-image: url("./assets/Images/Big\ Road1858x370\(30\,180\).png"); */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 180px; /* Adjust as needed */
+  width: calc(100% - 60px);
+  margin-left: 30px;
+  margin-right: 14px;
+  height: 370px; /* Adjust as needed */
+
+  position: absolute; /* Position absolute to overlay on the background */
+  overflow: hidden; /* Hide overflow to prevent scrollbars */
+  display: flex; /* Flexbox for centering */
+  transition: all 0.2s linear;
+  flex: none; /* Prevent flex item from growing */
+
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+
+  > svg {
+    width: auto;
+    height: 100%;
+  }
+}
+.big-eye-road {
+  /* background-image: url("./assets/Images/Big\ Eye\ Road618x184\(651\,560\).png"); */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 560px; /* Adjust as needed */
+  left: 30px; /* Adjust as needed */
+  width: 618px; /* Adjust as needed */
+  height: 184px; /* Adjust as needed */
+
+  position: absolute; /* Position absolute to overlay on the background */
+  overflow: hidden; /* Hide overflow to prevent scrollbars */
+  display: flex; /* Flexbox for centering */
+  transition: all 0.2s linear;
+  flex: none; /* Prevent flex item from growing */
+
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+  > svg {
+    width: auto;
+    height: 100%;
+  }
+}
+
+.small-road {
+  /* background-image: url("./assets/Images/Small\ Road618x184\(30\,560\).png"); */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+
+  top: 560px; /* Adjust as needed */
+  left: 651px; /* Adjust as needed */
+  width: 618px; /* Adjust as needed */
+  height: 184px; /* Adjust as needed */
+
+  position: absolute; /* Position absolute to overlay on the background */
+  overflow: hidden; /* Hide overflow to prevent scrollbars */
+  display: flex; /* Flexbox for centering */
+  transition: all 0.2s linear;
+  flex: none; /* Prevent flex item from growing */
+
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+
+  > svg {
+    width: auto;
+    height: 100%;
+  }
+}
+
+.cockroach-road {
+  /* background-image: url("./assets/Images/Cockroach\ Road618x184\(1272\,560\).png"); */
+  background-size: contain; /* Ensures that the background image is scaled to fit entirely within the container. */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents repeating */
+  top: 560px; /* Adjust as needed */
+  left: 1272px; /* Adjust as needed */
+  width: 618px; /* Adjust as needed */
+  height: 184px; /* Adjust as needed */
+
+  position: absolute; /* Position absolute to overlay on the background */
+  overflow: hidden; /* Hide overflow to prevent scrollbars */
+  display: flex; /* Flexbox for centering */
+  transition: all 0.2s linear;
+  flex: none; /* Prevent flex item from growing */
+
+  pointer-events: none; /* Prevent interaction with the title */
+  z-index: 1; /* Ensures the betting box is on top of the background */
+  > svg {
+    width: auto;
+    height: 100%;
+  }
+}

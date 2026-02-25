@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>The Famous Books and their Authors</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Who was the founder of the Mauryan Empire?`,
+          options: [
+            "Chandragupta Maurya",
+            "Ashoka",
+            "Bindusara",
+            "Ajatashatru",
+          ],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya founded the Mauryan Empire in 322 BCE.`,
+        },
+        {
+          question: `Which famous book was written by Kautilya (Chanakya)?`,
+          options: ["Arthashastra", "Indica", "Ramayana", "Mahabharata"],
+          answer: "Arthashastra",
+          explanation: `Kautilya, also known as Chanakya, authored the Arthashastra, a treatise on statecraft and economics.`,
+        },
+        {
+          question: `Who succeeded Chandragupta Maurya as the Mauryan emperor?`,
+          options: ["Bindusara", "Ashoka", "Ajatashatru", "Bimbisara"],
+          answer: "Bindusara",
+          explanation: `Bindusara was the son and successor of Chandragupta Maurya.`,
+        },
+        {
+          question: `Which Mauryan ruler is associated with the spread of Buddhism?`,
+          options: [
+            "Ashoka",
+            "Bindusara",
+            "Chandragupta Maurya",
+            "Ajatashatru",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka embraced Buddhism and helped spread it across Asia.`,
+        },
+        {
+          question: `Who wrote "Indica", a famous account of India during the Mauryan period?`,
+          options: ["Megasthenes", "Kautilya", "Ashvaghosha", "Valmiki"],
+          answer: "Megasthenes",
+          explanation: `Megasthenes, a Greek ambassador, wrote "Indica" describing Mauryan India.`,
+        },
+        {
+          question: `Which book gives details about Mauryan administration and economy?`,
+          options: ["Arthashastra", "Indica", "Rajatarangini", "Natyashastra"],
+          answer: "Arthashastra",
+          explanation: `Arthashastra by Kautilya gives detailed information on Mauryan administration and economy.`,
+        },
+        {
+          question: `Who was the author of "Mudrarakshasa"?`,
+          options: ["Vishakhadatta", "Kautilya", "Kalidasa", "Bhasa"],
+          answer: "Vishakhadatta",
+          explanation: `"Mudrarakshasa" is a Sanskrit play by Vishakhadatta about Chandragupta Maurya's rise.`,
+        },
+        {
+          question: `Which Mauryan emperor convened the Third Buddhist Council?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka convened the Third Buddhist Council at Pataliputra.`,
+        },
+        {
+          question: `Who was the chief advisor of Chandragupta Maurya?`,
+          options: ["Kautilya", "Megasthenes", "Ashvaghosha", "Charaka"],
+          answer: "Kautilya",
+          explanation: `Kautilya (Chanakya) was the chief advisor and mentor of Chandragupta Maurya.`,
+        },
+        {
+          question: `Which famous ancient Indian book deals with medicine and was written during the Mauryan era?`,
+          options: ["Charaka Samhita", "Arthashastra", "Indica", "Ramayana"],
+          answer: "Charaka Samhita",
+          explanation: `"Charaka Samhita" is a foundational text of Ayurveda written during Mauryan times.`,
+        },
+        {
+          question: `Who is credited with the authorship of "Charaka Samhita"?`,
+          options: ["Charaka", "Kautilya", "Megasthenes", "Ashvaghosha"],
+          answer: "Charaka",
+          explanation: `Charaka authored the "Charaka Samhita" on Ayurveda.`,
+        },
+        {
+          question: `Which book is a primary source for Mauryan military organization?`,
+          options: ["Arthashastra", "Indica", "Mahabharata", "Natyashastra"],
+          answer: "Arthashastra",
+          explanation: `Arthashastra discusses Mauryan military organization and strategies.`,
+        },
+        {
+          question: `Who wrote "Divyavadana", which contains stories of Ashoka?`,
+          options: [
+            "Unknown Buddhist monks",
+            "Kautilya",
+            "Kalidasa",
+            "Charaka",
+          ],
+          answer: "Unknown Buddhist monks",
+          explanation: `"Divyavadana" is a Buddhist text compiled by unknown monks, containing stories of Ashoka.`,
+        },
+        {
+          question: `Which Mauryan ruler abdicated the throne to become a Jain monk?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya abdicated and became a Jain monk.`,
+        },
+        {
+          question: `Which famous book records the diplomatic relations between India and Greece?`,
+          options: ["Indica", "Arthashastra", "Mudrarakshasa", "Rajatarangini"],
+          answer: "Indica",
+          explanation: `"Indica" by Megasthenes records Indo-Greek diplomatic relations during Mauryan rule.`,
+        },
+        {
+          question: `Who was the Greek ambassador to the court of Chandragupta Maurya?`,
+          options: ["Megasthenes", "Seleucus", "Ptolemy", "Herodotus"],
+          answer: "Megasthenes",
+          explanation: `Megasthenes served as ambassador to Chandragupta Maurya.`,
+        },
+        {
+          question: `Which Mauryan emperor sent missionaries to Sri Lanka?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent Buddhist missionaries, including his son Mahendra, to Sri Lanka.`,
+        },
+        {
+          question: `Who authored the book "Brihat Samhita" during the Mauryan era?`,
+          options: ["Varahamihira", "Charaka", "Kautilya", "Bhasa"],
+          answer: "Varahamihira",
+          explanation: `"Brihat Samhita" is a treatise by Varahamihira, though post-Mauryan, its roots are linked to Mauryan scholarly tradition.`,
+        },
+        {
+          question: `Which Mauryan emperor is famous for his rock and pillar edicts?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka is renowned for his rock and pillar edicts inscribed across India.`,
+        },
+        {
+          question: `Who is considered the author of "Arthashastra"?`,
+          options: ["Kautilya", "Megasthenes", "Charaka", "Vishakhadatta"],
+          answer: "Kautilya",
+          explanation: `Kautilya authored the "Arthashastra".`,
+        },
+        {
+          question: `Which Mauryan ruler was the son of Bindusara?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Dasharatha",
+            "Ajatashatru",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka was the son of Bindusara.`,
+        },
+        {
+          question: `Which play describes the cleverness of Chanakya in installing Chandragupta on the throne?`,
+          options: [
+            "Mudrarakshasa",
+            "Abhijnanashakuntalam",
+            "Natyashastra",
+            "Indica",
+          ],
+          answer: "Mudrarakshasa",
+          explanation: `"Mudrarakshasa" by Vishakhadatta depicts Chanakya's role in Chandragupta's rise.`,
+        },
+        {
+          question: `Who authored the treatise on ancient Indian polity, "Arthashastra"?`,
+          options: ["Kautilya", "Megasthenes", "Charaka", "Kalidasa"],
+          answer: "Kautilya",
+          explanation: `Kautilya is the author of "Arthashastra".`,
+        },
+        {
+          question: `Which famous Buddhist text contains stories about Ashoka's conversion?`,
+          options: ["Ashokavadana", "Indica", "Arthashastra", "Ramayana"],
+          answer: "Ashokavadana",
+          explanation: `"Ashokavadana" narrates stories about Ashoka's life and conversion to Buddhism.`,
+        },
+        {
+          question: `Who wrote "Nitisara", a treatise on statecraft in the Mauryan period?`,
+          options: ["Kautilya", "Kamandaka", "Megasthenes", "Vishakhadatta"],
+          answer: "Kamandaka",
+          explanation: `"Nitisara" was written by Kamandaka and deals with statecraft like Arthashastra.`,
+        },
+        {
+          question: `Which ancient text is a source for Mauryan art and architecture?`,
+          options: [
+            "Indica",
+            "Arthashastra",
+            "Charaka Samhita",
+            "Mudrarakshasa",
+          ],
+          answer: "Indica",
+          explanation: `"Indica" by Megasthenes describes Mauryan art and architecture.`,
+        },
+        {
+          question: `Who authored "Rajatarangini", a historical chronicle, though post-Mauryan?`,
+          options: ["Kalhana", "Kautilya", "Megasthenes", "Charaka"],
+          answer: "Kalhana",
+          explanation: `"Rajatarangini" was written by Kalhana, but is a source for ancient Indian history.`,
+        },
+        {
+          question: `Which book describes the Mauryan taxation system?`,
+          options: [
+            "Arthashastra",
+            "Indica",
+            "Mudrarakshasa",
+            "Charaka Samhita",
+          ],
+          answer: "Arthashastra",
+          explanation: `"Arthashastra" details the taxation system of the Mauryan Empire.`,
+        },
+        {
+          question: `Which Mauryan king's inscriptions are considered the earliest deciphered Indian writings?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Ajatashatru",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka's inscriptions are the earliest deciphered writings in India.`,
+        },
+        {
+          question: `Who wrote "Buddhacharita", the biography of Buddha, in the Mauryan era?`,
+          options: ["Ashvaghosha", "Kautilya", "Megasthenes", "Kalidasa"],
+          answer: "Ashvaghosha",
+          explanation: `"Buddhacharita" was written by Ashvaghosha, a famous Buddhist poet.`,
+        },
+      ]; // --- Utility: Shuffle ---
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

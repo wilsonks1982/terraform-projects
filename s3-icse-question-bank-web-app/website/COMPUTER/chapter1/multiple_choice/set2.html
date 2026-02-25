@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 1. OOP Concepts</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 1. OOP Concepts - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Principles of Object Oriented Programming
+        {
+          question: "Which is NOT a principle of Object Oriented Programming?",
+          options: [
+            "Encapsulation",
+            "Inheritance",
+            "Polymorphism",
+            "Iteration",
+          ],
+          answer: "Iteration",
+          explanation: "Iteration is not a core OOP principle.",
+        },
+        {
+          question:
+            "Which principle helps to hide internal details and show only necessary features?",
+          options: [
+            "Abstraction",
+            "Encapsulation",
+            "Inheritance",
+            "Polymorphism",
+          ],
+          answer: "Abstraction",
+          explanation: "Abstraction hides complexity.",
+        },
+        {
+          question: "Encapsulation can be best represented by:",
+          options: [
+            "A capsule containing medicine",
+            "A child inheriting traits",
+            "A person acting in different roles",
+            "Showing only ATM balance",
+          ],
+          answer: "A capsule containing medicine",
+          explanation: "Encapsulation means binding data and behavior.",
+        },
+        {
+          question:
+            "Which principle allows a class to use the properties of another class?",
+          options: [
+            "Inheritance",
+            "Encapsulation",
+            "Abstraction",
+            "Polymorphism",
+          ],
+          answer: "Inheritance",
+          explanation: "Inheritance allows classes to reuse code.",
+        },
+        {
+          question: "Polymorphism means:",
+          options: [
+            "One interface, multiple implementations",
+            "Binding data together",
+            "Hiding data",
+            "Reusing code",
+          ],
+          answer: "One interface, multiple implementations",
+          explanation: "Polymorphism = many forms.",
+        },
+
+        // Real Life Examples of OOP Principles
+        {
+          question:
+            "An ATM showing only balance and hiding account details is an example of:",
+          options: [
+            "Abstraction",
+            "Encapsulation",
+            "Inheritance",
+            "Polymorphism",
+          ],
+          answer: "Abstraction",
+          explanation: "Only important info is shown.",
+        },
+        {
+          question:
+            "A child inheriting eye color from parents is an example of:",
+          options: [
+            "Inheritance",
+            "Encapsulation",
+            "Polymorphism",
+            "Abstraction",
+          ],
+          answer: "Inheritance",
+          explanation: "Passing traits is inheritance.",
+        },
+        {
+          question:
+            "A person being a teacher, parent, and customer at different times shows:",
+          options: [
+            "Polymorphism",
+            "Encapsulation",
+            "Inheritance",
+            "Abstraction",
+          ],
+          answer: "Polymorphism",
+          explanation: "Same person, different roles.",
+        },
+        {
+          question:
+            "A mobile phone having all functions inside is an example of:",
+          options: [
+            "Encapsulation",
+            "Abstraction",
+            "Inheritance",
+            "Polymorphism",
+          ],
+          answer: "Encapsulation",
+          explanation: "All functions bound inside.",
+        },
+        {
+          question: "Why is a car dashboard an example of abstraction?",
+          options: [
+            "Shows only necessary info to driver",
+            "Inherits features from other cars",
+            "Encapsulates controls",
+            "Can be driven in different ways",
+          ],
+          answer: "Shows only necessary info to driver",
+          explanation: "Abstraction = essential info only.",
+        },
+
+        // Difference between POP and OOP
+        {
+          question: "POP stands for:",
+          options: [
+            "Procedure Oriented Programming",
+            "Program Oriented Programming",
+            "Process Oriented Programming",
+            "Problem Oriented Programming",
+          ],
+          answer: "Procedure Oriented Programming",
+          explanation: "POP = Procedure Oriented Programming.",
+        },
+        {
+          question: "Which focuses on objects and classes?",
+          options: ["OOP", "POP", "Both", "None"],
+          answer: "OOP",
+          explanation: "OOP = Object Oriented Programming.",
+        },
+        {
+          question: "In POP, the main emphasis is on:",
+          options: [
+            "Functions and procedures",
+            "Objects and classes",
+            "Inheritance",
+            "Polymorphism",
+          ],
+          answer: "Functions and procedures",
+          explanation: "POP is function-based.",
+        },
+        {
+          question: "OOP provides better ____ than POP.",
+          options: ["Security", "Speed", "Memory", "Hardware"],
+          answer: "Security",
+          explanation: "Encapsulation and abstraction improve security.",
+        },
+        {
+          question:
+            "Which programming style allows code reuse through inheritance?",
+          options: ["OOP", "POP", "Assembly", "Functional"],
+          answer: "OOP",
+          explanation: "Inheritance is OOP.",
+        },
+
+        // Introduction to JAVA: Types of Programs
+        {
+          question: "Java applets are used for:",
+          options: [
+            "Web-based applications",
+            "Desktop applications",
+            "Database applications",
+            "Mobile applications",
+          ],
+          answer: "Web-based applications",
+          explanation: "Applets run in browsers.",
+        },
+        {
+          question: "Java applications run:",
+          options: [
+            "Independently on desktops",
+            "Only in browsers",
+            "On servers only",
+            "On mobile only",
+          ],
+          answer: "Independently on desktops",
+          explanation: "Applications are standalone.",
+        },
+        {
+          question: "Which is a graphical Java program?",
+          options: ["Applet", "Application", "Package", "Class"],
+          answer: "Applet",
+          explanation: "Applets are graphical web programs.",
+        },
+        {
+          question: "Which runs without a browser?",
+          options: ["Application", "Applet", "Script", "Package"],
+          answer: "Application",
+          explanation: "Applications run independently.",
+        },
+        {
+          question: "Which extension is used for Java source files?",
+          options: [".java", ".class", ".exe", ".txt"],
+          answer: ".java",
+          explanation: "Source code is .java.",
+        },
+
+        // Java Compilation Process
+        {
+          question: "What does the Java compiler produce?",
+          options: [".class file", ".java file", ".exe file", ".obj file"],
+          answer: ".class file",
+          explanation: "Compiler creates byte code in .class file.",
+        },
+        {
+          question: "What is JVM?",
+          options: [
+            "Java Virtual Machine",
+            "Java Variable Method",
+            "Java Verified Model",
+            "Java Visual Module",
+          ],
+          answer: "Java Virtual Machine",
+          explanation: "JVM runs byte code.",
+        },
+        {
+          question: "Byte code is:",
+          options: [
+            "Intermediate code for JVM",
+            "Machine code for OS",
+            "Source code",
+            "Assembly code",
+          ],
+          answer: "Intermediate code for JVM",
+          explanation: "Byte code is JVM code.",
+        },
+        {
+          question: "Object code is:",
+          options: ["Machine code", "Source code", "Byte code", "Java code"],
+          answer: "Machine code",
+          explanation: "Object code is hardware executable.",
+        },
+        {
+          question: "What is the first step in Java compilation?",
+          options: [
+            "Writing source code",
+            "Creating byte code",
+            "Running JVM",
+            "Making object code",
+          ],
+          answer: "Writing source code",
+          explanation: "Source code is written first.",
+        },
+
+        // Java Source Code, Byte Code, Object Code
+        {
+          question: "Source code is the code:",
+          options: [
+            "Written by programmer",
+            "Generated by compiler",
+            "Executed by JVM",
+            "Run by OS",
+          ],
+          answer: "Written by programmer",
+          explanation: "Programmer writes source code.",
+        },
+        {
+          question: "Which code is platform independent in Java?",
+          options: ["Byte code", "Source code", "Object code", "Script code"],
+          answer: "Byte code",
+          explanation: "Byte code runs on any JVM.",
+        },
+        {
+          question: "Which process changes byte code to machine code?",
+          options: [
+            "Interpretation by JVM",
+            "Compilation by compiler",
+            "Execution by CPU",
+            "Linking by loader",
+          ],
+          answer: "Interpretation by JVM",
+          explanation: "JVM interprets byte code.",
+        },
+        {
+          question: "Which file contains Java byte code?",
+          options: [".class", ".java", ".exe", ".obj"],
+          answer: ".class",
+          explanation: "Byte code in .class file.",
+        },
+        {
+          question: "Which is NOT related to Java compilation?",
+          options: ["Source code", "Byte code", "Object code", "Header file"],
+          answer: "Header file",
+          explanation: "Java does not use header files.",
+        },
+
+        // Features of JAVA
+        {
+          question:
+            "Which Java feature means it is easy to use and understand?",
+          options: ["Simple", "Robust", "Secure", "Object Oriented"],
+          answer: "Simple",
+          explanation: "Java was designed to be simple.",
+        },
+        {
+          question: "Which Java feature protects against viruses and threats?",
+          options: ["Secure", "Simple", "Robust", "Platform dependent"],
+          answer: "Secure",
+          explanation: "Java is secure.",
+        },
+        {
+          question: "Which Java feature means less errors and reliable?",
+          options: ["Robust", "Simple", "Secure", "Object Oriented"],
+          answer: "Robust",
+          explanation: "Robust = reliable.",
+        },
+        {
+          question: "Which feature allows Java programs to run on any OS?",
+          options: [
+            "Platform independent",
+            "Platform dependent",
+            "Robust",
+            "Object oriented",
+          ],
+          answer: "Platform independent",
+          explanation: "JVM enables platform independence.",
+        },
+        {
+          question: "Which Java feature enables use of classes and objects?",
+          options: ["Object oriented", "Simple", "Robust", "Secure"],
+          answer: "Object oriented",
+          explanation: "Java uses OOP.",
+        },
+
+        // Definitions and Examples
+        {
+          question: "Which of the following is a Java application?",
+          options: [
+            "Standalone program like text editor",
+            "Applet in web browser",
+            "Java package",
+            "Java script",
+          ],
+          answer: "Standalone program like text editor",
+          explanation: "Applications run independently.",
+        },
+        {
+          question: "Which is a Java applet?",
+          options: [
+            "Small program in a browser",
+            "Calculator application",
+            "Word processor",
+            "Database engine",
+          ],
+          answer: "Small program in a browser",
+          explanation: "Applets run in browsers.",
+        },
+        {
+          question: "Which is NOT a feature of Java?",
+          options: ["Platform dependent", "Simple", "Secure", "Robust"],
+          answer: "Platform dependent",
+          explanation: "Java is platform independent.",
+        },
+        {
+          question: "Java is considered ____ language.",
+          options: ["Object oriented", "Procedural", "Assembly", "Functional"],
+          answer: "Object oriented",
+          explanation: "Java uses OOP.",
+        },
+        {
+          question: "Which code is executed by the JVM?",
+          options: ["Byte code", "Source code", "Object code", "Header code"],
+          answer: "Byte code",
+          explanation: "JVM executes byte code.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

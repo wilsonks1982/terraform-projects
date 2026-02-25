@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9: Jainism and Budhism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Mauryan Relationship with the Greeks</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Which script was predominantly used during the Sangam Age?`,
+          options: ["Tamil-Brahmi", "Devanagari", "Grantha", "Kharosthi"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi was the main script used for writing Tamil during the Sangam Age.`,
+        },
+        {
+          question: `The earliest inscriptions of the Sangam Age were found in which script?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Bengali"],
+          answer: "Tamil-Brahmi",
+          explanation: `Early Sangam inscriptions were in Tamil-Brahmi script.`,
+        },
+        {
+          question: `Which Indian emperor’s edicts are found in Tamil-Brahmi in South India?`,
+          options: ["Ashoka", "Harsha", "Samudragupta", "Chandragupta Maurya"],
+          answer: "Ashoka",
+          explanation: `Ashoka's edicts appear in Tamil-Brahmi script in Tamil Nadu.`,
+        },
+        {
+          question: `Where was the Tamil-Brahmi script first discovered in Tamil Nadu?`,
+          options: ["Arunachala Caves", "Mangulam", "Madurai", "Kodumanal"],
+          answer: "Mangulam",
+          explanation: `Mangulam is where Tamil-Brahmi inscriptions were first found.`,
+        },
+        {
+          question: `Which script is considered the ancestor of modern Tamil script?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Sharada"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi is the ancestor of the modern Tamil script.`,
+        },
+        {
+          question: `What was the primary material used for writing during the Sangam Age?`,
+          options: ["Palm leaves", "Paper", "Stone tablets", "Cloth"],
+          answer: "Palm leaves",
+          explanation: `Palm leaves were commonly used for writing manuscripts.`,
+        },
+        {
+          question: `Apart from palm leaves, where else are Tamil-Brahmi inscriptions found?`,
+          options: ["Cave walls", "Metal plates", "Wooden boards", "Clay pots"],
+          answer: "Cave walls",
+          explanation: `Many Tamil-Brahmi inscriptions are found on cave walls and pillars.`,
+        },
+        {
+          question: `Which cave site in Tamil Nadu is famous for numerous Tamil-Brahmi inscriptions?`,
+          options: ["Arittapatti", "Mamandur", "Mangulam", "Mahabalipuram"],
+          answer: "Mangulam",
+          explanation: `Mangulam caves contain several Tamil-Brahmi inscriptions.`,
+        },
+        {
+          question: `Who deciphered the Tamil-Brahmi script in the 20th century?`,
+          options: [
+            "Iravatham Mahadevan",
+            "James Prinsep",
+            "Asko Parpola",
+            "K.A. Nilakanta Sastri",
+          ],
+          answer: "Iravatham Mahadevan",
+          explanation: `Iravatham Mahadevan played a key role in deciphering Tamil-Brahmi.`,
+        },
+        {
+          question: `Which ancient Tamil grammar text refers to the use of script in Sangam Age?`,
+          options: [
+            "Tolkappiyam",
+            "Silappadikaram",
+            "Manimekalai",
+            "Akananuru",
+          ],
+          answer: "Tolkappiyam",
+          explanation: `Tolkappiyam mentions the usage of writing and script.`,
+        },
+        {
+          question: `Which script was used for royal inscriptions during the Sangam Age?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Kharosthi"],
+          answer: "Tamil-Brahmi",
+          explanation: `Royal and official inscriptions were written in Tamil-Brahmi.`,
+        },
+        {
+          question: `What was the direction of writing in Tamil-Brahmi script?`,
+          options: [
+            "Left to right",
+            "Right to left",
+            "Top to bottom",
+            "Bottom to top",
+          ],
+          answer: "Left to right",
+          explanation: `Tamil-Brahmi was written from left to right, like most Indian scripts.`,
+        },
+        {
+          question: `Which Sangam Age script influenced the development of Vatteluttu?`,
+          options: ["Tamil-Brahmi", "Grantha", "Devanagari", "Sharada"],
+          answer: "Tamil-Brahmi",
+          explanation: `Vatteluttu evolved from Tamil-Brahmi.`,
+        },
+        {
+          question: `What is the main difference between Tamil-Brahmi and Northern Brahmi scripts?`,
+          options: [
+            "Additional letters for Tamil sounds",
+            "Written right to left",
+            "Larger size",
+            "Use of pictograms",
+          ],
+          answer: "Additional letters for Tamil sounds",
+          explanation: `Tamil-Brahmi included extra letters for unique Tamil phonetics.`,
+        },
+        {
+          question: `Which Sangam Age city has yielded many Tamil-Brahmi pottery inscriptions?`,
+          options: ["Kodumanal", "Madurai", "Uraiyur", "Korkai"],
+          answer: "Kodumanal",
+          explanation: `Kodumanal is famous for its Tamil-Brahmi inscribed pottery.`,
+        },
+        {
+          question: `Which foreign trade center has Tamil-Brahmi inscriptions on pottery?`,
+          options: ["Egypt", "Rome", "Sri Lanka", "China"],
+          answer: "Egypt",
+          explanation: `Tamil-Brahmi inscriptions were found on pottery in Egypt, indicating trade links.`,
+        },
+        {
+          question: `Which symbol is commonly used in Tamil-Brahmi inscriptions to denote the end of a word?`,
+          options: ["Dot", "Comma", "Dash", "Circle"],
+          answer: "Dot",
+          explanation: `A dot is used as a word separator in Tamil-Brahmi.`,
+        },
+        {
+          question: `Which Sangam Age script was replaced by Vatteluttu in the medieval period?`,
+          options: ["Tamil-Brahmi", "Grantha", "Devanagari", "Sharada"],
+          answer: "Tamil-Brahmi",
+          explanation: `Vatteluttu replaced Tamil-Brahmi over time.`,
+        },
+        {
+          question: `Which dynasty’s records are found in Tamil-Brahmi script from the Sangam Age?`,
+          options: ["Chera", "Chola", "Pandya", "All of these"],
+          answer: "All of these",
+          explanation: `Tamil-Brahmi records exist for all three major Sangam dynasties.`,
+        },
+        {
+          question: `What type of content is found in Tamil-Brahmi cave inscriptions?`,
+          options: [
+            "Donations and names",
+            "Religious texts",
+            "Epic poetry",
+            "Legal codes",
+          ],
+          answer: "Donations and names",
+          explanation: `Many cave inscriptions record donations and names of donors.`,
+        },
+        {
+          question: `Which Sangam Age script provides evidence for early literacy in South India?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Kharosthi"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi inscriptions show early literacy.`,
+        },
+        {
+          question: `Which ancient Tamil epic contains references to writing and letters?`,
+          options: [
+            "Silappadikaram",
+            "Tolkappiyam",
+            "Manimekalai",
+            "Purananuru",
+          ],
+          answer: "Silappadikaram",
+          explanation: `Silappadikaram mentions written communication.`,
+        },
+        {
+          question: `Which Sangam Age script has been found on coins?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Devanagari"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi inscriptions appear on ancient coins.`,
+        },
+        {
+          question: `What was a common use of script in Sangam Age society?`,
+          options: [
+            "Record keeping",
+            "Novel writing",
+            "Printing books",
+            "Painting",
+          ],
+          answer: "Record keeping",
+          explanation: `Scripts were mainly used for record keeping and inscriptions.`,
+        },
+        {
+          question: `Which script allowed Sangam Age poets to preserve their works?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Kharosthi"],
+          answer: "Tamil-Brahmi",
+          explanation: `Poets used Tamil-Brahmi to record their compositions.`,
+        },
+        {
+          question: `Which archaeological site in Sri Lanka has Tamil-Brahmi inscriptions?`,
+          options: ["Anuradhapura", "Kandy", "Polonnaruwa", "Galle"],
+          answer: "Anuradhapura",
+          explanation: `Tamil-Brahmi inscriptions are found in Anuradhapura.`,
+        },
+        {
+          question: `Which Sangam Age script evolved into the modern Tamil script?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Devanagari"],
+          answer: "Tamil-Brahmi",
+          explanation: `Modern Tamil script evolved from Tamil-Brahmi.`,
+        },
+        {
+          question: `Which Sangam Age script was NOT used in North India?`,
+          options: ["Tamil-Brahmi", "Brahmi", "Kharosthi", "Devanagari"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi was used only in South India.`,
+        },
+        {
+          question: `Which Sangam Age script is seen as a major link between ancient and modern Tamil writing?`,
+          options: ["Tamil-Brahmi", "Vatteluttu", "Grantha", "Devanagari"],
+          answer: "Tamil-Brahmi",
+          explanation: `Tamil-Brahmi forms the bridge from ancient to modern Tamil script.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

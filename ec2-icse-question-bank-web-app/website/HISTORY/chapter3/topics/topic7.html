@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Buddhist Sangha</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `What was the Buddhist Sangha?`,
+          options: [
+            "Monastic community",
+            "Royal court",
+            "Trade guild",
+            "Warrior group",
+          ],
+          answer: "Monastic community",
+          explanation: `The Sangha was the monastic community of Buddhist monks and nuns.`,
+        },
+        {
+          question: `Who could join the Buddhist Sangha?`,
+          options: [
+            "Anyone regardless of caste",
+            "Only Brahmins",
+            "Only men",
+            "Only royalty",
+          ],
+          answer: "Anyone regardless of caste",
+          explanation: `The Sangha was open to people from all castes and backgrounds.`,
+        },
+        {
+          question: `What ceremony marked entry into the Sangha?`,
+          options: ["Upasampada", "Coronation", "Marriage", "Initiation"],
+          answer: "Upasampada",
+          explanation: `Upasampada was the ordination ceremony for becoming a monk or nun.`,
+        },
+        {
+          question: `What was the basic rule of conduct in the Sangha?`,
+          options: ["Vinaya", "Tripitaka", "Yoga", "Bhakti"],
+          answer: "Vinaya",
+          explanation: `Vinaya Pitaka contains the rules for monastic conduct in the Sangha.`,
+        },
+        {
+          question: `What is the minimum age for joining the Sangha as a novice?`,
+          options: [
+            "Seven years",
+            "Twenty years",
+            "Ten years",
+            "Fifteen years",
+          ],
+          answer: "Seven years",
+          explanation: `A child could join as a novice (Samanera) at the age of seven.`,
+        },
+        {
+          question: `What is the collective decision-making process of the Sangha called?`,
+          options: ["Sanghakamma", "Puja", "Dana", "Meditation"],
+          answer: "Sanghakamma",
+          explanation: `Sanghakamma refers to the collective acts and decisions of the Sangha.`,
+        },
+        {
+          question: `Who was the head of a Buddhist monastery?`,
+          options: ["Upadhyaya", "King", "Guru", "Priest"],
+          answer: "Upadhyaya",
+          explanation: `The Upadhyaya was the head monk or preceptor in a monastery.`,
+        },
+        {
+          question: `Which Pitaka contains the rules and regulations for the Sangha?`,
+          options: [
+            "Vinaya Pitaka",
+            "Sutta Pitaka",
+            "Abhidhamma Pitaka",
+            "Jataka",
+          ],
+          answer: "Vinaya Pitaka",
+          explanation: `Vinaya Pitaka is the basket of discipline for Sangha members.`,
+        },
+        {
+          question: `What is the name of a Buddhist monk?`,
+          options: ["Bhikkhu", "Pandit", "Acharya", "Sadhu"],
+          answer: "Bhikkhu",
+          explanation: `A Buddhist monk is called a Bhikkhu.`,
+        },
+        {
+          question: `What is the name of a Buddhist nun?`,
+          options: ["Bhikkhuni", "Sadhvi", "Pandita", "Guru"],
+          answer: "Bhikkhuni",
+          explanation: `A Buddhist nun is called a Bhikkhuni.`,
+        },
+        {
+          question: `What was the Sangha's role in spreading Buddhism?`,
+          options: ["Missionary work", "Trade", "War", "Politics"],
+          answer: "Missionary work",
+          explanation: `Members of the Sangha traveled widely and spread Buddhist teachings.`,
+        },
+        {
+          question: `How did the Sangha sustain itself financially?`,
+          options: ["Donations (Dana)", "Taxes", "Trade", "Royal grants only"],
+          answer: "Donations (Dana)",
+          explanation: `The Sangha depended on donations from lay followers.`,
+        },
+        {
+          question: `Which Buddhist festival is associated with the Sangha's annual retreat?`,
+          options: ["Vassa", "Diwali", "Holika", "Paryushana"],
+          answer: "Vassa",
+          explanation: `Vassa is the three-month rainy season retreat for monks and nuns.`,
+        },
+        {
+          question: `What is the assembly of the Sangha called?`,
+          options: ["Uposatha", "Sabha", "Samiti", "Samgha"],
+          answer: "Uposatha",
+          explanation: `Uposatha is the regular assembly for confession and recitation of rules.`,
+        },
+        {
+          question: `Which code of rules is recited during Uposatha?`,
+          options: ["Patimokkha", "Dhammapada", "Sutta", "Mantra"],
+          answer: "Patimokkha",
+          explanation: `Patimokkha is the code of monastic rules recited during Uposatha.`,
+        },
+        {
+          question: `What is the role of lay followers in relation to the Sangha?`,
+          options: [
+            "Providing food and support",
+            "Leading rituals",
+            "Writing scriptures",
+            "Setting rules",
+          ],
+          answer: "Providing food and support",
+          explanation: `Lay followers support the Sangha through food, clothing, and shelter donations.`,
+        },
+        {
+          question: `Which act could lead to expulsion from the Sangha?`,
+          options: [
+            "Breaking major rules (Parajika)",
+            "Meditating",
+            "Teaching",
+            "Traveling",
+          ],
+          answer: "Breaking major rules (Parajika)",
+          explanation: `Violation of the Parajika rules could result in expulsion from the Sangha.`,
+        },
+        {
+          question: `What is the Sangha's approach to property?`,
+          options: [
+            "Renunciation of possessions",
+            "Accumulation of wealth",
+            "Trade",
+            "Inheritance",
+          ],
+          answer: "Renunciation of possessions",
+          explanation: `Sangha members renounce personal possessions and live simply.`,
+        },
+        {
+          question: `What is a novice monk called in Buddhism?`,
+          options: ["Samanera", "Bhikkhu", "Acharya", "Sadhu"],
+          answer: "Samanera",
+          explanation: `A novice monk is called a Samanera.`,
+        },
+        {
+          question: `What is the Sangha's duty regarding Buddhist teachings?`,
+          options: ["Preserve and transmit", "Modify", "Hide", "Ignore"],
+          answer: "Preserve and transmit",
+          explanation: `The Sangha preserves and transmits Buddhist teachings across generations.`,
+        },
+        {
+          question: `How were disputes settled within the Sangha?`,
+          options: [
+            "Consensus and Vinaya rules",
+            "Royal intervention",
+            "War",
+            "Ignoring issues",
+          ],
+          answer: "Consensus and Vinaya rules",
+          explanation: `Disputes were settled by consensus and reference to Vinaya rules.`,
+        },
+        {
+          question: `Which Buddhist council involved the Sangha in compiling scriptures?`,
+          options: [
+            "First Buddhist Council",
+            "Second Council",
+            "Third Council",
+            "Fourth Council",
+          ],
+          answer: "First Buddhist Council",
+          explanation: `The Sangha played a key role in compiling scriptures at the First Buddhist Council.`,
+        },
+        {
+          question: `What is the daily routine of Sangha members?`,
+          options: [
+            "Meditation, study, begging for alms",
+            "Farming",
+            "Business",
+            "Royal duties",
+          ],
+          answer: "Meditation, study, begging for alms",
+          explanation: `Sangha members follow a disciplined routine of meditation, study, and collecting alms.`,
+        },
+        {
+          question: `What is the purpose of the Sangha's code of conduct?`,
+          options: [
+            "Promote discipline and harmony",
+            "Increase wealth",
+            "Encourage violence",
+            "Political power",
+          ],
+          answer: "Promote discipline and harmony",
+          explanation: `The code of conduct ensures discipline and harmony within the Sangha.`,
+        },
+        {
+          question: `What was the role of the Sangha in education?`,
+          options: [
+            "Centers of learning",
+            "Trade",
+            "Military training",
+            "Taxation",
+          ],
+          answer: "Centers of learning",
+          explanation: `Monasteries served as centers of Buddhist education and scholarship.`,
+        },
+        {
+          question: `What was Sangha's attitude towards caste distinctions?`,
+          options: [
+            "Rejected caste distinctions",
+            "Promoted caste",
+            "Ignored caste",
+            "Created new castes",
+          ],
+          answer: "Rejected caste distinctions",
+          explanation: `Sangha membership was open to all regardless of caste.`,
+        },
+        {
+          question: `How did Sangha members obtain food?`,
+          options: ["Begging (Alms round)", "Farming", "Trade", "Taxes"],
+          answer: "Begging (Alms round)",
+          explanation: `Sangha members collected food by going on alms rounds.`,
+        },
+        {
+          question: `What was the responsibility of senior monks in the Sangha?`,
+          options: [
+            "Training novices",
+            "Collecting taxes",
+            "Writing laws",
+            "Military command",
+          ],
+          answer: "Training novices",
+          explanation: `Senior monks were responsible for mentoring and training novices.`,
+        },
+        {
+          question: `What was the attitude of Sangha towards marriage and family life?`,
+          options: [
+            "Renunciation of marriage",
+            "Promotion of family",
+            "Encouraging marriage",
+            "No rules",
+          ],
+          answer: "Renunciation of marriage",
+          explanation: `Sangha members renounced marriage and family life to focus on spiritual practice.`,
+        },
+        {
+          question: `What is the Sangha's relationship with Buddhist lay community called?`,
+          options: ["Symbiotic", "Competitive", "Hostile", "Distant"],
+          answer: "Symbiotic",
+          explanation: `The Sangha and lay community have a mutually supportive (symbiotic) relationship.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Biology Chapter 5. Human Anatomy and Physiology Skeleton - Set 2
+    </title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Biology Chapter 5. Human Anatomy and Physiology Skeleton - Set 2</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following is a function of the human skeleton?",
+          options: [
+            "Production of enzymes",
+            "Support and shape to the body",
+            "Digestion of food",
+            "Secretion of hormones",
+          ],
+          answer: "Support and shape to the body",
+          explanation:
+            "The skeleton provides a framework that supports the body and gives it shape.",
+        },
+        {
+          question: "The axial skeleton consists of:",
+          options: [
+            "Limbs only",
+            "Skull, vertebral column, and rib cage",
+            "Pelvis and femur",
+            "Scapula and clavicle",
+          ],
+          answer: "Skull, vertebral column, and rib cage",
+          explanation: "These are the main components of the axial skeleton.",
+        },
+        {
+          question: "Which part of the skeleton protects the spinal cord?",
+          options: ["Rib cage", "Vertebral column", "Skull", "Pelvic girdle"],
+          answer: "Vertebral column",
+          explanation:
+            "The vertebral column surrounds and protects the spinal cord.",
+        },
+        {
+          question: "The appendicular skeleton includes:",
+          options: [
+            "Skull and vertebrae",
+            "Limbs and girdles",
+            "Ribs and sternum",
+            "Teeth and jaw",
+          ],
+          answer: "Limbs and girdles",
+          explanation:
+            "The appendicular skeleton comprises the limbs and their attachment points (girdles).",
+        },
+        {
+          question: "Which joint allows movement in only one direction?",
+          options: [
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Hinge joint",
+          explanation:
+            "Hinge joints, like the knee and elbow, allow movement in one direction.",
+        },
+        {
+          question: "Which is an example of a ball and socket joint?",
+          options: ["Elbow", "Shoulder", "Knee", "Wrist"],
+          answer: "Shoulder",
+          explanation:
+            "The shoulder is a ball and socket joint, allowing movement in multiple directions.",
+        },
+        {
+          question: "Immovable joints are found in:",
+          options: ["Fingers", "Skull", "Elbow", "Ankle"],
+          answer: "Skull",
+          explanation:
+            "The bones of the skull are joined by immovable joints called sutures.",
+        },
+        {
+          question: "Which joint allows rotation of the head?",
+          options: [
+            "Hinge joint",
+            "Ball and socket joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Pivot joint",
+          explanation:
+            "The atlas and axis vertebrae form a pivot joint for head rotation.",
+        },
+        {
+          question: "How many bones are there in the adult human body?",
+          options: ["206", "180", "250", "300"],
+          answer: "206",
+          explanation: "There are 206 bones in the adult human skeleton.",
+        },
+        {
+          question: "The bone that forms the forehead is called:",
+          options: [
+            "Frontal bone",
+            "Parietal bone",
+            "Occipital bone",
+            "Mandible",
+          ],
+          answer: "Frontal bone",
+          explanation: "The frontal bone forms the forehead.",
+        },
+        {
+          question: "The longest bone in the human body is:",
+          options: ["Femur", "Humerus", "Tibia", "Fibula"],
+          answer: "Femur",
+          explanation: "Femur is the longest bone in the human body.",
+        },
+        {
+          question: "The bone that forms the lower jaw is:",
+          options: ["Mandible", "Maxilla", "Zygomatic bone", "Nasal bone"],
+          answer: "Mandible",
+          explanation: "The mandible is the lower jaw bone.",
+        },
+        {
+          question: "Which joint type is present in the wrist?",
+          options: [
+            "Hinge joint",
+            "Gliding joint",
+            "Ball and socket joint",
+            "Pivot joint",
+          ],
+          answer: "Gliding joint",
+          explanation:
+            "The wrist contains gliding joints for small sliding movements.",
+        },
+        {
+          question: "The pectoral girdle consists of the:",
+          options: [
+            "Clavicle and scapula",
+            "Femur and tibia",
+            "Vertebrae and ribs",
+            "Pelvis and sacrum",
+          ],
+          answer: "Clavicle and scapula",
+          explanation:
+            "The pectoral girdle is formed by the clavicle and scapula.",
+        },
+        {
+          question: "Which structure attaches muscle to bone?",
+          options: ["Tendon", "Ligament", "Cartilage", "Joint capsule"],
+          answer: "Tendon",
+          explanation: "Tendons attach muscles to bones.",
+        },
+        {
+          question: "Which structure connects bones at a joint?",
+          options: ["Ligament", "Tendon", "Cartilage", "Synovial fluid"],
+          answer: "Ligament",
+          explanation: "Ligaments connect bones at joints.",
+        },
+        {
+          question: "The rib cage protects the:",
+          options: ["Heart and lungs", "Brain", "Intestines", "Kidneys"],
+          answer: "Heart and lungs",
+          explanation: "The rib cage protects the heart and lungs.",
+        },
+        {
+          question: "Which joint is found at the base of the thumb?",
+          options: [
+            "Saddle joint",
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+          ],
+          answer: "Saddle joint",
+          explanation: "The base of the thumb has a saddle joint.",
+        },
+        {
+          question: "Which part of the skeleton is responsible for walking?",
+          options: [
+            "Appendicular skeleton",
+            "Axial skeleton",
+            "Skull",
+            "Rib cage",
+          ],
+          answer: "Appendicular skeleton",
+          explanation:
+            "The appendicular skeleton includes legs, which are used for walking.",
+        },
+        {
+          question: "Which of the following is NOT a function of the skeleton?",
+          options: [
+            "Movement",
+            "Protection",
+            "Support",
+            "Secretion of hormones",
+          ],
+          answer: "Secretion of hormones",
+          explanation: "The skeleton does not secrete hormones.",
+        },
+        {
+          question: "Which joint permits movement in two planes?",
+          options: [
+            "Ball and socket joint",
+            "Saddle joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Saddle joint",
+          explanation: "Saddle joints allow movement in two planes.",
+        },
+        {
+          question: "Which bone forms the back of the skull?",
+          options: ["Occipital bone", "Frontal bone", "Mandible", "Maxilla"],
+          answer: "Occipital bone",
+          explanation: "The occipital bone forms the back of the skull.",
+        },
+        {
+          question: "Gliding joints are found in the:",
+          options: ["Wrist and ankle", "Elbow", "Shoulder", "Hip"],
+          answer: "Wrist and ankle",
+          explanation:
+            "Gliding joints occur between small bones like those in the wrist and ankle.",
+        },
+        {
+          question: "Which bone forms the upper arm?",
+          options: ["Humerus", "Femur", "Tibia", "Fibula"],
+          answer: "Humerus",
+          explanation: "The humerus is the bone of the upper arm.",
+        },
+        {
+          question: "How many vertebrae comprise the vertebral column?",
+          options: ["33", "24", "12", "18"],
+          answer: "33",
+          explanation: "The vertebral column consists of 33 vertebrae.",
+        },
+        {
+          question: "Which bone is called the kneecap?",
+          options: ["Patella", "Femur", "Tibia", "Fibula"],
+          answer: "Patella",
+          explanation: "Patella is the kneecap.",
+        },
+        {
+          question: "Which joint allows the arm to rotate in a circle?",
+          options: [
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Ball and socket joint",
+          explanation:
+            "Ball and socket joints allow circular motion, e.g., shoulder.",
+        },
+        {
+          question: "The shoulder blade is also known as the:",
+          options: ["Scapula", "Clavicle", "Sternum", "Humerus"],
+          answer: "Scapula",
+          explanation: "Scapula is the shoulder blade.",
+        },
+        {
+          question: "Which bone is commonly called the collar bone?",
+          options: ["Clavicle", "Scapula", "Humerus", "Femur"],
+          answer: "Clavicle",
+          explanation: "Clavicle is the collar bone.",
+        },
+        {
+          question: "The joint between the atlas and axis vertebrae is a:",
+          options: [
+            "Pivot joint",
+            "Ball and socket joint",
+            "Hinge joint",
+            "Gliding joint",
+          ],
+          answer: "Pivot joint",
+          explanation:
+            "Pivot joints allow rotation, as between atlas and axis vertebrae.",
+        },
+        {
+          question: "Which bone is part of the pelvic girdle?",
+          options: ["Hip bone", "Scapula", "Clavicle", "Humerus"],
+          answer: "Hip bone",
+          explanation: "Hip bones form the pelvic girdle.",
+        },
+        {
+          question: "The bones of the fingers are called:",
+          options: ["Phalanges", "Metacarpals", "Tarsals", "Carpals"],
+          answer: "Phalanges",
+          explanation: "Phalanges are finger bones.",
+        },
+        {
+          question: "Which joint is present in the knee?",
+          options: [
+            "Hinge joint",
+            "Ball and socket joint",
+            "Gliding joint",
+            "Pivot joint",
+          ],
+          answer: "Hinge joint",
+          explanation: "Knee is a hinge joint.",
+        },
+        {
+          question: "The sternum is located in the:",
+          options: ["Chest", "Leg", "Arm", "Skull"],
+          answer: "Chest",
+          explanation: "The sternum is a flat bone in the chest.",
+        },
+        {
+          question:
+            "Which joint is found between the carpal bones of the wrist?",
+          options: [
+            "Gliding joint",
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+          ],
+          answer: "Gliding joint",
+          explanation:
+            "Carpal bones in the wrist are joined by gliding joints.",
+        },
+        {
+          question: "Which bone is NOT part of the axial skeleton?",
+          options: ["Femur", "Skull", "Rib", "Vertebra"],
+          answer: "Femur",
+          explanation: "Femur is a limb bone (appendicular skeleton).",
+        },
+        {
+          question: "Which bone forms the side of the skull?",
+          options: ["Parietal bone", "Frontal bone", "Mandible", "Maxilla"],
+          answer: "Parietal bone",
+          explanation: "Parietal bones form the sides and roof of the skull.",
+        },
+        {
+          question: "Which structure covers the ends of bones at joints?",
+          options: ["Cartilage", "Ligament", "Tendon", "Muscle"],
+          answer: "Cartilage",
+          explanation: "Cartilage covers bone ends to reduce friction.",
+        },
+        {
+          question: "Which joint is present at the ankle?",
+          options: [
+            "Gliding joint",
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+          ],
+          answer: "Gliding joint",
+          explanation: "Ankle has gliding joints for sliding movements.",
+        },
+        {
+          question: "Which joint allows the greatest range of movement?",
+          options: [
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Ball and socket joint",
+          explanation:
+            "Ball and socket joints allow movement in all directions.",
+        },
+        {
+          question: "Which part of the skeleton includes the skull?",
+          options: [
+            "Axial skeleton",
+            "Appendicular skeleton",
+            "Pelvic girdle",
+            "Pectoral girdle",
+          ],
+          answer: "Axial skeleton",
+          explanation: "Skull is part of the axial skeleton.",
+        },
+        {
+          question: "Which bone is NOT found in the leg?",
+          options: ["Humerus", "Tibia", "Femur", "Fibula"],
+          answer: "Humerus",
+          explanation: "Humerus is in the arm, not the leg.",
+        },
+        {
+          question: "How many ribs are present in the human body?",
+          options: ["24", "12", "33", "18"],
+          answer: "24",
+          explanation: "There are 12 pairs of ribs, totaling 24.",
+        },
+        {
+          question: "The only movable bone of the skull is:",
+          options: ["Mandible", "Maxilla", "Frontal bone", "Parietal bone"],
+          answer: "Mandible",
+          explanation: "Mandible (lower jaw) can move.",
+        },
+        {
+          question: "Which structure forms the pelvic girdle?",
+          options: ["Hip bones", "Shoulder bones", "Vertebrae", "Skull"],
+          answer: "Hip bones",
+          explanation: "Pelvic girdle is made up of hip bones.",
+        },
+        {
+          question: "The movement of bones at joints is called:",
+          options: ["Locomotion", "Respiration", "Digestion", "Circulation"],
+          answer: "Locomotion",
+          explanation: "Locomotion is movement of bones at joints.",
+        },
+        {
+          question: "Which joint is present at the elbow?",
+          options: [
+            "Hinge joint",
+            "Ball and socket joint",
+            "Gliding joint",
+            "Pivot joint",
+          ],
+          answer: "Hinge joint",
+          explanation: "Elbow is a hinge joint.",
+        },
+        {
+          question: "Which bone protects the heart and lungs from the front?",
+          options: ["Sternum", "Scapula", "Clavicle", "Pelvis"],
+          answer: "Sternum",
+          explanation: "Sternum protects the heart and lungs.",
+        },
+        {
+          question: "Which joint is present at the wrist?",
+          options: [
+            "Gliding joint",
+            "Ball and socket joint",
+            "Hinge joint",
+            "Pivot joint",
+          ],
+          answer: "Gliding joint",
+          explanation: "Wrist has gliding joints.",
+        },
+        {
+          question:
+            "Which joint is present at the neck and allows rotation of the head?",
+          options: [
+            "Pivot joint",
+            "Hinge joint",
+            "Ball and socket joint",
+            "Gliding joint",
+          ],
+          answer: "Pivot joint",
+          explanation: "Pivot joint allows head rotation.",
+        },
+        {
+          question: "Which joint is present in the fingers?",
+          options: [
+            "Hinge joint",
+            "Ball and socket joint",
+            "Pivot joint",
+            "Gliding joint",
+          ],
+          answer: "Hinge joint",
+          explanation: "Finger joints are hinge joints.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Applications Chapter 2: Objects and Classes - 25
+      Interview Questions (Stepwise Answers)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #184e34;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #d7f7e8;
+        color: #184e34;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #31755a;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #184e34;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Applications Ch. 2 (Objects & Classes): 25 Interview
+        Questions (Stepwise Answers)
+      </h1>
+      <h2>All questions and step-by-step answers in a scrollable table.</h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 2em">#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What is an object in Object Oriented Programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: An object is a real-world entity represented in
+                  programming.</span
+                >
+                <span class="step"
+                  >Step 2: It has state (attributes) and behaviour
+                  (methods).</span
+                >
+                <span class="step"
+                  >Step 3: Example: A car object has attributes like color and
+                  speed, and methods like drive().</span
+                >
+                <strong>Summary:</strong> Object = entity with attributes and
+                methods.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Explain the concept of a class in OOP.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: A class is a blueprint or template for creating
+                  objects.</span
+                >
+                <span class="step"
+                  >Step 2: It defines what attributes and methods its objects
+                  will have.</span
+                >
+                <span class="step"
+                  >Step 3: Example: "Car" class specifies color, speed,
+                  drive().</span
+                >
+                <strong>Summary:</strong> Class = blueprint for objects.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>How do objects model real-world entities?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Objects represent things like students, cars, books,
+                  etc.</span
+                >
+                <span class="step"
+                  >Step 2: They encapsulate relevant data and actions.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Student object has name, roll number, and
+                  can study().</span
+                >
+                <strong>Summary:</strong> Objects mirror real-world things via
+                attributes and methods.
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>What does it mean that a class is an "object factory"?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Classes are templates to create multiple objects of
+                  the same type.</span
+                >
+                <span class="step"
+                  >Step 2: Each time you use a class, you get a new object with
+                  similar structure.</span
+                >
+                <span class="step"
+                  >Step 3: Example: The "Car" class can create many car
+                  objects.</span
+                >
+                <strong>Summary:</strong> Class creates similar objects, like a
+                factory.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>How are state and behaviour represented in an object?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: State is represented by attributes (data members) of
+                  the object.</span
+                >
+                <span class="step"
+                  >Step 2: Behaviour is represented by methods (functions) of
+                  the object.</span
+                >
+                <span class="step"
+                  >Step 3: Example: A "Light" object with state "on/off" and
+                  behaviour "switchOn()".</span
+                >
+                <strong>Summary:</strong> State = data; Behaviour = actions.
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>What is meant by encapsulation in objects?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Encapsulation means bundling data and methods
+                  together in one unit (object).</span
+                >
+                <span class="step"
+                  >Step 2: It helps keep data safe and only accessible through
+                  methods.</span
+                >
+                <span class="step"
+                  >Step 3: Example: BankAccount object has balance (private) and
+                  withdraw() method.</span
+                >
+                <strong>Summary:</strong> Encapsulation = keep data and actions
+                together.
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>How does message passing work between objects?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Objects communicate by calling each other's
+                  methods.</span
+                >
+                <span class="step"
+                  >Step 2: This is called message passing.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Car object sends a message to Engine object
+                  to start().</span
+                >
+                <strong>Summary:</strong> Message passing = calling methods of
+                other objects.
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Give an example of object interaction using method calls.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Suppose you have a Printer object and a Document
+                  object.</span
+                >
+                <span class="step"
+                  >Step 2: Printer prints Document by calling
+                  document.print().</span
+                >
+                <span class="step"
+                  >Step 3: Both objects interact via methods.</span
+                >
+                <strong>Summary:</strong> Objects interact by calling each
+                other's methods.
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>
+                Can a class be considered a user-defined data type? Explain.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Yes, a class creates a new type defined by the
+                  programmer.</span
+                >
+                <span class="step"
+                  >Step 2: This type has its own attributes and methods.</span
+                >
+                <span class="step"
+                  >Step 3: Example: "Person" class creates a new data type
+                  Person.</span
+                >
+                <strong>Summary:</strong> Class = user-defined data type with
+                custom functionality.
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>What is meant by instantiating a class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Instantiating means creating an object from a
+                  class.</span
+                >
+                <span class="step"
+                  >Step 2: Each object has its own values for attributes.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Car myCar = new Car();</span
+                >
+                <strong>Summary:</strong> Instantiation = creating an object
+                from a class.
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Define attributes and methods with examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Attributes are data members that store object state
+                  (e.g., name, age).</span
+                >
+                <span class="step"
+                  >Step 2: Methods are functions that define object behaviour
+                  (e.g., walk(), sleep()).</span
+                >
+                <span class="step"
+                  >Step 3: In a Dog class, "breed" is an attribute, "bark()" is
+                  a method.</span
+                >
+                <strong>Summary:</strong> Attributes = data; Methods = actions.
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>
+                Illustrate the idea of class as a blueprint with an example.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Class “House” defines rooms, doors, windows.</span
+                >
+                <span class="step"
+                  >Step 2: Each actual house built from this class will have
+                  those features.</span
+                >
+                <span class="step"
+                  >Step 3: All houses have similar structure but different
+                  values (e.g., color, size).</span
+                >
+                <strong>Summary:</strong> Class = blueprint; objects = actual
+                houses.
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>How do objects encapsulate state and behaviour?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: State is stored in attributes; behaviour is defined
+                  by methods.</span
+                >
+                <span class="step"
+                  >Step 2: Both are bundled together inside the object.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Television object stores channel (state) and
+                  can changeChannel() (behaviour).</span
+                >
+                <strong>Summary:</strong> State and behaviour are kept together
+                within objects.
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>
+                Can you give an example of computation as message passing?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Suppose a BankAccount object wants to transfer money
+                  to another account.</span
+                >
+                <span class="step"
+                  >Step 2: It calls the deposit() method of the other account
+                  object.</span
+                >
+                <span class="step"
+                  >Step 3: This method call is the message.</span
+                >
+                <strong>Summary:</strong> Computation as message passing =
+                method calls between objects.
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>Why are classes called “object factories”?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Classes can produce many objects of the same
+                  type.</span
+                >
+                <span class="step"
+                  >Step 2: Each object has the same structure but different
+                  attribute values.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Student class creates many student
+                  objects.</span
+                >
+                <strong>Summary:</strong> Classes make multiple similar objects,
+                like factories.
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How does a class define the functionality of its objects?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Class defines what data and actions objects will
+                  have.</span
+                >
+                <span class="step"
+                  >Step 2: These are implemented as attributes and
+                  methods.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Calculator class defines add(), subtract(),
+                  multiply() methods.</span
+                >
+                <strong>Summary:</strong> Class specifies all actions and data
+                for its objects.
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>What happens if you change a method in a class?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: All objects created from that class will have the
+                  updated method.</span
+                >
+                <span class="step"
+                  >Step 2: This is because objects use the class definition for
+                  their behaviour.</span
+                >
+                <span class="step"
+                  >Step 3: Only existing objects will reflect the change after
+                  recompilation.</span
+                >
+                <strong>Summary:</strong> Changing a class method updates
+                behaviour for all objects of that class.
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>
+                Is it possible for objects of the same class to have different
+                attribute values?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Yes, each object can have unique attribute
+                  values.</span
+                >
+                <span class="step"
+                  >Step 2: Example: Two Car objects, one red, one blue.</span
+                >
+                <span class="step"
+                  >Step 3: Methods are the same, but data differs.</span
+                >
+                <strong>Summary:</strong> Objects share structure, but have
+                different data.
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>What is the significance of methods in objects?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Methods define what an object can do.</span
+                >
+                <span class="step"
+                  >Step 2: They allow interaction and change of state.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Fan object with turnOn(), turnOff()
+                  methods.</span
+                >
+                <strong>Summary:</strong> Methods = actions/behaviours of
+                objects.
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>How does a class help in organizing code?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Classes bundle related data and functions
+                  together.</span
+                >
+                <span class="step"
+                  >Step 2: This makes code modular and easier to manage.</span
+                >
+                <span class="step"
+                  >Step 3: Example: All student-related code in Student
+                  class.</span
+                >
+                <strong>Summary:</strong> Classes organize code into meaningful
+                units.
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Why do programmers use user-defined data types?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Built-in types (int, float) are limited in
+                  functionality.</span
+                >
+                <span class="step"
+                  >Step 2: User-defined types (classes) allow custom attributes
+                  and methods.</span
+                >
+                <span class="step"
+                  >Step 3: Example: Create "Book" type with title, author,
+                  issueBook() method.</span
+                >
+                <strong>Summary:</strong> User-defined types fit specific needs
+                in programs.
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>What does “object behaviour” mean in OOP?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Object behaviour refers to the actions an object can
+                  perform.</span
+                >
+                <span class="step"
+                  >Step 2: Defined by methods in the class.</span
+                >
+                <span class="step"
+                  >Step 3: Example: TV object can turnOn(),
+                  changeChannel().</span
+                >
+                <strong>Summary:</strong> Behaviour = methods/actions of object.
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How do attributes help in modelling entities?</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Attributes store the data/state of an entity.</span
+                >
+                <span class="step"
+                  >Step 2: Example: Student’s name, roll number, marks.</span
+                >
+                <span class="step"
+                  >Step 3: They differentiate objects from each other.</span
+                >
+                <strong>Summary:</strong> Attributes allow objects to have
+                unique properties.
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>Give a Java example of a simple class and object.</td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Define class: <br />class Book { String title; void
+                  read() { } }</span
+                >
+                <span class="step"
+                  >Step 2: Create object: <br />Book myBook = new Book();</span
+                >
+                <span class="step"
+                  >Step 3: Set attribute: <br />myBook.title = "ICSE
+                  Computer";</span
+                >
+                <strong>Summary:</strong> myBook is an object of class Book.
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                Why is it important to understand objects and classes in OOP?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Step 1: Objects and classes are the foundation of OOP.</span
+                >
+                <span class="step"
+                  >Step 2: They help organize, model, and manage complex
+                  systems.</span
+                >
+                <span class="step"
+                  >Step 3: Understanding them is key to writing good
+                  programs.</span
+                >
+                <strong>Summary:</strong> Objects and classes are essential for
+                effective OOP.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>ICSE Class 9: The Sangam Age</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Who was the last ruler of the Mauryan Empire?`,
+          options: ["Brihadratha", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Brihadratha",
+          explanation: `Brihadratha was the last Mauryan emperor, overthrown by Pushyamitra Shunga.`,
+        },
+        {
+          question: `Which Mauryan king is known as "Devanampriya"?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka referred to himself as "Devanampriya" (Beloved of the Gods) in his inscriptions.`,
+        },
+        {
+          question: `What was the main administrative division in the Mauryan Empire?`,
+          options: ["Provinces", "States", "Janapadas", "Districts"],
+          answer: "Provinces",
+          explanation: `The empire was divided into provinces for efficient administration.`,
+        },
+        {
+          question: `Who wrote the treatise "Arthashastra"?`,
+          options: ["Kautilya", "Megasthenes", "Kalidasa", "Banabhatta"],
+          answer: "Kautilya",
+          explanation: `Kautilya (Chanakya) authored "Arthashastra", a guide to administration and statecraft.`,
+        },
+        {
+          question: `Which Mauryan ruler embraced Jainism in his later life?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya became a Jain monk and migrated to Karnataka.`,
+        },
+        {
+          question: `Which city was the capital of the Mauryan Empire?`,
+          options: ["Pataliputra", "Taxila", "Ujjain", "Kalinga"],
+          answer: "Pataliputra",
+          explanation: `Pataliputra was the administrative capital of the Mauryan Empire.`,
+        },
+        {
+          question: `Which Mauryan emperor promoted the spread of Buddhism outside India?`,
+          options: [
+            "Ashoka",
+            "Bindusara",
+            "Chandragupta Maurya",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka sent Buddhist missionaries to Sri Lanka and other countries.`,
+        },
+        {
+          question: `Which system of governance was prevalent in the Mauryan Empire?`,
+          options: [
+            "Centralized monarchy",
+            "Democracy",
+            "Confederacy",
+            "Feudalism",
+          ],
+          answer: "Centralized monarchy",
+          explanation: `The Mauryan Empire had a centralized form of governance.`,
+        },
+        {
+          question: `Who was the Greek ambassador at Chandragupta Maurya's court?`,
+          options: [
+            "Megasthenes",
+            "Seleucus Nicator",
+            "Antiochus",
+            "Alexander",
+          ],
+          answer: "Megasthenes",
+          explanation: `Megasthenes wrote "Indica" about ancient India.`,
+        },
+        {
+          question: `What was the major source of income for the Mauryan Empire?`,
+          options: ["Land revenue", "Trade tax", "Tribute", "Donations"],
+          answer: "Land revenue",
+          explanation: `Land revenue formed the backbone of Mauryan finances.`,
+        },
+        {
+          question: `Which war led Ashoka to adopt the policy of non-violence?`,
+          options: [
+            "Kalinga War",
+            "Battle of Kurukshetra",
+            "Battle of Panipat",
+            "Battle of Plassey",
+          ],
+          answer: "Kalinga War",
+          explanation: `Ashoka renounced war after witnessing the horrors of the Kalinga War.`,
+        },
+        {
+          question: `Which Mauryan ruler was succeeded by Ashoka?`,
+          options: [
+            "Bindusara",
+            "Chandragupta Maurya",
+            "Dasharatha",
+            "Brihadratha",
+          ],
+          answer: "Bindusara",
+          explanation: `Ashoka was Bindusara's son and successor.`,
+        },
+        {
+          question: `Who was the chief minister in the Mauryan administration?`,
+          options: ["Mantri", "Senapati", "Samaharta", "Nagarika"],
+          answer: "Mantri",
+          explanation: `Mantri was the chief minister or advisor to the king.`,
+        },
+        {
+          question: `Who were the provincial governors in the Mauryan Empire?`,
+          options: [
+            "Kumaras (Royal Princes)",
+            "Mahamatras",
+            "Gramika",
+            "Senapati",
+          ],
+          answer: "Kumaras (Royal Princes)",
+          explanation: `Royal princes called Kumaras governed the provinces.`,
+        },
+        {
+          question: `Which pillar inscription is considered Ashoka's longest?`,
+          options: [
+            "Pillar Edict VII",
+            "Pillar Edict I",
+            "Pillar Edict III",
+            "Rock Edict II",
+          ],
+          answer: "Pillar Edict VII",
+          explanation: `Ashoka's Pillar Edict VII is the longest pillar inscription.`,
+        },
+        {
+          question: `Which foreign king did Chandragupta Maurya defeat to expand his empire?`,
+          options: ["Seleucus Nicator", "Alexander", "Antiochus", "Ptolemy"],
+          answer: "Seleucus Nicator",
+          explanation: `Chandragupta defeated Seleucus Nicator and gained territories.`,
+        },
+        {
+          question: `What was the official language of Ashoka’s edicts?`,
+          options: ["Prakrit", "Sanskrit", "Tamil", "Pali"],
+          answer: "Prakrit",
+          explanation: `Ashoka's inscriptions were mainly in Prakrit.`,
+        },
+        {
+          question: `Which Mauryan emperor built hospitals for animals?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka established hospitals for both humans and animals.`,
+        },
+        {
+          question: `What was the primary goal of Ashoka’s Dhamma?`,
+          options: [
+            "Social harmony and ethical conduct",
+            "Economic prosperity",
+            "Military expansion",
+            "Religious conversion",
+          ],
+          answer: "Social harmony and ethical conduct",
+          explanation: `Ashoka's Dhamma aimed at social harmony and morality.`,
+        },
+        {
+          question: `Who compiled the Buddhist texts at the Third Buddhist Council?`,
+          options: [
+            "Moggaliputta Tissa",
+            "Mahendra",
+            "Vishakhadatta",
+            "Kautilya",
+          ],
+          answer: "Moggaliputta Tissa",
+          explanation: `Moggaliputta Tissa presided over the Third Buddhist Council.`,
+        },
+        {
+          question: `Which Mauryan king sent his daughter Sanghamitra as a missionary to Sri Lanka?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Sanghamitra, Ashoka's daughter, spread Buddhism in Sri Lanka.`,
+        },
+        {
+          question: `Which ancient university flourished during the Mauryan period?`,
+          options: ["Taxila", "Nalanda", "Vikramshila", "Ujjain"],
+          answer: "Taxila",
+          explanation: `Taxila was a famous center of learning in Mauryan times.`,
+        },
+        {
+          question: `Which Mauryan king’s inscriptions are found as rock-cut edicts and pillar edicts?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka’s edicts were inscribed on rocks and pillars.`,
+        },
+        {
+          question: `What was the role of Mahamatras in Mauryan administration?`,
+          options: [
+            "Senior officials for administration and welfare",
+            "Artists",
+            "Priests",
+            "Warriors",
+          ],
+          answer: "Senior officials for administration and welfare",
+          explanation: `Mahamatras held important administrative positions.`,
+        },
+        {
+          question: `Which Mauryan ruler is credited with the beginning of stone architecture in India?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Stone architecture began on a large scale during Ashoka's reign.`,
+        },
+        {
+          question: `What was the main occupation of people under the Mauryan Empire?`,
+          options: ["Agriculture", "Fishing", "Mining", "Carpentry"],
+          answer: "Agriculture",
+          explanation: `Agriculture was the primary occupation of the Mauryan people.`,
+        },
+        {
+          question: `Which Mauryan ruler sent envoys to Hellenistic kingdoms?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent envoys and Buddhist missionaries abroad.`,
+        },
+        {
+          question: `Who wrote "Mudrarakshasa", a play based on Mauryan history?`,
+          options: ["Vishakhadatta", "Kalidasa", "Bhasa", "Banabhatta"],
+          answer: "Vishakhadatta",
+          explanation: `"Mudrarakshasa" is a Sanskrit drama about Chandragupta's rise.`,
+        },
+        {
+          question: `Which Mauryan ruler was also known as Amitrochates in Greek sources?`,
+          options: [
+            "Bindusara",
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Brihadratha",
+          ],
+          answer: "Bindusara",
+          explanation: `Bindusara is referred to as Amitrochates by Greek writers.`,
+        },
+        {
+          question: `What was the role of Samaharta in Mauryan administration?`,
+          options: [
+            "Chief revenue officer",
+            "Military commander",
+            "Chief priest",
+            "Village headman",
+          ],
+          answer: "Chief revenue officer",
+          explanation: `Samaharta was responsible for collection of revenue.`,
+        },
+        {
+          question: `Which Mauryan ruler signed a treaty with Seleucus Nicator?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta signed a treaty and married Seleucus's daughter.`,
+        },
+        {
+          question: `Which Mauryan king was the son of Chandragupta Maurya?`,
+          options: ["Bindusara", "Ashoka", "Dasharatha", "Brihadratha"],
+          answer: "Bindusara",
+          explanation: `Bindusara succeeded Chandragupta Maurya.`,
+        },
+        {
+          question: `Which Mauryan emperor’s reign marked the spread of Buddhism in Asia?`,
+          options: [
+            "Ashoka",
+            "Bindusara",
+            "Chandragupta Maurya",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Buddhism spread to Sri Lanka, Burma, and other regions under Ashoka.`,
+        },
+        {
+          question: `Which Mauryan king abdicated the throne for religious reasons?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta abdicated and became a Jain monk.`,
+        },
+        {
+          question: `Which Mauryan emperor is famous for his policy of religious tolerance?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka’s edicts promote tolerance for all religions.`,
+        },
+        {
+          question: `Which Mauryan ruler’s inscriptions are found in Brahmi script?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka’s edicts are mainly in Brahmi script.`,
+        },
+        {
+          question: `Who was the first ruler to unify most of the Indian subcontinent?`,
+          options: [
+            "Chandragupta Maurya",
+            "Ashoka",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta unified Northern India under Mauryan rule.`,
+        },
+        {
+          question: `Who was Ashoka's mother?`,
+          options: ["Subhadrangi", "Mura", "Sanghamitra", "Durdhara"],
+          answer: "Subhadrangi",
+          explanation: `Subhadrangi is believed to be Ashoka's mother.`,
+        },
+        {
+          question: `Which Mauryan emperor called himself "Priyadarsi" in his edicts?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka referred to himself as "Priyadarsi" meaning "one who looks kindly".`,
+        },
+        {
+          question: `Which official supervised trade and commerce in the Mauryan Empire?`,
+          options: ["Panyadhyaksha", "Gramika", "Mahamatra", "Senapati"],
+          answer: "Panyadhyaksha",
+          explanation: `Panyadhyaksha was the superintendent of trade and commerce.`,
+        },
+        {
+          question: `Under which Mauryan ruler did Buddhism become a prominent religion in India?`,
+          options: [
+            "Ashoka",
+            "Bindusara",
+            "Chandragupta Maurya",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka actively promoted Buddhism after the Kalinga War.`,
+        },
+        {
+          question: `Which Mauryan king was called Amitraghata (Slayer of Enemies)?`,
+          options: ["Bindusara", "Ashoka", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Bindusara",
+          explanation: `Bindusara was known as Amitraghata by some sources.`,
+        },
+        {
+          question: `What was the function of Nagarika in Mauryan administration?`,
+          options: [
+            "City superintendent",
+            "Village accountant",
+            "Military general",
+            "Religious leader",
+          ],
+          answer: "City superintendent",
+          explanation: `Nagarika was responsible for administration of cities.`,
+        },
+        {
+          question: `Which Mauryan ruler’s reign saw the construction of the Sarnath Lion Capital?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `The Sarnath Lion Capital was constructed during Ashoka's reign.`,
+        },
+        {
+          question: `Which Mauryan king promoted veterinary hospitals and care for animals?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka established hospitals for animals.`,
+        },
+        {
+          question: `Which Mauryan ruler sent embassies to Greek kings like Antiochus I?`,
+          options: ["Bindusara", "Ashoka", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Bindusara",
+          explanation: `Bindusara maintained diplomatic relations with Greek rulers.`,
+        },
+        {
+          question: `What was the main aim of Ashoka's Dhamma policy?`,
+          options: [
+            "Promote ethical living and social welfare",
+            "Expand territory",
+            "Increase taxes",
+            "Build temples",
+          ],
+          answer: "Promote ethical living and social welfare",
+          explanation: `Ashoka’s Dhamma aimed to create a moral and harmonious society.`,
+        },
+        {
+          question: `Which Mauryan ruler’s reign marked the beginning of pillar architecture in India?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka's reign saw the construction of stone pillars with inscriptions.`,
+        },
+        {
+          question: `Which Mauryan king sent his son Mahendra as a Buddhist missionary?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Mahendra, Ashoka’s son, spread Buddhism in Sri Lanka.`,
+        },
+        {
+          question: `Which Mauryan emperor’s edicts were written in both Prakrit and Greek?`,
+          options: [
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Bindusara",
+            "Brihadratha",
+          ],
+          answer: "Ashoka",
+          explanation: `Ashoka's edicts were inscribed in multiple languages.`,
+        },
+        {
+          question: `Which Mauryan ruler’s reign marked the spread of stone sculpture in India?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Stone sculpture and architecture flourished under Ashoka.`,
+        },
+      ]; // --- Utility: Shuffle ---
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

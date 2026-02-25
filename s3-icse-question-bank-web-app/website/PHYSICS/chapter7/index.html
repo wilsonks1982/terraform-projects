@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Contents</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:600,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #fff;
+        font-family: "Montserrat", Arial, Helvetica, sans-serif;
+      }
+      .header {
+        background: #991c3b;
+        color: #fff;
+        padding: 32px 0 8px 0;
+        text-align: center;
+        font-size: 2.7em;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        position: relative;
+      }
+      .home-btn {
+        position: absolute;
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        background: #fff;
+        color: #991c3b;
+        border: none;
+        font-size: 1.3em;
+        font-weight: bold;
+        border-radius: 30px;
+        padding: 12px 36px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(153, 28, 59, 0.11);
+        transition: background 0.2s, color 0.2s;
+        z-index: 10;
+      }
+      .home-btn:hover,
+      .home-btn:focus {
+        background: #f1e4ea;
+        color: #991c3b;
+      }
+      .container {
+        max-width: 1220px;
+        margin: 32px auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 32px 22px;
+        margin-bottom: 28px;
+      }
+      .subject-box {
+        background: #f1e4ea;
+        border-radius: 7px;
+        padding: 17px 19px 17px 24px;
+        box-shadow: 0px 2px 12px rgba(153, 28, 59, 0.08);
+      }
+      .subject-title {
+        background: #991c3b;
+        color: #fff;
+        font-weight: 600;
+        font-size: 1.22em;
+        letter-spacing: 0.05em;
+        display: inline-block;
+        border-radius: 4px;
+        padding: 2px 16px;
+        margin-bottom: 14px;
+      }
+      ul {
+        padding-left: 19px;
+      }
+      ul li {
+        margin-bottom: 6px;
+        font-size: 1em;
+      }
+      .image-box {
+        grid-column: 3;
+        align-self: end;
+        text-align: right;
+        margin-top: 10px;
+      }
+      .image-box img {
+        width: 215px;
+        border-radius: 6px;
+        box-shadow: 0 3px 18px rgba(153, 28, 59, 0.09);
+      }
+      @media (max-width: 900px) {
+        .container {
+          max-width: 98vw;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .image-box {
+          grid-column: 1;
+          text-align: center;
+          margin-bottom: 15px;
+        }
+        .image-box img {
+          width: 85vw;
+          max-width: 300px;
+        }
+        .home-btn {
+          left: 50%;
+          top: 8px;
+          padding: 9px 22px;
+          font-size: 1.05em;
+        }
+      }
+      .svg-home-btn {
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-block;
+        cursor: pointer;
+        box-shadow: 0 3px 14px rgba(153, 28, 59, 0.13);
+        transition: box-shadow 0.2s;
+        z-index: 12;
+      }
+      .svg-home-btn:hover svg circle {
+        fill: #f1e4ea;
+      }
+      @media (max-width: 900px) {
+        .svg-home-btn {
+          left: 7px;
+          width: 42px;
+          height: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header" style="position: relative">
+      <a href="../../index.html" class="svg-home-btn" title="Home">
+        <svg
+          viewBox="0 0 64 64"
+          width="54"
+          height="54"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            cx="32"
+            cy="32"
+            r="30"
+            fill="#fff"
+            stroke="#991c3b"
+            stroke-width="4"
+          />
+          <polygon
+            points="32,16 50,29 45,29 45,48 19,48 19,29 14,29"
+            fill="#f1e4ea"
+            stroke="#991c3b"
+            stroke-width="3"
+          />
+          <rect
+            x="26"
+            y="35"
+            width="12"
+            height="13"
+            fill="#fff"
+            stroke="#991c3b"
+            stroke-width="2"
+          />
+        </svg>
+      </a>
+      ICSE 9 Physics Chapter 7: Reflection Of Light
+    </div>
+    <div class="container">
+      <div class="grid">
+        <div class="subject-box">
+          <div class="subject-title">Chapter Overview</div>
+          <ul>
+            <li>
+              <a href="overview/set1.html">Advanced</a>
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">(A) Reflection of light</div>
+          <ul>
+            <li>Reflection of Light</li>
+            <li>Some Terms Related to Reflection</li>
+            <li>Laws of reflection</li>
+            <li>Experimental verification</li>
+            <li>Formation of images in Reflection</li>
+            <li>Image of a point object in a plane mirror</li>
+            <li>Image of an extended object in a plane mirror</li>
+            <li>Position of the image</li>
+            <li>Lateral inversion</li>
+            <li>Characteristics of the image</li>
+
+            <li><a href="multiple_choice/section1/set1.html">MCQ-1</a></li>
+            <li><a href="multiple_choice/section1/set2.html">MCQ-2</a></li>
+            <li>
+              <a href="multiple_choice/section1/short.html">Short Answers</a>
+            </li>
+            <li>
+              <a href="multiple_choice/section1/book.html">Book Answers</a>
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">
+            (B) Images formed by a pair of plain mirrors;
+          </div>
+          <ul>
+            <li>Pair of mirrors - Inclined</li>
+            <li>Pair of mirrors - parallel</li>
+            <li>Pair of mirrors - perpendicular</li>
+            <li>Uses of plane mirrors.</li>
+            <li><a href="multiple_choice/section2/set1.html">MCQ-1</a></li>
+            <li><a href="multiple_choice/section2/set2.html">MCQ-2</a></li>
+            <li>
+              <a href="multiple_choice/section2/short.html">Short Answers</a>
+            </li>
+            <li>
+              <a href="multiple_choice/section2/book.html">Book Answers</a>
+            </li>
+          </ul>
+        </div>
+        <div class="subject-box">
+          <div class="subject-title">(C) Spherical Mirrors</div>
+          <ul>
+            <li>Spherical Mirrors</li>
+            <li>Terms related to Spherical Mirrors</li>
+            <li>Reflection of Light from Spherical Mirrors</li>
+            <li>Focus and Focal Length</li>
+            <li>Convenient rays</li>
+            <li>Ray Diagrams for Concave Mirror</li>
+            <li>Ray Diagrams for Convex Mirror</li>
+            <li>Focal Length and Radius of Curvature</li>
+            <li>Sign Convention for the measurement of distances</li>
+            <li>Formula for Spherical Mirrors</li>
+            <li>Uses of Spherical Mirrors</li>
+            <li>Distinction between a plane mirror and spherical mirrors</li>
+            <li>Difference between a concave mirror and a convex mirror</li>
+            <li><a href="multiple_choice/section3/set1.html">MCQ-1</a></li>
+            <li><a href="multiple_choice/section3/set2.html">MCQ-2</a></li>
+            <li>
+              <a href="multiple_choice/section3/short.html">Short Answers</a>
+            </li>
+            <li>
+              <a href="multiple_choice/section3/book.html">Book Answers</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

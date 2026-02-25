@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JULIUS CAESAR SCENE 1 ACT 2</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>JULIUS CAESAR SCENE 1 ACT 2 - SET 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "What does Caesar ask Antony to do during the festival?",
+          options: [
+            "Make a speech",
+            "Offer him the crown",
+            "Touch Calpurnia",
+            "Sing a song",
+          ],
+          answer: "Touch Calpurnia",
+          explanation:
+            "Caesar asks Antony to touch Calpurnia during the race, believing it will cure her infertility.",
+        },
+        {
+          question: "What is the role of the soothsayer in Act 1 Scene 2?",
+          options: [
+            "He entertains the crowd",
+            "He warns Caesar",
+            "He leads the festival",
+            "He arrests Cassius",
+          ],
+          answer: "He warns Caesar",
+          explanation:
+            "The soothsayer warns Caesar to beware the Ides of March.",
+        },
+        {
+          question:
+            "How does Caesar respond after being warned about the Ides of March?",
+          options: [
+            "He leaves Rome",
+            "He laughs at the warning",
+            "He ignores it",
+            "He asks for more details",
+          ],
+          answer: "He ignores it",
+          explanation:
+            "Caesar dismisses the warning and does not take it seriously.",
+        },
+        {
+          question: "Who is first to express concern about Caesar’s ambition?",
+          options: ["Casca", "Antony", "Cassius", "Cicero"],
+          answer: "Cassius",
+          explanation:
+            "Cassius is the first to voice worries about Caesar's ambitions.",
+        },
+        {
+          question: "What is Cassius’s relationship with Brutus?",
+          options: [
+            "Enemies",
+            "Colleagues",
+            "Friends and fellow senators",
+            "Strangers",
+          ],
+          answer: "Friends and fellow senators",
+          explanation: "Cassius and Brutus are friends and both are senators.",
+        },
+        {
+          question: "Why does Cassius want Brutus to join the conspiracy?",
+          options: [
+            "Brutus is wealthy",
+            "Brutus is popular and respected",
+            "Brutus hates Caesar",
+            "Brutus is related to Cassius",
+          ],
+          answer: "Brutus is popular and respected",
+          explanation:
+            "Cassius knows Brutus’s reputation will help legitimize the conspiracy.",
+        },
+        {
+          question:
+            "Who tells Brutus and Cassius about Caesar’s refusal of the crown?",
+          options: ["Antony", "Casca", "Portia", "Cicero"],
+          answer: "Casca",
+          explanation:
+            "Casca recounts the events involving Caesar and the crown.",
+        },
+        {
+          question: "How does Casca describe the crowd’s reaction?",
+          options: ["Angry", "Excited and supportive", "Silent", "Confused"],
+          answer: "Excited and supportive",
+          explanation:
+            "Casca says the crowd cheered and celebrated Caesar’s refusal.",
+        },
+        {
+          question: "What does Cassius say about Caesar’s physical abilities?",
+          options: [
+            "He is weak and sickly",
+            "He is strong and healthy",
+            "He is taller than others",
+            "He is brave",
+          ],
+          answer: "He is weak and sickly",
+          explanation: "Cassius points out Caesar’s weaknesses to Brutus.",
+        },
+        {
+          question: "What is Antony’s attitude towards Caesar?",
+          options: ["Hostile", "Loyal", "Indifferent", "Jealous"],
+          answer: "Loyal",
+          explanation: "Antony is loyal and supportive towards Caesar.",
+        },
+        {
+          question: "Who plans to send forged letters to Brutus?",
+          options: ["Cassius", "Casca", "Antony", "Cicero"],
+          answer: "Cassius",
+          explanation:
+            "Cassius intends to send forged letters to influence Brutus.",
+        },
+        {
+          question: "Which festival is celebrated in Act 1 Scene 2?",
+          options: ["Saturnalia", "Lupercal", "Floralia", "Bacchanalia"],
+          answer: "Lupercal",
+          explanation: "The festival of Lupercal is celebrated in this scene.",
+        },
+        {
+          question: "Who is Calpurnia?",
+          options: [
+            "Caesar’s wife",
+            "Brutus’s sister",
+            "Cassius’s cousin",
+            "Antony’s friend",
+          ],
+          answer: "Caesar’s wife",
+          explanation: "Calpurnia is Julius Caesar’s wife.",
+        },
+        {
+          question: "How many times does Caesar refuse the crown?",
+          options: ["Once", "Twice", "Three times", "Four times"],
+          answer: "Three times",
+          explanation: "Caesar refuses the crown three times.",
+        },
+        {
+          question: "Who narrates the details of the crown offering?",
+          options: ["Casca", "Cassius", "Antony", "Cicero"],
+          answer: "Casca",
+          explanation:
+            "Casca provides a detailed account of the crown offering.",
+        },
+        {
+          question:
+            "What does Cassius mean by ‘The fault, dear Brutus, is not in our stars, but in ourselves’?",
+          options: [
+            "Stars cause all problems",
+            "People control their own fate",
+            "Brutus is unlucky",
+            "Cassius believes in astrology",
+          ],
+          answer: "People control their own fate",
+          explanation:
+            "Cassius means that people can change their destiny through action.",
+        },
+        {
+          question: "Who does Caesar consider dangerous?",
+          options: ["Casca", "Cassius", "Cicero", "Antony"],
+          answer: "Cassius",
+          explanation:
+            "Caesar is wary of Cassius’s ambitions and intelligence.",
+        },
+        {
+          question: "How does Brutus feel about Caesar’s rise to power?",
+          options: [
+            "He is jealous",
+            "He is conflicted and worried",
+            "He is supportive",
+            "He is indifferent",
+          ],
+          answer: "He is conflicted and worried",
+          explanation:
+            "Brutus struggles between loyalty to Caesar and his concern for Rome.",
+        },
+        {
+          question: "Who is described as having a ‘lean and hungry look’?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Cassius",
+          explanation: "Caesar says Cassius has a lean and hungry look.",
+        },
+        {
+          question: "Who is respected for his honor and integrity?",
+          options: ["Cassius", "Brutus", "Casca", "Antony"],
+          answer: "Brutus",
+          explanation:
+            "Brutus is widely respected for his honor and integrity.",
+        },
+        {
+          question: "What is the crowd’s attitude towards Caesar?",
+          options: [
+            "They dislike him",
+            "They cheer for him",
+            "They ignore him",
+            "They boo him",
+          ],
+          answer: "They cheer for him",
+          explanation: "The crowd is enthusiastic and cheers for Caesar.",
+        },
+        {
+          question:
+            "Who expresses skepticism about Caesar’s refusal of the crown?",
+          options: ["Cassius", "Casca", "Brutus", "Antony"],
+          answer: "Casca",
+          explanation: "Casca doubts the sincerity of Caesar’s refusal.",
+        },
+        {
+          question: "Who is Cicero?",
+          options: ["A senator", "A conspirator", "A soothsayer", "A soldier"],
+          answer: "A senator",
+          explanation:
+            "Cicero is a respected Roman senator mentioned in conversation.",
+        },
+        {
+          question: "How does Cassius try to persuade Brutus?",
+          options: [
+            "Threats and force",
+            "Flattery and forged letters",
+            "Money and gifts",
+            "Insults and lies",
+          ],
+          answer: "Flattery and forged letters",
+          explanation:
+            "Cassius uses flattery and plans to use forged letters to persuade Brutus.",
+        },
+        {
+          question: "What does Cassius think about accepting a king in Rome?",
+          options: [
+            "It is necessary",
+            "It is dangerous",
+            "It is honorable",
+            "It is popular",
+          ],
+          answer: "It is dangerous",
+          explanation: "Cassius believes having a king is dangerous for Rome.",
+        },
+        {
+          question:
+            "What is the main theme of the conversation between Cassius and Brutus?",
+          options: [
+            "Friendship",
+            "Ambition and conspiracy",
+            "Love",
+            "Religion",
+          ],
+          answer: "Ambition and conspiracy",
+          explanation:
+            "Their conversation centers on Caesar’s ambition and plans for conspiracy.",
+        },
+        {
+          question: "Whose loyalty does Cassius want to win?",
+          options: ["Casca", "Brutus", "Antony", "Cicero"],
+          answer: "Brutus",
+          explanation: "Cassius wants Brutus to join the conspiracy.",
+        },
+        {
+          question: "Who is most loyal to Caesar?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Antony",
+          explanation: "Antony is Caesar’s loyal friend and supporter.",
+        },
+        {
+          question: "Who describes Caesar’s fit and fainting?",
+          options: ["Casca", "Brutus", "Cassius", "Antony"],
+          answer: "Casca",
+          explanation:
+            "Casca narrates Caesar’s fainting after refusing the crown.",
+        },
+        {
+          question: "What is Cassius’s view on fate?",
+          options: [
+            "It is unchangeable",
+            "It is in people’s control",
+            "It is decided by the gods",
+            "It is a mystery",
+          ],
+          answer: "It is in people’s control",
+          explanation: "Cassius believes people can shape their own destiny.",
+        },
+        {
+          question: "How does Brutus react to Cassius’s arguments?",
+          options: [
+            "He agrees immediately",
+            "He is thoughtful and hesitant",
+            "He ignores Cassius",
+            "He is angry",
+          ],
+          answer: "He is thoughtful and hesitant",
+          explanation:
+            "Brutus listens carefully but does not agree immediately.",
+        },
+        {
+          question: "Who is the main driving force behind the conspiracy?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Cassius",
+          explanation:
+            "Cassius is the mastermind behind the plot against Caesar.",
+        },
+        {
+          question: "Which character is cynical and sarcastic about events?",
+          options: ["Brutus", "Casca", "Antony", "Cassius"],
+          answer: "Casca",
+          explanation: "Casca’s tone is often cynical and sarcastic.",
+        },
+        {
+          question: "Who is described as ‘ambitious’ in this scene?",
+          options: ["Brutus", "Cassius", "Caesar", "Casca"],
+          answer: "Caesar",
+          explanation: "Caesar’s ambition is a concern for Brutus and Cassius.",
+        },
+        {
+          question: "What literary device is used in the soothsayer’s warning?",
+          options: ["Irony", "Foreshadowing", "Simile", "Alliteration"],
+          answer: "Foreshadowing",
+          explanation: "The warning foreshadows Caesar’s fate.",
+        },
+        {
+          question: "What is Cassius’s attitude toward Caesar’s power?",
+          options: [
+            "Supportive",
+            "Resentful and jealous",
+            "Indifferent",
+            "Fearful",
+          ],
+          answer: "Resentful and jealous",
+          explanation: "Cassius resents and envies Caesar’s power.",
+        },
+        {
+          question:
+            "Who is conflicted between personal loyalty and public duty?",
+          options: ["Cassius", "Casca", "Brutus", "Antony"],
+          answer: "Brutus",
+          explanation:
+            "Brutus struggles with loyalty to Caesar and duty to Rome.",
+        },
+        {
+          question: "What is the effect of the crowd’s support for Caesar?",
+          options: [
+            "It encourages the conspirators",
+            "It frightens Caesar",
+            "It ends the festival",
+            "It pleases Cassius",
+          ],
+          answer: "It encourages the conspirators",
+          explanation: "The crowd’s support makes Cassius more determined.",
+        },
+        {
+          question: "Who is athletic and runs in the Lupercal race?",
+          options: ["Cassius", "Antony", "Brutus", "Casca"],
+          answer: "Antony",
+          explanation: "Antony is athletic and runs in the race.",
+        },
+        {
+          question: "How does Cassius view Caesar’s weaknesses?",
+          options: [
+            "He ignores them",
+            "He exaggerates them",
+            "He is sympathetic",
+            "He is amused",
+          ],
+          answer: "He exaggerates them",
+          explanation: "Cassius highlights and exaggerates Caesar’s flaws.",
+        },
+        {
+          question: "What does Cassius compare Caesar to?",
+          options: ["A lion", "A god", "Colossus", "A king"],
+          answer: "Colossus",
+          explanation:
+            "Cassius uses the image of Colossus to describe Caesar’s power.",
+        },
+        {
+          question: "Who is chosen to deliver forged letters?",
+          options: ["Casca", "Cassius", "Brutus", "Cicero"],
+          answer: "Cassius",
+          explanation: "Cassius plans to send forged letters to Brutus.",
+        },
+        {
+          question: "Who expresses doubt about Caesar’s intentions?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Casca",
+          explanation: "Casca doubts Caesar’s sincerity in refusing the crown.",
+        },
+        {
+          question: "Who is described as ‘noble’ and well respected?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Brutus",
+          explanation: "Brutus is respected for his noble character.",
+        },
+        {
+          question: "How is foreshadowing used in this scene?",
+          options: [
+            "Through crowd’s cheers",
+            "Through Cassius’s jealousy",
+            "Through the soothsayer’s warning",
+            "Through Caesar’s speech",
+          ],
+          answer: "Through the soothsayer’s warning",
+          explanation: "The soothsayer’s warning hints at Caesar’s fate.",
+        },
+        {
+          question: "Who is the most manipulative character in this scene?",
+          options: ["Brutus", "Cassius", "Casca", "Antony"],
+          answer: "Cassius",
+          explanation:
+            "Cassius manipulates Brutus and others to join the conspiracy.",
+        },
+        {
+          question: "Who is present at the festival along with Caesar?",
+          options: [
+            "Calpurnia, Antony, Brutus",
+            "Portia, Cassius, Casca",
+            "Cicero, Decius, Metellus",
+            "Casca, Cinna, Trebonius",
+          ],
+          answer: "Calpurnia, Antony, Brutus",
+          explanation: "They are present with Caesar during Lupercal.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

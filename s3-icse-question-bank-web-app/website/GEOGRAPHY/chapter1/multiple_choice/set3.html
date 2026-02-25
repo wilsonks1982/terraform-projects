@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Geography Chapter 1: Our World</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Geography Chapter 1: Our World - Set 3</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Earth as a planet
+        {
+          question: "Which planet is called the 'home of humankind'?",
+          options: ["Earth", "Mars", "Venus", "Jupiter"],
+          answer: "Earth",
+          explanation: "Earth has the conditions required for life.",
+        },
+        {
+          question: "The Earth is not a perfect sphere, but an:",
+          options: ["Oblate spheroid", "Oval", "Cube", "Cylinder"],
+          answer: "Oblate spheroid",
+          explanation: "Earth is flattened at poles and bulged at equator.",
+        },
+        {
+          question: "Which of the following is essential for life on Earth?",
+          options: ["Water", "Extreme cold", "No atmosphere", "No sunlight"],
+          answer: "Water",
+          explanation: "Water is necessary for life.",
+        },
+        {
+          question: "Which feature makes Earth unique among planets?",
+          options: [
+            "Has liquid water",
+            "Has rings",
+            "Is the largest",
+            "Is the hottest",
+          ],
+          answer: "Has liquid water",
+          explanation: "Earth is the only planet with abundant liquid water.",
+        },
+        {
+          question: "Earth is also called the:",
+          options: [
+            "Blue Planet",
+            "Red Planet",
+            "Green Planet",
+            "Giant Planet",
+          ],
+          answer: "Blue Planet",
+          explanation: "Due to its water, Earth looks blue from space.",
+        },
+
+        // Latitudes
+        {
+          question: "What is meant by latitude?",
+          options: [
+            "Angular distance north or south of the Equator",
+            "Angular distance east or west of Prime Meridian",
+            "Distance above sea level",
+            "Distance between two places",
+          ],
+          answer: "Angular distance north or south of the Equator",
+          explanation: "Latitude is measured from the Equator.",
+        },
+        {
+          question: "Which latitude is at 0°?",
+          options: [
+            "Equator",
+            "Prime Meridian",
+            "Tropic of Cancer",
+            "Arctic Circle",
+          ],
+          answer: "Equator",
+          explanation: "Equator is the main latitude at 0°.",
+        },
+        {
+          question: "Which latitude is at 23½°N?",
+          options: [
+            "Tropic of Cancer",
+            "Tropic of Capricorn",
+            "Arctic Circle",
+            "Equator",
+          ],
+          answer: "Tropic of Cancer",
+          explanation: "Tropic of Cancer is at 23½° north.",
+        },
+        {
+          question: "Which latitude is at 66½°S?",
+          options: [
+            "Antarctic Circle",
+            "Arctic Circle",
+            "Equator",
+            "Tropic of Capricorn",
+          ],
+          answer: "Antarctic Circle",
+          explanation: "Antarctic Circle is at 66½° south.",
+        },
+        {
+          question: "Parallels of latitude run:",
+          options: ["East-West", "North-South", "Diagonal", "Vertical"],
+          answer: "East-West",
+          explanation: "Latitudes run parallel east-west.",
+        },
+
+        {
+          question:
+            "Which latitude divides the Earth into Northern and Southern Hemispheres?",
+          options: [
+            "Equator",
+            "Prime Meridian",
+            "Tropic of Cancer",
+            "Tropic of Capricorn",
+          ],
+          answer: "Equator",
+          explanation: "Equator is at 0°, dividing Earth.",
+        },
+        {
+          question: "Which of the following is NOT a main latitude?",
+          options: [
+            "Prime Meridian",
+            "Tropic of Cancer",
+            "Arctic Circle",
+            "Equator",
+          ],
+          answer: "Prime Meridian",
+          explanation: "Prime Meridian is a longitude.",
+        },
+        {
+          question: "Latitudes are useful for:",
+          options: [
+            "Determining climate zones",
+            "Calculating time",
+            "Measuring altitude",
+            "Predicting rainfall",
+          ],
+          answer: "Determining climate zones",
+          explanation: "Different latitudes have different climates.",
+        },
+        {
+          question: "The Tropic of Capricorn is located at:",
+          options: ["23½°S", "23½°N", "66½°S", "0°"],
+          answer: "23½°S",
+          explanation: "Tropic of Capricorn is in the southern hemisphere.",
+        },
+        {
+          question: "The Arctic Circle is located at:",
+          options: ["66½°N", "66½°S", "23½°N", "0°"],
+          answer: "66½°N",
+          explanation: "Arctic Circle is in the northern hemisphere.",
+        },
+
+        // Longitudes
+        {
+          question: "What is longitude?",
+          options: [
+            "Angular distance east or west of the Prime Meridian",
+            "Angular distance north or south of the Equator",
+            "Distance above sea level",
+            "Distance between two places",
+          ],
+          answer: "Angular distance east or west of the Prime Meridian",
+          explanation: "Longitude is measured from Prime Meridian.",
+        },
+        {
+          question: "Prime Meridian is at which degree?",
+          options: ["0°", "180°", "23½°N", "90°"],
+          answer: "0°",
+          explanation: "Prime Meridian divides east and west.",
+        },
+        {
+          question: "The International Date Line is at:",
+          options: ["180°", "0°", "90°", "23½°"],
+          answer: "180°",
+          explanation: "IDL is at 180° longitude.",
+        },
+        {
+          question: "Longitudes are also called:",
+          options: ["Meridians", "Parallels", "Circles", "Axes"],
+          answer: "Meridians",
+          explanation: "Longitudes are called meridians.",
+        },
+        {
+          question: "Which hemisphere is to the west of the Prime Meridian?",
+          options: [
+            "Western Hemisphere",
+            "Eastern Hemisphere",
+            "Northern Hemisphere",
+            "Southern Hemisphere",
+          ],
+          answer: "Western Hemisphere",
+          explanation: "West of 0° is the Western Hemisphere.",
+        },
+
+        {
+          question: "Which longitude is used for Indian Standard Time?",
+          options: ["82½°E", "0°", "180°", "23½°N"],
+          answer: "82½°E",
+          explanation: "IST is calculated from 82½°E longitude.",
+        },
+        {
+          question: "How many time zones are there worldwide?",
+          options: ["24", "12", "48", "360"],
+          answer: "24",
+          explanation: "One for each hour.",
+        },
+        {
+          question: "Greenwich Mean Time is based on:",
+          options: [
+            "Prime Meridian",
+            "Equator",
+            "Tropic of Cancer",
+            "International Date Line",
+          ],
+          answer: "Prime Meridian",
+          explanation: "GMT is based at 0° longitude.",
+        },
+        {
+          question: "The Eastern Hemisphere lies to the:",
+          options: [
+            "East of the Prime Meridian",
+            "West of the Prime Meridian",
+            "North of the Equator",
+            "South of the Equator",
+          ],
+          answer: "East of the Prime Meridian",
+          explanation: "Eastern Hemisphere is east of 0°.",
+        },
+        {
+          question: "Local time at a place is determined by its:",
+          options: ["Longitude", "Latitude", "Altitude", "Climate"],
+          answer: "Longitude",
+          explanation: "Longitude determines local time.",
+        },
+
+        // Using latitudes and longitudes
+        {
+          question: "Latitudes and longitudes form the:",
+          options: [
+            "Geographic grid",
+            "Climate zones",
+            "Altitude lines",
+            "Rainfall map",
+          ],
+          answer: "Geographic grid",
+          explanation: "The grid helps locate places.",
+        },
+        {
+          question: "If it's 12 noon at Greenwich, what is the time at 45°E?",
+          options: ["3:00 PM", "9:00 AM", "12:00 PM", "6:00 PM"],
+          answer: "3:00 PM",
+          explanation:
+            "Each degree is 4 minutes; 45° is 180 min = 3 hours ahead.",
+        },
+        {
+          question: "How many degrees does Earth rotate per hour?",
+          options: ["15°", "30°", "360°", "24°"],
+          answer: "15°",
+          explanation: "Earth rotates 15° per hour.",
+        },
+        {
+          question: "What is a Great Circle?",
+          options: [
+            "Largest circle that can be drawn on a sphere",
+            "Smallest circle on Earth",
+            "Circle passing through the Poles",
+            "Circle at the Equator only",
+          ],
+          answer: "Largest circle that can be drawn on a sphere",
+          explanation: "Great Circles divide the sphere into two equal halves.",
+        },
+        {
+          question: "Which of the following is a Great Circle?",
+          options: [
+            "Equator",
+            "Tropic of Cancer",
+            "Arctic Circle",
+            "Prime Meridian",
+          ],
+          answer: "Equator",
+          explanation: "Equator is a Great Circle.",
+        },
+
+        {
+          question: "Great Circles are useful for:",
+          options: [
+            "Finding shortest path between two places",
+            "Calculating rainfall",
+            "Measuring altitude",
+            "Predicting climate",
+          ],
+          answer: "Finding shortest path between two places",
+          explanation: "Great Circles are used in navigation.",
+        },
+        {
+          question: "What are meridians?",
+          options: [
+            "Lines of longitude",
+            "Lines of latitude",
+            "Great Circles",
+            "Circles at equator",
+          ],
+          answer: "Lines of longitude",
+          explanation: "Meridians are lines of longitude.",
+        },
+        {
+          question:
+            "Which line divides the Earth into Eastern and Western hemispheres?",
+          options: [
+            "Prime Meridian",
+            "Equator",
+            "Tropic of Cancer",
+            "Arctic Circle",
+          ],
+          answer: "Prime Meridian",
+          explanation: "Prime Meridian is at 0° longitude.",
+        },
+        {
+          question: "Which circle passes through the North and South Poles?",
+          options: [
+            "Prime Meridian",
+            "Equator",
+            "Tropic of Cancer",
+            "Arctic Circle",
+          ],
+          answer: "Prime Meridian",
+          explanation: "Prime Meridian passes through both poles.",
+        },
+        {
+          question: "A place’s location can be found using:",
+          options: [
+            "Latitude and Longitude",
+            "Altitude",
+            "Climate",
+            "Rainfall",
+          ],
+          answer: "Latitude and Longitude",
+          explanation: "Grid system helps find precise locations.",
+        },
+
+        // Rotation and Revolution
+        {
+          question: "Earth rotates in which direction?",
+          options: [
+            "West to East",
+            "East to West",
+            "North to South",
+            "South to North",
+          ],
+          answer: "West to East",
+          explanation: "This causes sunrise in the east.",
+        },
+        {
+          question: "Earth’s rotational speed at the equator is about:",
+          options: ["1670 km/h", "1000 km/h", "360 km/h", "6000 km/h"],
+          answer: "1670 km/h",
+          explanation: "This is the rotational speed at the equator.",
+        },
+        {
+          question: "A major effect of Earth's rotation is:",
+          options: [
+            "Day and night",
+            "Seasonal changes",
+            "Earthquakes",
+            "Tides",
+          ],
+          answer: "Day and night",
+          explanation: "Rotation causes day and night.",
+        },
+        {
+          question: "The sun rises in the east due to:",
+          options: [
+            "Earth rotating west to east",
+            "Earth is flat",
+            "Sun moving around Earth",
+            "Earth rotating east to west",
+          ],
+          answer: "Earth rotating west to east",
+          explanation: "Earth’s rotation causes sunrise in east.",
+        },
+        {
+          question: "The Coriolis effect causes:",
+          options: [
+            "Deflection of winds and ocean currents",
+            "Change in seasons",
+            "Occurrence of tides",
+            "Earthquakes",
+          ],
+          answer: "Deflection of winds and ocean currents",
+          explanation: "Coriolis effect deflects winds and currents.",
+        },
+
+        {
+          question: "How long does Earth take to rotate once?",
+          options: ["24 hours", "365 days", "12 hours", "1 year"],
+          answer: "24 hours",
+          explanation: "One rotation = one day.",
+        },
+        {
+          question: "Earth’s movement around the Sun is called:",
+          options: ["Revolution", "Rotation", "Orbit", "Axis"],
+          answer: "Revolution",
+          explanation: "Revolution causes seasons.",
+        },
+        {
+          question: "Earth’s axis is tilted at:",
+          options: ["66½°", "23½°", "90°", "45°"],
+          answer: "66½°",
+          explanation: "The axis is tilted at 66½°.",
+        },
+        {
+          question: "How long does Earth take to complete one revolution?",
+          options: ["365¼ days", "24 hours", "30 days", "6 months"],
+          answer: "365¼ days",
+          explanation: "Revolution = 1 year.",
+        },
+        {
+          question: "Equinoxes occur when:",
+          options: [
+            "Day and night are equal",
+            "Longest day occurs",
+            "Shortest day occurs",
+            "Sun is overhead at Tropics",
+          ],
+          answer: "Day and night are equal",
+          explanation: "Equinoxes are twice a year.",
+        },
+
+        {
+          question: "Solstices mark:",
+          options: [
+            "Longest and shortest days",
+            "Equal day and night",
+            "Moon’s position",
+            "Earthquake events",
+          ],
+          answer: "Longest and shortest days",
+          explanation: "Solstices indicate extremes in day length.",
+        },
+        {
+          question: "Equinoxes occur in which months?",
+          options: [
+            "March and September",
+            "June and December",
+            "January and July",
+            "April and October",
+          ],
+          answer: "March and September",
+          explanation: "Equinoxes: 21 March & 23 September.",
+        },
+        {
+          question: "Solstices occur in which months?",
+          options: [
+            "June and December",
+            "March and September",
+            "January and July",
+            "April and October",
+          ],
+          answer: "June and December",
+          explanation: "Solstices: 21 June & 22 December.",
+        },
+        {
+          question: "Seasonal changes occur because of:",
+          options: [
+            "Earth’s revolution and tilt",
+            "Earth’s rotation",
+            "Moon’s revolution",
+            "Earthquakes",
+          ],
+          answer: "Earth’s revolution and tilt",
+          explanation: "Seasonal changes are due to revolution and tilt.",
+        },
+        {
+          question: "Spring in the Northern Hemisphere begins at:",
+          options: [
+            "March Equinox",
+            "June Solstice",
+            "September Equinox",
+            "December Solstice",
+          ],
+          answer: "March Equinox",
+          explanation: "Spring begins at March Equinox.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                      <div class="question-title">${
+                        idx + 1
+                      }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                      <div class="options">
+                        ${q.options
+                          .map(
+                            (opt) =>
+                              `<label>
+                            <input type="radio" name="q${idx}" value="${opt}" required>
+                            ${opt}
+                          </label>`
+                          )
+                          .join("")}
+                      </div>
+                    `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                      <summary>
+                        <span class="${
+                          userAnswer === q.answer ? "correct" : "incorrect"
+                        }">
+                          ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                        </span>
+                      </summary>
+                      <div>
+                        Your answer: <b>${
+                          userAnswer !== null
+                            ? userAnswer
+                            : "No answer selected"
+                        }</b><br>
+                        Correct answer: <b>${q.answer}</b><br>
+                        <span>${
+                          userAnswer === q.answer
+                            ? '<span style="color:green;">✔ Correct</span>'
+                            : '<span style="color: #a40;">✘ Incorrect</span>'
+                        }</span>
+                        <br>
+                        <div><b>Explanation:</b> ${q.explanation}</div>
+                      </div>
+                    `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

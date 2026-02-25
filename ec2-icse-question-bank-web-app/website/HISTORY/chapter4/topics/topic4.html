@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Administration under the Mauryan Empire</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `What was the capital of the Mauryan Empire?`,
+          options: ["Pataliputra", "Taxila", "Ujjain", "Kalinga"],
+          answer: "Pataliputra",
+          explanation: `Pataliputra was the administrative center of the Mauryan Empire.`,
+        },
+        {
+          question: `Who was the chief architect of Mauryan administration?`,
+          options: [
+            "Kautilya (Chanakya)",
+            "Ashoka",
+            "Bindusara",
+            "Megasthenes",
+          ],
+          answer: "Kautilya (Chanakya)",
+          explanation: `Kautilya (Chanakya) played a key role in organizing the Mauryan administration.`,
+        },
+        {
+          question: `Which ancient text describes the administrative system of the Mauryan Empire?`,
+          options: ["Arthashastra", "Indica", "Rajatarangini", "Ramayana"],
+          answer: "Arthashastra",
+          explanation: `"Arthashastra" by Kautilya details Mauryan administration.`,
+        },
+        {
+          question: `Who was the head of the Mauryan bureaucracy?`,
+          options: [
+            "Mantri (Chief Minister)",
+            "Senapati",
+            "Sannidhata",
+            "Pradeshika",
+          ],
+          answer: "Mantri (Chief Minister)",
+          explanation: `The Mantri oversaw the bureaucracy under the king.`,
+        },
+        {
+          question: `What was the primary responsibility of the Sannidhata?`,
+          options: [
+            "Treasurer",
+            "Chief Priest",
+            "Military Commander",
+            "Judicial Head",
+          ],
+          answer: "Treasurer",
+          explanation: `The Sannidhata was in charge of the treasury.`,
+        },
+        {
+          question: `Who was responsible for maintaining law and order in Mauryan cities?`,
+          options: ["Nagarika", "Dhamma Mahamatra", "Pradeshika", "Sannidhata"],
+          answer: "Nagarika",
+          explanation: `The Nagarika was the city superintendent responsible for law and order.`,
+        },
+        {
+          question: `What was the role of the Samaharta in the Mauryan Empire?`,
+          options: [
+            "Revenue collector",
+            "Chief Minister",
+            "Military General",
+            "Judge",
+          ],
+          answer: "Revenue collector",
+          explanation: `The Samaharta was responsible for collecting state revenue.`,
+        },
+        {
+          question: `Which official was in charge of villages under Mauryan rule?`,
+          options: ["Gramika", "Nagarika", "Sannidhata", "Samaharta"],
+          answer: "Gramika",
+          explanation: `Gramika was the village headman.`,
+        },
+        {
+          question: `How was the Mauryan Empire administratively divided?`,
+          options: ["Provinces", "Districts", "Kingdoms", "Mandals"],
+          answer: "Provinces",
+          explanation: `The empire was divided into provinces, each governed by a Kumara or provincial governor.`,
+        },
+        {
+          question: `Who governed the provinces in the Mauryan Empire?`,
+          options: ["Kumara (Royal Prince)", "Mantri", "Senapati", "Mahamatra"],
+          answer: "Kumara (Royal Prince)",
+          explanation: `Royal princes (Kumaras) served as provincial governors.`,
+        },
+        {
+          question: `What was the function of Mahamatras in Mauryan administration?`,
+          options: [
+            "Senior officials with various duties",
+            "Priests",
+            "Artists",
+            "Soldiers",
+          ],
+          answer: "Senior officials with various duties",
+          explanation: `Mahamatras were senior officials overseeing administration, law, and welfare.`,
+        },
+        {
+          question: `Which foreign ambassador described the Mauryan administration?`,
+          options: ["Megasthenes", "Ptolemy", "Herodotus", "Fa Hien"],
+          answer: "Megasthenes",
+          explanation: `Megasthenes, a Greek ambassador, wrote "Indica" about Mauryan India.`,
+        },
+        {
+          question: `What system did the Mauryan rulers use to spy on officials?`,
+          options: [
+            "Espionage/Secret agents",
+            "Open meetings",
+            "Town criers",
+            "Religious rituals",
+          ],
+          answer: "Espionage/Secret agents",
+          explanation: `Kautilya advocated a system of espionage to ensure loyalty and efficiency.`,
+        },
+        {
+          question: `What was the main source of revenue in the Mauryan Empire?`,
+          options: ["Land tax", "Trade tax", "Military loot", "Donations"],
+          answer: "Land tax",
+          explanation: `Agricultural land tax was the primary source of state revenue.`,
+        },
+        {
+          question: `Which department supervised trade and commerce in Mauryan administration?`,
+          options: ["Panyadhyaksha", "Senapati", "Nagarika", "Gramika"],
+          answer: "Panyadhyaksha",
+          explanation: `Panyadhyaksha was the superintendent of trade and commerce.`,
+        },
+        {
+          question: `What was the Mauryan approach to the welfare of people?`,
+          options: [
+            "State welfare",
+            "Laissez-faire",
+            "Militarism",
+            "Feudalism",
+          ],
+          answer: "State welfare",
+          explanation: `The Mauryan government took active measures for public welfare.`,
+        },
+        {
+          question: `Who was responsible for military management in the Mauryan Empire?`,
+          options: ["Senapati", "Mantri", "Sannidhata", "Dhamma Mahamatra"],
+          answer: "Senapati",
+          explanation: `Senapati was the commander-in-chief of the Mauryan army.`,
+        },
+        {
+          question: `Which official managed the forests and mines in the Mauryan Empire?`,
+          options: ["Akaradhyaksha", "Gramika", "Nagarika", "Samaharta"],
+          answer: "Akaradhyaksha",
+          explanation: `Akaradhyaksha supervised mines and forests.`,
+        },
+        {
+          question: `How did the Mauryan rulers maintain control over distant provinces?`,
+          options: [
+            "Royal princes as governors",
+            "Local kings",
+            "Priests",
+            "Autonomous rulers",
+          ],
+          answer: "Royal princes as governors",
+          explanation: `Royal princes (Kumaras) were appointed as provincial governors.`,
+        },
+        {
+          question: `What was the role of Dhamma Mahamatras under Ashoka?`,
+          options: [
+            "Promoted moral and ethical values",
+            "Collected taxes",
+            "Commanded the army",
+            "Built roads",
+          ],
+          answer: "Promoted moral and ethical values",
+          explanation: `Dhamma Mahamatras promoted ethical conduct and welfare.`,
+        },
+        {
+          question: `Which aspect of Mauryan administration was described in the Arthashastra?`,
+          options: [
+            "Centralized bureaucracy",
+            "Feudal lords",
+            "Religious rituals",
+            "Democracy",
+          ],
+          answer: "Centralized bureaucracy",
+          explanation: `"Arthashastra" describes the centralized and hierarchical bureaucracy.`,
+        },
+        {
+          question: `Which institution served as the supreme court in the Mauryan Empire?`,
+          options: ["King’s court", "Senapati", "Gramika", "Nagarika"],
+          answer: "King’s court",
+          explanation: `The king’s court was the highest judicial authority.`,
+        },
+        {
+          question: `What was the role of Pradeshika in Mauryan administration?`,
+          options: [
+            "District officer",
+            "Chief priest",
+            "City head",
+            "Army officer",
+          ],
+          answer: "District officer",
+          explanation: `Pradeshika acted as the district officer.`,
+        },
+        {
+          question: `How was justice administered in the Mauryan Empire?`,
+          options: [
+            "By officials and king",
+            "By priests",
+            "By local councils",
+            "By merchants",
+          ],
+          answer: "By officials and king",
+          explanation: `Justice was administered by officials and the king himself.`,
+        },
+        {
+          question: `Which department regulated weights and measures in the Mauryan Empire?`,
+          options: [
+            "Panyadhyaksha",
+            "Akaradhyaksha",
+            "Senapati",
+            "Dhamma Mahamatra",
+          ],
+          answer: "Panyadhyaksha",
+          explanation: `Panyadhyaksha regulated weights and measures in trade.`,
+        },
+        {
+          question: `What was the role of Gopa in Mauryan administration?`,
+          options: [
+            "Accountant of villages",
+            "Military officer",
+            "Trade supervisor",
+            "Religious leader",
+          ],
+          answer: "Accountant of villages",
+          explanation: `Gopa kept records of village accounts and population.`,
+        },
+        {
+          question: `How did the Mauryan administration ensure the welfare of animals?`,
+          options: [
+            "Veterinary hospitals",
+            "Animal sacrifices",
+            "Ignoring animal welfare",
+            "No measures",
+          ],
+          answer: "Veterinary hospitals",
+          explanation: `Mauryan rulers, especially Ashoka, established veterinary hospitals.`,
+        },
+        {
+          question: `Which Mauryan ruler is famous for his welfare measures?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dhanananda"],
+          answer: "Ashoka",
+          explanation: `Ashoka is renowned for his welfare policies and public works.`,
+        },
+        {
+          question: `What was unique about Mauryan administrative records?`,
+          options: [
+            "Kept detailed written records",
+            "Oral traditions only",
+            "No records",
+            "Religious scriptures",
+          ],
+          answer: "Kept detailed written records",
+          explanation: `Mauryan officials maintained detailed written records of administration.`,
+        },
+        {
+          question: `What was the Mauryan approach to irrigation and agriculture?`,
+          options: [
+            "State supervision and support",
+            "Ignored agriculture",
+            "Private management",
+            "Feudal lords",
+          ],
+          answer: "State supervision and support",
+          explanation: `The state supervised irrigation and supported agricultural activities.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

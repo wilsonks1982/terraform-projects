@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 1. OOP Concepts</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 1. OOP Concepts - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Principles of Object Oriented Programming
+        {
+          question:
+            "Which principle of OOP refers to using objects to represent real-world entities?",
+          options: [
+            "Abstraction",
+            "Encapsulation",
+            "Inheritance",
+            "Polymorphism",
+          ],
+          answer: "Abstraction",
+          explanation:
+            "Abstraction models real-world entities by showing only essential features.",
+        },
+        {
+          question: "Encapsulation is best described as:",
+          options: [
+            "Binding data and functions together",
+            "Acquiring properties from another class",
+            "Changing form",
+            "Hiding unnecessary details",
+          ],
+          answer: "Binding data and functions together",
+          explanation: "Encapsulation keeps related data and methods together.",
+        },
+        {
+          question:
+            "Which OOP principle allows a subclass to use properties of a superclass?",
+          options: [
+            "Inheritance",
+            "Encapsulation",
+            "Abstraction",
+            "Polymorphism",
+          ],
+          answer: "Inheritance",
+          explanation:
+            "Inheritance is acquiring properties from a parent class.",
+        },
+        {
+          question: "Polymorphism enables:",
+          options: [
+            "One function behaving in different ways",
+            "Binding data together",
+            "Securing data",
+            "Reusing code",
+          ],
+          answer: "One function behaving in different ways",
+          explanation: "Polymorphism is many forms for the same interface.",
+        },
+        {
+          question: "Data abstraction hides:",
+          options: [
+            "Internal implementation details",
+            "Data and methods",
+            "Inheritance hierarchy",
+            "Multiple forms",
+          ],
+          answer: "Internal implementation details",
+          explanation: "Abstraction shows only what is necessary.",
+        },
+
+        // Real Life Examples of OOP Principles
+        {
+          question: "Encapsulation in real life is like:",
+          options: [
+            "A capsule enclosing medicine",
+            "Child inheriting eye color",
+            "ATM showing balance",
+            "Person acting in different roles",
+          ],
+          answer: "A capsule enclosing medicine",
+          explanation: "Encapsulation is hiding data inside.",
+        },
+        {
+          question: "Inheritance can be explained by:",
+          options: [
+            "A child inheriting traits from parents",
+            "Capsule hiding medicine",
+            "ATM showing only balance",
+            "One object acting in many ways",
+          ],
+          answer: "A child inheriting traits from parents",
+          explanation: "Inheritance is passing traits.",
+        },
+        {
+          question: "Polymorphism in real life is:",
+          options: [
+            "Person acting as student, son, and player",
+            "Capsule enclosing medicine",
+            "Child inheriting traits",
+            "ATM hiding PIN",
+          ],
+          answer: "Person acting as student, son, and player",
+          explanation: "Polymorphism is multiple roles.",
+        },
+        {
+          question: "Data abstraction in an ATM:",
+          options: [
+            "Showing only balance to user",
+            "Capsule with medicine",
+            "Child inheriting credit card",
+            "Person acting in many roles",
+          ],
+          answer: "Showing only balance to user",
+          explanation: "Abstraction hides unnecessary details.",
+        },
+        {
+          question: "Which is an example of abstraction?",
+          options: [
+            "Car dashboard showing only speed",
+            "Child inheriting hair color",
+            "Capsule enclosing medicine",
+            "Person with multiple jobs",
+          ],
+          answer: "Car dashboard showing only speed",
+          explanation: "Shows only important info.",
+        },
+
+        // POP vs OOP
+        {
+          question: "Procedure Oriented Programming (POP) mainly uses:",
+          options: [
+            "Functions and procedures",
+            "Objects",
+            "Classes",
+            "Modules",
+          ],
+          answer: "Functions and procedures",
+          explanation: "POP is function-based.",
+        },
+        {
+          question: "Object Oriented Programming focuses on:",
+          options: [
+            "Objects and classes",
+            "Functions",
+            "Procedures",
+            "Statements",
+          ],
+          answer: "Objects and classes",
+          explanation: "OOP is object-centric.",
+        },
+        {
+          question: "In POP, data is:",
+          options: ["Global and shared", "Hidden", "Encapsulated", "Inherited"],
+          answer: "Global and shared",
+          explanation: "Data is shared among functions.",
+        },
+        {
+          question: "Which is an Object Oriented language?",
+          options: ["Java", "C", "FORTRAN", "COBOL"],
+          answer: "Java",
+          explanation: "Java supports OOP.",
+        },
+        {
+          question: "Which is a Procedure Oriented language?",
+          options: ["C", "Java", "Python", "C++"],
+          answer: "C",
+          explanation: "C is procedure-based.",
+        },
+
+        // Introduction to JAVA: Types of Programs
+        {
+          question: "Which Java program is designed to run in a web browser?",
+          options: ["Applet", "Application", "Script", "Package"],
+          answer: "Applet",
+          explanation: "Applets run in browsers.",
+        },
+        {
+          question: "Which Java program runs independently on a computer?",
+          options: ["Application", "Applet", "Script", "Class"],
+          answer: "Application",
+          explanation: "Applications run standalone.",
+        },
+        {
+          question: "Java source files have extension:",
+          options: [".java", ".class", ".exe", ".txt"],
+          answer: ".java",
+          explanation: "Source files use .java extension.",
+        },
+        {
+          question: "Compiled Java code is stored in:",
+          options: [".class", ".java", ".exe", ".obj"],
+          answer: ".class",
+          explanation: "Compiled code is byte code.",
+        },
+        {
+          question: "Which process converts source code to byte code?",
+          options: ["Compilation", "Interpretation", "Execution", "Debugging"],
+          answer: "Compilation",
+          explanation: "Compiler generates byte code.",
+        },
+
+        // Java Compilation Process
+        {
+          question: "Which runs Java byte code?",
+          options: ["JVM", "CPU", "OS", "Java Compiler"],
+          answer: "JVM",
+          explanation: "JVM interprets byte code.",
+        },
+        {
+          question: "What is byte code?",
+          options: [
+            "Intermediate code for JVM",
+            "Machine code",
+            "Source code",
+            "Assembly code",
+          ],
+          answer: "Intermediate code for JVM",
+          explanation: "Byte code is for JVM.",
+        },
+        {
+          question: "Java object code is:",
+          options: [
+            "Machine code for the operating system",
+            "Source code written by programmer",
+            "Byte code for JVM",
+            "Java code in .java file",
+          ],
+          answer: "Machine code for the operating system",
+          explanation: "Object code is executable by OS.",
+        },
+        {
+          question: "JVM stands for:",
+          options: [
+            "Java Virtual Machine",
+            "Java Visual Model",
+            "Java Verified Method",
+            "Java Variable Memory",
+          ],
+          answer: "Java Virtual Machine",
+          explanation: "JVM runs Java byte code.",
+        },
+        {
+          question: "Byte code is stored in which file?",
+          options: [".class", ".java", ".exe", ".obj"],
+          answer: ".class",
+          explanation: "Byte code is in .class file.",
+        },
+
+        // Features of JAVA
+        {
+          question: "Which feature makes Java run on any OS?",
+          options: [
+            "Platform independence",
+            "Platform dependent",
+            "Procedural",
+            "Assembly",
+          ],
+          answer: "Platform independence",
+          explanation: "JVM allows Java anywhere.",
+        },
+        {
+          question: "Java is robust because it is:",
+          options: ["Error-free and reliable", "Simple", "Fast", "Secure"],
+          answer: "Error-free and reliable",
+          explanation: "Robust means reliable and less error-prone.",
+        },
+        {
+          question: "Java is called secure because:",
+          options: [
+            "No explicit pointers",
+            "Platform independence",
+            "Simple code",
+            "Fast execution",
+          ],
+          answer: "No explicit pointers",
+          explanation: "No pointers prevents illegal memory access.",
+        },
+        {
+          question: "Which feature makes Java easy to learn?",
+          options: ["Simple", "Robust", "Secure", "Object oriented"],
+          answer: "Simple",
+          explanation: "Java is designed to be simple.",
+        },
+        {
+          question: "Java is object oriented because it uses:",
+          options: [
+            "Objects and classes",
+            "Functions",
+            "Modules",
+            "Procedures",
+          ],
+          answer: "Objects and classes",
+          explanation: "OOP focus is on objects.",
+        },
+
+        // More about Java and OOP
+        {
+          question:
+            "Which Java program type is mostly used for desktop applications?",
+          options: ["Application", "Applet", "Script", "Package"],
+          answer: "Application",
+          explanation: "Applications run on desktops.",
+        },
+        {
+          question: "Which Java program type needs a browser to run?",
+          options: ["Applet", "Application", "Script", "Package"],
+          answer: "Applet",
+          explanation: "Applets run in browsers.",
+        },
+        {
+          question: "Which extension is for Java source code?",
+          options: [".java", ".class", ".exe", ".txt"],
+          answer: ".java",
+          explanation: "Source code is written in .java files.",
+        },
+        {
+          question: "Which code is executed by JVM?",
+          options: ["Byte code", "Source code", "Object code", "Script"],
+          answer: "Byte code",
+          explanation: "JVM executes byte code.",
+        },
+        {
+          question: "Which file does Java compiler create after compilation?",
+          options: [".class", ".java", ".exe", ".obj"],
+          answer: ".class",
+          explanation: "Compiled code is in .class file.",
+        },
+
+        // Definitions and Examples
+        {
+          question: "A Java application is:",
+          options: [
+            "A program that runs independently",
+            "A small program in browser",
+            "A Java package",
+            "A script",
+          ],
+          answer: "A program that runs independently",
+          explanation: "Applications do not need browser.",
+        },
+        {
+          question: "A Java applet is:",
+          options: [
+            "A small program running in browser",
+            "A desktop application",
+            "A database manager",
+            "A script",
+          ],
+          answer: "A small program running in browser",
+          explanation: "Applets run in browsers.",
+        },
+        {
+          question: "Which is NOT a feature of Java?",
+          options: ["Platform dependent", "Simple", "Robust", "Secure"],
+          answer: "Platform dependent",
+          explanation: "Java is platform independent.",
+        },
+        {
+          question: "Java is considered ____ language.",
+          options: ["Object oriented", "Procedural", "Assembly", "Functional"],
+          answer: "Object oriented",
+          explanation: "Java uses OOP.",
+        },
+        {
+          question: "Which part of Java is executed by JVM?",
+          options: ["Byte code", "Source code", "Object code", "Script"],
+          answer: "Byte code",
+          explanation: "JVM executes byte code.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

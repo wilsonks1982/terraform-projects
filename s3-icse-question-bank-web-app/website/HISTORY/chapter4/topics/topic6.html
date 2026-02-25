@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9: Jainism and Budhism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #2473b3;
+        --primary-dark: #145684;
+        --bg: #f7fbff;
+        --card-bg: #fff;
+        --card-shadow: 0 4px 18px #0002;
+        --accent: #e7f3fc;
+        --radius: 16px;
+        --correct: green;
+        --incorrect: #a40;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        margin: 0;
+        padding: 0;
+        transition: background 0.3s;
+      }
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: var(--card-bg);
+        padding: 20px 16px 40px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .progress-bar {
+        width: 100%;
+        background: var(--accent);
+        border-radius: 6px;
+        margin-bottom: 16px;
+        height: 24px;
+        overflow: hidden;
+        box-shadow: 0 0 4px #0002;
+      }
+      .progress {
+        background: var(--primary);
+        height: 100%;
+        transition: width 0.4s;
+      }
+      .question-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .options label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 5px;
+        padding: 6px 10px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .options input[type="radio"]:focus + span {
+        outline: 2px solid var(--primary);
+      }
+      .question {
+        margin-bottom: 1.5rem;
+      }
+      #nav-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 6px;
+      }
+      button:disabled {
+        background: #a4c1e7;
+        cursor: not-allowed;
+      }
+      #results {
+        margin-top: 28px;
+        background: var(--accent);
+        padding: 14px 16px;
+        border-radius: 8px;
+        font-size: 16px;
+        animation: fadein 0.6s;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .correct {
+        color: var(--correct);
+      }
+      .incorrect {
+        color: var(--incorrect);
+      }
+      #feedback {
+        color: var(--incorrect);
+        background: #fff8e1;
+        border: 1px solid var(--incorrect);
+        border-radius: 6px;
+        padding: 12px 18px;
+        margin: 16px 0 0 0;
+        font-weight: bold;
+        display: none;
+      }
+      #theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        background: var(--accent);
+        color: var(--primary-dark);
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s;
+      }
+      #theme-toggle:active {
+        background: var(--primary);
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        .container {
+          max-width: 95vw;
+          padding: 6vw 2vw 15vw 2vw;
+        }
+        #theme-toggle {
+          top: 12px;
+          right: 10px;
+        }
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body.dark {
+        --primary: #1e2831;
+        --primary-dark: #11171b;
+        --bg: #151b22;
+        --card-bg: #232b36;
+        --accent: #1e2831;
+        --correct: #7fe897;
+        --incorrect: #f06f62;
+        color: #e0e6ed;
+      }
+      body.dark .container,
+      body.dark button,
+      body.dark #results,
+      body.dark #theme-toggle {
+        color: #e0e6ed;
+      }
+      body.dark button:not(:disabled) {
+        background: #3da7ff;
+        color: #11171b;
+      }
+      body.dark #theme-toggle {
+        background: #3da7ff;
+        color: #232b36;
+      }
+      body.dark #results {
+        background: #272f3b;
+      }
+      body.dark #feedback {
+        background: #242a33;
+        border-color: var(--incorrect);
+        color: var(--incorrect);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <button id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        🌙
+      </button>
+      <h2>Mauryan Relationship with the Greeks</h2>
+      <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      <form id="quiz-form" autocomplete="off"></form>
+      <div id="feedback"></div>
+      <div id="nav-buttons">
+        <button id="prev-btn" type="button">Previous</button>
+        <button id="next-btn" type="button">Next</button>
+        <button id="submit-btn" type="button" style="display: none">
+          Submit Quiz
+        </button>
+      </div>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      // --- Quiz Data ---
+      const questions = [
+        {
+          question: `Who was the founder of the Mauryan Empire who established relations with the Greeks?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta Maurya was the first Mauryan ruler to interact with the Greeks.`,
+        },
+        {
+          question: `Which Greek ruler did Chandragupta Maurya defeat in battle?`,
+          options: [
+            "Seleucus Nicator",
+            "Alexander the Great",
+            "Ptolemy",
+            "Antiochus",
+          ],
+          answer: "Seleucus Nicator",
+          explanation: `Chandragupta defeated Seleucus Nicator, a successor of Alexander the Great.`,
+        },
+        {
+          question: `Which treaty was signed between Chandragupta Maurya and Seleucus Nicator?`,
+          options: [
+            "Marriage alliance and territorial exchange",
+            "Military pact",
+            "Trade agreement",
+            "No treaty",
+          ],
+          answer: "Marriage alliance and territorial exchange",
+          explanation: `The treaty included a marriage alliance and exchange of territories.`,
+        },
+        {
+          question: `Which territory did Seleucus Nicator cede to Chandragupta Maurya?`,
+          options: [
+            "Afghanistan and parts of present-day Pakistan",
+            "Egypt",
+            "Mesopotamia",
+            "Greece",
+          ],
+          answer: "Afghanistan and parts of present-day Pakistan",
+          explanation: `Seleucus ceded territories in the northwest to Chandragupta.`,
+        },
+        {
+          question: `Who was the Greek ambassador sent to the Mauryan court by Seleucus Nicator?`,
+          options: ["Megasthenes", "Ptolemy", "Herodotus", "Strabo"],
+          answer: "Megasthenes",
+          explanation: `Megasthenes was the ambassador to Chandragupta's court.`,
+        },
+        {
+          question: `Which famous book did Megasthenes write about India?`,
+          options: ["Indica", "Arthashastra", "Geographica", "Histories"],
+          answer: "Indica",
+          explanation: `"Indica" is Megasthenes' account of Mauryan India.`,
+        },
+        {
+          question: `What does Megasthenes' "Indica" provide information about?`,
+          options: [
+            "Mauryan society, administration, and customs",
+            "Greek mythology",
+            "Roman law",
+            "Persian empire",
+          ],
+          answer: "Mauryan society, administration, and customs",
+          explanation: `"Indica" describes the Mauryan way of life, administration, and social customs.`,
+        },
+        {
+          question: `Which Mauryan emperor maintained diplomatic relations with Hellenistic kingdoms?`,
+          options: ["Bindusara", "Ashoka", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Bindusara",
+          explanation: `Bindusara, son of Chandragupta, also maintained diplomatic ties with the Greeks.`,
+        },
+        {
+          question: `Who was the Greek ambassador sent to Bindusara’s court?`,
+          options: ["Deimachus", "Megasthenes", "Ptolemy", "Strabo"],
+          answer: "Deimachus",
+          explanation: `Deimachus was a Greek envoy to Bindusara’s court.`,
+        },
+        {
+          question: `Which Mauryan ruler reportedly received gifts of wine and figs from the Greek king?`,
+          options: ["Bindusara", "Ashoka", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Bindusara",
+          explanation: `Bindusara is said to have received gifts from the Greek king Antiochus.`,
+        },
+        {
+          question: `Which Greek king corresponded with Bindusara?`,
+          options: ["Antiochus I", "Seleucus Nicator", "Ptolemy", "Alexander"],
+          answer: "Antiochus I",
+          explanation: `Antiochus I corresponded with Bindusara.`,
+        },
+        {
+          question: `Which Mauryan emperor sent envoys to Hellenistic kingdoms?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent envoys to various Hellenistic kingdoms.`,
+        },
+        {
+          question: `Which Greek king received Buddhist missionaries from Ashoka?`,
+          options: [
+            "Antiochus II",
+            "Ptolemy II",
+            "Seleucus Nicator",
+            "Alexander",
+          ],
+          answer: "Antiochus II",
+          explanation: `Ashoka sent Buddhist envoys to Antiochus II.`,
+        },
+        {
+          question: `Which Mauryan ruler’s edicts mention contact with Greek kings?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dhanananda"],
+          answer: "Ashoka",
+          explanation: `Ashoka’s edicts mention his contact with Greek rulers.`,
+        },
+        {
+          question: `Ashoka’s edicts refer to which Greek king by name?`,
+          options: ["Antiochus", "Ptolemy", "Seleucus", "Alexander"],
+          answer: "Antiochus",
+          explanation: `Ashoka’s inscriptions mention Antiochus by name.`,
+        },
+        {
+          question: `Which aspect of Mauryan-Greek relations was most significant?`,
+          options: [
+            "Diplomatic and cultural exchange",
+            "Military conflict",
+            "Economic rivalry",
+            "Religious conversion",
+          ],
+          answer: "Diplomatic and cultural exchange",
+          explanation: `Diplomatic and cultural exchanges were key to their relationship.`,
+        },
+        {
+          question: `Which Mauryan king is credited with spreading Indian culture to the Hellenistic world?`,
+          options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka sent Buddhist missionaries to Greek territories.`,
+        },
+        {
+          question: `What evidence shows Greek influence in the Mauryan Empire?`,
+          options: [
+            "Art, architecture, and coins",
+            "Vedas",
+            "Roman law",
+            "Persian poetry",
+          ],
+          answer: "Art, architecture, and coins",
+          explanation: `Greek influence is visible in Mauryan art, architecture, and coinage.`,
+        },
+        {
+          question: `Which Mauryan city was an important center of Indo-Greek interaction?`,
+          options: ["Taxila", "Kalinga", "Ujjain", "Varanasi"],
+          answer: "Taxila",
+          explanation: `Taxila was a hub of Indo-Greek cultural exchange.`,
+        },
+        {
+          question: `Which Mauryan king married a Greek princess according to some sources?`,
+          options: ["Chandragupta Maurya", "Ashoka", "Bindusara", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta is said to have married a daughter of Seleucus.`,
+        },
+        {
+          question: `Which Mauryan ruler’s court was visited by several Greek ambassadors?`,
+          options: ["Chandragupta Maurya", "Bindusara", "Ashoka", "Dasharatha"],
+          answer: "Chandragupta Maurya",
+          explanation: `Chandragupta’s court hosted Greek ambassadors like Megasthenes.`,
+        },
+        {
+          question: `Which Indo-Greek kingdom later arose after the decline of the Mauryan Empire?`,
+          options: ["Bactria", "Egypt", "Rome", "Persia"],
+          answer: "Bactria",
+          explanation: `The Indo-Greek Kingdom of Bactria rose after the Mauryan decline.`,
+        },
+        {
+          question: `What did Megasthenes describe about the Mauryan Empire?`,
+          options: [
+            "Administration, military, and society",
+            "Greek mythology",
+            "Roman politics",
+            "Persian history",
+          ],
+          answer: "Administration, military, and society",
+          explanation: `Megasthenes wrote detailed accounts of Mauryan administration and society.`,
+        },
+        {
+          question: `Which Mauryan king maintained friendly relations with the Greeks?`,
+          options: [
+            "Bindusara",
+            "Ashoka",
+            "Chandragupta Maurya",
+            "Ajatashatru",
+          ],
+          answer: "Bindusara",
+          explanation: `Bindusara kept friendly diplomatic ties with Greek rulers.`,
+        },
+        {
+          question: `Which Mauryan ruler’s policies encouraged cultural exchanges with Greeks?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dasharatha"],
+          answer: "Ashoka",
+          explanation: `Ashoka’s policies promoted cultural interaction.`,
+        },
+        {
+          question: `What was the impact of Mauryan-Greek relationship on Indian astronomy and medicine?`,
+          options: [
+            "Exchange of knowledge",
+            "Decline of sciences",
+            "No impact",
+            "War",
+          ],
+          answer: "Exchange of knowledge",
+          explanation: `Indo-Greek relations led to exchange of scientific knowledge.`,
+        },
+        {
+          question: `Which Greek historian wrote about Mauryan India apart from Megasthenes?`,
+          options: ["Strabo", "Herodotus", "Ptolemy", "Diodorus"],
+          answer: "Strabo",
+          explanation: `Strabo, among others, described Mauryan India.`,
+        },
+        {
+          question: `Which Mauryan ruler’s inscriptions mention sending envoys to Greek kings?`,
+          options: ["Ashoka", "Bindusara", "Chandragupta Maurya", "Dhanananda"],
+          answer: "Ashoka",
+          explanation: `Ashoka’s edicts refer to sending envoys to Greek kings.`,
+        },
+        {
+          question: `What was the significance of Mauryan-Greek treaties?`,
+          options: [
+            "Peace and territorial expansion",
+            "Continuous war",
+            "Trade boycott",
+            "Religious suppression",
+          ],
+          answer: "Peace and territorial expansion",
+          explanation: `Treaties led to peace and Mauryan territorial expansion.`,
+        },
+        {
+          question: `How did Mauryan-Greek relations contribute to world history?`,
+          options: [
+            "Spread of ideas and cultures",
+            "Isolationism",
+            "Constant warfare",
+            "Decline of commerce",
+          ],
+          answer: "Spread of ideas and cultures",
+          explanation: `Their relationship helped spread ideas and cultures across Eurasia.`,
+        },
+      ];
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+      shuffle(questions);
+      questions.forEach((q) => shuffle(q.options));
+
+      // --- LocalStorage ---
+      const STORAGE_KEY = "java-operators-quiz-answers-v2";
+      const STORAGE_IDX = "java-operators-quiz-current-index";
+      function loadAnswers() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            let arr = JSON.parse(saved);
+            if (!Array.isArray(arr) || arr.length !== questions.length)
+              arr = Array(questions.length).fill(null);
+            return arr;
+          } catch {
+            return Array(questions.length).fill(null);
+          }
+        }
+        return Array(questions.length).fill(null);
+      }
+      function saveAnswers(answers) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      }
+      function loadIndex() {
+        const idx = parseInt(localStorage.getItem(STORAGE_IDX), 10);
+        return isNaN(idx)
+          ? 0
+          : Math.max(0, Math.min(questions.length - 1, idx));
+      }
+      function saveIndex(idx) {
+        localStorage.setItem(STORAGE_IDX, idx);
+      }
+      function clearStorage() {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STORAGE_IDX);
+      }
+
+      // --- Quiz State ---
+      let currentIndex = loadIndex();
+      let userAnswers = loadAnswers();
+
+      // --- Theme Switcher ---
+      const themeBtn = document.getElementById("theme-toggle");
+      function setTheme(theme) {
+        document.body.classList.toggle("dark", theme === "dark");
+        themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+        localStorage.setItem("theme", theme);
+      }
+      themeBtn.onclick = function () {
+        const isDark = document.body.classList.contains("dark");
+        setTheme(isDark ? "light" : "dark");
+      };
+      // Initialize theme
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        if (
+          storedTheme === "dark" ||
+          (storedTheme === null &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          setTheme("dark");
+        }
+      })();
+
+      // --- Progress Bar ---
+      function renderProgress() {
+        const percent = (currentIndex / questions.length) * 100;
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // --- Quiz Rendering ---
+      function renderQuestion(idx) {
+        renderProgress();
+        saveIndex(idx);
+
+        const q = questions[idx];
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = `
+              <div class="question" tabindex="0">
+                <div class="question-title">${idx + 1}. ${q.question}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) => `
+                    <label>
+                      <input type="radio" name="q${idx}" value="${opt}" ${
+                        userAnswers[idx] === opt ? "checked" : ""
+                      } aria-label="${opt}">
+                      <span>${opt}</span>
+                    </label>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `;
+        document.getElementById("prev-btn").disabled = idx === 0;
+        document.getElementById("next-btn").style.display =
+          idx < questions.length - 1 ? "" : "none";
+        document.getElementById("submit-btn").style.display =
+          idx === questions.length - 1 ? "" : "none";
+        document.getElementById("feedback").style.display = "none";
+
+        // Keyboard navigation
+        Array.from(form.querySelectorAll('input[type="radio"]')).forEach(
+          (input) => {
+            input.onchange = () => {
+              saveAnswer(idx);
+            };
+          }
+        );
+        form.onkeydown = function (e) {
+          if (e.key === "ArrowRight")
+            document.getElementById("next-btn").click();
+          if (e.key === "ArrowLeft")
+            document.getElementById("prev-btn").click();
+        };
+      }
+
+      function saveAnswer(idx) {
+        const radios = document.querySelector(`input[name="q${idx}"]:checked`);
+        userAnswers[idx] = radios ? radios.value : null;
+        saveAnswers(userAnswers);
+      }
+
+      document.getElementById("prev-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("next-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion(currentIndex);
+        }
+      };
+
+      document.getElementById("submit-btn").onclick = function () {
+        saveAnswer(currentIndex);
+        let unanswered = [];
+        for (let i = 0; i < questions.length; i++) {
+          if (userAnswers[i] === null) unanswered.push(i + 1);
+        }
+        if (unanswered.length > 0) {
+          const feedback = document.getElementById("feedback");
+          feedback.style.display = "";
+          feedback.innerHTML =
+            "Please answer all questions before submitting. " +
+            "You missed question(s): " +
+            unanswered.join(", ");
+          scrollToUnanswered(unanswered[0] - 1);
+          return;
+        }
+        clearStorage();
+        showResults();
+        document.getElementById("nav-buttons").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        shuffle(questions);
+        questions.forEach((q) => shuffle(q.options));
+        userAnswers = Array(questions.length).fill(null);
+        currentIndex = 0;
+        clearStorage();
+        renderQuestion(currentIndex);
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("nav-buttons").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        renderProgress();
+      };
+
+      // --- Scroll to First Unanswered Question ---
+      function scrollToUnanswered(idx) {
+        currentIndex = idx;
+        renderQuestion(currentIndex);
+        window.scrollTo({
+          top: document.getElementById("quiz-form").offsetTop - 40,
+          behavior: "smooth",
+        });
+      }
+
+      // --- Results ---
+      function showResults() {
+        let score = 0;
+        let html = `<h3>Your score: ${
+          userAnswers.filter((a, i) => a === questions[i].answer).length
+        } / ${questions.length}</h3>`;
+        questions.forEach((q, idx) => {
+          const isCorrect = userAnswers[idx] === q.answer;
+          html += `
+                <details>
+                  <summary>
+                    ${idx + 1}. <span class="${
+            isCorrect ? "correct" : "incorrect"
+          }">
+                      ${q.question.slice(0, 60)}
+                    </span>
+                  </summary>
+                  <div>
+                    Your answer: <b>${userAnswers[idx]}</b><br>
+                    Correct answer: <b>${q.answer}</b><br>
+                    <span>${
+                      isCorrect
+                        ? '<span style="color:var(--correct);">✔ Correct</span>'
+                        : '<span style="color:var(--incorrect);">✘ Incorrect</span>'
+                    }</span>
+                    <br>
+                    <div><b>Explanation:</b> ${q.explanation}</div>
+                  </div>
+                </details>
+              `;
+        });
+        document.getElementById("results").innerHTML = html;
+      }
+
+      // --- Initialize ---
+      renderQuestion(currentIndex);
+      renderProgress();
+    </script>
+  </body>
+</html>

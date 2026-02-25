@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JULIUS CAESAR SCENE 1 ACT 3</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>JULIUS CAESAR SCENE 1 ACT 3 - SET 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "Who meets Casca on the streets in Act 1, Scene 3?",
+          options: ["Cicero", "Brutus", "Cassius", "Caesar"],
+          answer: "Cassius",
+          explanation:
+            "Casca meets Cassius and discusses the strange omens in Rome.",
+        },
+        {
+          question: "What strange event does Casca mention first?",
+          options: [
+            "A lion roaming the streets",
+            "A slave’s hand burning without being harmed",
+            "An owl hooting at noon",
+            "A tempest dropping fire",
+          ],
+          answer: "A slave’s hand burning without being harmed",
+          explanation:
+            "Casca describes a slave whose hand was on fire but was not burned.",
+        },
+        {
+          question: "How does Casca interpret the unusual sights?",
+          options: [
+            "As signs from the gods",
+            "As tricks of nature",
+            "As omens of peace",
+            "As Caesar’s magic",
+          ],
+          answer: "As signs from the gods",
+          explanation:
+            "Casca believes the strange sights are omens from the gods warning Rome.",
+        },
+        {
+          question: "Why is Casca afraid?",
+          options: [
+            "He thinks Caesar will die",
+            "He fears the gods are angry",
+            "He saw a ghost",
+            "He lost his money",
+          ],
+          answer: "He fears the gods are angry",
+          explanation:
+            "Casca fears that the omens indicate the gods are displeased.",
+        },
+        {
+          question:
+            "Who tries to convince Casca that the omens are not about Caesar?",
+          options: ["Brutus", "Cassius", "Cinna", "Cicero"],
+          answer: "Cicero",
+          explanation:
+            "Cicero suggests that people interpret the omens to suit themselves.",
+        },
+        {
+          question: "How does Cassius feel about the omens?",
+          options: [
+            "They are warnings against Caesar",
+            "They should be ignored",
+            "They are a sign of his own guilt",
+            "They mean nothing",
+          ],
+          answer: "They are warnings against Caesar",
+          explanation:
+            "Cassius interprets the omens as warnings about Caesar’s rise to power.",
+        },
+        {
+          question:
+            "What does Cassius say he could do to escape Caesar’s rule?",
+          options: [
+            "Run away",
+            "Kill himself",
+            "Go to war",
+            "Appeal to the Senate",
+          ],
+          answer: "Kill himself",
+          explanation: "Cassius says he can kill himself to escape tyranny.",
+        },
+        {
+          question: "What does Cassius compare Caesar to?",
+          options: ["A lion", "A wolf", "A god", "A storm"],
+          answer: "A wolf",
+          explanation: "Cassius compares Caesar to a wolf preying on Romans.",
+        },
+        {
+          question: "Who brings news that other conspirators are waiting?",
+          options: ["Casca", "Cinna", "Brutus", "Cicero"],
+          answer: "Cinna",
+          explanation:
+            "Cinna enters and tells Cassius and Casca that others are waiting for them.",
+        },
+        {
+          question: "What do the conspirators plan to do?",
+          options: [
+            "Assassinate Caesar",
+            "Warn Caesar",
+            "Leave Rome",
+            "Start a fire",
+          ],
+          answer: "Assassinate Caesar",
+          explanation:
+            "They plan to kill Caesar to prevent him from becoming king.",
+        },
+        {
+          question:
+            "Who is the last person Cassius wants to join the conspiracy?",
+          options: ["Cicero", "Brutus", "Cinna", "Casca"],
+          answer: "Brutus",
+          explanation:
+            "Cassius wants Brutus to join because of his noble reputation.",
+        },
+        {
+          question: "What is the weather like during Act 1, Scene 3?",
+          options: [
+            "Sunny and bright",
+            "Stormy and full of thunder",
+            "Calm and cold",
+            "Snowing",
+          ],
+          answer: "Stormy and full of thunder",
+          explanation:
+            "The scene is set during a violent storm, reflecting the tense mood.",
+        },
+        {
+          question: "Casca calls the night:",
+          options: ["Calm", "Dreadful", "Beautiful", "Exciting"],
+          answer: "Dreadful",
+          explanation:
+            "Casca describes the night as dreadful due to the omens and storm.",
+        },
+        {
+          question: "Which animal does Casca NOT mention seeing?",
+          options: ["Lion", "Owl", "Bear", "Serpent"],
+          answer: "Bear",
+          explanation: "Casca mentions a lion and an owl, but not a bear.",
+        },
+        {
+          question: "Cassius claims Rome’s people are:",
+          options: ["Sheep", "Wolves", "Eagles", "Snakes"],
+          answer: "Sheep",
+          explanation:
+            "Cassius calls Romans sheep for allowing Caesar to dominate them.",
+        },
+        {
+          question: "Cinna is told to deliver letters to:",
+          options: ["Brutus", "Caesar", "Casca", "Cicero"],
+          answer: "Brutus",
+          explanation:
+            "Cassius instructs Cinna to deliver forged letters to Brutus.",
+        },
+        {
+          question: "Cassius says, 'I am not gamesome.' What does he mean?",
+          options: [
+            "He is not playful",
+            "He is not hungry",
+            "He is not afraid",
+            "He is not tired",
+          ],
+          answer: "He is not playful",
+          explanation:
+            "Cassius means he is serious and not in the mood for jokes.",
+        },
+        {
+          question: "What does Cassius say about Caesar’s physical strength?",
+          options: ["He is weak", "He is mighty", "He is brave", "He is tall"],
+          answer: "He is weak",
+          explanation:
+            "Cassius says Caesar is physically weak and not fit to rule.",
+        },
+        {
+          question: "Cassius says Caesar is like a ______ in Rome.",
+          options: ["Wolf", "God", "Colossus", "King"],
+          answer: "Colossus",
+          explanation:
+            "Cassius compares Caesar to the giant Colossus, towering over Romans.",
+        },
+        {
+          question: "What does Cassius urge Casca to do?",
+          options: [
+            "Join the conspiracy",
+            "Warn Caesar",
+            "Leave Rome",
+            "Speak to Brutus",
+          ],
+          answer: "Join the conspiracy",
+          explanation: "Cassius wants Casca to help overthrow Caesar.",
+        },
+        {
+          question: "Why does Cassius want Brutus to be part of the plot?",
+          options: [
+            "Brutus is rich",
+            "Brutus is popular and respected",
+            "Brutus hates Caesar",
+            "Brutus is clever",
+          ],
+          answer: "Brutus is popular and respected",
+          explanation: "Brutus’s reputation would legitimize their cause.",
+        },
+        {
+          question: "Who says, 'This disturbed sky is not to walk in'?",
+          options: ["Cassius", "Casca", "Cinna", "Brutus"],
+          answer: "Casca",
+          explanation: "Casca expresses fear of the stormy night.",
+        },
+        {
+          question: "What does Cassius say about fate?",
+          options: [
+            "Men are masters of their fate",
+            "Fate controls men",
+            "Gods decide fate",
+            "Caesar decides fate",
+          ],
+          answer: "Men are masters of their fate",
+          explanation: "Cassius believes people control their own destinies.",
+        },
+        {
+          question:
+            "What is Cassius’s attitude towards Caesar’s possible kingship?",
+          options: ["Supportive", "Angry", "Indifferent", "Fearful"],
+          answer: "Angry",
+          explanation: "Cassius is angry and against Caesar becoming king.",
+        },
+        {
+          question: "Casca says the senators mean to make Caesar:",
+          options: ["Emperor", "King", "Dictator", "Consul"],
+          answer: "King",
+          explanation:
+            "Casca reports that Caesar may be crowned king the next day.",
+        },
+        {
+          question: "Cassius claims the omens are a warning against:",
+          options: [
+            "Rome’s corruption",
+            "Caesar’s ambition",
+            "The gods’ anger",
+            "The conspirators",
+          ],
+          answer: "Caesar’s ambition",
+          explanation: "Cassius sees the omens as warnings of Caesar’s rise.",
+        },
+        {
+          question: "What does Cassius say about suicide?",
+          options: [
+            "It is a sin",
+            "It is an escape",
+            "It is cowardly",
+            "It is noble",
+          ],
+          answer: "It is an escape",
+          explanation: "Cassius feels suicide is a way to escape tyranny.",
+        },
+        {
+          question: "Who says, 'He were no lion, were not Romans hinds'?",
+          options: ["Cassius", "Casca", "Cinna", "Brutus"],
+          answer: "Cassius",
+          explanation:
+            "Cassius says Caesar is powerful only because Romans are submissive.",
+        },
+        {
+          question: "Which conspirator is tasked with planting forged letters?",
+          options: ["Casca", "Cinna", "Cassius", "Brutus"],
+          answer: "Cinna",
+          explanation: "Cinna is assigned to plant letters to sway Brutus.",
+        },
+        {
+          question: "What does Cassius offer to show Casca his sincerity?",
+          options: ["His sword", "His heart", "His life", "His money"],
+          answer: "His life",
+          explanation: "Cassius offers his life to prove his seriousness.",
+        },
+        {
+          question: "Cinna asks if Brutus is:",
+          options: ["Sick", "At home", "Against Caesar", "Part of the plot"],
+          answer: "At home",
+          explanation:
+            "Cinna asks if Brutus is at home so he can deliver the letters.",
+        },
+        {
+          question: "What does Cassius believe the storm represents?",
+          options: [
+            "Caesar’s power",
+            "The gods’ anger",
+            "Rome’s fate",
+            "Political unrest",
+          ],
+          answer: "The gods’ anger",
+          explanation:
+            "Cassius sees the storm as a sign of divine anger at Caesar.",
+        },
+        {
+          question: "Casca describes the storm as:",
+          options: ["Gentle", "Fierce", "Annoying", "Unusual"],
+          answer: "Fierce",
+          explanation: "Casca is frightened by the fierceness of the storm.",
+        },
+        {
+          question: "Cassius claims Caesar is as mortal as:",
+          options: ["Any other man", "A god", "A king", "A slave"],
+          answer: "Any other man",
+          explanation: "Cassius argues Caesar is just a man, not a god.",
+        },
+        {
+          question: "Who is described as 'dull and pale'?",
+          options: ["Casca", "Caesar", "Cassius", "Brutus"],
+          answer: "Casca",
+          explanation: "Casca appears dull and pale due to fear.",
+        },
+        {
+          question: "Cassius says Romans have grown 'womanish' because:",
+          options: [
+            "They are afraid",
+            "They are weak",
+            "They are submissive",
+            "They are sick",
+          ],
+          answer: "They are submissive",
+          explanation: "Cassius thinks Romans are submissive like women.",
+        },
+        {
+          question: "Casca thinks the omens are:",
+          options: ["Natural", "Supernatural", "Coincidental", "Unimportant"],
+          answer: "Supernatural",
+          explanation: "Casca believes the omens are supernatural signs.",
+        },
+        {
+          question:
+            "Who says, 'So every bondman in his own hand bears the power to cancel his captivity'?",
+          options: ["Cassius", "Casca", "Cinna", "Brutus"],
+          answer: "Cassius",
+          explanation:
+            "Cassius says this to emphasize suicide as an escape from tyranny.",
+        },
+        {
+          question: "Cassius tells Casca he would rather die than:",
+          options: [
+            "Serve Caesar",
+            "Leave Rome",
+            "Lose money",
+            "Join the Senate",
+          ],
+          answer: "Serve Caesar",
+          explanation: "Cassius would rather die than be ruled by Caesar.",
+        },
+        {
+          question: "Cassius wants Casca to meet him and others at:",
+          options: [
+            "Caesar’s house",
+            "Pompey’s Porch",
+            "Senate House",
+            "Brutus’s house",
+          ],
+          answer: "Pompey’s Porch",
+          explanation: "Cassius tells Casca to meet at Pompey’s Porch.",
+        },
+        {
+          question: "What is Cinna carrying?",
+          options: ["A sword", "Letters", "A scroll", "A torch"],
+          answer: "Letters",
+          explanation: "Cinna carries letters to deliver to Brutus.",
+        },
+        {
+          question: "According to Casca, who will be crowned king?",
+          options: ["Cassius", "Brutus", "Caesar", "Cicero"],
+          answer: "Caesar",
+          explanation: "Casca reports Caesar may be crowned king.",
+        },
+        {
+          question: "Cassius says Caesar’s power comes from:",
+          options: [
+            "The Senate",
+            "The people’s submission",
+            "The gods",
+            "His army",
+          ],
+          answer: "The people’s submission",
+          explanation: "Cassius blames Romans for letting Caesar rise.",
+        },
+        {
+          question: "Casca says the senators plan to offer Caesar:",
+          options: ["A crown", "A throne", "Money", "A temple"],
+          answer: "A crown",
+          explanation: "Casca says the senators will offer Caesar a crown.",
+        },
+        {
+          question: "Cassius says he has the same spirit as:",
+          options: ["Caesar", "Brutus", "Cicero", "Casca"],
+          answer: "Brutus",
+          explanation: "Cassius claims to have the same spirit as Brutus.",
+        },
+        {
+          question: "Cassius tries to persuade Casca by saying:",
+          options: [
+            "Caesar is a tyrant",
+            "Caesar is a friend",
+            "Caesar is weak",
+            "Caesar is honest",
+          ],
+          answer: "Caesar is a tyrant",
+          explanation:
+            "Cassius tries to convince Casca that Caesar must be stopped.",
+        },
+        {
+          question: "Casca describes Caesar as:",
+          options: ["Ambitious", "Cowardly", "Generous", "Weak"],
+          answer: "Ambitious",
+          explanation: "Casca calls Caesar ambitious for wanting to be king.",
+        },
+        {
+          question: "Cassius says he was born free as:",
+          options: ["Brutus", "Caesar", "Cicero", "Casca"],
+          answer: "Caesar",
+          explanation: "Cassius says he is as free as Caesar, not inferior.",
+        },
+        {
+          question: "The conspirators hope Brutus will:",
+          options: ["Lead them", "Abandon them", "Warn Caesar", "Join Caesar"],
+          answer: "Lead them",
+          explanation: "Brutus’s leadership is crucial to their plan.",
+        },
+        {
+          question: "Casca says thunder and lightning are:",
+          options: ["Normal", "Unusual", "Terrifying", "Beautiful"],
+          answer: "Terrifying",
+          explanation: "Casca is frightened by the storm.",
+        },
+        {
+          question: "Who says, 'I have exposed myself to the thunder-stone'?",
+          options: ["Cassius", "Casca", "Cinna", "Brutus"],
+          answer: "Cassius",
+          explanation:
+            "Cassius says he has exposed himself to the storm without harm.",
+        },
+        {
+          question: "Cassius tells Casca he is not afraid of:",
+          options: ["The storm", "Caesar", "The omens", "The Senate"],
+          answer: "The storm",
+          explanation:
+            "Cassius is unafraid of the storm, viewing it as a sign.",
+        },
+        {
+          question: "Casca uses the word 'prodigies' to describe:",
+          options: ["Caesar", "The omens", "The Senate", "Cassius"],
+          answer: "The omens",
+          explanation: "Casca refers to the strange happenings as 'prodigies.'",
+        },
+        {
+          question:
+            "Cassius says Caesar doth 'bestride the narrow world like a':",
+          options: ["God", "Colossus", "King", "Lion"],
+          answer: "Colossus",
+          explanation: "Cassius compares Caesar to the Colossus of Rhodes.",
+        },
+        {
+          question: "Cassius wants to meet at Pompey’s Porch because:",
+          options: [
+            "It is secret",
+            "It is famous",
+            "It is large",
+            "It is Caesar’s favorite place",
+          ],
+          answer: "It is secret",
+          explanation:
+            "Pompey’s Porch is a discreet meeting place for conspirators.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

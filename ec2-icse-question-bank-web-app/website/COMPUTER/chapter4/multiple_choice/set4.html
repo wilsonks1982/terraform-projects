@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 4. Operators in Java</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 4. Operators in Java - Set 4</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Forms of operators: Unary, Binary, Ternary
+        {
+          question: "Which operator works with only one operand?",
+          options: ["Unary", "Binary", "Ternary", "Logical"],
+          answer: "Unary",
+          explanation: "Unary operators need one operand.",
+        },
+        {
+          question: "Which operator requires two operands?",
+          options: ["Binary", "Unary", "Ternary", "Relational"],
+          answer: "Binary",
+          explanation: "Binary operators need two operands.",
+        },
+        {
+          question: "Which operator works with three operands in Java?",
+          options: ["Ternary", "Unary", "Binary", "Assignment"],
+          answer: "Ternary",
+          explanation: "Ternary operator uses three operands.",
+        },
+        {
+          question: "The symbol ?: in Java represents which operator?",
+          options: ["Ternary", "Binary", "Unary", "Relational"],
+          answer: "Ternary",
+          explanation: "?: is the ternary conditional operator.",
+        },
+        {
+          question: "Which of the following is NOT a unary operator?",
+          options: ["+", "++", "--", "!"],
+          answer: "+",
+          explanation: "+ is binary if used for addition.",
+        },
+
+        // Types of operators
+        {
+          question: "Which is an arithmetic operator?",
+          options: ["-", ">", "&&", "="],
+          answer: "-",
+          explanation: "- subtracts two numbers.",
+        },
+        {
+          question: "Which is a relational operator?",
+          options: ["==", "+", "!", "*"],
+          answer: "==",
+          explanation: "== checks equality.",
+        },
+        {
+          question: "Which is a logical operator?",
+          options: ["||", "+", "-", "/"],
+          answer: "||",
+          explanation: "|| is logical OR.",
+        },
+        {
+          question: "Which operator assigns a value?",
+          options: ["=", "+", "==", "&&"],
+          answer: "=",
+          explanation: "= is the assignment operator.",
+        },
+        {
+          question: "Which operator increases a value by one?",
+          options: ["++", "--", "+=", "-="],
+          answer: "++",
+          explanation: "++ increases by 1.",
+        },
+
+        // Increment, Decrement, Shorthand
+        {
+          question: "Which operator decreases a value by one?",
+          options: ["--", "++", "-=", "+="],
+          answer: "--",
+          explanation: "-- decreases by 1.",
+        },
+        {
+          question: "Which is a short hand operator?",
+          options: ["-=", "==", "++", "--"],
+          answer: "-=",
+          explanation: "-= subtracts and assigns.",
+        },
+        {
+          question: "What does x += 5 do if x is 10?",
+          options: [
+            "x becomes 15",
+            "x becomes 5",
+            "x becomes 10",
+            "x becomes 50",
+          ],
+          answer: "x becomes 15",
+          explanation: "+= adds and assigns.",
+        },
+        {
+          question: "What does x /= 2 do if x is 8?",
+          options: [
+            "x becomes 4",
+            "x becomes 2",
+            "x becomes 8",
+            "x becomes 16",
+          ],
+          answer: "x becomes 4",
+          explanation: "/= divides and assigns.",
+        },
+        {
+          question: "Which operator multiplies and assigns?",
+          options: ["*=", "+=", "==", "/="],
+          answer: "*=",
+          explanation: "*= multiplies and assigns.",
+        },
+
+        // Operator precedence and associativity
+        {
+          question: "Which operator has the highest precedence?",
+          options: ["()", "*", "+", "="],
+          answer: "()",
+          explanation: "Parentheses have highest precedence.",
+        },
+        {
+          question: "What does operator precedence mean?",
+          options: [
+            "Order of operation evaluation",
+            "Operator type",
+            "Direction of evaluation",
+            "Operand value",
+          ],
+          answer: "Order of operation evaluation",
+          explanation: "Precedence decides order of evaluation.",
+        },
+        {
+          question: "What does operator associativity mean?",
+          options: [
+            "Direction of evaluation",
+            "Operator type",
+            "Precedence",
+            "Operand value",
+          ],
+          answer: "Direction of evaluation",
+          explanation: "Associativity determines evaluation direction.",
+        },
+        {
+          question: "Which operator is left-to-right associative?",
+          options: ["+", "-", "*", "All of these"],
+          answer: "All of these",
+          explanation: "Arithmetic operators are left-to-right.",
+        },
+        {
+          question: "Which operator is right-to-left associative?",
+          options: ["=", "+", "*", "&&"],
+          answer: "=",
+          explanation: "Assignment is right-to-left.",
+        },
+
+        // Prefix and Postfix
+        {
+          question: "In x++, the increment is:",
+          options: ["Postfix", "Prefix", "Binary", "Ternary"],
+          answer: "Postfix",
+          explanation: "x++ is postfix increment.",
+        },
+        {
+          question: "In ++x, the increment is:",
+          options: ["Prefix", "Postfix", "Binary", "Ternary"],
+          answer: "Prefix",
+          explanation: "++x is prefix increment.",
+        },
+        {
+          question: "If x=5 and y=++x, what is y?",
+          options: ["6", "5", "4", "7"],
+          answer: "6",
+          explanation: "++x increments then assigns.",
+        },
+        {
+          question: "If x=5 and y=x++, what is y?",
+          options: ["5", "6", "7", "4"],
+          answer: "5",
+          explanation: "x++ assigns then increments.",
+        },
+        {
+          question: "Which returns the value before decrement?",
+          options: ["x--", "--x", "++x", "x++"],
+          answer: "x--",
+          explanation: "x-- returns value before decrement.",
+        },
+
+        // Counters and Accumulators
+        {
+          question: "A counter is used for:",
+          options: [
+            "Counting events",
+            "Summing values",
+            "Comparing numbers",
+            "Assigning values",
+          ],
+          answer: "Counting events",
+          explanation: "Counters count events.",
+        },
+        {
+          question: "An accumulator is used for:",
+          options: [
+            "Summing values",
+            "Assigning variables",
+            "Counting times",
+            "Decrementing values",
+          ],
+          answer: "Summing values",
+          explanation: "Accumulators add values.",
+        },
+        {
+          question: "Which operator often changes a counter?",
+          options: ["++", "--", "+=", "-="],
+          answer: "++",
+          explanation: "++ increases counter.",
+        },
+        {
+          question: "Which operator often changes an accumulator?",
+          options: ["+=", "-=", "++", "--"],
+          answer: "+=",
+          explanation: "+= adds to accumulator.",
+        },
+        {
+          question: "What is the initial value of a counter usually?",
+          options: ["0", "1", "None", "Depends"],
+          answer: "0",
+          explanation: "Counters usually start at 0.",
+        },
+
+        // 'new' operator, dot operator
+        {
+          question: "Which operator is used to create objects in Java?",
+          options: ["new", ".", "++", "--"],
+          answer: "new",
+          explanation: "new creates objects.",
+        },
+        {
+          question: "Dot operator (.) is used to:",
+          options: [
+            "Access members of class",
+            "Create objects",
+            "Assign values",
+            "Increment variables",
+          ],
+          answer: "Access members of class",
+          explanation: "Dot operator is for accessing members.",
+        },
+        {
+          question: "Which statement creates a new object?",
+          options: [
+            "Student s = new Student();",
+            "Student s();",
+            "new Student;",
+            "Student = new Student();",
+          ],
+          answer: "Student s = new Student();",
+          explanation: "This creates a new Student object.",
+        },
+        {
+          question: "How do you call method show() of object obj?",
+          options: ["obj.show();", "show.obj();", "show(obj);", "obj:show();"],
+          answer: "obj.show();",
+          explanation: "Dot operator calls methods.",
+        },
+        {
+          question: "Dot operator can be used with:",
+          options: [
+            "Objects and classes",
+            "Only variables",
+            "Only methods",
+            "Only classes",
+          ],
+          answer: "Objects and classes",
+          explanation: "Dot operator works for both.",
+        },
+
+        // System.out.println(), System.out.print()
+        {
+          question: "Which prints output and moves to next line?",
+          options: [
+            "System.out.println()",
+            "System.out.print()",
+            "System.print()",
+            "System.out.printline()",
+          ],
+          answer: "System.out.println()",
+          explanation: "println() goes to new line.",
+        },
+        {
+          question: "Which prints output and stays on same line?",
+          options: [
+            "System.out.print()",
+            "System.out.println()",
+            "System.print()",
+            "System.out.printline()",
+          ],
+          answer: "System.out.print()",
+          explanation: "print() does not add new line.",
+        },
+        {
+          question: "How do you print 'Hello' and move to next line?",
+          options: [
+            'System.out.println("Hello");',
+            'System.out.print("Hello");',
+            'print("Hello");',
+            'out.println("Hello");',
+          ],
+          answer: 'System.out.println("Hello");',
+          explanation: "println() adds new line.",
+        },
+        {
+          question: "How do you print 'Hello' and stay on same line?",
+          options: [
+            'System.out.print("Hello");',
+            'System.out.println("Hello");',
+            'print("Hello");',
+            'out.print("Hello");',
+          ],
+          answer: 'System.out.print("Hello");',
+          explanation: "print() does not add new line.",
+        },
+        {
+          question: "System.out.println() is used for:",
+          options: [
+            "Printing output",
+            "Accepting input",
+            "Declaring variables",
+            "Assigning values",
+          ],
+          answer: "Printing output",
+          explanation: "println() prints values.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                            <div class="question-title">${
+                              idx + 1
+                            }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                            <div class="options">
+                              ${q.options
+                                .map(
+                                  (opt) =>
+                                    `<label>
+                                  <input type="radio" name="q${idx}" value="${opt}" required>
+                                  ${opt}
+                                </label>`
+                                )
+                                .join("")}
+                            </div>
+                          `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                            <summary>
+                              <span class="${
+                                userAnswer === q.answer
+                                  ? "correct"
+                                  : "incorrect"
+                              }">
+                                ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                              </span>
+                            </summary>
+                            <div>
+                              Your answer: <b>${
+                                userAnswer !== null
+                                  ? userAnswer
+                                  : "No answer selected"
+                              }</b><br>
+                              Correct answer: <b>${q.answer}</b><br>
+                              <span>${
+                                userAnswer === q.answer
+                                  ? '<span style="color:green;">✔ Correct</span>'
+                                  : '<span style="color: #a40;">✘ Incorrect</span>'
+                              }</span>
+                              <br>
+                              <div><b>Explanation:</b> ${q.explanation}</div>
+                            </div>
+                          `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

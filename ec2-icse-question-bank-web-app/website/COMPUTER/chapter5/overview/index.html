@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ICSE Class 9 Computer Chapter 5: Input in Java – Flashcards</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Class 9 Computer Chapter 5: Input in Java</h1>
+      <h2>
+        Flashcards – Initialization, Parameters, Packages, Scanner, Errors,
+        Comments
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Initialization -->
+          <tr>
+            <td class="concept">Initialization</td>
+            <td class="definition">
+              Assigning initial values to variables before program execution
+              starts.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>int age = 18;</code> (age is initialized as 18)</span
+              >
+            </td>
+            <td class="explanation">
+              Ensures variables have usable values before use; avoids errors.
+            </td>
+          </tr>
+          <!-- Parameters -->
+          <tr>
+            <td class="concept">Parameters</td>
+            <td class="definition">
+              Values passed to a method/function when it is called (during
+              execution).
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>void add(int a, int b)</code> (a and b are
+                parameters)</span
+              >
+            </td>
+            <td class="explanation">
+              Used to provide data to methods/functions at runtime.
+            </td>
+          </tr>
+          <!-- Introduction to Packages -->
+          <tr>
+            <td class="concept">Packages in Java</td>
+            <td class="definition">
+              Collection of related classes and interfaces.<br />
+              Used for organizing code and avoiding name conflicts.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>import java.util.Scanner;</code> (Scanner class from util
+                package)</span
+              >
+            </td>
+            <td class="explanation">Makes code modular and reusable.</td>
+          </tr>
+          <!-- Input Stream: Scanner Class -->
+          <tr>
+            <td class="concept">Input Stream: Scanner Class</td>
+            <td class="definition">
+              Scanner class reads input from keyboard during execution.<br />
+              <code>Scanner sc = new Scanner(System.in);</code>
+            </td>
+            <td class="formula">
+              <ul>
+                <li><code>sc.nextInt()</code>: Reads integer</li>
+                <li><code>sc.nextShort()</code>: Reads short</li>
+                <li><code>sc.nextLong()</code>: Reads long</li>
+                <li><code>sc.nextFloat()</code>: Reads float</li>
+                <li><code>sc.nextDouble()</code>: Reads double</li>
+                <li><code>sc.next()</code>: Reads word</li>
+                <li><code>sc.nextLine()</code>: Reads entire line</li>
+                <li>
+                  <code>sc.next().charAt(0)</code>: Reads single character
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Allows interactive programs; user can enter values during
+              execution.<br />
+              <span class="example"
+                >Example: <code>int n = sc.nextInt();</code></span
+              >
+            </td>
+          </tr>
+          <!-- Types of Errors -->
+          <tr>
+            <td class="concept">Types of Errors</td>
+            <td class="definition">
+              <b>Syntax Error:</b> Violation of language rules (caught at
+              compile time)<br />
+              <b>Runtime Error:</b> Occurs during execution (e.g., divide by
+              zero)<br />
+              <b>Logical Error:</b> Program runs but produces incorrect result
+            </td>
+            <td class="formula">
+              <ul>
+                <li>Syntax: <code>int x 5;</code> (missing '=')</li>
+                <li>Runtime: <code>int y = 1/0;</code></li>
+                <li>
+                  Logical: <code>area = length + width;</code> (should be length
+                  * width)
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Identifying error types helps in debugging and fixing programs.
+            </td>
+          </tr>
+          <!-- Types of Comments -->
+          <tr>
+            <td class="concept">Types of Comments</td>
+            <td class="definition">
+              <b>Single line:</b> <code>// comment text</code><br />
+              <b>Multi-line:</b> <code>/* comment text */</code>
+            </td>
+            <td class="formula">
+              <span class="example"
+                >// This is a single line comment<br />
+                /* This is a<br />multi-line comment */
+              </span>
+            </td>
+            <td class="explanation">
+              Comments help explain code to others and yourself; ignored during
+              execution.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for initialization, parameters, scanner input, errors, comments -->
+        <img
+          src="../images/java_initialization_example.png"
+          height="400px"
+          alt="Initialization Example"
+        />
+        <img
+          src="../images/java_parameters_example.png"
+          height="400px"
+          alt="Parameters Example"
+        />
+        <img
+          src="../images/java_scanner_methods.png"
+          height="400px"
+          alt="Scanner Class Input Methods"
+        />
+        <img
+          src="../images/java_errors_types.png"
+          height="400px"
+          alt="Types of Errors in Java"
+        />
+        <img
+          src="../images/java_comments_types.png"
+          height="400px"
+          alt="Types of Comments in Java"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>sc:</b> Scanner object</li>
+          <li><b>nextInt(), nextLine():</b> Scanner methods for input</li>
+          <li><b>//:</b> Single line comment</li>
+          <li><b>/* ... */:</b> Multi-line comment</li>
+        </ul>
+        <h3>Useful Java Packages</h3>
+        <ul>
+          <li><b>java.util:</b> Scanner, ArrayList, etc.</li>
+          <li><b>java.io:</b> Input/Output classes</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

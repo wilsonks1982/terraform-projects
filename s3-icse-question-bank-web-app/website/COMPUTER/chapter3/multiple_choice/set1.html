@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3. Values and Data Types</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3. Values and Data Types - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        // Character set, ASCII, Unicode
+        {
+          question:
+            "Which character set is widely used for representing English characters in computers?",
+          options: ["ASCII", "Unicode", "EBCDIC", "ISO"],
+          answer: "ASCII",
+          explanation: "ASCII is commonly used for English text.",
+        },
+        {
+          question: "ASCII stands for:",
+          options: [
+            "American Standard Code for Information Interchange",
+            "Advanced System for Computer Information",
+            "Automatic Symbolic Character Input",
+            "Applied Standard Code for International Information",
+          ],
+          answer: "American Standard Code for Information Interchange",
+          explanation: "ASCII is a widely used character encoding standard.",
+        },
+        {
+          question: "Which character set supports most world languages?",
+          options: ["Unicode", "ASCII", "EBCDIC", "HEX"],
+          answer: "Unicode",
+          explanation: "Unicode supports many languages.",
+        },
+        {
+          question: "How many bits does ASCII use to represent a character?",
+          options: ["7", "8", "16", "32"],
+          answer: "7",
+          explanation: "ASCII uses 7 bits.",
+        },
+        {
+          question: "Which escape sequence is used for a new line?",
+          options: ["\\n", "\\t", "\\\\", "\\'"],
+          answer: "\\n",
+          explanation: "The escape sequence \\n means new line.",
+        },
+
+        // Escape sequences
+        {
+          question: "Which escape sequence represents a tab space?",
+          options: ["\\t", "\\n", "\\\\", '\\"'],
+          answer: "\\t",
+          explanation: "The escape sequence \\t means tab.",
+        },
+        {
+          question:
+            "Which escape sequence allows you to print a double quote inside a string?",
+          options: ['\\"', "\\'", "\\\\", "\\n"],
+          answer: '\\"',
+          explanation: 'Use \\" to include double quotes.',
+        },
+        {
+          question: "What does the escape sequence \\\\ represent?",
+          options: ["Backslash", "New line", "Tab", "Quote"],
+          answer: "Backslash",
+          explanation: "\\\\ prints a backslash.",
+        },
+        {
+          question: "Which escape sequence prints a single quote?",
+          options: ["\\'", '\\"', "\\\\", "\\n"],
+          answer: "\\'",
+          explanation: "\\' prints single quote.",
+        },
+        {
+          question: "Which escape sequence is used for a new line?",
+          options: ["\\n", "\\t", '\\"', "\\'"],
+          answer: "\\n",
+          explanation: "\\n is for new line.",
+        },
+
+        // Tokens and its types
+        {
+          question: "Which of these is NOT a type of token in Java?",
+          options: ["Function", "Keyword", "Identifier", "Literal"],
+          answer: "Function",
+          explanation: "Function is not a token type.",
+        },
+        {
+          question: "Which is a keyword in Java?",
+          options: ["class", "main", "sum", "output"],
+          answer: "class",
+          explanation: "'class' is a reserved word.",
+        },
+        {
+          question: "Identifiers in Java can contain:",
+          options: [
+            "Letters, digits, underscore",
+            "Spaces",
+            "Special characters",
+            "Only letters",
+          ],
+          answer: "Letters, digits, underscore",
+          explanation: "Identifiers allow letters, digits, and underscore.",
+        },
+        {
+          question: "Which is a literal?",
+          options: ["100", "main", "if", "+"],
+          answer: "100",
+          explanation: "Literal is a fixed value.",
+        },
+        {
+          question: "Which of these is a punctuator in Java?",
+          options: [";", "=", "class", "100"],
+          answer: ";",
+          explanation: "Semicolon is a punctuator.",
+        },
+
+        // Operators, Constants, Variables
+        {
+          question: "Which of these is an operator in Java?",
+          options: ["+", "main", ";", "100"],
+          answer: "+",
+          explanation: "+ is an arithmetic operator.",
+        },
+        {
+          question: "Which is a constant?",
+          options: [
+            "A value that does not change",
+            "A variable",
+            "A keyword",
+            "An operator",
+          ],
+          answer: "A value that does not change",
+          explanation: "Constant is a fixed value.",
+        },
+        {
+          question: "Which can be changed during program execution?",
+          options: ["Variable", "Constant", "Keyword", "Literal"],
+          answer: "Variable",
+          explanation: "Variable changes during execution.",
+        },
+        {
+          question: "Which is NOT a valid variable name?",
+          options: ["1value", "value1", "_value", "value_1"],
+          answer: "1value",
+          explanation: "Variable names cannot start with a digit.",
+        },
+        {
+          question: "Which is a valid constant declaration in Java?",
+          options: [
+            "final int MAX = 100;",
+            "int MAX = 100;",
+            "const int MAX = 100;",
+            "final MAX = 100;",
+          ],
+          answer: "final int MAX = 100;",
+          explanation: "'final' keyword is used for constants.",
+        },
+
+        // Primitive and Non-Primitive data types
+        {
+          question: "Which is NOT a primitive data type in Java?",
+          options: ["String", "int", "char", "boolean"],
+          answer: "String",
+          explanation: "String is a non-primitive type.",
+        },
+        {
+          question: "Which of the following is a primitive data type?",
+          options: ["byte", "Array", "String", "Class"],
+          answer: "byte",
+          explanation: "byte is a primitive type.",
+        },
+        {
+          question: "Non-primitive types in Java include:",
+          options: [
+            "Arrays and Classes",
+            "int and char",
+            "byte and boolean",
+            "float and double",
+          ],
+          answer: "Arrays and Classes",
+          explanation: "Arrays and Classes are non-primitive.",
+        },
+        {
+          question: "Which data type is used to store true or false values?",
+          options: ["boolean", "int", "char", "String"],
+          answer: "boolean",
+          explanation: "boolean stores true or false.",
+        },
+        {
+          question: "How many bytes does the int type use in Java?",
+          options: ["4", "2", "1", "8"],
+          answer: "4",
+          explanation: "int is 4 bytes.",
+        },
+
+        // Data types and sizes
+        {
+          question: "What is the size of a byte in Java?",
+          options: ["8 bits", "4 bits", "1 byte", "16 bits"],
+          answer: "8 bits",
+          explanation: "byte = 8 bits.",
+        },
+        {
+          question: "What is the size of a short in Java?",
+          options: ["2 bytes", "4 bytes", "1 byte", "8 bytes"],
+          answer: "2 bytes",
+          explanation: "short = 2 bytes.",
+        },
+        {
+          question: "What is the size of a long in Java?",
+          options: ["8 bytes", "4 bytes", "2 bytes", "16 bytes"],
+          answer: "8 bytes",
+          explanation: "long = 8 bytes.",
+        },
+        {
+          question: "Which type is used to store a single character?",
+          options: ["char", "int", "float", "double"],
+          answer: "char",
+          explanation: "char stores one character.",
+        },
+        {
+          question: "How many bits does a boolean value take in Java?",
+          options: ["1 bit", "8 bits", "16 bits", "Not precisely defined"],
+          answer: "Not precisely defined",
+          explanation: "Java does not specify exact size for boolean.",
+        },
+
+        // Type conversions
+        {
+          question: "Implicit type conversion is also known as:",
+          options: [
+            "Automatic conversion",
+            "Manual conversion",
+            "User conversion",
+            "Forced conversion",
+          ],
+          answer: "Automatic conversion",
+          explanation: "Implicit conversion is done automatically.",
+        },
+        {
+          question: "Explicit type conversion is also called:",
+          options: [
+            "Type casting",
+            "Type addition",
+            "Type removal",
+            "Type shifting",
+          ],
+          answer: "Type casting",
+          explanation: "Explicit conversion is type casting.",
+        },
+        {
+          question: "Which of these is an example of implicit conversion?",
+          options: [
+            "int x = 10; double y = x;",
+            "double y = 10.5; int x = (int)y;",
+            'String s = "100"; int n = Integer.parseInt(s);',
+            "char c = (char)65;",
+          ],
+          answer: "int x = 10; double y = x;",
+          explanation: "int is automatically converted to double.",
+        },
+        {
+          question: "Which of these is an example of explicit conversion?",
+          options: [
+            "double y = 10.5; int x = (int)y;",
+            "int x = 10; double y = x;",
+            "byte b = 10;",
+            "float f = 10;",
+          ],
+          answer: "double y = 10.5; int x = (int)y;",
+          explanation: "Explicit conversion uses type casting.",
+        },
+        {
+          question: "Which type conversion may cause loss of data?",
+          options: [
+            "Explicit conversion",
+            "Implicit conversion",
+            "Automatic conversion",
+            "Type promotion",
+          ],
+          answer: "Explicit conversion",
+          explanation: "Casting may lose data.",
+        },
+
+        // More on tokens and types
+        {
+          question: "Which of these is a keyword in Java?",
+          options: ["if", "sum", "output", "number"],
+          answer: "if",
+          explanation: "'if' is a reserved word.",
+        },
+        {
+          question: "Which of these is a valid identifier?",
+          options: ["myValue_2", "2value", "my value", "my-value"],
+          answer: "myValue_2",
+          explanation:
+            "Identifiers cannot start with digits or have spaces/hyphens.",
+        },
+        {
+          question: "Which of these is a primitive type?",
+          options: ["float", "Array", "String", "Class"],
+          answer: "float",
+          explanation: "float is primitive.",
+        },
+        {
+          question: "Which is a non-primitive type?",
+          options: ["String", "int", "char", "boolean"],
+          answer: "String",
+          explanation: "String is non-primitive.",
+        },
+        {
+          question: "Which of these is a punctuator?",
+          options: ["{", "main", "int", "sum"],
+          answer: "{",
+          explanation: "Braces are punctuators.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                            <div class="question-title">${
+                              idx + 1
+                            }. ${q.question.replace(/\n/g, "<br/>")}</div>
+                            <div class="options">
+                              ${q.options
+                                .map(
+                                  (opt) =>
+                                    `<label>
+                                  <input type="radio" name="q${idx}" value="${opt}" required>
+                                  ${opt}
+                                </label>`
+                                )
+                                .join("")}
+                            </div>
+                          `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = true;
+          details.innerHTML = `
+                            <summary>
+                              <span class="${
+                                userAnswer === q.answer
+                                  ? "correct"
+                                  : "incorrect"
+                              }">
+                                ${idx + 1}. ${q.question
+            .split("\n")[0]
+            .slice(0, 60)}...
+                              </span>
+                            </summary>
+                            <div>
+                              Your answer: <b>${
+                                userAnswer !== null
+                                  ? userAnswer
+                                  : "No answer selected"
+                              }</b><br>
+                              Correct answer: <b>${q.answer}</b><br>
+                              <span>${
+                                userAnswer === q.answer
+                                  ? '<span style="color:green;">✔ Correct</span>'
+                                  : '<span style="color: #a40;">✘ Incorrect</span>'
+                              }</span>
+                              <br>
+                              <div><b>Explanation:</b> ${q.explanation}</div>
+                            </div>
+                          `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

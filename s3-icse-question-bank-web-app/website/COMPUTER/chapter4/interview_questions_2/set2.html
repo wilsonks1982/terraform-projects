@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 4: Operators in Java – 25 Interview
+      Questions (Stepwise Answers, Set 2)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #204b74;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #cbeaff;
+        color: #204b74;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #204b74;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #204b74;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch.4 (Operators in Java): 25 Interview Questions (Stepwise
+        Answers, Set 2)
+      </h1>
+      <h2>
+        Forms, Types, Precedence, Counters, Accumulators, new, dot, Output
+      </h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What are unary operators in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Unary operators work on a single operand.</span
+                >
+                <span class="step"
+                  >Examples: ++ (increment), -- (decrement), - (negation), !
+                  (logical NOT).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Explain binary operators with examples.</td>
+              <td class="answer">
+                <span class="step">Binary operators require two operands.</span>
+                <span class="step"
+                  >Examples: + (addition), - (subtraction), * (multiplication),
+                  / (division), == (equals).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>What is a ternary operator? Give its syntax.</td>
+              <td class="answer">
+                <span class="step"
+                  >Ternary operator works with three operands.</span
+                >
+                <span class="step"
+                  >Syntax: condition ? value_if_true : value_if_false</span
+                >
+                <span class="step">Example: int max = (a > b) ? a : b;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>List different types of operators in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >Types include: arithmetic, relational, logical, assignment,
+                  increment, decrement, shorthand (compound).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Describe arithmetic operators and their use.</td>
+              <td class="answer">
+                <span class="step"
+                  >Arithmetic operators perform mathematical calculations.</span
+                >
+                <span class="step">Examples: +, -, *, /, %</span>
+                <span class="step">Usage: int sum = a + b;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>What are relational operators? Provide examples.</td>
+              <td class="answer">
+                <span class="step"
+                  >Relational operators compare two values.</span
+                >
+                <span class="step">Examples: >, <, >=, <=, ==, !=</span>
+                <span class="step">Usage: if (a > b)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Explain logical operators and where they are used.</td>
+              <td class="answer">
+                <span class="step"
+                  >Logical operators combine or invert boolean
+                  expressions.</span
+                >
+                <span class="step">Examples: && (AND), || (OR), ! (NOT)</span>
+                <span class="step">Usage: if (a > 0 && b > 0)</span>
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Describe assignment operator and its function.</td>
+              <td class="answer">
+                <span class="step"
+                  >Assignment operator (=) sets or updates the value of a
+                  variable.</span
+                >
+                <span class="step">Example: x = 5;</span>
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>What are increment and decrement operators?</td>
+              <td class="answer">
+                <span class="step"
+                  >Increment (++) increases a variable by 1; decrement (--)
+                  decreases by 1.</span
+                >
+                <span class="step">Example: x++, --y</span>
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Explain shorthand/compound assignment operators.</td>
+              <td class="answer">
+                <span class="step"
+                  >Shorthand operators combine assignment with another
+                  operation.</span
+                >
+                <span class="step">Examples: +=, -=, *=, /=, %=</span>
+                <span class="step"
+                  >Usage: total += 5; // total = total + 5</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>What is a counter? How is it used in programs?</td>
+              <td class="answer">
+                <span class="step"
+                  >A counter tracks the number of times an action occurs.</span
+                >
+                <span class="step"
+                  >It is typically incremented in loops: count++</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>Define accumulator and its role in programming.</td>
+              <td class="answer">
+                <span class="step"
+                  >An accumulator collects a running total or sum.</span
+                >
+                <span class="step"
+                  >Example: sum += value; // adds value to sum</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>What is operator precedence?</td>
+              <td class="answer">
+                <span class="step"
+                  >Precedence determines the order in which operators are
+                  evaluated in expressions.</span
+                >
+                <span class="step"
+                  >Example: * and / are evaluated before + and -</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>What does operator associativity mean?</td>
+              <td class="answer">
+                <span class="step"
+                  >Associativity defines the direction in which operators of the
+                  same precedence are evaluated.</span
+                >
+                <span class="step"
+                  >Most are left-to-right, assignment is right-to-left.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>
+                Distinguish between prefix and postfix increment/decrement.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Prefix (++x/--x): changes value before using it.</span
+                >
+                <span class="step"
+                  >Postfix (x++/x--): uses value first, then changes.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How does the ‘new’ operator work in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >‘new’ creates objects and allocates memory dynamically.</span
+                >
+                <span class="step">Example: Student s = new Student();</span>
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>Explain use of the dot ( . ) operator.</td>
+              <td class="answer">
+                <span class="step"
+                  >Dot operator accesses members (fields/methods) of a
+                  class/object.</span
+                >
+                <span class="step"
+                  >Example: obj.methodName(), obj.fieldName</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>How is dynamic memory created for arrays in Java?</td>
+              <td class="answer">
+                <span class="step">Using ‘new’: int[] arr = new int[5];</span>
+                <span class="step">This allocates space for 5 integers.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>
+                How do you invoke a method of a class using the dot operator?
+              </td>
+              <td class="answer">
+                <span class="step">Use objectName.methodName();</span>
+                <span class="step">Example: car.drive();</span>
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Explain System.out.println() with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >System.out.println() prints output and moves to the next
+                  line.</span
+                >
+                <span class="step">Example: System.out.println("Hello");</span>
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>Explain System.out.print() with an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >System.out.print() prints output but does not move to the
+                  next line.</span
+                >
+                <span class="step"
+                  >Example: System.out.print("Hello");
+                  System.out.print("World"); outputs: HelloWorld</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Why is operator hierarchy important?</td>
+              <td class="answer">
+                <span class="step"
+                  >It ensures expressions are evaluated as intended, avoiding
+                  logic errors.</span
+                >
+                <span class="step">Example: 2 + 3 * 4 is 14, not 20.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How do counters and accumulators differ in use?</td>
+              <td class="answer">
+                <span class="step"
+                  >Counter: counts events (e.g., number of times).</span
+                >
+                <span class="step"
+                  >Accumulator: adds up values (e.g., total score).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>
+                Give a program example using increment, accumulator, and output.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >int sum = 0; for(int i=1; i<=5; i++) { sum += i; }</span
+                >
+                <span class="step"
+                  >System.out.println("Sum: " + sum); // outputs Sum: 15</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>How is the dot operator used with System.out in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >System is a class, out is its object, println() is a
+                  method.</span
+                >
+                <span class="step"
+                  >System.out.println() uses dot operator to access out and
+                  println().</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

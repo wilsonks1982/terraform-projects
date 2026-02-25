@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 1: Introduction to Object Oriented
+      Programming – 25 Interview Questions (Stepwise Answers)
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:ital,wght@1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f8fafc;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #204b74;
+        color: #fff;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: #e3eaf2;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      thead tr {
+        background: #cbeaff;
+        color: #204b74;
+      }
+      th,
+      td {
+        padding: 1em;
+        border-bottom: 1px solid #dde8f3;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        font-family: "Merriweather", serif;
+        font-style: italic;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .answer {
+        color: #204b74;
+        background: #f4f7fa;
+        border-radius: 6px;
+        font-size: 1em;
+        padding: 0.7em;
+      }
+      .answer strong {
+        color: #204b74;
+      }
+      .step {
+        margin-left: 1em;
+        display: block;
+        margin-bottom: 0.4em;
+      }
+      @media (max-width: 700px) {
+        th,
+        td {
+          padding: 0.5em;
+          font-size: 0.97em;
+        }
+        main {
+          padding: 0 0.2rem;
+        }
+        .step {
+          margin-left: 0.5em;
+          font-size: 0.98em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        ICSE Computer Ch.1 (OOP Concepts): 25 Interview Questions (Stepwise
+        Answers)
+      </h1>
+      <h2>
+        Principles of OOP, JAVA Introduction, Compilation Process, JVM, Features
+      </h2>
+    </header>
+    <main>
+      <div style="overflow-x: auto">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Question</th>
+              <th>Stepwise Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>What is Object Oriented Programming?</td>
+              <td class="answer">
+                <span class="step"
+                  >Object Oriented Programming (OOP) is a programming paradigm
+                  based on the concept of "objects", which can contain data and
+                  code.</span
+                >
+                <span class="step"
+                  >Objects represent real-world entities and interact with each
+                  other.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> A car object can have data (color,
+                  speed) and methods (drive, stop).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>List and explain the four main principles of OOP.</td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>1. Encapsulation:</strong> Wrapping data and methods
+                  together in a class.</span
+                >
+                <span class="step"
+                  ><strong>2. Abstraction:</strong> Showing only necessary
+                  features and hiding details.</span
+                >
+                <span class="step"
+                  ><strong>3. Inheritance:</strong> Deriving new classes from
+                  existing ones.</span
+                >
+                <span class="step"
+                  ><strong>4. Polymorphism:</strong> Ability to take many forms
+                  (method overloading/overriding).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>What is encapsulation? Give a real-life example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Encapsulation means keeping data safe from outside
+                  interference by wrapping it with code (methods).</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> A mobile phone hides its complex
+                  circuits and exposes only buttons to the user.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Define abstraction with a real-life example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Abstraction means showing only relevant details and hiding
+                  unnecessary ones.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> When driving a car, you use the
+                  steering wheel but do not see how the engine works.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>What is inheritance? Give an example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Inheritance lets a class acquire properties and methods of
+                  another class.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> A 'Dog' class inherits features
+                  from 'Animal' class.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Explain polymorphism with a real-life example.</td>
+              <td class="answer">
+                <span class="step"
+                  >Polymorphism allows one interface to be used for different
+                  data types.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> A person can be a student, athlete,
+                  or musician depending on context.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>
+                Differentiate between Procedure Oriented and Object Oriented
+                Programming.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Procedure Oriented:</strong> Focuses on
+                  functions/procedures, data is secondary.</span
+                >
+                <span class="step"
+                  ><strong>Object Oriented:</strong> Focuses on objects, data
+                  and methods together.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> C is procedure-oriented; Java is
+                  object-oriented.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>What is a class and what is an object?</td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Class:</strong> Blueprint/template for creating
+                  objects (e.g., Car).</span
+                >
+                <span class="step"
+                  ><strong>Object:</strong> Instance of a class (e.g.,
+                  MyCar).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>How does OOP provide security?</td>
+              <td class="answer">
+                <span class="step"
+                  >OOP uses encapsulation to restrict access to data via access
+                  modifiers (private, public).</span
+                >
+                <span class="step"
+                  >Only authorized methods can modify data.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>What are applets and applications in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Applets:</strong> Small Java programs that run in a
+                  web browser.</span
+                >
+                <span class="step"
+                  ><strong>Applications:</strong> Standalone Java programs (like
+                  desktop apps).</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> Applet: online calculator;
+                  Application: word processor.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Explain the Java compilation process step by step.</td>
+              <td class="answer">
+                <span class="step">1. Write source code (MyProgram.java).</span>
+                <span class="step"
+                  >2. Compile with javac → creates bytecode
+                  (MyProgram.class).</span
+                >
+                <span class="step"
+                  >3. Bytecode runs on JVM, which converts it to object code
+                  (machine code).</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>What is Java Virtual Machine (JVM)?</td>
+              <td class="answer">
+                <span class="step"
+                  >JVM is a software that interprets Java bytecode and executes
+                  it on any platform.</span
+                >
+                <span class="step">It makes Java platform-independent.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>
+                Define Java source code, byte code, and object code with
+                examples.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Source code:</strong> Human-readable code
+                  (MyProgram.java).</span
+                >
+                <span class="step"
+                  ><strong>Bytecode:</strong> Compiled, intermediate code
+                  (MyProgram.class).</span
+                >
+                <span class="step"
+                  ><strong>Object code:</strong> Machine-executable code
+                  generated by JVM.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>List any four features of Java.</td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>1. Simple</strong> (easy syntax)</span
+                >
+                <span class="step"
+                  ><strong>2. Robust</strong> (error-free, memory
+                  management)</span
+                >
+                <span class="step"
+                  ><strong>3. Secured</strong> (no pointers, access
+                  control)</span
+                >
+                <span class="step"
+                  ><strong>4. Platform Independent</strong> (runs anywhere via
+                  JVM)</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>What does "platform independent" mean in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Platform independent means Java code can run on any operating
+                  system.</span
+                >
+                <span class="step"
+                  >The JVM translates bytecode to OS-specific
+                  instructions.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>How does Java ensure robustness?</td>
+              <td class="answer">
+                <span class="step"
+                  >Java has strong memory management (automatic garbage
+                  collection).</span
+                >
+                <span class="step"
+                  >It checks errors at compile and runtime, reducing
+                  crashes.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>How is security achieved in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Java avoids pointers, restricts access using access
+                  modifiers, and runs code in JVM "sandbox".</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>What is meant by "object oriented" in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Java treats everything as objects (except primitive data
+                  types).</span
+                >
+                <span class="step">Promotes code reuse and modularity.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>19</td>
+              <td>
+                What is the difference between Java Applet and Java Application?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Applet:</strong> Runs in browser, no main()
+                  method.</span
+                >
+                <span class="step"
+                  ><strong>Application:</strong> Runs standalone, has main()
+                  method.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <td>Explain with example how inheritance works in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  >A class can extend another class, inheriting its
+                  properties.</span
+                >
+                <span class="step"
+                  ><strong>Example:</strong> class Dog extends Animal { }</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>21</td>
+              <td>
+                What is method overloading? How is it related to polymorphism?
+              </td>
+              <td class="answer">
+                <span class="step"
+                  >Method overloading allows multiple methods with same name but
+                  different parameters.</span
+                >
+                <span class="step"
+                  >It's a form of compile-time polymorphism.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>22</td>
+              <td>Give an example of encapsulation in Java.</td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Example:</strong> private int age; public void
+                  setAge(int a) { age = a; }</span
+                >
+                <span class="step"
+                  >Here, age is hidden and accessed only via setAge
+                  method.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>23</td>
+              <td>How is abstraction achieved in Java?</td>
+              <td class="answer">
+                <span class="step"
+                  >Using abstract classes and interfaces, you can define methods
+                  without implementation.</span
+                >
+                <span class="step"
+                  >Details are hidden, only essential features exposed.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>24</td>
+              <td>What is the role of JVM in running Java programs?</td>
+              <td class="answer">
+                <span class="step"
+                  >JVM reads bytecode and converts it to machine code for
+                  execution on host OS.</span
+                >
+                <span class="step"
+                  >It enables Java's platform independence.</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>25</td>
+              <td>
+                Summarize the difference between source code, bytecode, and
+                object code in Java.
+              </td>
+              <td class="answer">
+                <span class="step"
+                  ><strong>Source code:</strong> Written by programmer (.java
+                  file).</span
+                >
+                <span class="step"
+                  ><strong>Bytecode:</strong> Compiled by javac (.class
+                  file).</span
+                >
+                <span class="step"
+                  ><strong>Object code:</strong> Generated by JVM for execution
+                  on specific OS.</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

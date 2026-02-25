@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chapter 3: Laws of Motion</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Chapter 3: Laws of Motion - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question:
+            "Which of the following best describes the Universal Law of Gravitation?",
+          options: [
+            "It states that every object attracts every other object with a force inversely proportional to the square of the distance between their centers.",
+            "It states that every object attracts every other object with a force directly proportional to the square of the distance between their centers.",
+            "It states that only massive objects exert gravitational force.",
+            "It states that gravity acts only on objects on the Earth's surface.",
+          ],
+          answer:
+            "It states that every object attracts every other object with a force inversely proportional to the square of the distance between their centers.",
+          explanation:
+            "The Universal Law of Gravitation states that the force is inversely proportional to the square of the distance and directly proportional to the product of their masses.",
+        },
+        {
+          question: "The gravitational force between two objects depends on:",
+          options: [
+            "Their masses and the distance between them",
+            "Their shapes",
+            "Their volumes",
+            "Their colors",
+          ],
+          answer: "Their masses and the distance between them",
+          explanation:
+            "Gravitational force is proportional to the product of the masses and inversely proportional to the square of the distance between their centers.",
+        },
+        {
+          question:
+            "What happens to the gravitational force if the distance between two objects is doubled?",
+          options: [
+            "It becomes four times weaker",
+            "It becomes twice as strong",
+            "It becomes half as strong",
+            "It remains the same",
+          ],
+          answer: "It becomes four times weaker",
+          explanation:
+            "According to the inverse square law, force becomes one-fourth when distance is doubled.",
+        },
+        {
+          question:
+            "Which constant appears in the Universal Law of Gravitation?",
+          options: [
+            "Gravitational constant (G)",
+            "Acceleration due to gravity (g)",
+            "Planck’s constant (h)",
+            "Speed of light (c)",
+          ],
+          answer: "Gravitational constant (G)",
+          explanation:
+            "The gravitational constant G is a universal constant appearing in Newton's law of gravitation.",
+        },
+        {
+          question: "The SI unit of the gravitational constant G is:",
+          options: ["N m² kg⁻²", "kg m² s⁻²", "m² kg N⁻²", "N kg m²"],
+          answer: "N m² kg⁻²",
+          explanation:
+            "The SI unit for G, derived from the formula, is Newton meter squared per kilogram squared.",
+        },
+        {
+          question:
+            "If mass of one object is doubled, how does gravitational force change?",
+          options: [
+            "It doubles",
+            "It halves",
+            "It quadruples",
+            "It remains the same",
+          ],
+          answer: "It doubles",
+          explanation:
+            "Gravitational force is proportional to the masses, so doubling one mass doubles the force.",
+        },
+        {
+          question:
+            "The force of gravity acting on a body is also known as its:",
+          options: ["Weight", "Mass", "Density", "Volume"],
+          answer: "Weight",
+          explanation: "Weight is the gravitational force acting on an object.",
+        },
+        {
+          question: "Which of the following is true for mass and weight?",
+          options: [
+            "Mass is constant, weight depends on gravity",
+            "Weight is constant, mass depends on gravity",
+            "Both mass and weight depend on gravity",
+            "Neither mass nor weight depends on gravity",
+          ],
+          answer: "Mass is constant, weight depends on gravity",
+          explanation:
+            "Mass is intrinsic and does not change with location, while weight depends on the local acceleration due to gravity.",
+        },
+        {
+          question:
+            "Acceleration due to gravity on Earth (g) is approximately:",
+          options: ["9.8 m/s²", "6.67 × 10⁻¹¹ N m²/kg²", "1 m/s²", "0.98 m/s²"],
+          answer: "9.8 m/s²",
+          explanation:
+            "The standard value for acceleration due to gravity on Earth is 9.8 m/s².",
+        },
+        {
+          question:
+            "If a ball is dropped from a height, what is its initial velocity?",
+          options: [
+            "0 m/s",
+            "9.8 m/s",
+            "Depends on mass",
+            "Cannot be determined",
+          ],
+          answer: "0 m/s",
+          explanation:
+            "For free fall, the initial velocity is zero if simply dropped (not thrown).",
+        },
+        {
+          question: "During free fall, the only force acting on the object is:",
+          options: ["Gravity", "Friction", "Magnetic force", "Electric force"],
+          answer: "Gravity",
+          explanation: "Free fall implies no resistance, only gravity acts.",
+        },
+        {
+          question:
+            "A stone is thrown vertically upwards. At its highest point, its velocity is:",
+          options: [
+            "0 m/s",
+            "Maximum",
+            "Minimum but not zero",
+            "Equal to acceleration due to gravity",
+          ],
+          answer: "0 m/s",
+          explanation:
+            "At the highest point, the stone momentarily comes to rest.",
+        },
+        {
+          question:
+            "Which of the following quantities remains constant during free fall?",
+          options: [
+            "Acceleration due to gravity",
+            "Velocity",
+            "Weight",
+            "Potential energy",
+          ],
+          answer: "Acceleration due to gravity",
+          explanation:
+            "Acceleration due to gravity remains constant near Earth's surface.",
+        },
+        {
+          question:
+            "If the radius of Earth increases but its mass remains the same, what happens to 'g'?",
+          options: [
+            "g decreases",
+            "g increases",
+            "g remains same",
+            "g becomes zero",
+          ],
+          answer: "g decreases",
+          explanation:
+            "g is inversely proportional to the square of the radius.",
+        },
+        {
+          question:
+            "Which of the following is not a gravitational unit of force?",
+          options: ["Newton", "Kilogram-force", "Dyne", "Joule"],
+          answer: "Joule",
+          explanation:
+            "Joule is a unit of energy, not force; Newton and kilogram-force are units of force.",
+        },
+        {
+          question: "What is the weight of a 10 kg mass on Earth?",
+          options: ["98 N", "10 N", "9.8 N", "100 N"],
+          answer: "98 N",
+          explanation: "Weight = mass × g = 10 kg × 9.8 m/s² = 98 N.",
+        },
+        {
+          question: "Choose the correct relationship: Weight = ...",
+          options: [
+            "Mass × Acceleration due to gravity",
+            "Mass / Acceleration due to gravity",
+            "Mass × Distance",
+            "Mass × Velocity",
+          ],
+          answer: "Mass × Acceleration due to gravity",
+          explanation:
+            "Weight is calculated as mass times acceleration due to gravity.",
+        },
+        {
+          question:
+            "A 5 kg object weighs less on the Moon than on Earth because:",
+          options: [
+            "g is less on the Moon",
+            "Mass is less on the Moon",
+            "Moon is farther from the Sun",
+            "Moon has no atmosphere",
+          ],
+          answer: "g is less on the Moon",
+          explanation: "Acceleration due to gravity is smaller on the Moon.",
+        },
+        {
+          question: "The value of G (gravitational constant) is:",
+          options: ["6.67 × 10⁻¹¹ N m²/kg²", "9.8 m/s²", "1 N/kg", "9.8 N/kg"],
+          answer: "6.67 × 10⁻¹¹ N m²/kg²",
+          explanation:
+            "This is the accepted value for the gravitational constant.",
+        },
+        {
+          question:
+            "Which scenario best illustrates the inverse square law of gravitation?",
+          options: [
+            "Doubling the distance reduces the force to one-fourth",
+            "Doubling the mass increases force two times",
+            "Halving the mass halves the force",
+            "Halving the distance doubles the force",
+          ],
+          answer: "Doubling the distance reduces the force to one-fourth",
+          explanation:
+            "The inverse square law means force decreases by a factor of four when distance doubles.",
+        },
+        {
+          question:
+            "The acceleration due to gravity at the surface of Earth depends on:",
+          options: [
+            "Mass and radius of Earth",
+            "Height from Earth's surface",
+            "Mass of the object",
+            "Weather conditions",
+          ],
+          answer: "Mass and radius of Earth",
+          explanation: "g = GM/R², so it depends on Earth's mass and radius.",
+        },
+        {
+          question:
+            "A body is dropped from a height. After 2 seconds, its velocity is approximately:",
+          options: ["19.6 m/s", "9.8 m/s", "4.9 m/s", "2 m/s"],
+          answer: "19.6 m/s",
+          explanation: "Velocity = g × t = 9.8 × 2 = 19.6 m/s.",
+        },
+        {
+          question: "Which statement is correct about mass?",
+          options: [
+            "Mass does not change with location",
+            "Mass increases with height",
+            "Mass decreases with gravity",
+            "Mass is equal to weight everywhere",
+          ],
+          answer: "Mass does not change with location",
+          explanation:
+            "Mass is an intrinsic property, not affected by gravity.",
+        },
+        {
+          question: "The gravitational force is weakest between:",
+          options: [
+            "Small masses and large distances",
+            "Large masses and small distances",
+            "Small masses and small distances",
+            "Large masses and large distances",
+          ],
+          answer: "Small masses and large distances",
+          explanation:
+            "Force is proportional to mass and inversely proportional to distance squared.",
+        },
+        {
+          question:
+            "A feather and a stone fall with the same acceleration in vacuum because:",
+          options: [
+            "No air resistance",
+            "Feather has lower mass",
+            "Stone has higher density",
+            "Feather is lighter",
+          ],
+          answer: "No air resistance",
+          explanation:
+            "In vacuum, all objects fall with the same acceleration.",
+        },
+        {
+          question:
+            "If Earth's mass increases but radius remains the same, 'g' will:",
+          options: ["Increase", "Decrease", "Remain same", "Become zero"],
+          answer: "Increase",
+          explanation: "g is directly proportional to mass.",
+        },
+        {
+          question: "On which planet will a person weigh the least?",
+          options: ["Mars", "Jupiter", "Earth", "Venus"],
+          answer: "Mars",
+          explanation:
+            "Mars has a lower acceleration due to gravity than the other options.",
+        },
+        {
+          question:
+            "If a person travels to the center of the Earth, their weight will:",
+          options: [
+            "Become zero",
+            "Increase",
+            "Remain unchanged",
+            "Be infinite",
+          ],
+          answer: "Become zero",
+          explanation:
+            "At the Earth's center, gravity cancels out in all directions.",
+        },
+        {
+          question:
+            "Which example shows gravitational force acting at a distance?",
+          options: [
+            "Earth attracting the Moon",
+            "Magnet attracting iron",
+            "Friction between surfaces",
+            "Electrostatic force between charges",
+          ],
+          answer: "Earth attracting the Moon",
+          explanation: "Gravitational force acts even without contact.",
+        },
+        {
+          question: "The weight of an object is maximum at:",
+          options: ["Poles", "Equator", "Mountaintop", "Sea level at equator"],
+          answer: "Poles",
+          explanation: "Due to Earth's shape, 'g' is maximum at the poles.",
+        },
+        {
+          question:
+            "The gravitational force between the Sun and Earth keeps Earth:",
+          options: [
+            "In orbit around the Sun",
+            "Stationary",
+            "Spinning on its axis",
+            "Moving away from the Sun",
+          ],
+          answer: "In orbit around the Sun",
+          explanation:
+            "Gravitational force provides the necessary centripetal force for Earth's orbit.",
+        },
+        {
+          question: "Why do astronauts feel weightless in space?",
+          options: [
+            "They are in free fall",
+            "No gravity exists there",
+            "They lose mass",
+            "They are far from Earth",
+          ],
+          answer: "They are in free fall",
+          explanation:
+            "Astronauts and spacecraft fall together, creating a sensation of weightlessness.",
+        },
+        {
+          question: "Which unit is commonly used for weight in daily life?",
+          options: ["Kilogram-force", "Newton", "Joule", "Watt"],
+          answer: "Kilogram-force",
+          explanation:
+            "Kilogram-force is often used to measure weight in daily life.",
+        },
+        {
+          question:
+            "What happens to the weight of an object as it moves away from Earth’s surface?",
+          options: [
+            "It decreases",
+            "It increases",
+            "It remains unchanged",
+            "It becomes infinite",
+          ],
+          answer: "It decreases",
+          explanation:
+            "Weight decreases as acceleration due to gravity decreases with altitude.",
+        },
+        {
+          question:
+            "If the mass of Earth suddenly doubled, what would happen to the weight of all objects on its surface?",
+          options: ["Double", "Halve", "Remain the same", "Become zero"],
+          answer: "Double",
+          explanation: "Weight is directly proportional to mass of Earth.",
+        },
+        {
+          question: "Which of the following is a scalar quantity?",
+          options: ["Mass", "Weight", "Force", "Acceleration due to gravity"],
+          answer: "Mass",
+          explanation:
+            "Mass has magnitude only; weight, force, and acceleration are vector quantities.",
+        },
+        {
+          question: "The force required to accelerate 1 kg mass at 1 m/s² is:",
+          options: ["1 Newton", "1 Joule", "1 Watt", "1 Dyne"],
+          answer: "1 Newton",
+          explanation: "Force = mass × acceleration = 1 kg × 1 m/s² = 1 N.",
+        },
+        {
+          question: "Which is true for free fall on different planets?",
+          options: [
+            "Acceleration due to gravity is different",
+            "Acceleration due to gravity is same",
+            "Objects fall upward",
+            "No gravitational force",
+          ],
+          answer: "Acceleration due to gravity is different",
+          explanation: "Each planet has its own value of g.",
+        },
+        {
+          question:
+            "If a ball is dropped from a building and another is thrown downward with 5 m/s, which one reaches ground first?",
+          options: [
+            "Thrown ball",
+            "Dropped ball",
+            "Both together",
+            "Depends on mass",
+          ],
+          answer: "Thrown ball",
+          explanation:
+            "The thrown ball has initial velocity, so it reaches faster.",
+        },
+        {
+          question: "On the Moon, a 60 kg astronaut will have a mass of:",
+          options: ["60 kg", "10 kg", "0 kg", "100 kg"],
+          answer: "60 kg",
+          explanation: "Mass remains unchanged regardless of location.",
+        },
+        {
+          question: "The value of g at the surface of Earth is:",
+          options: ["Maximum", "Minimum", "Zero", "Infinite"],
+          answer: "Maximum",
+          explanation: "g decreases as we move away from the surface.",
+        },
+        {
+          question:
+            "Which is a scenario-based example of gravitational attraction?",
+          options: [
+            "The tides caused by Moon’s gravity",
+            "A magnet attracting iron filings",
+            "A charged balloon sticking to a wall",
+            "A leaf floating on water",
+          ],
+          answer: "The tides caused by Moon’s gravity",
+          explanation: "Moon’s gravity pulls ocean water, causing tides.",
+        },
+        {
+          question: "A ball thrown upwards returns to Earth due to:",
+          options: [
+            "Gravitational force",
+            "Magnetic force",
+            "Electrostatic force",
+            "Nuclear force",
+          ],
+          answer: "Gravitational force",
+          explanation: "Earth’s gravity pulls the ball back.",
+        },
+        {
+          question:
+            "The gravitational force between two 1 kg masses 1 m apart is:",
+          options: ["6.67 × 10⁻¹¹ N", "9.8 N", "1 N", "0.98 N"],
+          answer: "6.67 × 10⁻¹¹ N",
+          explanation: "Use F = G × 1 × 1 / 1².",
+        },
+        {
+          question:
+            "If a body falls freely for 3 seconds, the distance covered is:",
+          options: ["44.1 m", "14.7 m", "29.4 m", "9.8 m"],
+          answer: "44.1 m",
+          explanation: "s = ½gt² = ½×9.8×9 = 44.1 m.",
+        },
+        {
+          question: "Which of the following is NOT affected by gravity?",
+          options: [
+            "Mass",
+            "Weight",
+            "Acceleration due to gravity",
+            "Force due to gravity",
+          ],
+          answer: "Mass",
+          explanation: "Mass remains unaffected by gravity.",
+        },
+        {
+          question:
+            "A 70 kg person stands on Mars, where g = 3.7 m/s². Their weight is:",
+          options: ["259 N", "70 N", "259 kg", "700 N"],
+          answer: "259 N",
+          explanation: "Weight = mass × g = 70 × 3.7 = 259 N.",
+        },
+        {
+          question:
+            "Which scenario best explains why satellites stay in orbit?",
+          options: [
+            "Balance between gravitational force and inertia",
+            "Absence of gravity",
+            "Continuous propulsion",
+            "Magnetic forces",
+          ],
+          answer: "Balance between gravitational force and inertia",
+          explanation:
+            "Satellites move forward while gravity pulls them toward Earth, resulting in circular motion.",
+        },
+        {
+          question:
+            "A stone is dropped from a height H and hits the ground in t seconds. Which equation relates H, g, and t?",
+          options: ["H = ½gt²", "H = gt", "H = g/t", "H = t/g"],
+          answer: "H = ½gt²",
+          explanation:
+            "This is the standard equation for distance in free fall.",
+        },
+        {
+          question:
+            "On Jupiter, gravity is 24.8 m/s². An object's weight there compared to Earth will:",
+          options: ["Increase", "Decrease", "Remain unchanged", "Be zero"],
+          answer: "Increase",
+          explanation:
+            "Weight is directly proportional to g; higher on Jupiter.",
+        },
+        {
+          question: "If you go to a place where g = 0, your mass will:",
+          options: ["Remain unchanged", "Become zero", "Increase", "Decrease"],
+          answer: "Remain unchanged",
+          explanation: "Gravity does not affect mass.",
+        },
+      ];
+
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

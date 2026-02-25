@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Physics Chapter 2: Motion in One Dimension</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Physics Chapter 2: Motion in One Dimension - Set 1</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: "The shortest distance between two points is called:",
+          options: ["Distance", "Displacement", "Speed", "Velocity"],
+          answer: "Displacement",
+          explanation:
+            "Displacement is defined as the shortest distance from the initial to the final position of an object.",
+        },
+        {
+          question: "Which of the following is a scalar quantity?",
+          options: ["Displacement", "Velocity", "Distance", "Acceleration"],
+          answer: "Distance",
+          explanation:
+            "Distance has only magnitude and no direction, making it a scalar quantity.",
+        },
+        {
+          question: "The SI unit of velocity is:",
+          options: ["m", "m/s", "km/h", "m/s²"],
+          answer: "m/s",
+          explanation:
+            "Velocity is measured in metres per second (m/s) in the SI system.",
+        },
+        {
+          question:
+            "A body moves from point A to B and returns to A. The displacement is:",
+          options: [
+            "Equal to distance",
+            "Double the distance",
+            "Zero",
+            "Negative",
+          ],
+          answer: "Zero",
+          explanation:
+            "Displacement is the shortest distance from initial to final point. Here, both points are the same, so displacement is zero.",
+        },
+        {
+          question:
+            "If a car travels 40 m north and then 30 m south, what is the displacement?",
+          options: ["70 m north", "10 m north", "70 m south", "10 m south"],
+          answer: "10 m north",
+          explanation: "Displacement = 40 m north - 30 m south = 10 m north.",
+        },
+        {
+          question: "Which of the following is not a vector quantity?",
+          options: ["Acceleration", "Speed", "Displacement", "Velocity"],
+          answer: "Speed",
+          explanation:
+            "Speed has only magnitude and no direction, so it is a scalar quantity.",
+        },
+        {
+          question: "The rate of change of velocity is:",
+          options: ["Speed", "Acceleration", "Displacement", "Distance"],
+          answer: "Acceleration",
+          explanation:
+            "Acceleration is defined as the rate at which velocity changes with time.",
+        },
+        {
+          question:
+            "A runner completes one lap of a circular track of radius 50 m. What is the displacement?",
+          options: ["314 m", "100 m", "0 m", "50 m"],
+          answer: "0 m",
+          explanation:
+            "After completing one lap, the runner returns to the starting point; displacement is zero.",
+        },
+        {
+          question: "The equation v = u + at is valid for:",
+          options: [
+            "Uniform motion",
+            "Non-uniform acceleration",
+            "Uniform acceleration",
+            "Rest",
+          ],
+          answer: "Uniform acceleration",
+          explanation:
+            "The equation v = u + at applies to motion with constant (uniform) acceleration.",
+        },
+        {
+          question: "Which graph represents uniform speed?",
+          options: [
+            "Straight line parallel to time axis",
+            "Straight line passing through origin",
+            "Curved line",
+            "None of the above",
+          ],
+          answer: "Straight line passing through origin",
+          explanation:
+            "A straight line passing through the origin in a distance-time graph indicates uniform speed.",
+        },
+        {
+          question: "If velocity is decreasing with time, acceleration is:",
+          options: ["Zero", "Positive", "Negative", "Infinite"],
+          answer: "Negative",
+          explanation:
+            "Negative acceleration (retardation) means velocity is decreasing.",
+        },
+        {
+          question: "The SI unit of acceleration is:",
+          options: ["m/s", "m/s²", "m²/s", "s/m"],
+          answer: "m/s²",
+          explanation:
+            "Acceleration is measured in metres per second squared (m/s²).",
+        },
+        {
+          question:
+            "Which of the following quantities does not change for a body moving with uniform velocity?",
+          options: ["Speed", "Displacement", "Acceleration", "Distance"],
+          answer: "Acceleration",
+          explanation: "Uniform velocity means acceleration is zero.",
+        },
+        {
+          question: "The slope of a distance-time graph gives:",
+          options: ["Acceleration", "Speed", "Displacement", "Velocity"],
+          answer: "Speed",
+          explanation: "Slope of distance-time graph equals speed.",
+        },
+        {
+          question:
+            "An object is thrown vertically upwards. Its velocity at the highest point is:",
+          options: ["Maximum", "Minimum", "Zero", "Negative"],
+          answer: "Zero",
+          explanation:
+            "At the highest point, upward velocity becomes zero before it starts falling down.",
+        },
+        {
+          question: "A car travels 60 km in 2 hours. Its average speed is:",
+          options: ["120 km/h", "30 km/h", "60 km/h", "20 km/h"],
+          answer: "30 km/h",
+          explanation:
+            "Average speed = total distance / total time = 60/2 = 30 km/h.",
+        },
+        {
+          question: "The area under a velocity-time graph represents:",
+          options: ["Acceleration", "Displacement", "Speed", "Time"],
+          answer: "Displacement",
+          explanation: "Area under velocity-time graph gives displacement.",
+        },
+        {
+          question:
+            "Which equation gives the displacement for a uniformly accelerated motion?",
+          options: [
+            "s = ut + (1/2)at²",
+            "v = u + at",
+            "v² = u² + 2as",
+            "s = vt",
+          ],
+          answer: "s = ut + (1/2)at²",
+          explanation:
+            "This is the second equation of motion for uniform acceleration.",
+        },
+        {
+          question: "Uniform motion means:",
+          options: [
+            "Constant velocity",
+            "Constant acceleration",
+            "Changing displacement",
+            "Changing speed",
+          ],
+          answer: "Constant velocity",
+          explanation: "Uniform motion means velocity does not change.",
+        },
+        {
+          question: "Which of the following is not an equation of motion?",
+          options: [
+            "v = u + at",
+            "s = ut + (1/2)at²",
+            "v² = u² + 2as",
+            "s = vt²",
+          ],
+          answer: "s = vt²",
+          explanation: "s = vt² is not a valid equation of motion.",
+        },
+        {
+          question:
+            "If the speed of an object is zero, its displacement after some time will be:",
+          options: ["Maximum", "Minimum", "Zero", "Infinite"],
+          answer: "Zero",
+          explanation:
+            "If speed is zero, the object does not move; displacement is zero.",
+        },
+        {
+          question: "Instantaneous speed refers to:",
+          options: [
+            "Speed at any instant",
+            "Average speed",
+            "Uniform speed",
+            "Total speed",
+          ],
+          answer: "Speed at any instant",
+          explanation:
+            "Instantaneous speed is the speed at any particular moment of time.",
+        },
+        {
+          question: "The magnitude of displacement is always:",
+          options: [
+            "Less than distance",
+            "Equal to or less than distance",
+            "More than distance",
+            "Double the distance",
+          ],
+          answer: "Equal to or less than distance",
+          explanation:
+            "Displacement can never be greater than the distance travelled.",
+        },
+        {
+          question: "Which of the following is a vector quantity?",
+          options: ["Speed", "Distance", "Acceleration", "Time"],
+          answer: "Acceleration",
+          explanation: "Acceleration has both magnitude and direction.",
+        },
+        {
+          question: "What does negative acceleration indicate?",
+          options: [
+            "Speeding up",
+            "Slowing down",
+            "Moving backward",
+            "Stopping",
+          ],
+          answer: "Slowing down",
+          explanation:
+            "Negative acceleration means the object is slowing down (retardation).",
+        },
+        {
+          question: "A body moving with constant speed in a straight line has:",
+          options: [
+            "Uniform acceleration",
+            "Zero acceleration",
+            "Variable acceleration",
+            "Infinite acceleration",
+          ],
+          answer: "Zero acceleration",
+          explanation:
+            "Constant speed in a straight line means velocity does not change, so acceleration is zero.",
+        },
+        {
+          question: "The rate of change of displacement is:",
+          options: ["Velocity", "Acceleration", "Speed", "Distance"],
+          answer: "Velocity",
+          explanation:
+            "Velocity is the rate at which displacement changes with time.",
+        },
+        {
+          question: "The SI unit of displacement is:",
+          options: ["m/s", "m", "m²", "m/s²"],
+          answer: "m",
+          explanation: "Displacement is measured in metres (m).",
+        },
+        {
+          question:
+            "A ball thrown upwards returns to the ground. The displacement is:",
+          options: [
+            "Equal to distance",
+            "Zero",
+            "Less than distance",
+            "Negative",
+          ],
+          answer: "Less than distance",
+          explanation:
+            "Displacement is the shortest path (vertical), while distance is total path travelled (up and down).",
+        },
+        {
+          question: "The speedometer of a car measures:",
+          options: [
+            "Average speed",
+            "Instantaneous speed",
+            "Uniform speed",
+            "Acceleration",
+          ],
+          answer: "Instantaneous speed",
+          explanation: "Speedometer gives the speed at a particular instant.",
+        },
+        {
+          question: "The motion of a train on a straight track is:",
+          options: [
+            "Rotational motion",
+            "One-dimensional motion",
+            "Two-dimensional motion",
+            "Random motion",
+          ],
+          answer: "One-dimensional motion",
+          explanation:
+            "Motion along a straight line is one-dimensional motion.",
+        },
+        {
+          question: "The equation v² = u² + 2as gives:",
+          options: [
+            "Velocity after time t",
+            "Displacement after time t",
+            "Final velocity after displacement s",
+            "Initial velocity after displacement s",
+          ],
+          answer: "Final velocity after displacement s",
+          explanation:
+            "This equation relates the final velocity to initial velocity, acceleration and displacement.",
+        },
+        {
+          question: "Which of the following quantities can be negative?",
+          options: ["Speed", "Distance", "Displacement", "Time"],
+          answer: "Displacement",
+          explanation: "Displacement can be negative, depending on direction.",
+        },
+        {
+          question:
+            "If a body returns to its starting point, the total distance is:",
+          options: [
+            "Zero",
+            "Equal to displacement",
+            "Double the displacement",
+            "Greater than displacement",
+          ],
+          answer: "Greater than displacement",
+          explanation:
+            "Distance is the total path travelled, which can be greater than displacement.",
+        },
+        {
+          question: "The slope of a velocity-time graph gives:",
+          options: ["Speed", "Acceleration", "Displacement", "Distance"],
+          answer: "Acceleration",
+          explanation: "Slope of velocity-time graph represents acceleration.",
+        },
+        {
+          question: "The SI unit of distance is:",
+          options: ["m/s", "m", "m²", "s"],
+          answer: "m",
+          explanation: "Distance is measured in metres (m).",
+        },
+        {
+          question: "The change in position of an object is called:",
+          options: ["Velocity", "Speed", "Displacement", "Acceleration"],
+          answer: "Displacement",
+          explanation: "Change in position is displacement.",
+        },
+        {
+          question: "Which of the following is not a unit of speed?",
+          options: ["m/s", "km/h", "m/s²", "cm/s"],
+          answer: "m/s²",
+          explanation: "m/s² is unit of acceleration, not speed.",
+        },
+        {
+          question:
+            "If an object covers equal distances in equal intervals of time, it is said to be:",
+          options: [
+            "At rest",
+            "In uniform motion",
+            "In accelerated motion",
+            "In non-uniform motion",
+          ],
+          answer: "In uniform motion",
+          explanation: "Uniform motion means equal distances in equal times.",
+        },
+        {
+          question: "The rate of change of speed is:",
+          options: ["Velocity", "Acceleration", "Displacement", "Distance"],
+          answer: "Acceleration",
+          explanation: "Acceleration is the rate at which speed changes.",
+        },
+        {
+          question:
+            "A straight line on a velocity-time graph parallel to the time axis represents:",
+          options: [
+            "Uniform acceleration",
+            "Uniform velocity",
+            "No motion",
+            "Variable velocity",
+          ],
+          answer: "Uniform velocity",
+          explanation:
+            "Parallel line to time axis means velocity does not change.",
+        },
+        {
+          question: "Which physical quantity can never be negative?",
+          options: ["Displacement", "Velocity", "Distance", "Acceleration"],
+          answer: "Distance",
+          explanation: "Distance is always positive or zero.",
+        },
+        {
+          question: "The magnitude of velocity is equal to speed if:",
+          options: [
+            "The motion is in a straight line",
+            "The motion is circular",
+            "The motion is zig-zag",
+            "The motion is random",
+          ],
+          answer: "The motion is in a straight line",
+          explanation:
+            "In straight line motion, speed and magnitude of velocity are equal.",
+        },
+        {
+          question:
+            "The time taken for a body to cover a certain displacement at uniform velocity is given by:",
+          options: ["t = s/v", "t = v/s", "t = sv", "t = s + v"],
+          answer: "t = s/v",
+          explanation: "Time = displacement / velocity for uniform motion.",
+        },
+        {
+          question: "The second equation of motion is:",
+          options: [
+            "v = u + at",
+            "s = ut + (1/2)at²",
+            "v² = u² + 2as",
+            "s = vt",
+          ],
+          answer: "s = ut + (1/2)at²",
+          explanation: "This is the second equation of motion.",
+        },
+        {
+          question: "The quantity which has both magnitude and direction is:",
+          options: ["Scalar", "Vector", "Both", "None"],
+          answer: "Vector",
+          explanation: "Vector quantities have both magnitude and direction.",
+        },
+        {
+          question:
+            "In which type of motion is the direction of movement important?",
+          options: ["Scalar", "Vector", "Both", "None"],
+          answer: "Vector",
+          explanation: "Direction is important only in vector quantities.",
+        },
+        {
+          question: "The velocity of an object at rest is:",
+          options: ["Maximum", "Zero", "Minimum", "Infinite"],
+          answer: "Zero",
+          explanation: "An object at rest has zero velocity.",
+        },
+        {
+          question: "The displacement of an object can be:",
+          options: ["Positive", "Negative", "Zero", "All of the above"],
+          answer: "All of the above",
+          explanation:
+            "Displacement can be positive, negative, or zero depending on direction.",
+        },
+        {
+          question:
+            "The graphical representation of motion helps to determine:",
+          options: [
+            "Speed only",
+            "Displacement only",
+            "Acceleration only",
+            "All of the above",
+          ],
+          answer: "All of the above",
+          explanation:
+            "Graphs can be used to find speed, displacement, acceleration and more.",
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+                <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+                <div class="options">
+                  ${q.options
+                    .map(
+                      (opt) =>
+                        `<label>
+                      <input type="radio" name="q${idx}" value="${opt}" required>
+                      ${opt}
+                    </label>`
+                    )
+                    .join("")}
+                </div>
+              `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+                <summary>
+                  <span class="${
+                    userAnswer === q.answer ? "correct" : "incorrect"
+                  }">
+                    ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+                  </span>
+                </summary>
+                <div>
+                  Your answer: <b>${
+                    userAnswer !== null ? userAnswer : "No answer selected"
+                  }</b><br>
+                  Correct answer: <b>${q.answer}</b><br>
+                  <span>${
+                    userAnswer === q.answer
+                      ? '<span style="color:green;">✔ Correct</span>'
+                      : '<span style="color: #a40;">✘ Incorrect</span>'
+                  }</span>
+                  <br>
+                  <div><b>Explanation:</b> ${q.explanation}</div>
+                </div>
+              `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

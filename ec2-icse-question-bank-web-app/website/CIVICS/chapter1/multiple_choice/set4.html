@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Indian Constitution</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7fbff;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 850px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 30px 30px 60px 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px #0002;
+      }
+      h2 {
+        text-align: center;
+      }
+      .question {
+        margin-bottom: 1rem;
+      }
+      .question-title {
+        font-weight: bold;
+      }
+      .options {
+        margin: 8px 0 18px 18px;
+      }
+      label {
+        cursor: pointer;
+        display: block;
+        margin-bottom: 4px;
+      }
+      #submit-btn,
+      #restart-btn {
+        margin: 25px auto 0 0;
+        padding: 12px 22px;
+        font-size: 16px;
+        background: #2473b3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+      #submit-btn:hover,
+      #restart-btn:hover {
+        background: #145684;
+      }
+      #results {
+        margin-top: 32px;
+        background: #e7f3fc;
+        padding: 18px 22px;
+        border-radius: 8px;
+      }
+      details {
+        margin-bottom: 10px;
+      }
+      summary {
+        font-weight: bold;
+      }
+
+      .correct {
+        color: green;
+      }
+      .incorrect {
+        color: #a40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Indian Constitution</h2>
+      <form id="quiz-form"></form>
+      <button id="submit-btn">Submit Quiz</button>
+      <button id="restart-btn" style="display: none">Restart Quiz</button>
+      <div id="results"></div>
+    </div>
+    <script>
+      const questions = [
+        {
+          question: `Which article of the Constitution deals with the promotion of international peace and security?`,
+          options: ["Article 51", "Article 50", "Article 48A", "Article 45"],
+          answer: "Article 51",
+          explanation: `Article 51 directs the state to promote international peace and security.`,
+        },
+        {
+          question: `What is the minimum age required to become the President of India?`,
+          options: ["25 years", "30 years", "35 years", "40 years"],
+          answer: "35 years",
+          explanation: `A candidate must be at least 35 years old to become President.`,
+        },
+        {
+          question: `Which Fundamental Right prohibits traffic in human beings?`,
+          options: [
+            "Right to Equality",
+            "Right against Exploitation",
+            "Right to Freedom",
+            "Right to Religion",
+          ],
+          answer: "Right against Exploitation",
+          explanation: `Right against Exploitation prohibits traffic in human beings (Article 23).`,
+        },
+        {
+          question: `Which article provides for the appointment of a special officer for linguistic minorities?`,
+          options: ["Article 350B", "Article 48A", "Article 51A", "Article 32"],
+          answer: "Article 350B",
+          explanation: `Article 350B provides for a special officer for linguistic minorities.`,
+        },
+        {
+          question: `Which schedule of the Constitution lists the official languages?`,
+          options: ["Eighth", "Tenth", "Seventh", "Twelfth"],
+          answer: "Eighth",
+          explanation: `The Eighth Schedule lists the official languages.`,
+        },
+        {
+          question: `Who is the executive head of a state in India?`,
+          options: ["Chief Minister", "Governor", "Speaker", "President"],
+          answer: "Governor",
+          explanation: `The Governor is the executive head of a state.`,
+        },
+        {
+          question: `Which article of the Constitution deals with the Uniform Civil Code?`,
+          options: ["Article 44", "Article 42", "Article 46", "Article 48"],
+          answer: "Article 44",
+          explanation: `Article 44 directs the state to secure a Uniform Civil Code for citizens.`,
+        },
+        {
+          question: `The right to property is now a:`,
+          options: [
+            "Fundamental Right",
+            "Legal Right",
+            "Human Right",
+            "Directive Principle",
+          ],
+          answer: "Legal Right",
+          explanation: `Right to property was removed from Fundamental Rights and is now a legal right.`,
+        },
+        {
+          question: `Which article deals with the organization of village panchayats?`,
+          options: ["Article 40", "Article 42", "Article 44", "Article 48"],
+          answer: "Article 40",
+          explanation: `Article 40 deals with organization of village panchayats.`,
+        },
+        {
+          question: `The Constitution was enacted by the Constituent Assembly set up under:`,
+          options: [
+            "Cabinet Mission Plan",
+            "Mountbatten Plan",
+            "Cripps Mission",
+            "Simon Commission",
+          ],
+          answer: "Cabinet Mission Plan",
+          explanation: `The Constituent Assembly was formed under the Cabinet Mission Plan.`,
+        },
+        {
+          question: `Which amendment abolished the privy purses of former rulers?`,
+          options: ["26th", "42nd", "44th", "86th"],
+          answer: "26th",
+          explanation: `The 26th Amendment abolished privy purses of former rulers.`,
+        },
+        {
+          question: `What is the minimum age for voting in India?`,
+          options: ["16 years", "18 years", "21 years", "25 years"],
+          answer: "18 years",
+          explanation: `The minimum voting age in India is 18 years.`,
+        },
+        {
+          question: `Which article deals with the prohibition of employment of children in factories?`,
+          options: ["Article 24", "Article 23", "Article 21", "Article 29"],
+          answer: "Article 24",
+          explanation: `Article 24 prohibits employment of children below 14 years.`,
+        },
+        {
+          question: `Who is responsible for conducting elections in India?`,
+          options: [
+            "Supreme Court",
+            "Election Commission",
+            "President",
+            "Parliament",
+          ],
+          answer: "Election Commission",
+          explanation: `The Election Commission conducts elections in India.`,
+        },
+        {
+          question: `Which article deals with freedom as to attendance at religious instruction or worship in educational institutions?`,
+          options: ["Article 28", "Article 25", "Article 26", "Article 27"],
+          answer: "Article 28",
+          explanation: `Article 28 deals with religious instruction in educational institutions.`,
+        },
+        {
+          question: `Which Fundamental Right protects journalists from censorship?`,
+          options: [
+            "Right to Freedom of Speech",
+            "Right to Equality",
+            "Right to Religion",
+            "Right to Education",
+          ],
+          answer: "Right to Freedom of Speech",
+          explanation: `Freedom of speech protects journalists from censorship (Article 19).`,
+        },
+        {
+          question: `Which article deals with the protection of monuments and places of national importance?`,
+          options: ["Article 49", "Article 48A", "Article 51", "Article 50"],
+          answer: "Article 49",
+          explanation: `Article 49 protects monuments and places of national importance.`,
+        },
+        {
+          question: `The President of India can be impeached for:`,
+          options: [
+            "Violation of the Constitution",
+            "Corruption",
+            "Inefficiency",
+            "Negligence",
+          ],
+          answer: "Violation of the Constitution",
+          explanation: `President can be impeached only for violation of the Constitution.`,
+        },
+        {
+          question: `Which article deals with protection against social injustice and exploitation?`,
+          options: ["Article 38", "Article 39", "Article 41", "Article 42"],
+          answer: "Article 38",
+          explanation: `Article 38 directs the state to promote welfare by securing social justice.`,
+        },
+        {
+          question: `How can the Indian Constitution be described?`,
+          options: [
+            "Rigid",
+            "Flexible",
+            "Partly rigid, partly flexible",
+            "Unwritten",
+          ],
+          answer: "Partly rigid, partly flexible",
+          explanation: `The Indian Constitution is partly rigid and partly flexible.`,
+        },
+        {
+          question: `Who presides over the meetings of the Rajya Sabha?`,
+          options: ["Prime Minister", "Vice President", "Speaker", "President"],
+          answer: "Vice President",
+          explanation: `The Vice President is the ex-officio Chairman of Rajya Sabha.`,
+        },
+        {
+          question: `Which article deals with the right to protection of interests of minorities?`,
+          options: ["Article 29", "Article 30", "Article 31", "Article 32"],
+          answer: "Article 29",
+          explanation: `Article 29 protects interests of minorities.`,
+        },
+        {
+          question: `Under which article can the Supreme Court issue writs?`,
+          options: ["Article 32", "Article 21", "Article 19", "Article 14"],
+          answer: "Article 32",
+          explanation: `Supreme Court can issue writs under Article 32.`,
+        },
+        {
+          question: `Which article directs the state to provide free legal aid to ensure justice?`,
+          options: ["Article 39A", "Article 41", "Article 42", "Article 43"],
+          answer: "Article 39A",
+          explanation: `Article 39A directs the state to provide free legal aid.`,
+        },
+        {
+          question: `Which amendment introduced Anti-Defection Law in India?`,
+          options: ["52nd", "44th", "86th", "61st"],
+          answer: "52nd",
+          explanation: `The 52nd Amendment introduced the Anti-Defection Law.`,
+        },
+        {
+          question: `Which article deals with the right to privacy in India?`,
+          options: ["Article 21", "Article 19", "Article 32", "Article 14"],
+          answer: "Article 21",
+          explanation: `Right to privacy is protected under Article 21.`,
+        },
+        {
+          question: `Who is the ex-officio Chairman of the Rajya Sabha?`,
+          options: ["President", "Vice President", "Speaker", "Prime Minister"],
+          answer: "Vice President",
+          explanation: `Vice President is ex-officio Chairman of Rajya Sabha.`,
+        },
+        {
+          question: `Which article deals with the abolition of untouchability?`,
+          options: ["Article 17", "Article 15", "Article 19", "Article 21"],
+          answer: "Article 17",
+          explanation: `Article 17 abolishes untouchability.`,
+        },
+        {
+          question: `Which organ of the government interprets the laws?`,
+          options: ["Legislature", "Executive", "Judiciary", "President"],
+          answer: "Judiciary",
+          explanation: `Judiciary interprets the laws.`,
+        },
+        {
+          question: `Which article deals with the right to freedom of movement?`,
+          options: ["Article 19", "Article 21", "Article 22", "Article 23"],
+          answer: "Article 19",
+          explanation: `Right to freedom of movement is guaranteed under Article 19.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the Panchayats?`,
+          options: ["Part IX", "Part X", "Part XI", "Part XII"],
+          answer: "Part IX",
+          explanation: `Part IX deals with the Panchayats.`,
+        },
+        {
+          question: `The concept of single citizenship is borrowed from:`,
+          options: ["USA", "UK", "Canada", "Australia"],
+          answer: "UK",
+          explanation: `Single citizenship is borrowed from the UK.`,
+        },
+        {
+          question: `Which article deals with the right to assemble peacefully without arms?`,
+          options: ["Article 19", "Article 21", "Article 22", "Article 23"],
+          answer: "Article 19",
+          explanation: `Article 19 guarantees the right to assemble peacefully.`,
+        },
+        {
+          question: `Who has the authority to remove judges of the Supreme Court?`,
+          options: [
+            "President",
+            "Prime Minister",
+            "Parliament",
+            "Chief Justice",
+          ],
+          answer: "Parliament",
+          explanation: `Judges of the Supreme Court can be removed by Parliament.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of Scheduled Castes and Scheduled Tribes?`,
+          options: ["Article 46", "Article 15", "Article 21", "Article 19"],
+          answer: "Article 46",
+          explanation: `Article 46 promotes interests of SCs and STs.`,
+        },
+        {
+          question: `The concept of Judicial Review in India was borrowed from:`,
+          options: ["UK", "USA", "France", "Russia"],
+          answer: "USA",
+          explanation: `Judicial Review is borrowed from the US Constitution.`,
+        },
+        {
+          question: `Which article deals with the protection of monuments and places of national importance?`,
+          options: ["Article 49", "Article 50", "Article 51", "Article 52"],
+          answer: "Article 49",
+          explanation: `Article 49 protects monuments and places of national importance.`,
+        },
+        {
+          question: `How many Fundamental Duties are listed in the Indian Constitution?`,
+          options: ["10", "11", "12", "13"],
+          answer: "11",
+          explanation: `There are 11 Fundamental Duties in the Indian Constitution.`,
+        },
+        {
+          question: `Which article deals with the promotion of cottage industries?`,
+          options: ["Article 43", "Article 44", "Article 46", "Article 48"],
+          answer: "Article 43",
+          explanation: `Article 43 promotes cottage industries.`,
+        },
+        {
+          question: `Who appoints the Attorney General of India?`,
+          options: [
+            "Prime Minister",
+            "President",
+            "Chief Justice",
+            "Parliament",
+          ],
+          answer: "President",
+          explanation: `The President appoints the Attorney General of India.`,
+        },
+        {
+          question: `Which amendment gave constitutional status to municipalities?`,
+          options: ["74th", "73rd", "42nd", "44th"],
+          answer: "74th",
+          explanation: `The 74th Amendment gave constitutional status to municipalities.`,
+        },
+        {
+          question: `Which organ of government is responsible for making laws?`,
+          options: ["Legislature", "Executive", "Judiciary", "President"],
+          answer: "Legislature",
+          explanation: `Legislature is responsible for making laws.`,
+        },
+        {
+          question: `Which article deals with the protection of environment?`,
+          options: ["Article 48A", "Article 49", "Article 50", "Article 51"],
+          answer: "Article 48A",
+          explanation: `Article 48A deals with protection of environment.`,
+        },
+        {
+          question: `Who was the first President of India?`,
+          options: [
+            "Jawaharlal Nehru",
+            "Dr. Rajendra Prasad",
+            "S. Radhakrishnan",
+            "Dr. B.R. Ambedkar",
+          ],
+          answer: "Dr. Rajendra Prasad",
+          explanation: `Dr. Rajendra Prasad was the first President of India.`,
+        },
+        {
+          question: `Which article deals with the right to education?`,
+          options: ["Article 21A", "Article 29", "Article 32", "Article 19"],
+          answer: "Article 21A",
+          explanation: `Article 21A guarantees the right to education.`,
+        },
+        {
+          question: `Which part of the Constitution deals with the Union territories?`,
+          options: ["Part VIII", "Part IX", "Part X", "Part XI"],
+          answer: "Part VIII",
+          explanation: `Part VIII deals with the Union territories.`,
+        },
+        {
+          question: `Which article deals with the right against exploitation?`,
+          options: ["Article 23", "Article 24", "Article 25", "Article 26"],
+          answer: "Article 23",
+          explanation: `Article 23 deals with right against exploitation.`,
+        },
+        {
+          question: `Which article deals with the protection of interests of minorities?`,
+          options: ["Article 29", "Article 30", "Article 31", "Article 32"],
+          answer: "Article 30",
+          explanation: `Article 30 protects interests of minorities.`,
+        },
+      ];
+      function renderQuiz() {
+        const form = document.getElementById("quiz-form");
+        form.innerHTML = "";
+        questions.forEach((q, idx) => {
+          const qDiv = document.createElement("div");
+          qDiv.className = "question";
+          qDiv.innerHTML = `
+          <div class="question-title">${idx + 1}. ${q.question.replace(
+            /\n/g,
+            "<br/>"
+          )}</div>
+          <div class="options">
+            ${q.options
+              .map(
+                (opt) =>
+                  `<label>
+                <input type="radio" name="q${idx}" value="${opt}" required>
+                ${opt}
+              </label>`
+              )
+              .join("")}
+          </div>
+        `;
+          form.appendChild(qDiv);
+        });
+      }
+
+      document.getElementById("submit-btn").onclick = function (event) {
+        event.preventDefault();
+        const form = document.getElementById("quiz-form");
+        const results = document.getElementById("results");
+        let total = questions.length,
+          correct = 0;
+
+        results.innerHTML = "<h3>Quiz Results</h3>";
+        questions.forEach((q, idx) => {
+          const radios = form.elements["q" + idx];
+          let userAnswer = null;
+          if (radios) {
+            if (radios.length) {
+              for (let r of radios) if (r.checked) userAnswer = r.value;
+            } else if (radios.checked) {
+              userAnswer = radios.value;
+            }
+          }
+          if (userAnswer === q.answer) correct++;
+
+          const details = document.createElement("details");
+          details.open = false;
+          details.innerHTML = `
+          <summary>
+            <span class="${userAnswer === q.answer ? "correct" : "incorrect"}">
+              ${idx + 1}. ${q.question.split("\n")[0].slice(0, 60)}...
+            </span>
+          </summary>
+          <div>
+            Your answer: <b>${
+              userAnswer !== null ? userAnswer : "No answer selected"
+            }</b><br>
+            Correct answer: <b>${q.answer}</b><br>
+            <span>${
+              userAnswer === q.answer
+                ? '<span style="color:green;">✔ Correct</span>'
+                : '<span style="color: #a40;">✘ Incorrect</span>'
+            }</span>
+            <br>
+            <div><b>Explanation:</b> ${q.explanation}</div>
+          </div>
+        `;
+          results.appendChild(details);
+        });
+
+        results.innerHTML =
+          `<h3>Your score: ${correct} / ${total}</h3>` + results.innerHTML;
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("restart-btn").style.display = "";
+      };
+
+      document.getElementById("restart-btn").onclick = function () {
+        renderQuiz();
+        document.getElementById("results").innerHTML = "";
+        document.getElementById("submit-btn").style.display = "";
+        document.getElementById("restart-btn").style.display = "none";
+        window.scrollTo(0, 0);
+      };
+
+      renderQuiz();
+    </script>
+  </body>
+</html>

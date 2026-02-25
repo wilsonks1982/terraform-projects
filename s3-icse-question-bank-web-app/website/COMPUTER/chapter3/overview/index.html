@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      ICSE Class 9 Computer Chapter 3: Values and Data Types – Flashcards
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background: #f5f8fa;
+        margin: 0;
+        padding: 0;
+        color: #222;
+      }
+      header {
+        background: #f0f7ff;
+        color: #164a81;
+        padding: 2rem 1rem 1rem 1rem;
+        text-align: center;
+        border-bottom-left-radius: 24px;
+        border-bottom-right-radius: 24px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-top: 0.8em;
+      }
+      main {
+        max-width: 1100px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 16px 0 rgba(46, 74, 98, 0.07);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 1.2em 1em;
+        border-bottom: 1px solid #dde8f3;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #e3effa;
+        font-weight: 700;
+        color: #1b3459;
+      }
+      .concept {
+        color: #205c92;
+        font-weight: 500;
+      }
+      .definition,
+      .formula,
+      .explanation {
+        color: #3c546a;
+      }
+      .example {
+        color: #1b7a5a;
+        font-style: italic;
+      }
+      @media (max-width: 700px) {
+        table,
+        th,
+        td {
+          font-size: 0.97em;
+        }
+        th,
+        td {
+          padding: 0.7em 0.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ICSE Class 9 Computer Chapter 3: Values and Data Types</h1>
+      <h2>
+        Flashcards – Character Set, Tokens, Constants, Variables, Data Types &
+        Type Conversion
+      </h2>
+    </header>
+    <main>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Definition / Details</th>
+            <th>Key Points / Examples</th>
+            <th>Explanation & Applications</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Character Set -->
+          <tr>
+            <td class="concept">Character Set</td>
+            <td class="definition">
+              All valid characters recognized by a programming language
+              (letters, digits, symbols).
+            </td>
+            <td class="formula">
+              <span class="example">A-Z, a-z, 0-9, @, #, $, %, etc.</span>
+            </td>
+            <td class="explanation">
+              Used for identifiers, literals, and strings in code.
+            </td>
+          </tr>
+          <!-- ASCII Code -->
+          <tr>
+            <td class="concept">ASCII Code</td>
+            <td class="definition">
+              American Standard Code for Information Interchange; uses 7 bits
+              for 128 characters.
+            </td>
+            <td class="formula">
+              <span class="example">A = 65, a = 97, 0 = 48</span>
+            </td>
+            <td class="explanation">
+              Used for text files, character data in computers.
+            </td>
+          </tr>
+          <!-- Unicode -->
+          <tr>
+            <td class="concept">Unicode</td>
+            <td class="definition">
+              Global character encoding standard; uses up to 32 bits, supports
+              most world languages.
+            </td>
+            <td class="formula">
+              <span class="example">A = U+0041, ह = U+0939</span>
+            </td>
+            <td class="explanation">
+              Used in modern programming and web applications.
+            </td>
+          </tr>
+          <!-- Escape Sequences -->
+          <tr>
+            <td class="concept">Escape Sequences</td>
+            <td class="definition">
+              Special characters in strings, preceded by a backslash.<br />
+              <code>\n</code> new line, <code>\t</code> tab,
+              <code>\\</code> backslash, <code>\"</code> double quote,
+              <code>\'</code> single quote
+            </td>
+            <td class="formula">
+              <span class="example"
+                >System.out.println("Hello\nWorld"); prints in two lines.</span
+              >
+            </td>
+            <td class="explanation">
+              Used for formatting output or including special characters in
+              strings.
+            </td>
+          </tr>
+          <!-- Tokens and Types -->
+          <tr>
+            <td class="concept">Tokens & Their Types</td>
+            <td class="definition">
+              Smallest meaningful units in source code.<br />
+              <b>Types:</b> Keywords, Identifiers, Literals, Punctuators,
+              Operators
+            </td>
+            <td class="formula">
+              <ul>
+                <li>Keyword: <code>int</code>, <code>class</code></li>
+                <li>Identifier: <code>myVar</code>, <code>Student1</code></li>
+                <li>
+                  Literal: <code>100</code>, <code>'A'</code>,
+                  <code>"hello"</code>
+                </li>
+                <li>
+                  Punctuator: <code>;</code>, <code>,</code>, <code>{}</code>
+                </li>
+                <li>
+                  Operator: <code>+</code>, <code>-</code>, <code>*</code>,
+                  <code>/</code>
+                </li>
+              </ul>
+            </td>
+            <td class="explanation">
+              Tokens form the building blocks of source code.
+            </td>
+          </tr>
+          <!-- Constants and Variables -->
+          <tr>
+            <td class="concept">Constants & Variables</td>
+            <td class="definition">
+              <b>Constant:</b> Fixed value during program execution.<br />
+              <b>Variable:</b> Named storage that can hold/change value.
+            </td>
+            <td class="formula">
+              <span class="example"
+                ><code>final int MAX = 100;</code> (constant)<br /><code
+                  >int age = 18;</code
+                >
+                (variable)</span
+              >
+            </td>
+            <td class="explanation">
+              Used for storing and manipulating data in programs.
+            </td>
+          </tr>
+          <!-- Data Types: Primitive & Non-Primitive -->
+          <tr>
+            <td class="concept">Data Types: Primitive & Non-Primitive</td>
+            <td class="definition">
+              <b>Primitive:</b> Basic built-in types: byte, short, int, long,
+              float, double, char, boolean.<br />
+              <b>Non-Primitive:</b> User-defined (arrays, classes, objects,
+              strings).
+            </td>
+            <td class="formula">
+              <ul>
+                <li>int: 4 bytes (32 bits)</li>
+                <li>char: 2 bytes (16 bits)</li>
+                <li>boolean: 1 bit</li>
+                <li>float: 4 bytes</li>
+                <li>double: 8 bytes</li>
+              </ul>
+              <span class="example"
+                ><code>String name = "ICSE";</code> (non-primitive)</span
+              >
+            </td>
+            <td class="explanation">
+              Choice of type affects memory usage and operations.
+            </td>
+          </tr>
+          <!-- Type Conversion: Implicit & Explicit -->
+          <tr>
+            <td class="concept">Type Conversion: Implicit & Explicit</td>
+            <td class="definition">
+              <b>Implicit:</b> Automatic conversion (widening): int → long,
+              float → double.<br />
+              <b>Explicit:</b> Manual conversion (narrowing): double → int
+              (using casting).
+            </td>
+            <td class="formula">
+              <span class="example"
+                >Implicit: <code>int a = 5; double b = a;</code><br />
+                Explicit: <code>double x = 7.8; int y = (int)x;</code> (y =
+                7)</span
+              >
+            </td>
+            <td class="explanation">
+              Prevents loss of data or errors in computation.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <section>
+        <!-- Illustrative images for ASCII, Unicode, escape sequences, tokens, data types -->
+        <img
+          src="../images/ascii_unicode_table.png"
+          height="400px"
+          alt="ASCII and Unicode Table"
+        />
+        <img
+          src="../images/escape_sequences_examples.png"
+          height="400px"
+          alt="Escape Sequences Examples"
+        />
+        <img
+          src="../images/tokens_java.png"
+          height="400px"
+          alt="Tokens in Java"
+        />
+        <img
+          src="../images/data_types_chart.png"
+          height="400px"
+          alt="Data Types Chart"
+        />
+        <img
+          src="../images/type_conversion_examples.png"
+          height="400px"
+          alt="Type Conversion Examples"
+        />
+      </section>
+      <section>
+        <h3>Abbreviations & Symbols</h3>
+        <ul>
+          <li><b>int, float, double, byte:</b> Primitive data types</li>
+          <li><b>final:</b> Keyword for constant</li>
+          <li><b>\n, \t, \\:</b> Escape sequences</li>
+          <li><b>String:</b> Non-primitive data type</li>
+        </ul>
+        <h3>Units</h3>
+        <ul>
+          <li><b>Bit:</b> Smallest unit (0 or 1)</li>
+          <li><b>Byte:</b> 8 bits</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
